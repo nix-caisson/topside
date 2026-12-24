@@ -18,7 +18,6 @@ lib
     "caisson/caisson-nixops4-resource"    caisson: lib-overlays/caisson-nixops4-resource
     "caisson/caisson-nixops4-composite"   caisson: lib-overlays/caisson-nixops4-composite
     "caisson/colmena"                     caisson: lib-overlays/colmena
-    "caisson/darwin"                      caisson: lib-overlays/darwin
     "caisson/disko"                       caisson: lib-overlays/disko
     "caisson/flake-parts"                 caisson: lib-overlays/flake-parts
     "caisson/hjem"                        caisson: lib-overlays/hjem
@@ -28,6 +27,8 @@ lib
     "caisson/nixos"                       caisson: lib-overlays/nixos
     "caisson/microvm"                     caisson: lib-overlays/microvm
     "caisson/nemacs"                      caisson: lib-overlays/nemacs
+    "caisson/nix-darwin"                  caisson: lib-overlays/nix-darwin
+    "caisson/nix-topology"                caisson: lib-overlays/nix-topology
     "caisson/nix-unit"                    caisson: lib-overlays/nix-unit
     "caisson/nixidy"                      caisson: lib-overlays/nixidy
     "caisson/nixops4"                     caisson: lib-overlays/nixops4
@@ -39,9 +40,10 @@ lib
     "caisson/structural"                  caisson: lib-overlays/structural
     "caisson/system-manager"              caisson: lib-overlays/system-manager
     "caisson/terranix"                    caisson: lib-overlays/terranix
+    "caisson/treefmt-nix"                 caisson: lib-overlays/treefmt-nix
+    "caisson/core"                        caisson: lib-overlays/core
     "caisson/tooling"                     caisson: lib-overlays/tooling
-    "caisson/topology"                    caisson: lib-overlays/topology
-    "caisson/treefmt"                     caisson: lib-overlays/treefmt
+    "caisson/default"                     caisson: lib-overlays/default
   registry
     libOverlays."caisson-core/attrsets"                       caisson-core: lib-overlays/attrsets
     libOverlays."caisson-core/compose"                        caisson-core: lib-overlays/compose
@@ -58,7 +60,9 @@ lib
     libOverlays."caisson/caisson-nixops4-composite"           caisson: lib-overlays/caisson-nixops4-composite
     libOverlays."caisson/caisson-nixops4-resource"            caisson: lib-overlays/caisson-nixops4-resource
     libOverlays."caisson/colmena"                             caisson: lib-overlays/colmena
-    libOverlays."caisson/darwin"                              caisson: lib-overlays/darwin
+    libOverlays."caisson/core"                                caisson: lib-overlays/core
+    libOverlays."caisson/default"                             caisson: lib-overlays/default
+    libOverlays."caisson/denish"                              caisson: lib-overlays/denish
     libOverlays."caisson/disko"                               caisson: lib-overlays/disko
     libOverlays."caisson/flake-parts"                         caisson: lib-overlays/flake-parts
     libOverlays."caisson/framework"                           caisson: lib-overlays/framework
@@ -69,6 +73,8 @@ lib
     libOverlays."caisson/kubenix"                             caisson: lib-overlays/kubenix
     libOverlays."caisson/microvm"                             caisson: lib-overlays/microvm
     libOverlays."caisson/nemacs"                              caisson: lib-overlays/nemacs
+    libOverlays."caisson/nix-darwin"                          caisson: lib-overlays/nix-darwin
+    libOverlays."caisson/nix-topology"                        caisson: lib-overlays/nix-topology
     libOverlays."caisson/nix-unit"                            caisson: lib-overlays/nix-unit
     libOverlays."caisson/nixidy"                              caisson: lib-overlays/nixidy
     libOverlays."caisson/nixops4"                             caisson: lib-overlays/nixops4
@@ -83,8 +89,7 @@ lib
     libOverlays."caisson/system-manager"                      caisson: lib-overlays/system-manager
     libOverlays."caisson/terranix"                            caisson: lib-overlays/terranix
     libOverlays."caisson/tooling"                             caisson: lib-overlays/tooling
-    libOverlays."caisson/topology"                            caisson: lib-overlays/topology
-    libOverlays."caisson/treefmt"                             caisson: lib-overlays/treefmt
+    libOverlays."caisson/treefmt-nix"                         caisson: lib-overlays/treefmt-nix
     modules.caisson-colmena."caisson/core"                    caisson
     modules.caisson-colmena."caisson/default"                 caisson
     modules.caisson-disko."caisson/caisson-facter-hardware"   caisson

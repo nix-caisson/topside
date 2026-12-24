@@ -20,6 +20,7 @@
         "ecosystemSrcOf",
         "exportsTo",
         "hiveOf",
+        "introspectPkgsOf",
         "metaOptions",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
@@ -114,16 +115,6 @@
         "nixpkgs"
       ],
       "conventions": null,
-      "darwin": [
-        "class",
-        "configurationsModule",
-        "mkConfiguration",
-        "mkConfigurationWithEcosystemArgs",
-        "mkConfigurations",
-        "mkModule",
-        "mkTopConfiguration",
-        "types"
-      ],
       "dependencies": [
         "caisson",
         "flake-parts",
@@ -254,6 +245,7 @@
         "childrenOf",
         "configModuleOf",
         "configurationsModuleFor",
+        "configurationsModuleOfLib",
         "coreModules",
         "declarationEventsOf",
         "defaultModuleImports",
@@ -261,12 +253,15 @@
         "displayName",
         "driftCheckOf",
         "ecosystemAccountOf",
+        "ecosystemArgsBeside",
+        "ecosystemSpecialArgs",
         "ecosystemUnit",
         "entriesOf",
         "frameworkModules",
         "inEcosystem",
         "integrationsDeclaringIn",
         "integrationsIn",
+        "integrationsOfLib",
         "markerFileName",
         "markerOf",
         "mkAltIntegration",
@@ -317,6 +312,7 @@
         "entries",
         "history",
         "inputs",
+        "libOverlayImports",
         "libOverlays",
         "moduleProjects",
         "modules",
@@ -346,7 +342,9 @@
         "caisson/caisson-nixops4-composite",
         "caisson/caisson-nixops4-resource",
         "caisson/colmena",
-        "caisson/darwin",
+        "caisson/core",
+        "caisson/default",
+        "caisson/denish",
         "caisson/disko",
         "caisson/flake-parts",
         "caisson/framework",
@@ -357,6 +355,8 @@
         "caisson/kubenix",
         "caisson/microvm",
         "caisson/nemacs",
+        "caisson/nix-darwin",
+        "caisson/nix-topology",
         "caisson/nix-unit",
         "caisson/nixidy",
         "caisson/nixops4",
@@ -371,8 +371,7 @@
         "caisson/system-manager",
         "caisson/terranix",
         "caisson/tooling",
-        "caisson/topology",
-        "caisson/treefmt"
+        "caisson/treefmt-nix"
       ],
       "manifestOf": null,
       "microvm": [
@@ -420,6 +419,26 @@
         "treefmt"
       ],
       "nemacs": [
+        "class",
+        "configurationsModule",
+        "mkConfiguration",
+        "mkConfigurationWithEcosystemArgs",
+        "mkConfigurations",
+        "mkModule",
+        "mkTopConfiguration",
+        "types"
+      ],
+      "nix-darwin": [
+        "class",
+        "configurationsModule",
+        "mkConfiguration",
+        "mkConfigurationWithEcosystemArgs",
+        "mkConfigurations",
+        "mkModule",
+        "mkTopConfiguration",
+        "types"
+      ],
+      "nix-topology": [
         "class",
         "configurationsModule",
         "mkConfiguration",
@@ -563,17 +582,7 @@
         "mkTopConfiguration",
         "types"
       ],
-      "topology": [
-        "class",
-        "configurationsModule",
-        "mkConfiguration",
-        "mkConfigurationWithEcosystemArgs",
-        "mkConfigurations",
-        "mkModule",
-        "mkTopConfiguration",
-        "types"
-      ],
-      "treefmt": [
+      "treefmt-nix": [
         "class",
         "configurationsModule",
         "mkConfiguration",
