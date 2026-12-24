@@ -1,0 +1,3 @@
+topside: package reads a package of a package set; the attribute path of a set is pkgSets.<config>.children.nixpkgs.<system>, and `pkgSets.default` is not one
+Run `topside --help` for the usage.
+exit 1

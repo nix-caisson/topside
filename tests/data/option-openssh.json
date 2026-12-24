@@ -1,0 +1,233 @@
+{
+  "crossed": [],
+  "declarations": [
+    {
+      "column": 7,
+      "file": "/nix/store/hqplg5bh73ijq5g6xpwsxsgvz4fj6v2r-source/nixos/modules/services/networking/ssh/sshd.nix",
+      "line": 247
+    }
+  ],
+  "default": {
+    "value": false
+  },
+  "definitions": [
+    {
+      "file": "/nix/store/bj6m55sn9b63fryj6iwr407vspp170d6-source/configs/nixos/laptop",
+      "value": true
+    }
+  ],
+  "description": "Whether to enable the OpenSSH secure shell daemon, which\nallows secure remote logins.\n",
+  "events": [
+    {
+      "index": 0,
+      "key": "nixos",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "nixos/modules/module-list.nix",
+        "project": "nixpkgs"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 1,
+      "key": "caisson.nixos",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/nixos/core",
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 2,
+      "key": "modules.nixos.caisson/core",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": null,
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 3,
+      "key": "modules.nixos.caisson/default",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": null,
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 4,
+      "key": "configs.nixos.laptop",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "configs/nixos/laptop",
+        "project": "topside-fixture"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 5,
+      "key": "caisson.nixos.pkgSet",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-nixos:pkgSet",
+        "project": "caisson"
+      },
+      "type": "nixos"
+    }
+  ],
+  "example": null,
+  "highestPrio": 100,
+  "isDefined": true,
+  "loc": [
+    "services",
+    "openssh",
+    "enable"
+  ],
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop"
+    ],
+    "type": "nixos"
+  },
+  "path": [
+    "services",
+    "openssh",
+    "enable"
+  ],
+  "priorityNames": [
+    {
+      "name": "defaultOverridePriority",
+      "priority": 100
+    },
+    {
+      "name": "mkDefault",
+      "priority": 1000
+    },
+    {
+      "name": "mkForce",
+      "priority": 50
+    },
+    {
+      "name": "mkOptionDefault",
+      "priority": 1500
+    },
+    {
+      "name": "mkVMOverride",
+      "priority": 10
+    },
+    {
+      "name": "mkImageMediaOverride",
+      "priority": 60
+    }
+  ],
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/bj6m55sn9b63fryj6iwr407vspp170d6-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/71r1wq0yibdqvz88i3q35wwskyr1qw8k-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/q9602z07bk44nxbgv7h7b8nsjd2jn2id-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/hqplg5bh73ijq5g6xpwsxsgvz4fj6v2r-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/maxk78bmn4pqy33sk9fd92iblnv2clsc-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/pdbwxsd7ypg9wq96wkykhr6i7by8bqhj-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/maxk78bmn4pqy33sk9fd92iblnv2clsc-source"
+    }
+  ],
+  "type": "boolean",
+  "value": true
+}

@@ -1,0 +1,8 @@
+--file tests/deferred.nix  (structural)   deferred
+
+configurations
+  composite    deployment                         deployment   (deferred: args discovered by discover)
+    resource   db                                 deployment.db
+      nixos    db                  x86_64-linux   deployment.db.db
+    resource   web                                deployment.web
+      nixos    "web-10.0.0.5-80"                  deployment.web."web-10.0.0.5-80"

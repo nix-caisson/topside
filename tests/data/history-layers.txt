@@ -1,0 +1,46 @@
+lib
+  layer
+    "caisson-core/attrsets"               caisson-core: lib-overlays/attrsets
+    "caisson-core/compose"                caisson-core: lib-overlays/compose
+    "caisson-core/functions"              caisson-core: lib-overlays/functions
+    "caisson-core/lifecycle"              caisson-core: lib-overlays/lifecycle
+    "caisson-core/lists"                  caisson-core: lib-overlays/lists
+    "caisson-core/readers"                caisson-core: lib-overlays/readers
+    "caisson-core/resolve"                caisson-core: lib-overlays/resolve
+    "caisson-core/strings"                caisson-core: lib-overlays/strings
+    "caisson/nixpkgs-lib"                 caisson: lib-overlays/nixpkgs-lib
+    "caisson/framework"                   caisson: lib-overlays/framework
+    "caisson/integrations"                caisson: lib-overlays/integrations
+    "caisson/caisson-colmena"             caisson: lib-overlays/caisson-colmena
+    "caisson/caisson-disko"               caisson: lib-overlays/caisson-disko
+    "caisson/caisson-facter"              caisson: lib-overlays/caisson-facter
+    "caisson/caisson-microvm"             caisson: lib-overlays/caisson-microvm
+    "caisson/caisson-nixops4-resource"    caisson: lib-overlays/caisson-nixops4-resource
+    "caisson/caisson-nixops4-composite"   caisson: lib-overlays/caisson-nixops4-composite
+    "caisson/colmena"                     caisson: lib-overlays/colmena
+    "caisson/darwin"                      caisson: lib-overlays/darwin
+    "caisson/disko"                       caisson: lib-overlays/disko
+    "caisson/flake-parts"                 caisson: lib-overlays/flake-parts
+    "caisson/hjem"                        caisson: lib-overlays/hjem
+    "caisson/home-manager"                caisson: lib-overlays/home-manager
+    "caisson/home-manager-minimal"        caisson: lib-overlays/home-manager-minimal
+    "caisson/kubenix"                     caisson: lib-overlays/kubenix
+    "caisson/nixos"                       caisson: lib-overlays/nixos
+    "caisson/microvm"                     caisson: lib-overlays/microvm
+    "caisson/nemacs"                      caisson: lib-overlays/nemacs
+    "caisson/nix-unit"                    caisson: lib-overlays/nix-unit
+    "caisson/nixidy"                      caisson: lib-overlays/nixidy
+    "caisson/nixops4"                     caisson: lib-overlays/nixops4
+    "caisson/nixos-minimal"               caisson: lib-overlays/nixos-minimal
+    "caisson/nixos-test"                  caisson: lib-overlays/nixos-test
+    "caisson/nixpkgs"                     caisson: lib-overlays/nixpkgs
+    "caisson/nixvim"                      caisson: lib-overlays/nixvim
+    "caisson/nvf"                         caisson: lib-overlays/nvf
+    "caisson/structural"                  caisson: lib-overlays/structural
+    "caisson/system-manager"              caisson: lib-overlays/system-manager
+    "caisson/terranix"                    caisson: lib-overlays/terranix
+    "caisson/tooling"                     caisson: lib-overlays/tooling
+    "caisson/topology"                    caisson: lib-overlays/topology
+    "caisson/treefmt"                     caisson: lib-overlays/treefmt
+caisson top (flake-parts)
+  (no events)

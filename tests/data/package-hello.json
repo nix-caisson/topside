@@ -1,0 +1,91 @@
+{
+  "chain": [
+    {
+      "drvPath": "/nix/store/yzbfddgi91bqmnm3kfjpjxy0nn2q059f-hello-2.12.3.drv",
+      "from": "/nix/store/gdxx5ilpli16l40mg2z9vs4b0w6wa1gf-hello-2.12.3.drv",
+      "position": {
+        "file": "/nix/store/bj6m55sn9b63fryj6iwr407vspp170d6-source/pkg-overlays/default/default.nix",
+        "line": 10
+      },
+      "step": "overrideAttrs",
+      "touched": [
+        "doCheck"
+      ]
+    },
+    {
+      "drvPath": "/nix/store/gdxx5ilpli16l40mg2z9vs4b0w6wa1gf-hello-2.12.3.drv",
+      "file": "/nix/store/hqplg5bh73ijq5g6xpwsxsgvz4fj6v2r-source/pkgs/by-name/he/hello/package.nix",
+      "from": null,
+      "position": null,
+      "resolved": [
+        "callPackage",
+        "fetchurl",
+        "gettext",
+        "gnulib",
+        "hello",
+        "lib",
+        "stdenv",
+        "testers",
+        "versionCheckHook"
+      ],
+      "set": {
+        "config": "default",
+        "system": "x86_64-linux"
+      },
+      "step": "callPackage",
+      "touched": []
+    }
+  ],
+  "drvPath": "/nix/store/yzbfddgi91bqmnm3kfjpjxy0nn2q059f-hello-2.12.3.drv",
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "pkgSets",
+      "default",
+      "children",
+      "nixpkgs",
+      "x86_64-linux"
+    ],
+    "type": "nixpkgs"
+  },
+  "name": "hello-2.12.3",
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/bj6m55sn9b63fryj6iwr407vspp170d6-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/71r1wq0yibdqvz88i3q35wwskyr1qw8k-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/q9602z07bk44nxbgv7h7b8nsjd2jn2id-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/hqplg5bh73ijq5g6xpwsxsgvz4fj6v2r-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/maxk78bmn4pqy33sk9fd92iblnv2clsc-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/pdbwxsd7ypg9wq96wkykhr6i7by8bqhj-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/maxk78bmn4pqy33sk9fd92iblnv2clsc-source"
+    }
+  ],
+  "tracedDrvPath": "/nix/store/yzbfddgi91bqmnm3kfjpjxy0nn2q059f-hello-2.12.3.drv"
+}

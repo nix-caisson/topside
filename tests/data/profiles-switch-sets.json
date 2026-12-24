@@ -1,0 +1,39 @@
+{
+  "activate": "/nix/store/0000000000000000000000000000000a-home-manager-generation/activate",
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "nixos",
+      "laptop",
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "home-manager",
+      "alice"
+    ],
+    "type": "home-manager"
+  },
+  "profiles": {
+    "generations": {
+      "holds": "/nix/store/0000000000000000000000000000000a-home-manager-generation",
+      "path": "${XDG_STATE_HOME:-$HOME/.local/state}/nix/profiles/home-manager",
+      "setBy": "activation"
+    },
+    "packages": {
+      "holds": "/nix/store/1111111111111111111111111111111a-home-manager-path",
+      "path": "/etc/profiles/per-user/alice",
+      "setBy": "systemConfiguration"
+    }
+  },
+  "systemConfiguration": {
+    "kind": "path",
+    "path": [
+      "children",
+      "nixos",
+      "laptop"
+    ],
+    "type": "nixos"
+  }
+}

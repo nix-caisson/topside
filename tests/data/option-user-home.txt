@@ -1,0 +1,8 @@
+users.users.alice.home  in children.system.x86_64-linux.children.nixos.laptop
+  type       absolute path, not containing newlines or colons
+  default    "/var/empty"
+  The user's home directory.
+  value      "/home/alice"
+  declared
+    nixpkgs: nixos/modules/config/users-groups.nix:225:9   nixos   (one unit)
+  defined in the submodules of users.users, whose definitions this declaration does not hold; `option users.users` prints them

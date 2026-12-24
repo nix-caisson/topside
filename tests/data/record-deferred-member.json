@@ -1,0 +1,132 @@
+{
+  "fields": {
+    "ancestors": {
+      "special": true,
+      "summary": [
+        {
+          "kind": "top",
+          "path": [],
+          "type": "structural"
+        },
+        {
+          "kind": "path",
+          "path": [
+            "children",
+            "composite",
+            "deployment"
+          ],
+          "type": "composite"
+        },
+        {
+          "kind": "path",
+          "path": [
+            "children",
+            "composite",
+            "deployment",
+            "children",
+            "resource",
+            "db"
+          ],
+          "type": "resource"
+        },
+        {
+          "kind": "path",
+          "path": [
+            "children",
+            "composite",
+            "deployment",
+            "children",
+            "resource",
+            "db",
+            "children",
+            "system",
+            "x86_64-linux"
+          ],
+          "type": "system"
+        }
+      ]
+    },
+    "childless": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": false
+      }
+    },
+    "children": {
+      "special": true,
+      "summary": {}
+    },
+    "discoverArgs": {
+      "special": false,
+      "summary": {
+        "kind": "lambda"
+      }
+    },
+    "inputs": {
+      "special": true,
+      "summary": []
+    },
+    "name": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "db"
+      }
+    },
+    "nearest": {
+      "special": true,
+      "summary": {}
+    },
+    "parent": {
+      "special": true,
+      "summary": {
+        "kind": "path",
+        "path": [
+          "children",
+          "composite",
+          "deployment",
+          "children",
+          "resource",
+          "db",
+          "children",
+          "system",
+          "x86_64-linux"
+        ],
+        "type": "system"
+      }
+    },
+    "system": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "x86_64-linux"
+      }
+    },
+    "type": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "nixos"
+      }
+    }
+  },
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "composite",
+      "deployment",
+      "children",
+      "resource",
+      "db",
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "db"
+    ],
+    "type": "nixos"
+  }
+}

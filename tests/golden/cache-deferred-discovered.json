@@ -1,0 +1,13 @@
+{
+  "top": "--file /repo/tests/deferred.nix",
+  "path": "[\"children\",\"composite\",\"deployment\"]",
+  "found": 0,
+  "args": {
+    "system": "x86_64-linux",
+    "outputs": {
+      "web": {
+        "port": 80
+      }
+    }
+  }
+}

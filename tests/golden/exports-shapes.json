@@ -1,0 +1,90 @@
+{
+  "exportRecord": [
+    {
+      "code": [],
+      "from": {
+        "namePath": [
+          {
+            "name": "default",
+            "type": "caisson-colmena"
+          }
+        ]
+      },
+      "notes": [
+        "named from the configuration it came from"
+      ],
+      "path": [
+        "colmenaHive"
+      ]
+    },
+    {
+      "code": [],
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "default",
+            "type": "nixpkgs"
+          }
+        ]
+      },
+      "notes": [
+        "named from the configuration it came from"
+      ],
+      "path": [
+        "legacyPackages",
+        "x86_64-linux"
+      ]
+    },
+    {
+      "code": [],
+      "from": {
+        "namePath": [
+          {
+            "name": "laptop",
+            "type": "nixos"
+          }
+        ]
+      },
+      "notes": [
+        "named from the configuration it came from"
+      ],
+      "path": [
+        "nixosConfigurations",
+        "laptop"
+      ]
+    },
+    {
+      "code": [],
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "tool",
+            "type": "flake-parts"
+          }
+        ]
+      },
+      "notes": [
+        "named from the configuration it came from"
+      ],
+      "path": [
+        "packages",
+        "x86_64-linux",
+        "tool"
+      ]
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "projects": []
+}

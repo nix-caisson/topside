@@ -1,0 +1,91 @@
+{
+  "chain": [
+    {
+      "drvPath": "/nix/store/<hash>-hello-2.12.3.drv",
+      "from": "/nix/store/<hash>-hello-2.12.3.drv",
+      "position": {
+        "file": "/nix/store/<hash>-source/pkg-overlays/default/default.nix",
+        "line": 10
+      },
+      "step": "overrideAttrs",
+      "touched": [
+        "doCheck"
+      ]
+    },
+    {
+      "drvPath": "/nix/store/<hash>-hello-2.12.3.drv",
+      "file": "/nix/store/<hash>-source/pkgs/by-name/he/hello/package.nix",
+      "from": null,
+      "position": null,
+      "resolved": [
+        "callPackage",
+        "fetchurl",
+        "gettext",
+        "gnulib",
+        "hello",
+        "lib",
+        "stdenv",
+        "testers",
+        "versionCheckHook"
+      ],
+      "set": {
+        "config": "default",
+        "system": "x86_64-linux"
+      },
+      "step": "callPackage",
+      "touched": []
+    }
+  ],
+  "drvPath": "/nix/store/<hash>-hello-2.12.3.drv",
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "pkgSets",
+      "default",
+      "children",
+      "nixpkgs",
+      "x86_64-linux"
+    ],
+    "type": "nixpkgs"
+  },
+  "name": "hello-2.12.3",
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    }
+  ],
+  "tracedDrvPath": "/nix/store/<hash>-hello-2.12.3.drv"
+}

@@ -1,0 +1,149 @@
+{
+  "fields": {
+    "ancestors": {
+      "special": true,
+      "summary": []
+    },
+    "childless": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": false
+      }
+    },
+    "children": {
+      "special": true,
+      "summary": {}
+    },
+    "exportRecord": {
+      "special": true,
+      "summary": [
+        {
+          "from": {
+            "namePath": [
+              {
+                "name": "default",
+                "type": "caisson-colmena"
+              }
+            ]
+          },
+          "path": [
+            "colmenaHive"
+          ]
+        },
+        {
+          "from": {
+            "namePath": [
+              {
+                "name": "x86_64-linux",
+                "type": "system"
+              },
+              {
+                "name": "default",
+                "type": "nixpkgs"
+              }
+            ]
+          },
+          "path": [
+            "legacyPackages",
+            "x86_64-linux"
+          ]
+        },
+        {
+          "from": {
+            "namePath": [
+              {
+                "name": "laptop",
+                "type": "nixos"
+              }
+            ]
+          },
+          "path": [
+            "nixosConfigurations",
+            "laptop"
+          ]
+        },
+        {
+          "from": {
+            "namePath": [
+              {
+                "name": "x86_64-linux",
+                "type": "system"
+              },
+              {
+                "name": "tool",
+                "type": "flake-parts"
+              }
+            ]
+          },
+          "path": [
+            "packages",
+            "x86_64-linux",
+            "tool"
+          ]
+        }
+      ]
+    },
+    "exports": {
+      "special": true,
+      "summary": [
+        [
+          "colmenaHive"
+        ],
+        [
+          "legacyPackages",
+          "x86_64-linux"
+        ],
+        [
+          "nixosConfigurations",
+          "laptop"
+        ],
+        [
+          "packages",
+          "x86_64-linux",
+          "tool"
+        ]
+      ]
+    },
+    "inputs": {
+      "special": true,
+      "summary": []
+    },
+    "name": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "shapes"
+      }
+    },
+    "nearest": {
+      "special": true,
+      "summary": {}
+    },
+    "parent": {
+      "special": true,
+      "summary": null
+    },
+    "type": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "structural"
+      }
+    },
+    "value": {
+      "special": true,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "options"
+        ]
+      }
+    }
+  },
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  }
+}

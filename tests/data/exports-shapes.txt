@@ -1,0 +1,8 @@
+colmenaHive                   from children.caisson-colmena.default
+  named from the configuration it came from
+legacyPackages.x86_64-linux   from children.system.x86_64-linux.children.nixpkgs.default
+  named from the configuration it came from
+nixosConfigurations.laptop    from children.nixos.laptop
+  named from the configuration it came from
+packages.x86_64-linux.tool    from children.system.x86_64-linux.children.flake-parts.tool
+  named from the configuration it came from

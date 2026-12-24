@@ -1,0 +1,14 @@
+home.homeDirectory  in children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice
+  type       absolute path
+  default    `$HOME`,   for state version < 20.09
+             undefined, otherwise.
+  example    "/home/jane.doe"
+  The user's home directory. Must be an absolute path.
+
+  If Home Manager is installed as a NixOS or nix-darwin submodule, it is
+  set to `osConfig.users.users.<name>.home`.
+  value      "/home/alice"
+  declared
+    home-manager: modules/home-environment.nix:213:5   home-manager   (one unit)
+  defined, highest priority 100 (defaultOverridePriority)
+    "/home/alice"   caisson: modules/homeManager/nixos-parent   modules.homeManager.nixos-parent

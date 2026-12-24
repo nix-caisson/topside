@@ -1,0 +1,343 @@
+{
+  "crossed": [],
+  "declarations": [
+    {
+      "column": 5,
+      "file": "/nix/store/q9602z07bk44nxbgv7h7b8nsjd2jn2id-source/modules/home-environment.nix",
+      "line": 213
+    }
+  ],
+  "default": {
+    "markdown": "`$HOME`,   for state version < 20.09\nundefined, otherwise.\n"
+  },
+  "definitions": [
+    {
+      "file": "/nix/store/71r1wq0yibdqvz88i3q35wwskyr1qw8k-source/modules/homeManager/nixos-parent",
+      "value": "/home/alice"
+    }
+  ],
+  "description": "The user's home directory. Must be an absolute path.\n\nIf Home Manager is installed as a NixOS or nix-darwin submodule, it is\nset to `osConfig.users.users.<name>.home`.\n",
+  "events": [
+    {
+      "index": 0,
+      "key": "caisson.homeManager",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/homeManager/core",
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 1,
+      "key": "modules.homeManager.caisson/core",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": null,
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 2,
+      "key": "modules.homeManager.caisson/default",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": null,
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 3,
+      "key": "modules.homeManager.nixos-parent",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/homeManager/nixos-parent",
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 4,
+      "key": "configs.home-manager.alice",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "configs/home-manager/alice",
+        "project": "topside-fixture"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 5,
+      "key": "caisson.homeManager.path",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-home-manager:path",
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 6,
+      "key": "caisson.homeManager.username",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-home-manager:username",
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 7,
+      "key": "home-manager",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/modules.nix",
+        "project": "home-manager"
+      },
+      "type": "home-manager"
+    }
+  ],
+  "example": {
+    "value": "/home/jane.doe"
+  },
+  "highestPrio": 100,
+  "isDefined": true,
+  "loc": [
+    "home",
+    "homeDirectory"
+  ],
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop",
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "home-manager",
+      "alice"
+    ],
+    "type": "home-manager"
+  },
+  "path": [
+    "home",
+    "homeDirectory"
+  ],
+  "priorityNames": [
+    {
+      "name": "defaultOverridePriority",
+      "priority": 100
+    },
+    {
+      "name": "mkDefault",
+      "priority": 1000
+    },
+    {
+      "name": "mkForce",
+      "priority": 50
+    },
+    {
+      "name": "mkOptionDefault",
+      "priority": 1500
+    },
+    {
+      "name": "mkVMOverride",
+      "priority": 10
+    },
+    {
+      "name": "mkImageMediaOverride",
+      "priority": 60
+    }
+  ],
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/bj6m55sn9b63fryj6iwr407vspp170d6-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/71r1wq0yibdqvz88i3q35wwskyr1qw8k-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/q9602z07bk44nxbgv7h7b8nsjd2jn2id-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/hqplg5bh73ijq5g6xpwsxsgvz4fj6v2r-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/maxk78bmn4pqy33sk9fd92iblnv2clsc-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/pdbwxsd7ypg9wq96wkykhr6i7by8bqhj-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/maxk78bmn4pqy33sk9fd92iblnv2clsc-source"
+    }
+  ],
+  "type": "absolute path",
+  "value": "/home/alice"
+}

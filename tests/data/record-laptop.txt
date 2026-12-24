@@ -1,0 +1,51 @@
+nixos laptop (x86_64-linux)
+  path                   children.system.x86_64-linux.children.nixos.laptop
+  type                   nixos
+  name                   laptop
+  system                 x86_64-linux
+  parent                 system x86_64-linux
+  childless              false
+  childlessManifest      nixos laptop (x86_64-linux), childless
+  value                  _module  _type  class  config  extendModules  graph  … (10 in all)   (value)
+  outputs                checks  exports  images  toplevel  vm  vmWithBootLoader
+  ancestors              lib  caisson top (flake-parts)  system x86_64-linux   (ancestors)
+  nearest                caisson top (flake-parts)  system x86_64-linux   (ancestors)
+  root                   no revision   (dependencies)
+  dependencies           caisson (overridden)  flake-parts  home-manager  nixpkgs  nixpkgs-lib   (dependencies)
+  projects               caisson
+  moduleProjects         caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
+  systems                x86_64-linux
+  ecosystems             nixos: nixpkgs, defaultEcosystemSrc  nixpkgs-lib: nixpkgs-lib, dependencies   (ecosystems)
+  defaultEcosystemSrc    nixos
+  libOverlays            42 entries
+  pkgOverlays            default
+  modules                caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
+  configs                flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
+  pkgSets                default  other   (pkgsets)
+  pkgSet                 pkgSets.other, selected by nixos laptop (x86_64-linux)   (pkgsets)
+  defaultPkgs            «lambda»
+  defaultModuleImports   flake: 0 added  nixos: 0 added   (selections)
+  moduleImports          (default) modules.nixos."caisson/default"   (selections)
+  inputs                 lib  nixos laptop (x86_64-linux), childless  system x86_64-linux
+  children               system x86_64-linux   (tree)
+  checks                 x86_64-linux
+  checkCategories        build  eval  format  qemu  unit  vm
+  checkStages            { }
+  history                6 events here after 172 inherited, 186 in the list   (history)
+  namespaces             lib.caisson: 60 names  lib.caisson-core: 39 names   (namespace)
+  activation             identity  marker  standsAlone
+  childrenCode           home-manager
+  class                  "nixos"
+  crossChildFrom         { }
+  crossChildLevel        null
+  crossChildLevelPath    null
+  discoverArgs           «lambda»
+  evaluatorArgs          { }
+  exportsTo              attrset  value
+  exportsToPosition      file  line
+  forChildren            defaultPkgs  extraDefaultModuleImports  systems  unsafeCrossChildReferences
+  forDirectChildren      extraDefaultModuleImports  unsafeCrossChildReferences
+  forNearestChildren     extraDefaultModuleImports  unsafeCrossChildReferences
+  nearestCrossPending    { }
+  nearestPending         { }
+  registryEntries        "modules.generic.activation-marker"  … (9 in all)

@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: MIT
+{ ... }:
+{
+  inputs,
+  lib,
+  ...
+}:
+let
+  # The formatters, for `nix fmt` and for the formatting check alike.
+  treefmt = {
+    programs.nixfmt.enable = true;
+    programs.rustfmt = {
+      enable = true;
+      edition = "2021";
+    };
+  };
+in
+{
+
+  imports = [ inputs.flake-parts.flakeModules.partitions ];
+
+  # The tool's package is the `default` entry of this flake's package
+  # overlay registry (pkg-overlays/, registered on mkLib): the package set
+  # applies it by default, and the flake exports it as `pkgOverlays` and
+  # as the plain `overlays.default`.
+  caisson.nixpkgs = {
+    packages.export.enabled = true;
+  };
+
+  # `nix run github:nix-caisson/topside` needs packages.default to
+  # resolve, and this repository ships one program.
+  perSystem =
+    { config, ... }:
+    {
+      packages.default = config.packages.topside;
+    };
+
+  partitionedAttrs.checks = "checks";
+  partitionedAttrs.formatter = "formatter";
+
+  partitions.formatter = {
+    extraInputs = (lib.caisson.pins.flake-compat ../../../tests/dependencies).dependencies;
+    module =
+      { inputs, ... }:
+      {
+        imports = [ inputs.treefmt-nix.flakeModule ];
+        perSystem.treefmt = treefmt;
+      };
+  };
+
+  partitions.checks = {
+    extraInputs = (lib.caisson.pins.flake-compat ../../../tests/dependencies).dependencies;
+    module =
+      { inputs, self, ... }:
+      {
+        imports = [ inputs.treefmt-nix.flakeModule ];
+        perSystem =
+          { system, pkgs, ... }:
+          let
+            # A home-manager configuration with the home-manager module
+            # of topside and an updater installed under the name hydra.
+            updater = pkgs.writeShellScriptBin "hydra-updater" "exit 1";
+            home = inputs.home-manager.lib.homeManagerConfiguration {
+              inherit pkgs;
+              modules = [
+                (import ../../../modules/homeManager/topside { })
+                {
+                  home.username = "alice";
+                  home.homeDirectory = "/home/alice";
+                  home.stateVersion = "25.05";
+                  programs.topside = {
+                    enable = true;
+                    package = self.packages.${system}.topside;
+                    updaters.hydra = updater;
+                  };
+                }
+              ];
+            };
+            written = home.config.xdg.configFile."topside/updaters".text;
+            expected = builtins.toJSON { hydra = "${updater}/bin/hydra-updater"; };
+          in
+          {
+            # `checks.treefmt`, from the module: every Nix and Rust file
+            # formatted.
+            inherit treefmt;
+            checks = {
+              # Building the package runs `cargo test` in its check
+              # phase.
+              package = self.packages.${system}.topside;
+              # The home-manager module writes the updaters file topside
+              # reads, and installs the package.
+              home-manager-module =
+                assert written == expected;
+                assert builtins.elem self.packages.${system}.topside home.config.home.packages;
+                pkgs.writeText "home-manager-module" written;
+            };
+          };
+      };
+  };
+
+}

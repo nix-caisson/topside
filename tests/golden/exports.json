@@ -1,0 +1,107 @@
+{
+  "exportRecord": [
+    {
+      "code": [
+        {
+          "file": "/nix/store/<hash>-source/lib-overlays/home-manager/default.nix",
+          "line": 656
+        }
+      ],
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "laptop",
+            "type": "nixos"
+          },
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "alice",
+            "type": "home-manager"
+          }
+        ]
+      },
+      "notes": [
+        "named alice@laptop from its name and the name of the NixOS configuration it is under"
+      ],
+      "path": [
+        "homeConfigurations",
+        "alice@laptop"
+      ]
+    },
+    {
+      "code": [
+        {
+          "file": "/nix/store/<hash>-source/lib-overlays/nixos/default.nix",
+          "line": 150
+        }
+      ],
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "laptop",
+            "type": "nixos"
+          }
+        ]
+      },
+      "notes": [],
+      "path": [
+        "nixosConfigurations",
+        "laptop"
+      ]
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "flake-parts"
+  },
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    }
+  ]
+}

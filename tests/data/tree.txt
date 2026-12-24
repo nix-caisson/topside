@@ -1,0 +1,9 @@
+path:/repo/tests/fixture?lastModified=1798082167&narHash=sha256-bWIqjUNh3depFKsLG30KV4/inpbWQrnFOUZDjz3JQjM%3D  (flake-parts)   topside-fixture
+
+package configs
+  default   x86_64-linux
+  other     x86_64-linux
+
+configurations
+  nixos            laptop   x86_64-linux   nixosConfigurations.laptop
+    home-manager   alice    x86_64-linux   homeConfigurations."alice@laptop"

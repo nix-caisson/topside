@@ -1,0 +1,6 @@
+--file /base/npins/default.nix   pins from npins   (refs and revisions in npins/sources.json)
+
+source   updater   from              to                by
+beta     native    main  rev d88b…   main  rev b40c…   npins update beta
+npins/sources.json  beta  main  rev d88b…  set to  main  rev b40c…
+npins update beta

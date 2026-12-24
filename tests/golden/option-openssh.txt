@@ -1,0 +1,10 @@
+services.openssh.enable  in children.system.x86_64-linux.children.nixos.laptop
+  type       boolean
+  default    false
+  Whether to enable the OpenSSH secure shell daemon, which
+  allows secure remote logins.
+  value      true
+  declared
+    nixpkgs: nixos/modules/services/networking/ssh/sshd.nix:247:7   nixos   (one unit)
+  defined, highest priority 100 (defaultOverridePriority)
+    true   topside-fixture: configs/nixos/laptop   configs.nixos.laptop

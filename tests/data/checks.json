@@ -1,0 +1,129 @@
+{
+  "categories": {
+    "build": {
+      "description": "The artifact itself builds: a system closure, an activation package, a package.",
+      "volatile": false
+    },
+    "eval": {
+      "description": "An assertion on evaluation, as a derivation that builds nothing and fails when the assertion does.",
+      "volatile": false
+    },
+    "format": {
+      "description": "The source files are formatted as the formatter configuration says.",
+      "volatile": false
+    },
+    "qemu": {
+      "description": "A test that boots firmware, a kernel or a disk image in a QEMU process it starts in the build, without the NixOS test driver, passes.",
+      "volatile": false
+    },
+    "unit": {
+      "description": "The unit tests of Nix code pass, run with nix-unit.",
+      "volatile": false
+    },
+    "vm": {
+      "description": "A test that runs virtual machines with the NixOS test driver passes.",
+      "volatile": false
+    }
+  },
+  "checks": [
+    {
+      "category": "build",
+      "code": [
+        {
+          "file": "lib-overlays/home-manager/default.nix",
+          "line": 674
+        },
+        {
+          "file": "configs/nixos/laptop/default.nix",
+          "line": 18
+        }
+      ],
+      "description": "the activation package of the home-manager configuration builds",
+      "name": "activation",
+      "namePath": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "requiredFeatures": [],
+      "stages": [],
+      "top": null,
+      "volatile": false
+    },
+    {
+      "category": "eval",
+      "code": [
+        {
+          "file": "lib-overlays/integrations/default.nix",
+          "line": 2612
+        }
+      ],
+      "description": "every registry entry that defines an option under `caisson` imports a module that declares it",
+      "name": "registries",
+      "namePath": [],
+      "requiredFeatures": [],
+      "stages": [
+        "evaluation"
+      ],
+      "top": null,
+      "volatile": false
+    },
+    {
+      "category": "build",
+      "code": [
+        {
+          "file": "lib-overlays/nixos/default.nix",
+          "line": 158
+        },
+        {
+          "file": "configs/flake-parts/topside-fixture/default.nix",
+          "line": 10
+        }
+      ],
+      "description": "the system closure of the NixOS configuration builds",
+      "name": "toplevel",
+      "namePath": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "requiredFeatures": [],
+      "stages": [],
+      "top": null,
+      "volatile": false
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "flake-parts"
+  },
+  "recorded": true,
+  "stages": {
+    "evaluation": {
+      "description": "the checks that only evaluate"
+    }
+  },
+  "system": "x86_64-linux",
+  "systems": [
+    "x86_64-linux"
+  ]
+}

@@ -1,0 +1,2 @@
+topside: `children.nixos.laptop` records no profile adapter; its integration does not say where its profiles are
+exit 1

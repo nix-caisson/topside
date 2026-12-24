@@ -1,0 +1,139 @@
+{
+  "exportRecord": [
+    {
+      "from": {
+        "namePath": [
+          {
+            "name": "deployment",
+            "type": "composite"
+          }
+        ]
+      },
+      "path": [
+        "deployment"
+      ]
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "pkgSets": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [],
+                    "name": "db",
+                    "path": [
+                      "children",
+                      "composite",
+                      "deployment",
+                      "children",
+                      "resource",
+                      "db",
+                      "children",
+                      "system",
+                      "x86_64-linux",
+                      "children",
+                      "nixos",
+                      "db"
+                    ],
+                    "system": "x86_64-linux",
+                    "type": "nixos"
+                  }
+                ],
+                "name": "x86_64-linux",
+                "path": [
+                  "children",
+                  "composite",
+                  "deployment",
+                  "children",
+                  "resource",
+                  "db",
+                  "children",
+                  "system",
+                  "x86_64-linux"
+                ],
+                "system": "x86_64-linux",
+                "type": "system"
+              }
+            ],
+            "name": "db",
+            "path": [
+              "children",
+              "composite",
+              "deployment",
+              "children",
+              "resource",
+              "db"
+            ],
+            "system": null,
+            "type": "resource"
+          },
+          {
+            "children": [
+              {
+                "children": [],
+                "name": "web-10.0.0.5-8080",
+                "path": [
+                  "children",
+                  "composite",
+                  "deployment",
+                  "children",
+                  "resource",
+                  "web",
+                  "children",
+                  "nixos",
+                  "web-10.0.0.5-8080"
+                ],
+                "system": null,
+                "type": "nixos"
+              }
+            ],
+            "name": "web",
+            "path": [
+              "children",
+              "composite",
+              "deployment",
+              "children",
+              "resource",
+              "web"
+            ],
+            "system": null,
+            "type": "resource"
+          }
+        ],
+        "deferred": {
+          "name": "deployment",
+          "path": [
+            "children",
+            "composite",
+            "deployment"
+          ],
+          "pathJson": "[\"children\",\"composite\",\"deployment\"]",
+          "type": "composite"
+        },
+        "name": "deployment",
+        "path": [
+          "children",
+          "composite",
+          "deployment"
+        ],
+        "system": null,
+        "type": "composite",
+        "status": "deferred: args discovered by discover"
+      }
+    ],
+    "name": "deferred",
+    "path": [],
+    "system": null,
+    "type": "structural"
+  }
+}

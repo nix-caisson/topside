@@ -1,0 +1,67 @@
+{
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop",
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "home-manager",
+      "alice"
+    ],
+    "type": "home-manager"
+  },
+  "pkgSet": {
+    "level": [
+      {
+        "name": "x86_64-linux",
+        "type": "system"
+      },
+      {
+        "name": "laptop",
+        "type": "nixos"
+      }
+    ],
+    "name": "other"
+  },
+  "pkgSets": {
+    "default": {
+      "manifest": {
+        "kind": "path",
+        "path": [
+          "pkgSets",
+          "default"
+        ],
+        "type": "nixpkgs"
+      },
+      "overlays": [
+        "default"
+      ],
+      "systems": [
+        "x86_64-linux"
+      ]
+    },
+    "other": {
+      "manifest": {
+        "kind": "path",
+        "path": [
+          "pkgSets",
+          "other"
+        ],
+        "type": "nixpkgs"
+      },
+      "overlays": [
+        "default"
+      ],
+      "systems": [
+        "x86_64-linux"
+      ]
+    }
+  }
+}

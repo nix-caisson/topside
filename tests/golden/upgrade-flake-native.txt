@@ -1,0 +1,6 @@
+path:/base/flake?lastModified=0&narHash=sha256-<hash>   pins from flake   (refs in flake.nix, revisions in flake.lock)
+
+source   updater   from        to          by
+beta     native    rev d88b…   rev b40c…   nix flake update beta
+flake.lock  beta  rev d88b…  set to  rev b40c…
+nix flake update beta

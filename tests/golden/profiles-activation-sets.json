@@ -1,0 +1,39 @@
+{
+  "activate": "/nix/store/<hash>-home-manager-generation/activate",
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "nixos",
+      "laptop",
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "home-manager",
+      "bob"
+    ],
+    "type": "home-manager"
+  },
+  "profiles": {
+    "generations": {
+      "holds": "/nix/store/<hash>-home-manager-generation",
+      "path": "${XDG_STATE_HOME:-$HOME/.local/state}/nix/profiles/home-manager",
+      "setBy": "activation"
+    },
+    "packages": {
+      "holds": "/nix/store/<hash>-home-manager-path",
+      "path": "/home/bob/.nix-profile",
+      "setBy": "activation"
+    }
+  },
+  "systemConfiguration": {
+    "kind": "path",
+    "path": [
+      "children",
+      "nixos",
+      "laptop"
+    ],
+    "type": "nixos"
+  }
+}

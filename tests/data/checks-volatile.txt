@@ -1,0 +1,30 @@
+--file tests/checks   6 checks for x86_64-linux
+
+name            category            needs                    stages   description
+broken          build                                                 a build that fails
+cheap           eval                                         quick    an empty file builds
+needs-feature   eval                topside-absent-feature   quick    an empty file builds on a machine with a feature no Nix has
+probe           online (volatile)                            online   the probe passes
+registries      eval                                         quick    every registry entry that defines an option under `caisson` imports a module that declares it
+unbuilt         eval                                         quick    another empty file builds
+
+declared
+  broken          the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:87
+  cheap           the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:70
+  needs-feature   the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:80
+  probe           the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:92
+  registries      the caisson top   lib-overlays/integrations/default.nix:2612
+  unbuilt         the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:75
+
+categories
+  build               The artifact itself builds: a system closure, an activation package, a package.
+  eval                An assertion on evaluation, as a derivation that builds nothing and fails when the assertion does.
+  format              The source files are formatted as the formatter configuration says.
+  online   volatile   A check that reaches a service outside the build.
+  qemu                A test that boots firmware, a kernel or a disk image in a QEMU process it starts in the build, without the NixOS test driver, passes.
+  unit                The unit tests of Nix code pass, run with nix-unit.
+  vm                  A test that runs virtual machines with the NixOS test driver passes.
+
+stages
+  online   1 check    the checks that reach a service
+  quick    4 checks   the checks that only evaluate

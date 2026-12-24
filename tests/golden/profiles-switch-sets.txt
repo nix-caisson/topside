@@ -1,0 +1,8 @@
+children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  (home-manager)
+  activated by   /nix/store/<hash>-home-manager-generation/activate
+  profile       set by                     path
+  generations   the activation             ${XDG_STATE_HOME:-$HOME/.local/state}/nix/profiles/home-manager
+  packages      a switch of nixos laptop   /etc/profiles/per-user/alice
+  what each holds once the configuration is applied
+    generations   /nix/store/<hash>-home-manager-generation
+    packages      /nix/store/<hash>-home-manager-path

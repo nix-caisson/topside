@@ -1,0 +1,86 @@
+{
+  "exportRecord": [
+    {
+      "from": {
+        "namePath": [
+          {
+            "name": "deployment",
+            "type": "composite"
+          }
+        ]
+      },
+      "path": [
+        "deployment"
+      ]
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "pkgSets": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [],
+            "name": "db",
+            "path": [
+              "children",
+              "composite",
+              "deployment",
+              "children",
+              "resource",
+              "db"
+            ],
+            "stopped": true,
+            "system": null,
+            "type": "resource",
+            "status": "blocked on system"
+          },
+          {
+            "children": [],
+            "name": "web",
+            "path": [
+              "children",
+              "composite",
+              "deployment",
+              "children",
+              "resource",
+              "web"
+            ],
+            "stopped": true,
+            "system": null,
+            "type": "resource",
+            "status": "blocked on outputs.web.address"
+          }
+        ],
+        "deferred": {
+          "name": "deployment",
+          "path": [
+            "children",
+            "composite",
+            "deployment"
+          ],
+          "pathJson": "[\"children\",\"composite\",\"deployment\"]",
+          "type": "composite"
+        },
+        "name": "deployment",
+        "path": [
+          "children",
+          "composite",
+          "deployment"
+        ],
+        "system": null,
+        "type": "composite",
+        "status": "deferred: no args"
+      }
+    ],
+    "name": "deferred",
+    "path": [],
+    "system": null,
+    "type": "structural"
+  }
+}

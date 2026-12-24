@@ -1,0 +1,5 @@
+--file /base/npins/default.nix   pins from npins   (refs and revisions in npins/sources.json)
+
+source   updater   from                to                  by
+alpha    release   v1.0.0  rev 864c…   v2.0.0  rev 411a…   npins' release tracking   (release is native under npins)
+beta     native    main  rev d88b…     main  rev b40c…     npins update beta

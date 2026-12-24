@@ -1,0 +1,177 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+#
+# The tests of `topside check`: the verb run on the caisson top in
+# tests/checks, building into the local Nix store, with what it prints,
+# its exit status and the validity of the outputs in the store checked
+# after each run.
+#
+#   tests/check.sh
+#
+# topside is the build of this repository (`nix build .#topside`), or
+# the program named by $TOPSIDE. Each run of this script names its
+# checks with a fresh nonce, so it starts from checks no store holds.
+
+set -euo pipefail
+
+repo=$(cd "$(dirname "$0")/.." && pwd)
+cd "$repo"
+
+if [[ -z ${TOPSIDE:-} ]]; then
+  TOPSIDE="$(nix build --no-link --print-out-paths .#topside)/bin/topside"
+fi
+
+TOPSIDE_CHECKS_NONCE="check-$(date +%s)-$$"
+export TOPSIDE_CHECKS_NONCE
+
+failures=0
+out=
+err=
+status=0
+
+# run <probe> <argument>...: `topside check` with TOPSIDE_CHECKS_PROBE
+# set to <probe>, keeping what it printed and its exit status.
+run() {
+  local probe=$1
+  shift
+  local errfile
+  errfile=$(mktemp)
+  status=0
+  out=$(TOPSIDE_CHECKS_PROBE=$probe "$TOPSIDE" --file tests/checks check "$@" 2>"$errfile") || status=$?
+  err=$(cat "$errfile")
+  rm -f "$errfile"
+  echo "--- topside check $* (probe $probe): exit $status"
+  printf '%s\n' "$out"
+}
+
+fail() {
+  echo "check.sh: FAIL: $*" >&2
+  failures=$((failures + 1))
+}
+
+expect_status() {
+  ((status == $1)) || fail "expected exit $1, got $status"
+}
+
+# expect <regex>: a line of what topside printed matches.
+expect() {
+  grep -Eq -- "$1" <<<"$out" || fail "no line matches: $1"
+}
+
+expect_err() {
+  grep -Eq -- "$1" <<<"$err" || fail "no line of the standard error matches: $1"
+}
+
+# valid <path> / invalid <path>: what `nix path-info` says of a path.
+valid() {
+  nix path-info "$1" >/dev/null 2>&1 || fail "$1 is not valid in the local store"
+}
+
+invalid() {
+  if nix path-info "$1" >/dev/null 2>&1; then
+    fail "$1 is valid in the local store"
+  fi
+}
+
+# The output of a check, from the JSON of `check --no-run`, which exits
+# nonzero for a check that needs a build.
+output_of() {
+  local json
+  json=$(TOPSIDE_CHECKS_PROBE=pass "$TOPSIDE" --file tests/checks check "$1" --no-run --json 2>/dev/null) || true
+  grep -oE '"/nix/store/[a-z0-9]{32}-[^"]*"' <<<"$json" | grep -v '\.drv"' | tr -d '"'
+}
+
+unbuilt=$(output_of unbuilt)
+marker=$(output_of probe)
+[[ -n $unbuilt && -n $marker ]] || {
+  echo "check.sh: could not read the outputs of the checks" >&2
+  exit 1
+}
+
+# A check builds, and then --no-run finds it present beside a check
+# nothing has built, which needs a build and is still not in the store.
+run pass cheap
+expect_status 0
+expect '^cheap +eval +built +/nix/store/'
+run pass cheap unbuilt --no-run
+expect_status 1
+expect '^cheap +eval +present '
+expect '^unbuilt +eval +needs a build '
+expect '^not certifiable: unbuilt needs a build'
+invalid "$unbuilt"
+
+# A failing build is reported with the command that shows its log.
+run pass broken
+expect_status 1
+expect '^broken +build +failed +nix log /nix/store/.*\.drv$'
+
+# A check that needs a feature the local Nix lacks is skipped with a
+# warning, and the stage that selects it is not certified; with
+# --require-features it fails.
+run pass --stage quick
+expect_status 0
+expect '^needs-feature +eval +skipped +needs topside-absent-feature'
+expect '^unbuilt +eval +built '
+expect '^stage quick: not certified: needs-feature skipped'
+expect_err 'warning: skipping the check `needs-feature`'
+run pass needs-feature --require-features
+expect_status 1
+expect '^needs-feature +eval +failed '
+
+# A volatile check that fails when no marker is in the store writes
+# none, run again or built.
+invalid "$marker"
+run fail probe --rerun-volatile
+expect_status 1
+expect '^probe +online \(volatile\) +failed .*no marker written'
+invalid "$marker"
+run fail probe
+expect_status 1
+expect '^probe +online \(volatile\) +failed '
+invalid "$marker"
+
+# A pass run again writes the marker.
+run pass --stage online --rerun-volatile
+expect_status 0
+expect '^probe +online \(volatile\) +passed .*marker written'
+expect '^stage online: certified'
+valid "$marker"
+
+# Without --rerun-volatile the earlier pass counts, whatever the probe
+# would say now, and --no-run finds the marker present.
+run fail probe
+expect_status 0
+expect '^probe +online \(volatile\) +present '
+run fail --stage online --no-run
+expect_status 0
+expect '^probe +online \(volatile\) +present '
+expect '^stage online: certified'
+
+# A failure run again fails the run and leaves the stage uncertified,
+# and the marker of the earlier pass stays.
+run fail --stage online --rerun-volatile
+expect_status 1
+expect '^probe +online \(volatile\) +failed .*the marker of an earlier pass stays'
+expect '^stage online: not certified: probe failed'
+valid "$marker"
+
+# A pass run again keeps the marker that is there.
+run pass --stage online --rerun-volatile
+expect_status 0
+expect '^probe +online \(volatile\) +passed .*the marker was in the store already'
+valid "$marker"
+
+# --no-run refuses --rerun-volatile, and a selector that names nothing
+# is refused, before anything is built.
+run pass --no-run --rerun-volatile
+expect_status 1
+expect_err 'cannot run the volatile checks again'
+run pass --stage nope
+expect_status 1
+expect_err 'declares no stage `nope`; its stages are online, quick'
+
+if ((failures)); then
+  echo "check.sh: $failures expectations failed" >&2
+  exit 1
+fi
+echo "check.sh: every expectation holds"

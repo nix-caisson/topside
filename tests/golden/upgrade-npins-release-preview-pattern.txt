@@ -1,0 +1,6 @@
+--file /base/npins/default.nix   pins from npins   (refs and revisions in npins/sources.json)
+
+source   updater   from                to          by
+beta     release   v1.0.0  rev d88b…   (not run)   npins' release tracking   (release is native under npins)   previewPattern ".*"   refused: npins' release tracking takes the arguments prefix and upperBound, and previewPattern is not one of them   (command line; the root declaration's default is native)
+topside: nothing was moved, since a dependency was refused
+exit 1

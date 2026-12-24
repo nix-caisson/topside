@@ -1,0 +1,20 @@
+{
+  "events": [],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "options": [
+    {
+      "declarations": [],
+      "loc": [
+        "services",
+        "good",
+        "enable"
+      ],
+      "type": "boolean"
+    }
+  ],
+  "projects": []
+}

@@ -1,0 +1,2 @@
+topside: unknown path `config.nope`: `config` has no attribute `nope`
+exit 1

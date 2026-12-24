@@ -1,0 +1,4 @@
+path:/base/flake?lastModified=0&narHash=sha256-<hash>   pins from flake   (refs in flake.nix, revisions in flake.lock)
+
+source   updater   from                to                  by
+alpha    tag       v1.1.0  rev 97a5…   v2.0.0  rev 6d3f…   tag  (shipped with topside 0.1.0)   pattern "^v[0-9]+\\.[0-9]+\\.[0-9]+$"

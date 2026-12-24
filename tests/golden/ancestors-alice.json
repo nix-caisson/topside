@@ -1,0 +1,102 @@
+{
+  "ancestors": [
+    {
+      "kind": "lib",
+      "path": [],
+      "type": "lib"
+    },
+    {
+      "kind": "top",
+      "path": [],
+      "type": "flake-parts"
+    },
+    {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux"
+      ],
+      "type": "system"
+    },
+    {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop"
+      ],
+      "type": "nixos"
+    },
+    {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop",
+        "children",
+        "system",
+        "x86_64-linux"
+      ],
+      "type": "system"
+    }
+  ],
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop",
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "home-manager",
+      "alice"
+    ],
+    "type": "home-manager"
+  },
+  "nearest": {
+    "flake-parts": {
+      "kind": "top",
+      "path": [],
+      "type": "flake-parts"
+    },
+    "nixos": {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop"
+      ],
+      "type": "nixos"
+    },
+    "system": {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop",
+        "children",
+        "system",
+        "x86_64-linux"
+      ],
+      "type": "system"
+    }
+  }
+}

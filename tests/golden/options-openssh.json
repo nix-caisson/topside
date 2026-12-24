@@ -1,0 +1,1022 @@
+{
+  "events": [
+    {
+      "index": 0,
+      "key": "nixos",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "nixos/modules/module-list.nix",
+        "project": "nixpkgs"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 1,
+      "key": "caisson.nixos",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/nixos/core",
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 2,
+      "key": "modules.nixos.caisson/core",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": null,
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 3,
+      "key": "modules.nixos.caisson/default",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": null,
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 4,
+      "key": "configs.nixos.laptop",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "configs/nixos/laptop",
+        "project": "topside-fixture"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 5,
+      "key": "caisson.nixos.pkgSet",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-nixos:pkgSet",
+        "project": "caisson"
+      },
+      "type": "nixos"
+    }
+  ],
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop"
+    ],
+    "type": "nixos"
+  },
+  "options": [
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 273
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "allowSFTP"
+      ],
+      "type": "boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 455
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "authorizedKeysCommand"
+      ],
+      "type": "string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 465
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "authorizedKeysCommandUser"
+      ],
+      "type": "string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 428
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "authorizedKeysFiles"
+      ],
+      "type": "list of string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 444
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "authorizedKeysInHomedir"
+      ],
+      "type": "boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 247
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "enable"
+      ],
+      "type": "boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 418
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "enableRecommendedAlgorithms"
+      ],
+      "type": "boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 749
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "extraConfig"
+      ],
+      "type": "strings concatenated with \"\\n\""
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 405
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "generateHostKeys"
+      ],
+      "type": "boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 371
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "hostKeys"
+      ],
+      "type": "list of (attribute set)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 50,
+          "file": "/nix/store/<hash>-source/lib/attrsets.nix",
+          "line": 289
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "knownHosts"
+      ],
+      "type": "attribute set of (submodule)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 17,
+          "file": "/nix/store/<hash>-source/nixos/modules/programs/ssh.nix",
+          "line": 171
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "knownHosts",
+        "<name>",
+        "certAuthority"
+      ],
+      "type": "boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 17,
+          "file": "/nix/store/<hash>-source/nixos/modules/programs/ssh.nix",
+          "line": 193
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "knownHosts",
+        "<name>",
+        "extraHostNames"
+      ],
+      "type": "list of string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 17,
+          "file": "/nix/store/<hash>-source/nixos/modules/programs/ssh.nix",
+          "line": 179
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "knownHosts",
+        "<name>",
+        "hostNames"
+      ],
+      "type": "list of string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 17,
+          "file": "/nix/store/<hash>-source/nixos/modules/programs/ssh.nix",
+          "line": 202
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "knownHosts",
+        "<name>",
+        "publicKey"
+      ],
+      "type": "null or string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 17,
+          "file": "/nix/store/<hash>-source/nixos/modules/programs/ssh.nix",
+          "line": 213
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "knownHosts",
+        "<name>",
+        "publicKeyFile"
+      ],
+      "type": "null or absolute path"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 320
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "listenAddresses"
+      ],
+      "type": "list of (submodule)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 325
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "listenAddresses",
+        "*",
+        "addr"
+      ],
+      "type": "null or string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 332
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "listenAddresses",
+        "*",
+        "port"
+      ],
+      "type": "null or 16 bit unsigned integer; between 0 and 65535 (both inclusive)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 312
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "openFirewall"
+      ],
+      "type": "boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 256
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "package"
+      ],
+      "type": "package"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 304
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "ports"
+      ],
+      "type": "list of 16 bit unsigned integer; between 0 and 65535 (both inclusive)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 475
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings"
+      ],
+      "type": "open submodule of attribute set of (atom (null, bool, int, float or string))"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 489
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "AcceptEnv"
+      ],
+      "type": "null or (list of string)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 705
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "AllowGroups"
+      ],
+      "type": "null or (list of string)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 688
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "AllowUsers"
+      ],
+      "type": "null or (list of string)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 498
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "AuthorizedPrincipalsFile"
+      ],
+      "type": "null or string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 728
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "Banner"
+      ],
+      "type": "null or absolute path"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 654
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "Ciphers"
+      ],
+      "type": "null or (list of string)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 714
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "DenyGroups"
+      ],
+      "type": "null or (list of string)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 696
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "DenyUsers"
+      ],
+      "type": "null or (list of string)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 576
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "GatewayPorts"
+      ],
+      "type": "null or string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 569
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "KbdInteractiveAuthentication"
+      ],
+      "type": "null or boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 585
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "KexAlgorithms"
+      ],
+      "type": "null or (list of string)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 506
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "LogLevel"
+      ],
+      "type": "null or one of \"QUIET\", \"FATAL\", \"ERROR\", \"INFO\", \"VERBOSE\", \"DEBUG\", \"DEBUG1\", \"DEBUG2\", \"DEBUG3\""
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 619
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "Macs"
+      ],
+      "type": "null or (list of string)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 736
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "ModuliFile"
+      ],
+      "type": "absolute path"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 547
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "PasswordAuthentication"
+      ],
+      "type": "null or boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 554
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "PermitRootLogin"
+      ],
+      "type": "null or one of \"yes\", \"without-password\", \"prohibit-password\", \"forced-commands-only\", \"no\""
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 725
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "PrintMotd"
+      ],
+      "type": "null or boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 647
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "StrictModes"
+      ],
+      "type": "null or boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 530
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "UseDns"
+      ],
+      "type": "null or boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 526
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "UsePAM"
+      ],
+      "type": "null or boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 15,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 540
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "settings",
+        "X11Forwarding"
+      ],
+      "type": "null or boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 292
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "sftpFlags"
+      ],
+      "type": "list of string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 283
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "sftpServerExecutable"
+      ],
+      "type": "string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 263
+        }
+      ],
+      "loc": [
+        "services",
+        "openssh",
+        "startWhenNeeded"
+      ],
+      "type": "boolean"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 117
+        }
+      ],
+      "loc": [
+        "users",
+        "extraUsers",
+        "<name>",
+        "openssh",
+        "authorizedKeys",
+        "keyFiles"
+      ],
+      "type": "list of absolute path"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 99
+        }
+      ],
+      "loc": [
+        "users",
+        "extraUsers",
+        "<name>",
+        "openssh",
+        "authorizedKeys",
+        "keys"
+      ],
+      "type": "list of (optionally newline-terminated) single-line string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 5,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 130
+        }
+      ],
+      "loc": [
+        "users",
+        "extraUsers",
+        "<name>",
+        "openssh",
+        "authorizedPrincipals"
+      ],
+      "type": "list of (optionally newline-terminated) single-line string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 117
+        }
+      ],
+      "loc": [
+        "users",
+        "users",
+        "<name>",
+        "openssh",
+        "authorizedKeys",
+        "keyFiles"
+      ],
+      "type": "list of absolute path"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 99
+        }
+      ],
+      "loc": [
+        "users",
+        "users",
+        "<name>",
+        "openssh",
+        "authorizedKeys",
+        "keys"
+      ],
+      "type": "list of (optionally newline-terminated) single-line string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 5,
+          "file": "/nix/store/<hash>-source/nixos/modules/services/networking/ssh/sshd.nix",
+          "line": 130
+        }
+      ],
+      "loc": [
+        "users",
+        "users",
+        "<name>",
+        "openssh",
+        "authorizedPrincipals"
+      ],
+      "type": "list of (optionally newline-terminated) single-line string"
+    }
+  ],
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    }
+  ]
+}

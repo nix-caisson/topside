@@ -1,0 +1,85 @@
+{
+  "addedForChildren": {},
+  "defaultModuleImports": {
+    "flake": [],
+    "hjem": [
+      {
+        "file": "modules/nixos/default/caisson",
+        "level": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "laptop",
+            "type": "nixos"
+          }
+        ]
+      }
+    ],
+    "homeManager": [
+      {
+        "file": "modules/nixos/default/caisson",
+        "level": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "laptop",
+            "type": "nixos"
+          }
+        ]
+      }
+    ],
+    "nixos": []
+  },
+  "libOverlayImports": null,
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop",
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "home-manager",
+      "alice"
+    ],
+    "type": "home-manager"
+  },
+  "moduleImports": {
+    "act": "default",
+    "default": [
+      {
+        "file": null,
+        "key": "modules.homeManager.caisson/default",
+        "level": null
+      },
+      {
+        "file": "modules/nixos/default/caisson",
+        "key": "modules.homeManager.nixos-parent",
+        "level": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "laptop",
+            "type": "nixos"
+          }
+        ]
+      }
+    ],
+    "position": null,
+    "selected": [
+      "modules.homeManager.caisson/default",
+      "modules.homeManager.nixos-parent"
+    ]
+  }
+}

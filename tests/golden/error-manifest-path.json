@@ -1,0 +1,1 @@
+topside: no manifest at the attribute path `children.nixos.laptop`: `children` has no attribute `nixos`

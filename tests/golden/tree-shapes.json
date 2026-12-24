@@ -1,0 +1,81 @@
+{
+  "exportRecord": [
+    {
+      "from": {
+        "namePath": [
+          {
+            "name": "default",
+            "type": "caisson-colmena"
+          }
+        ]
+      },
+      "path": [
+        "colmenaHive"
+      ]
+    },
+    {
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "default",
+            "type": "nixpkgs"
+          }
+        ]
+      },
+      "path": [
+        "legacyPackages",
+        "x86_64-linux"
+      ]
+    },
+    {
+      "from": {
+        "namePath": [
+          {
+            "name": "laptop",
+            "type": "nixos"
+          }
+        ]
+      },
+      "path": [
+        "nixosConfigurations",
+        "laptop"
+      ]
+    },
+    {
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "tool",
+            "type": "flake-parts"
+          }
+        ]
+      },
+      "path": [
+        "packages",
+        "x86_64-linux",
+        "tool"
+      ]
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "pkgSets": {},
+  "root": {
+    "children": [],
+    "name": "shapes",
+    "path": [],
+    "system": null,
+    "type": "structural"
+  }
+}

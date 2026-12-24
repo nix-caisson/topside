@@ -1,0 +1,7 @@
+hello  in pkgSets.default.children.nixpkgs.x86_64-linux
+  drvPath   /nix/store/yzbfddgi91bqmnm3kfjpjxy0nn2q059f-hello-2.12.3.drv
+  made by
+    overrideAttrs   topside-fixture: pkg-overlays/default/default.nix:10   doCheck
+    callPackage     nixpkgs: pkgs/by-name/he/hello/package.nix             in pkgSets.default.children.nixpkgs.x86_64-linux
+      from the set   callPackage fetchurl gettext gnulib hello lib stdenv testers versionCheckHook
+      passed         (none)

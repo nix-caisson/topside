@@ -1,0 +1,160 @@
+{
+  "categories": {
+    "build": {
+      "description": "The artifact itself builds: a system closure, an activation package, a package.",
+      "volatile": false
+    },
+    "eval": {
+      "description": "An assertion on evaluation, as a derivation that builds nothing and fails when the assertion does.",
+      "volatile": false
+    },
+    "format": {
+      "description": "The source files are formatted as the formatter configuration says.",
+      "volatile": false
+    },
+    "online": {
+      "description": "A check that reaches a service outside the build.",
+      "volatile": true
+    },
+    "qemu": {
+      "description": "A test that boots firmware, a kernel or a disk image in a QEMU process it starts in the build, without the NixOS test driver, passes.",
+      "volatile": false
+    },
+    "unit": {
+      "description": "The unit tests of Nix code pass, run with nix-unit.",
+      "volatile": false
+    },
+    "vm": {
+      "description": "A test that runs virtual machines with the NixOS test driver passes.",
+      "volatile": false
+    }
+  },
+  "checks": [
+    {
+      "category": "build",
+      "code": [
+        {
+          "file": "/repo/tests/checks/configs/structural/topside-checks/default.nix",
+          "line": 87
+        }
+      ],
+      "description": "a build that fails",
+      "name": "broken",
+      "namePath": [],
+      "requiredFeatures": [],
+      "stages": [],
+      "top": null,
+      "volatile": false
+    },
+    {
+      "category": "eval",
+      "code": [
+        {
+          "file": "/repo/tests/checks/configs/structural/topside-checks/default.nix",
+          "line": 70
+        }
+      ],
+      "description": "an empty file builds",
+      "name": "cheap",
+      "namePath": [],
+      "requiredFeatures": [],
+      "stages": [
+        "quick"
+      ],
+      "top": null,
+      "volatile": false
+    },
+    {
+      "category": "eval",
+      "code": [
+        {
+          "file": "/repo/tests/checks/configs/structural/topside-checks/default.nix",
+          "line": 80
+        }
+      ],
+      "description": "an empty file builds on a machine with a feature no Nix has",
+      "name": "needs-feature",
+      "namePath": [],
+      "requiredFeatures": [
+        "topside-absent-feature"
+      ],
+      "stages": [
+        "quick"
+      ],
+      "top": null,
+      "volatile": false
+    },
+    {
+      "category": "online",
+      "code": [
+        {
+          "file": "/repo/tests/checks/configs/structural/topside-checks/default.nix",
+          "line": 92
+        }
+      ],
+      "description": "the probe passes",
+      "name": "probe",
+      "namePath": [],
+      "requiredFeatures": [],
+      "stages": [
+        "online"
+      ],
+      "top": null,
+      "volatile": true
+    },
+    {
+      "category": "eval",
+      "code": [
+        {
+          "file": "lib-overlays/integrations/default.nix",
+          "line": 2612
+        }
+      ],
+      "description": "every registry entry that defines an option under `caisson` imports a module that declares it",
+      "name": "registries",
+      "namePath": [],
+      "requiredFeatures": [],
+      "stages": [
+        "quick"
+      ],
+      "top": null,
+      "volatile": false
+    },
+    {
+      "category": "eval",
+      "code": [
+        {
+          "file": "/repo/tests/checks/configs/structural/topside-checks/default.nix",
+          "line": 75
+        }
+      ],
+      "description": "another empty file builds",
+      "name": "unbuilt",
+      "namePath": [],
+      "requiredFeatures": [],
+      "stages": [
+        "quick"
+      ],
+      "top": null,
+      "volatile": false
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "recorded": true,
+  "stages": {
+    "online": {
+      "description": "the checks that reach a service"
+    },
+    "quick": {
+      "description": "the checks that only evaluate"
+    }
+  },
+  "system": "x86_64-linux",
+  "systems": [
+    "x86_64-linux"
+  ]
+}

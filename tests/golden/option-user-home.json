@@ -1,0 +1,235 @@
+{
+  "crossed": [
+    [
+      "users",
+      "users"
+    ]
+  ],
+  "declarations": [
+    {
+      "column": 9,
+      "file": "/nix/store/<hash>-source/nixos/modules/config/users-groups.nix",
+      "line": 225
+    }
+  ],
+  "default": {
+    "value": "/var/empty"
+  },
+  "definitions": null,
+  "description": "The user's home directory.",
+  "events": [
+    {
+      "index": 0,
+      "key": "nixos",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "nixos/modules/module-list.nix",
+        "project": "nixpkgs"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 1,
+      "key": "caisson.nixos",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/nixos/core",
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 2,
+      "key": "modules.nixos.caisson/core",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": null,
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 3,
+      "key": "modules.nixos.caisson/default",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": null,
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 4,
+      "key": "configs.nixos.laptop",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "configs/nixos/laptop",
+        "project": "topside-fixture"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 5,
+      "key": "caisson.nixos.pkgSet",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-nixos:pkgSet",
+        "project": "caisson"
+      },
+      "type": "nixos"
+    }
+  ],
+  "example": null,
+  "highestPrio": null,
+  "isDefined": null,
+  "loc": [
+    "users",
+    "users",
+    "<name>",
+    "home"
+  ],
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop"
+    ],
+    "type": "nixos"
+  },
+  "path": [
+    "users",
+    "users",
+    "alice",
+    "home"
+  ],
+  "priorityNames": [
+    {
+      "name": "defaultOverridePriority",
+      "priority": 100
+    },
+    {
+      "name": "mkDefault",
+      "priority": 1000
+    },
+    {
+      "name": "mkForce",
+      "priority": 50
+    },
+    {
+      "name": "mkOptionDefault",
+      "priority": 1500
+    },
+    {
+      "name": "mkVMOverride",
+      "priority": 10
+    },
+    {
+      "name": "mkImageMediaOverride",
+      "priority": 60
+    }
+  ],
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    }
+  ],
+  "type": "absolute path, not containing newlines or colons",
+  "value": "/home/alice"
+}

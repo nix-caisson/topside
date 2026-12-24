@@ -1,0 +1,195 @@
+lib
+  layer
+    "caisson-core/attrsets"               caisson-core: lib-overlays/attrsets
+    "caisson-core/compose"                caisson-core: lib-overlays/compose
+    "caisson-core/functions"              caisson-core: lib-overlays/functions
+    "caisson-core/lifecycle"              caisson-core: lib-overlays/lifecycle
+    "caisson-core/lists"                  caisson-core: lib-overlays/lists
+    "caisson-core/readers"                caisson-core: lib-overlays/readers
+    "caisson-core/resolve"                caisson-core: lib-overlays/resolve
+    "caisson-core/strings"                caisson-core: lib-overlays/strings
+    "caisson/nixpkgs-lib"                 caisson: lib-overlays/nixpkgs-lib
+    "caisson/framework"                   caisson: lib-overlays/framework
+    "caisson/integrations"                caisson: lib-overlays/integrations
+    "caisson/caisson-colmena"             caisson: lib-overlays/caisson-colmena
+    "caisson/caisson-disko"               caisson: lib-overlays/caisson-disko
+    "caisson/caisson-facter"              caisson: lib-overlays/caisson-facter
+    "caisson/caisson-microvm"             caisson: lib-overlays/caisson-microvm
+    "caisson/caisson-nixops4-resource"    caisson: lib-overlays/caisson-nixops4-resource
+    "caisson/caisson-nixops4-composite"   caisson: lib-overlays/caisson-nixops4-composite
+    "caisson/colmena"                     caisson: lib-overlays/colmena
+    "caisson/darwin"                      caisson: lib-overlays/darwin
+    "caisson/disko"                       caisson: lib-overlays/disko
+    "caisson/flake-parts"                 caisson: lib-overlays/flake-parts
+    "caisson/hjem"                        caisson: lib-overlays/hjem
+    "caisson/home-manager"                caisson: lib-overlays/home-manager
+    "caisson/home-manager-minimal"        caisson: lib-overlays/home-manager-minimal
+    "caisson/kubenix"                     caisson: lib-overlays/kubenix
+    "caisson/nixos"                       caisson: lib-overlays/nixos
+    "caisson/microvm"                     caisson: lib-overlays/microvm
+    "caisson/nemacs"                      caisson: lib-overlays/nemacs
+    "caisson/nix-unit"                    caisson: lib-overlays/nix-unit
+    "caisson/nixidy"                      caisson: lib-overlays/nixidy
+    "caisson/nixops4"                     caisson: lib-overlays/nixops4
+    "caisson/nixos-minimal"               caisson: lib-overlays/nixos-minimal
+    "caisson/nixos-test"                  caisson: lib-overlays/nixos-test
+    "caisson/nixpkgs"                     caisson: lib-overlays/nixpkgs
+    "caisson/nixvim"                      caisson: lib-overlays/nixvim
+    "caisson/nvf"                         caisson: lib-overlays/nvf
+    "caisson/structural"                  caisson: lib-overlays/structural
+    "caisson/system-manager"              caisson: lib-overlays/system-manager
+    "caisson/terranix"                    caisson: lib-overlays/terranix
+    "caisson/tooling"                     caisson: lib-overlays/tooling
+    "caisson/topology"                    caisson: lib-overlays/topology
+    "caisson/treefmt"                     caisson: lib-overlays/treefmt
+  registry
+    libOverlays."caisson-core/attrsets"                       caisson-core: lib-overlays/attrsets
+    libOverlays."caisson-core/compose"                        caisson-core: lib-overlays/compose
+    libOverlays."caisson-core/functions"                      caisson-core: lib-overlays/functions
+    libOverlays."caisson-core/lifecycle"                      caisson-core: lib-overlays/lifecycle
+    libOverlays."caisson-core/lists"                          caisson-core: lib-overlays/lists
+    libOverlays."caisson-core/readers"                        caisson-core: lib-overlays/readers
+    libOverlays."caisson-core/resolve"                        caisson-core: lib-overlays/resolve
+    libOverlays."caisson-core/strings"                        caisson-core: lib-overlays/strings
+    libOverlays."caisson/caisson-colmena"                     caisson: lib-overlays/caisson-colmena
+    libOverlays."caisson/caisson-disko"                       caisson: lib-overlays/caisson-disko
+    libOverlays."caisson/caisson-facter"                      caisson: lib-overlays/caisson-facter
+    libOverlays."caisson/caisson-microvm"                     caisson: lib-overlays/caisson-microvm
+    libOverlays."caisson/caisson-nixops4-composite"           caisson: lib-overlays/caisson-nixops4-composite
+    libOverlays."caisson/caisson-nixops4-resource"            caisson: lib-overlays/caisson-nixops4-resource
+    libOverlays."caisson/colmena"                             caisson: lib-overlays/colmena
+    libOverlays."caisson/darwin"                              caisson: lib-overlays/darwin
+    libOverlays."caisson/disko"                               caisson: lib-overlays/disko
+    libOverlays."caisson/flake-parts"                         caisson: lib-overlays/flake-parts
+    libOverlays."caisson/framework"                           caisson: lib-overlays/framework
+    libOverlays."caisson/hjem"                                caisson: lib-overlays/hjem
+    libOverlays."caisson/home-manager"                        caisson: lib-overlays/home-manager
+    libOverlays."caisson/home-manager-minimal"                caisson: lib-overlays/home-manager-minimal
+    libOverlays."caisson/integrations"                        caisson: lib-overlays/integrations
+    libOverlays."caisson/kubenix"                             caisson: lib-overlays/kubenix
+    libOverlays."caisson/microvm"                             caisson: lib-overlays/microvm
+    libOverlays."caisson/nemacs"                              caisson: lib-overlays/nemacs
+    libOverlays."caisson/nix-unit"                            caisson: lib-overlays/nix-unit
+    libOverlays."caisson/nixidy"                              caisson: lib-overlays/nixidy
+    libOverlays."caisson/nixops4"                             caisson: lib-overlays/nixops4
+    libOverlays."caisson/nixos"                               caisson: lib-overlays/nixos
+    libOverlays."caisson/nixos-minimal"                       caisson: lib-overlays/nixos-minimal
+    libOverlays."caisson/nixos-test"                          caisson: lib-overlays/nixos-test
+    libOverlays."caisson/nixpkgs"                             caisson: lib-overlays/nixpkgs
+    libOverlays."caisson/nixpkgs-lib"                         caisson: lib-overlays/nixpkgs-lib
+    libOverlays."caisson/nixvim"                              caisson: lib-overlays/nixvim
+    libOverlays."caisson/nvf"                                 caisson: lib-overlays/nvf
+    libOverlays."caisson/structural"                          caisson: lib-overlays/structural
+    libOverlays."caisson/system-manager"                      caisson: lib-overlays/system-manager
+    libOverlays."caisson/terranix"                            caisson: lib-overlays/terranix
+    libOverlays."caisson/tooling"                             caisson: lib-overlays/tooling
+    libOverlays."caisson/topology"                            caisson: lib-overlays/topology
+    libOverlays."caisson/treefmt"                             caisson: lib-overlays/treefmt
+    modules.caisson-colmena."caisson/core"                    caisson
+    modules.caisson-colmena."caisson/default"                 caisson
+    modules.caisson-disko."caisson/caisson-facter-hardware"   caisson
+    modules.caisson-disko."caisson/core"                      caisson
+    modules.caisson-disko."caisson/default"                   caisson
+    modules.caisson-facter."caisson/core"                     caisson
+    modules.caisson-facter."caisson/default"                  caisson
+    modules.caisson-microvm."caisson/core"                    caisson
+    modules.caisson-microvm."caisson/default"                 caisson
+    modules.caisson-nixops4-composite."caisson/core"          caisson
+    modules.caisson-nixops4-resource."caisson/core"           caisson
+    modules.caisson-nixops4-resource."caisson/default"        caisson
+    modules.caisson-nixops4-resource."caisson/nixos"          caisson
+    modules.colmena."caisson/core"                            caisson
+    modules.darwin."caisson/core"                             caisson
+    modules.darwin."caisson/default"                          caisson
+    modules.darwin."caisson/hjem-activation"                  caisson
+    modules.darwin."caisson/home-manager-activation"          caisson
+    modules.darwin."caisson/profile-activation"               caisson
+    modules.disko."caisson/core"                              caisson
+    modules.disko."caisson/default"                           caisson
+    modules.flake."caisson/core"                              caisson
+    modules.flake."caisson/default"                           caisson
+    modules.flake."caisson/nixpkgs"                           caisson
+    modules.generic."caisson/activation-marker"               caisson
+    modules.generic."caisson/caisson"                         caisson
+    modules.generic."caisson/drift-warning"                   caisson
+    modules.generic."caisson/hjem-activation"                 caisson
+    modules.generic."caisson/home-manager-activation"         caisson
+    modules.generic."caisson/profile-activation"              caisson
+    modules.generic."caisson/top-level-checks"                caisson
+    modules.hjem."caisson/activation-marker"                  caisson
+    modules.hjem."caisson/core"                               caisson
+    modules.hjem."caisson/darwin-parent"                      caisson
+    modules.hjem."caisson/default"                            caisson
+    modules.hjem."caisson/nixos-parent"                       caisson
+    modules.hjem."caisson/profile-activation"                 caisson
+    modules.homeManager."caisson/activation-drift"            caisson
+    modules.homeManager."caisson/activation-marker"           caisson
+    modules.homeManager."caisson/core"                        caisson
+    modules.homeManager."caisson/darwin-parent"               caisson
+    modules.homeManager."caisson/default"                     caisson
+    modules.homeManager."caisson/nixos-parent"                caisson
+    modules.homeManager."caisson/profile-activation"          caisson
+    modules.kubenix."caisson/core"                            caisson
+    modules.nemacs."caisson/core"                             caisson
+    modules.nemacs."caisson/default"                          caisson
+    modules.nixUnit."caisson/core"                            caisson
+    modules.nixidy."caisson/core"                             caisson
+    modules.nixops4Component."caisson/core"                   caisson
+    modules.nixops4Component."caisson/default"                caisson
+    modules.nixops4Component."caisson/nixos"                  caisson
+    modules.nixos."caisson/caisson-disko-layout"              caisson
+    modules.nixos."caisson/caisson-facter-hardware"           caisson
+    modules.nixos."caisson/colmena-deployment"                caisson
+    modules.nixos."caisson/core"                              caisson
+    modules.nixos."caisson/default"                           caisson
+    modules.nixos."caisson/disko"                             caisson
+    modules.nixos."caisson/microvm-guest"                     caisson
+    modules.nixos."caisson/microvm-host"                      caisson
+    modules.nixos."caisson/nixops4-apply"                     caisson
+    modules.nixos."caisson/topology"                          caisson
+    modules.nixosTest."caisson/core"                          caisson
+    modules.nixvim."caisson/core"                             caisson
+    modules.nixvim."caisson/default"                          caisson
+    modules.nvf."caisson/core"                                caisson
+    modules.nvf."caisson/default"                             caisson
+    modules.structural."caisson/core"                         caisson
+    modules.systemManager."caisson/core"                      caisson
+    modules.systemManager."caisson/default"                   caisson
+    modules.terranix."caisson/core"                           caisson
+    modules.topology."caisson/core"                           caisson
+    modules.topology."caisson/default"                        caisson
+    modules.treefmt."caisson/core"                            caisson
+    configs.flake-parts.topside-fixture                       topside-fixture
+    configs.home-manager.alice                                topside-fixture
+    configs.nixos.laptop                                      topside-fixture
+    configs.nixpkgs.default                                   topside-fixture
+    configs.nixpkgs.other                                     topside-fixture
+    pkgOverlays.default                                       topside-fixture: pkg-overlays/default
+    pkgSets.default                                           topside-fixture
+    pkgSets.other                                             topside-fixture
+caisson top (flake-parts)
+  declaration
+    flake-parts                           flake-parts   (one unit)
+    caisson.flake                         caisson: modules/flake/core
+    modules.flake."caisson/core"          caisson
+    caisson.flake.pkgSet                  caisson: caisson-flake-parts:pkgSet
+    modules.flake."caisson/default"       caisson       (class default)
+    configs.flake-parts.topside-fixture   topside-fixture: configs/flake-parts/topside-fixture
+nixos laptop (x86_64-linux)
+  declaration
+    nixos                             nixpkgs: nixos/modules/module-list.nix   (one unit)
+    caisson.nixos                     caisson: modules/nixos/core
+    modules.nixos."caisson/core"      caisson
+    modules.nixos."caisson/default"   caisson                                  (class default)
+    configs.nixos.laptop              topside-fixture: configs/nixos/laptop
+    caisson.nixos.pkgSet              caisson: caisson-nixos:pkgSet
+home-manager alice (x86_64-linux) in nixos laptop
+  declaration
+    caisson.homeManager                     caisson: modules/homeManager/core
+    modules.homeManager."caisson/core"      caisson
+    modules.homeManager."caisson/default"   caisson                             (class default)
+    modules.homeManager.nixos-parent        caisson: modules/homeManager/nixos-parent
+    configs.home-manager.alice              topside-fixture: configs/home-manager/alice
+    caisson.homeManager.path                caisson: caisson-home-manager:path
+    caisson.homeManager.username            caisson: caisson-home-manager:username
+    home-manager                            home-manager: modules/modules.nix   (one unit)

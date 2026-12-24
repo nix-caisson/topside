@@ -1,0 +1,4 @@
+path:/base/flake?lastModified=0&narHash=sha256-<hash>   pins from flake   (refs in flake.nix, revisions in flake.lock)
+
+source    updater   from        to                  by
+caisson   release   rev cais…   v0.5.0  rev d410…   release  (shipped with topside 0.1.0)   (command line; the root declaration's default is native)

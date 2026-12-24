@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT
+#
+# `exports`: the export record of the manifest at the attribute path, or
+# of the caisson top when no path is given, as plain data.
+p: with p; {
+  manifest = manifestPathOf manifest;
+  # A list of entries, each with the `path` it is published under.
+  exportRecord = if manifest ? exportRecord then exportEntriesOf manifest.exportRecord else null;
+  projects = projectsOf manifest;
+}
