@@ -31,8 +31,8 @@
           args.pattern = "^release-[0-9]{2}\\.[0-9]{2}$";
         };
         systems = [ "x86_64-linux" ];
-        projects = {
-          inherit caisson;
+        projects = dependencies: {
+          inherit (dependencies) caisson;
         };
         # NixOS comes from the nixpkgs dependency; the library,
         # flake-parts and home-manager come from the dependencies of

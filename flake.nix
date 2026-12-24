@@ -24,8 +24,8 @@
           "aarch64-linux"
           "aarch64-darwin"
         ];
-        projects = {
-          inherit caisson;
+        projects = dependencies: {
+          inherit (dependencies) caisson;
         };
 
         # modules/ holds the home-manager module,
