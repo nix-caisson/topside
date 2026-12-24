@@ -1043,7 +1043,7 @@ pub fn dependencies(data: &Json) -> String {
     rows.clear();
     for (name, dependency) in dependencies.members() {
         let pin = dependency.get("pin");
-        // The default updater the root declaration names, recorded at
+        // The default updater that `upgrades.<name>` of `mkLib` names, recorded at
         // `upgrade` with its arguments and the position that declared
         // it; a null position is the native default.
         let upgrade = dependency.get("upgrade");

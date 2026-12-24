@@ -1,6 +1,6 @@
 --file /base/npins/default.nix   pins from npins   (refs and revisions in npins/sources.json)
 
 source   updater   from              to                  by
-beta     release   main  rev b40c…   v1.0.0  rev d88b…   npins' release tracking   (release is native under npins)   (command line; the root declaration's default is native)
+beta     release   main  rev b40c…   v1.0.0  rev d88b…   npins' release tracking   (release is native under npins)   (command line; the default in mkLib is native)
 npins/sources.json  beta  main  rev b40c…  set to  v1.0.0  rev d88b…
 npins add git file:///base/beta --forge none --name beta

@@ -6,8 +6,8 @@
   inputs = {
     caisson.url = "github:nix-caisson/caisson";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # The library comes from the nixpkgs.lib mirror. The package sets
-    # take nixpkgs.
+    # The library comes from nix-community/nixpkgs.lib, a repository
+    # that mirrors the lib directory of nixpkgs. The package sets take nixpkgs.
     nixpkgs-lib.url = "github:nix-community/nixpkgs.lib";
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs-lib";

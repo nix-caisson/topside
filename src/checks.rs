@@ -344,7 +344,7 @@ pub fn list(top: &str, data: &Json) -> String {
     let mut out = String::new();
     if data.get("recorded").as_bool() != Some(true) {
         out.push_str(&format!(
-            "{top}\n  (no check record: the manifest predates the checks of caisson)\n"
+            "{top}\n  (no check record: the manifest has no `checkRecord` field)\n"
         ));
         return out;
     }

@@ -5,8 +5,10 @@
 // topside finalizes a deferred configuration by calling the `finalize` of its entry with the
 // args it has, merged from two sources: the args it cached earlier, and
 // the args the discovery program of the configuration prints when
-// `--discover-deferred` asks for them, which win. caisson-core fills each
-// arg the configuration needs and topside lacks with an error that
+// `--discover-deferred` asks for them, which win. caisson-core, the
+// library that caisson builds configurations and their manifests with,
+// fills each arg the configuration needs and topside lacks with an
+// error that
 // carries the marker `caisson-deferred: needs <path>`. An evaluation
 // blocked on an arg names the arg in its error, which is where topside
 // reads it.

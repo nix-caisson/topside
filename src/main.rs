@@ -62,11 +62,11 @@ verbs:
   tree [<path>]                    the nested manifests, by integration and name
   record [<path>]                  every field of the record, each cut short
   ancestors [<path>]               the chain from the caisson top and the nearest of each integration
-  dependencies [<path>]            the pinned dependencies and the root
+  dependencies [<path>]            the pinned dependencies and the source tree
   exports [<path>]                 the export record
   history [<path>]                 the events of the manifest's history
   selections [<path>]              the applied module selection and its default
-  ecosystems [<path>]              where each part of the stack came from
+  ecosystems [<path>]              the source of each ecosystem, such as nixpkgs
   pkgsets [<path>]                 the package configs visible and the config selected
   namespace [<path>]               the names of lib.caisson and lib.caisson-core
   value <path> <value path>        a path under the manifest's value, as nix eval --json prints it
@@ -129,10 +129,13 @@ ancestor of each integration, as the record holds them.
 usage: topside <caisson-top> [<global options>] dependencies [<path>]
 
 Prints the pin system and its files, the root, and each pinned
-dependency with its default updater, url, revision and narHash, read
-from the lib manifest the manifest at the attribute path composes
-under. A default the root declaration names is followed by its
-arguments and the file and line number that declared it.
+dependency with its default updater, url, revision, and narHash. The
+root is the source tree of the project, such as self of a flake. The
+project declares them in its call to mkLib, and topside reads them from
+the manifest of the library that the configuration at the attribute
+path runs on. A default updater that upgrades.<name> of mkLib names is
+followed by its arguments and the file and line number that declared
+it.
 "
         }
         "exports" => {
@@ -170,8 +173,9 @@ what the configuration adds to the defaults of its descendants.
             "\
 usage: topside <caisson-top> [<global options>] ecosystems [<path>]
 
-Prints the parts of the stack, the source each came from with its pinned
-revision, and how the source was chosen.
+Lists the source of each ecosystem the configuration is built from, such
+as nixpkgs, NixOS, home-manager, and the nixpkgs library, with the
+pinned revision of the source and how the source was chosen.
 "
         }
         "pkgsets" => {
@@ -228,9 +232,10 @@ Prints how the package at the attribute path <package> of the set was
 made: the steps from the last override down to the callPackage, each
 with the names it touched and its position, and at the bottom the
 function's file, the set it resolved from, and the arguments it took
-from the set. The chain is read from the
-traced set of the same package config, and topside refuses it when the
-package's drvPath differs between the two.
+from the set. The package config keeps a traced copy of the set, which
+records the callPackage and override steps, and the chain is read from
+that copy. topside refuses the chain when the package's drvPath in the
+set differs from its drvPath in the traced copy.
 "
         }
         "profiles" => {
@@ -329,9 +334,9 @@ argument, repeated for more. The updater native moves a dependency the
 way its pin system's tool does: nix flake update <name> for a flake
 input, npins update <name> for an npins pin, along whatever the pin
 tracks. Without --updater, a dependency moves by the default updater
-and arguments the root declaration names for it, upgrades.<name> on
+and arguments that upgrades.<name> names in the project's call to
 mkLib, as the record holds them at dependencies.<name>.upgrade, and
-natively where the declaration names none. A row whose updater the
+natively where upgrades names none. A row whose updater the
 command line chose over another default says so, with the default.
 
 topside ships the updaters tag and release:
@@ -948,7 +953,7 @@ impl Session<'_> {
         }
         if record.get("recorded").as_bool() != Some(true) {
             return Err(Failure(
-                "topside: the caisson top has no check record: its manifest was written by a caisson that predates the checks"
+                "topside: the caisson top has no check record: its manifest has no `checkRecord` field"
                     .to_string(),
             ));
         }

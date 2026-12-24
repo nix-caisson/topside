@@ -39,8 +39,9 @@ args: rec {
     in
     walk [ ] record;
 
-  # An entry of an export record: what re-export recorded for a value it
-  # published, with the name path of the configuration it came from.
+  # An entry of an export record: what caisson recorded when it
+  # published a value under an output name, with the name path of the
+  # configuration the value came from.
   isExportEntry = v: builtins.isAttrs v && builtins.isAttrs (v.from or null) && v.from ? namePath;
 
   # The entries of an export record, each with its `path`.

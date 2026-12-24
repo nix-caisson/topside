@@ -1,6 +1,6 @@
 --file /base/npins/default.nix   pins from npins   (refs and revisions in npins/sources.json)
 
 source   updater   from                to                  by
-alpha    tag       v1.0.0  rev 864c…   v2.0.0  rev 6d3f…   tag  (shipped with topside 0.1.0)   pattern "^v[0-9]+\\.[0-9]+\\.[0-9]+$"   (command line; the root declaration's default is release)
+alpha    tag       v1.0.0  rev 864c…   v2.0.0  rev 6d3f…   tag  (shipped with topside 0.1.0)   pattern "^v[0-9]+\\.[0-9]+\\.[0-9]+$"   (command line; the default in mkLib is release)
 npins/sources.json  alpha  v1.0.0  rev 864c…  set to  v2.0.0  rev 411a…  frozen
 npins add git file:///base/alpha --forge none --name alpha --at v2.0.0 --frozen
