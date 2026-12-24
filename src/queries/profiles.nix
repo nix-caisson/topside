@@ -24,7 +24,7 @@ let
     a:
     builtins.elem (a.type or null) [
       "nixos"
-      "darwin"
+      "nix-darwin"
       "system-manager"
     ]
   ) (m.ancestors or [ ]);

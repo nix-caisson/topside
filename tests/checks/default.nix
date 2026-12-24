@@ -25,8 +25,8 @@ let
     root = pins.gitRoot ../..;
     name = "topside-checks";
     systems = [ builtins.currentSystem ];
-    projects = {
-      inherit caisson;
+    projects = dependencies: {
+      inherit (dependencies) caisson;
     };
     inherit (caisson.lib.caisson.conventions ./.) configs pkgSets;
   };

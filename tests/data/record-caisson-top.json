@@ -286,9 +286,9 @@
     "history": {
       "special": true,
       "summary": {
-        "inherited": 166,
+        "inherited": 171,
         "own": 6,
-        "total": 186
+        "total": 191
       }
     },
     "inputs": {
@@ -342,7 +342,9 @@
         "caisson/caisson-nixops4-composite",
         "caisson/caisson-nixops4-resource",
         "caisson/colmena",
-        "caisson/darwin",
+        "caisson/core",
+        "caisson/default",
+        "caisson/denish",
         "caisson/disko",
         "caisson/flake-parts",
         "caisson/framework",
@@ -353,6 +355,8 @@
         "caisson/kubenix",
         "caisson/microvm",
         "caisson/nemacs",
+        "caisson/nix-darwin",
+        "caisson/nix-topology",
         "caisson/nix-unit",
         "caisson/nixidy",
         "caisson/nixops4",
@@ -367,8 +371,7 @@
         "caisson/system-manager",
         "caisson/terranix",
         "caisson/tooling",
-        "caisson/topology",
-        "caisson/treefmt"
+        "caisson/treefmt-nix"
       ]
     },
     "moduleImports": {
@@ -641,10 +644,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798091103,
-        "lastModifiedDate": "20261224054503",
-        "narHash": "sha256-ulb7ICJlZbLH1CDwbvixUQuEs4kcaMgZNkZJda70++w=",
-        "path": "/nix/store/4zj0il3nmx223qmrscdsm9gnvv0825mj-source",
+        "lastModified": 1798108985,
+        "lastModifiedDate": "20261224104305",
+        "narHash": "sha256-feU/CJQ0ZZK8VnxgfLiEnUg2gI3gVoYfj9PmeBZyP6E=",
+        "path": "/nix/store/pdqkh9h00mjkqc8ff9mjlv9bn0b71xql-source",
         "rev": null,
         "shortRev": null
       }

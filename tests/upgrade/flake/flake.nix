@@ -37,8 +37,8 @@
           args.pattern = "^v[0-9]+\\.[0-9]+\\.[0-9]+$";
         };
         systems = [ "x86_64-linux" ];
-        projects = {
-          inherit caisson;
+        projects = dependencies: {
+          inherit (dependencies) caisson;
         };
         defaultEcosystemSrc = _: { nixpkgs-lib = caisson.inputs.nixpkgs-lib; };
       };

@@ -290,9 +290,9 @@
     "history": {
       "special": true,
       "summary": {
-        "inherited": 172,
+        "inherited": 177,
         "own": 6,
-        "total": 186
+        "total": 191
       }
     },
     "inputs": {
@@ -359,7 +359,9 @@
         "caisson/caisson-nixops4-composite",
         "caisson/caisson-nixops4-resource",
         "caisson/colmena",
-        "caisson/darwin",
+        "caisson/core",
+        "caisson/default",
+        "caisson/denish",
         "caisson/disko",
         "caisson/flake-parts",
         "caisson/framework",
@@ -370,6 +372,8 @@
         "caisson/kubenix",
         "caisson/microvm",
         "caisson/nemacs",
+        "caisson/nix-darwin",
+        "caisson/nix-topology",
         "caisson/nix-unit",
         "caisson/nixidy",
         "caisson/nixops4",
@@ -384,8 +388,7 @@
         "caisson/system-manager",
         "caisson/terranix",
         "caisson/tooling",
-        "caisson/topology",
-        "caisson/treefmt"
+        "caisson/treefmt-nix"
       ]
     },
     "moduleImports": {

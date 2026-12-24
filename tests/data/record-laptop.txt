@@ -17,7 +17,7 @@ nixos laptop (x86_64-linux)
   systems                x86_64-linux
   ecosystems             nixos: nixpkgs, defaultEcosystemSrc  nixpkgs-lib: nixpkgs-lib, dependencies   (ecosystems)
   defaultEcosystemSrc    nixos
-  libOverlays            42 entries
+  libOverlays            45 entries
   pkgOverlays            default
   modules                caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
   configs                flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
@@ -31,7 +31,7 @@ nixos laptop (x86_64-linux)
   checks                 x86_64-linux
   checkCategories        build  eval  format  qemu  unit  vm
   checkStages            { }
-  history                6 events here after 172 inherited, 186 in the list   (history)
+  history                6 events here after 177 inherited, 191 in the list   (history)
   namespaces             lib.caisson: 60 names  lib.caisson-core: 39 names   (namespace)
   activation             identity  marker  standsAlone
   childrenCode           home-manager

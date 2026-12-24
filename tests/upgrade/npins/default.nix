@@ -16,7 +16,7 @@ let
     # alpha follows releases by default; beta moves natively.
     upgrades.alpha.updater = "release";
     systems = [ "x86_64-linux" ];
-    projects = {
+    projects = _: {
       inherit caisson;
     };
     defaultEcosystemSrc = _: { nixpkgs-lib = caisson.inputs.nixpkgs-lib; };

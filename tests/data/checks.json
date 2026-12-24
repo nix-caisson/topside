@@ -31,7 +31,7 @@
       "code": [
         {
           "file": "lib-overlays/home-manager/default.nix",
-          "line": 674
+          "line": 691
         },
         {
           "file": "configs/nixos/laptop/default.nix",
@@ -68,7 +68,7 @@
       "code": [
         {
           "file": "lib-overlays/integrations/default.nix",
-          "line": 2688
+          "line": 2798
         }
       ],
       "description": "every registry entry that defines an option under `caisson` imports a module that declares it",
