@@ -719,10 +719,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798082167,
-        "lastModifiedDate": "20261224031607",
-        "narHash": "sha256-bWIqjUNh3depFKsLG30KV4/inpbWQrnFOUZDjz3JQjM=",
-        "path": "/nix/store/bj6m55sn9b63fryj6iwr407vspp170d6-source",
+        "lastModified": 1798086569,
+        "lastModifiedDate": "20261224042929",
+        "narHash": "sha256-h+BFxTbcmS8Y9h4k0GwVwwG2AtHo33xD3BbVa2M6Pjs=",
+        "path": "/nix/store/xi6sl4pnq2bm7hljrvpyirl6kmwb1964-source",
         "rev": null,
         "shortRev": null
       }

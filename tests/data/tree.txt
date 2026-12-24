@@ -1,4 +1,4 @@
-path:/repo/tests/fixture?lastModified=1798082167&narHash=sha256-bWIqjUNh3depFKsLG30KV4/inpbWQrnFOUZDjz3JQjM%3D  (flake-parts)   topside-fixture
+path:/repo/tests/fixture?lastModified=1798086569&narHash=sha256-h%2BBFxTbcmS8Y9h4k0GwVwwG2AtHo33xD3BbVa2M6Pjs%3D  (flake-parts)   topside-fixture
 
 package configs
   default   x86_64-linux

@@ -3,7 +3,7 @@
     {
       "code": [
         {
-          "file": "/nix/store/71r1wq0yibdqvz88i3q35wwskyr1qw8k-source/lib-overlays/home-manager/default.nix",
+          "file": "/nix/store/41i533apsz6f18kkjasb8xs575c7zj2a-source/lib-overlays/home-manager/default.nix",
           "line": 656
         }
       ],
@@ -38,7 +38,7 @@
     {
       "code": [
         {
-          "file": "/nix/store/71r1wq0yibdqvz88i3q35wwskyr1qw8k-source/lib-overlays/nixos/default.nix",
+          "file": "/nix/store/41i533apsz6f18kkjasb8xs575c7zj2a-source/lib-overlays/nixos/default.nix",
           "line": 150
         }
       ],
@@ -69,11 +69,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/bj6m55sn9b63fryj6iwr407vspp170d6-source"
+      "prefix": "/nix/store/xi6sl4pnq2bm7hljrvpyirl6kmwb1964-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/71r1wq0yibdqvz88i3q35wwskyr1qw8k-source"
+      "prefix": "/nix/store/41i533apsz6f18kkjasb8xs575c7zj2a-source"
     },
     {
       "name": "flake-parts",

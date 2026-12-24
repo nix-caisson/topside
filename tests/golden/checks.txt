@@ -7,7 +7,7 @@ toplevel     build                           the system closure of the NixOS con
 
 declared
   activation   nixos laptop / home-manager alice   lib-overlays/home-manager/default.nix:674, configs/nixos/laptop/default.nix:18
-  registries   the caisson top                     lib-overlays/integrations/default.nix:2612
+  registries   the caisson top                     lib-overlays/integrations/default.nix:2688
   toplevel     nixos laptop                        lib-overlays/nixos/default.nix:158, configs/flake-parts/topside-fixture/default.nix:10
 
 categories

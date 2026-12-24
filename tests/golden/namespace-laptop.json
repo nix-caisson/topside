@@ -377,10 +377,8 @@
       "manifestOf": null,
       "microvm": [
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
-        "mkConfigurations",
         "types"
       ],
       "mkLib": null,
