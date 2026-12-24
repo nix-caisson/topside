@@ -28,14 +28,14 @@
           inherit caisson;
         };
 
-        configs = lib: lib.caisson.mkModules ./configs;
-
-        # The home-manager module, modules/homeManager/topside.
-        modules = lib: lib.caisson.mkModules ./modules;
-
-        pkgSets = lib: lib.caisson.nixpkgs.mkConfigurations { };
-
-        pkgOverlays = lib: lib.caisson.mkPkgOverlays ./pkg-overlays;
+        # modules/ holds the home-manager module,
+        # modules/homeManager/topside.
+        inherit (caisson.lib.caisson.conventions ./.)
+          configs
+          modules
+          pkgSets
+          pkgOverlays
+          ;
       };
     in
     lib.caisson.flake-parts.mkTopConfiguration { };

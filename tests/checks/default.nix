@@ -28,8 +28,7 @@ let
     projects = {
       inherit caisson;
     };
-    configs = lib: lib.caisson.mkModules ./configs;
-    pkgSets = lib: lib.caisson.nixpkgs.mkConfigurations { };
+    inherit (caisson.lib.caisson.conventions ./.) configs pkgSets;
   };
 in
 # The configuration registered under the name the composition declares,
