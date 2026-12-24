@@ -6,7 +6,7 @@
 # the manifest. It returns the program that activates the
 # configuration, and for each profile its path, the store path it holds
 # once the configuration is applied, and what sets it. A profile that
-# a switch sets is part of the system of the nearest NixOS, nix-darwin
+# a switch sets is part of the system of the nearest NixOS, nix-darwin,
 # or system-manager configuration above the configuration. The query
 # names that configuration in the field `systemConfiguration`, which
 # the JSON output publishes.

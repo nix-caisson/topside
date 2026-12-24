@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 //
 // JSON as `nix eval --json` writes it: a parser into `Json` and a
-// writer back out. Objects keep the order of their keys, which for
-// Nix's output is the sorted order of the attribute names.
+// writer back out. Objects keep the order of their keys, which in
+// the output of Nix is the sorted order of the attribute names.
 
 use std::fmt::Write as _;
 

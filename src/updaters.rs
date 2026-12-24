@@ -18,7 +18,7 @@
 // The home-manager module of this flake writes it from
 // `programs.topside.updaters`, and a user without home-manager writes it
 // by hand. A name in it replaces a shipped updater of the same name;
-// `native` names the pin system's updater and cannot be mapped.
+// `native` names the updater of the pin system and cannot be mapped.
 
 use crate::credentials;
 use crate::json::{self, Json};
@@ -89,7 +89,7 @@ pub fn parse_updaters(text: &str) -> Result<Vec<(String, PathBuf)>, String> {
     for (name, value) in members {
         if name == "native" {
             return Err(
-                "it maps native, which names the pin system's updater and runs no program"
+                "it maps native, which names the updater of the pin system and runs no program"
                     .to_string(),
             );
         }
@@ -214,7 +214,7 @@ pub fn parse_answer(text: &str) -> Result<Answer, String> {
     };
     let rev = field("rev")?;
     if rev.len() != 40 || !rev.chars().all(|c| c.is_ascii_hexdigit()) {
-        return Err(format!("its answer's rev {rev} is not a git revision"));
+        return Err(format!("the rev {rev} in its answer is not a git revision"));
     }
     Ok(Answer {
         reference: field("ref")?,

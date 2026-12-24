@@ -19,10 +19,10 @@
 #
 # What changes from one checkout or revision to the next is replaced
 # before comparing: the path of the repository, store path hashes,
-# revisions, narHashes and lastModified times. The line and column of
+# revisions, narHashes, and lastModified times. The line and column of
 # a position in a file under lib-overlays/ are replaced too. Those
 # files are the sources of caisson and caisson-core, and their line
-# numbers move with each change to caisson's main branch, which
+# numbers move with each change to the main branch of caisson, which
 # --override-input reads. The path of the file stays in the golden
 # file.
 
@@ -92,7 +92,7 @@ run() {
   fi
 }
 
-# check <name> <verb> [<argument>...]: the text and the JSON of one case.
+# check <name> <verb> [<argument>...]: the text and the JSON of a case.
 check() {
   local name=$1
   shift
@@ -111,7 +111,7 @@ exit $status"
     printf '%s\n' "$text" | sed -e "s|$repo|/repo|g" >"$data/$name.txt"
     printf '%s\n' "$@" >"$data/$name.args"
     # A case read with --file records how its caisson top prints, which the
-    # unit tests use in place of the fixture's reference.
+    # unit tests use in place of the reference of the fixture.
     if [[ ${top[0]} == --file ]]; then
       printf '%s\n' "${top[*]}" >"$data/$name.top"
     fi

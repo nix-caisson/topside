@@ -18,7 +18,7 @@
 #   tests/upgrade.sh --caisson github:nix-caisson/caisson
 #
 # topside is the build of this repository (`nix build .#topside`), or
-# the program named by $TOPSIDE. The script needs git, jq and npins on
+# the program named by $TOPSIDE. The script needs git, jq, and npins on
 # the PATH:
 #
 #   nix shell --inputs-from . 'nixpkgs#npins' 'nixpkgs#jq' -c tests/upgrade.sh
@@ -89,7 +89,7 @@ for remote in alpha beta gamma; do
 done
 
 # What changes from one run to the next is replaced before comparing:
-# the temporary directory, the revision of caisson, hashes and times.
+# the temporary directory, the revision of caisson, hashes, and times.
 normalize() {
   # topside prints a path under $HOME with ~, and the temporary directory
   # lies under $HOME on some machines.
@@ -221,7 +221,7 @@ TOPSIDE_TEST_FORGE_API=file://$base/forge case_ flake-release-dry-run caisson --
 # Installed updaters, mapped by the updaters file. `stale` answers the
 # tag v2.0.0 of alpha with the commit of v1.0.0, as an updater would
 # whose tag moved between its answer and the write. `environment`
-# writes the environment it runs in, and what git's credential helper
+# writes the environment it runs in, and what the git credential helper
 # gives it for the host of its dependency and for another host, to
 # $base/environment, then answers as the release of the test forge.
 commit alpha
@@ -258,8 +258,8 @@ same_file "$base/flake/flake.nix" "$base/flake.nix.before" "a moved tag left fla
 # access-tokens setting holds a token for github.com and a token for
 # another host, which must not reach the updater.
 # The caller is also behind a proxy, which its environment and its git
-# settings name, and its git settings hold a credential helper of its
-# own; the updater receives the proxy and not the helper.
+# settings name, and its git settings hold a credential helper; the
+# updater receives the proxy and not the helper.
 GIT_CONFIG_PARAMETERS="'http.proxyAuthMethod=basic' 'credential.helper=helper-of-the-caller'" \
   https_proxy=http://proxy-user:proxy-secret@127.0.0.1:9 \
   NIX_CONFIG='access-tokens = github.com=token-for-github gitlab.com=token-for-gitlab' \

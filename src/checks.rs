@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 //
-// `checks` and `check`: the check record of the caisson top printed, and
-// the checks it selects built with `nix build`. The selection, the plan
+// `checks` prints the check record of the caisson top, and `check`
+// builds the checks it selects with `nix build`. The selection, the plan
 // of what to do with each selected check, and the text are pure, so the
-// tests reach them without nix; building and the queries of the store
+// tests run them without nix; building and the queries of the store
 // run nix.
 
 use crate::eval::{self, Failure};
@@ -127,7 +127,7 @@ pub fn check_selectors(options: &Options, data: &Json, entries: &[Entry]) -> Res
 }
 
 /// The checks `options` selects, in the order of the record. Each kind
-/// of selector, the names, `--category` and `--stage`, selects the
+/// of selector, the names, `--category`, and `--stage`, selects the
 /// checks any of its values selects, and a check is selected when every
 /// kind given selects it. With no selector every check is selected.
 pub fn select<'a>(entries: &'a [Entry], options: &Options) -> Vec<&'a Entry> {

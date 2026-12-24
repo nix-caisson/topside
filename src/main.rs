@@ -33,7 +33,7 @@ usage: topside <caisson-top> [<global options>] <verb> [<argument>...]
                    [--discover-deferred]
 
 <caisson-top> stands for the options that choose the caisson top.
---flake evaluates the flake's caisson.manifest output; --file evaluates
+--flake evaluates the caisson.manifest output of the flake; --file evaluates
 the file and finds the manifest it carries. With neither, the caisson top is
 the flake in the nearest directory upward that holds a flake.nix, and where
 none does, the default.nix of the current directory. --attr selects an
@@ -53,8 +53,8 @@ level of nesting: deployment.web is the child web of deployment. No path, or `.`
 A deferred configuration waits for args a deployment tool supplies after
 the flake is evaluated. topside finalizes it with the args it cached
 earlier and those its discovery program prints, which win over the
-cached ones. --discover-deferred runs the configuration's discovery
-program, which may reach a state store and the network, and caches the
+cached ones. --discover-deferred runs the discovery program of the
+configuration, which may reach a state store and the network, and caches the
 args the configuration marks cacheable, readable by you alone, under
 $XDG_CACHE_HOME/topside.
 
@@ -64,14 +64,14 @@ verbs:
   ancestors [<path>]               the chain from the caisson top and the nearest of each integration
   dependencies [<path>]            the pinned dependencies and the source tree
   exports [<path>]                 the export record
-  history [<path>]                 the events of the manifest's history
+  history [<path>]                 the events in the history of the manifest
   selections [<path>]              the applied module selection and its default
   ecosystems [<path>]              the source of each ecosystem, such as nixpkgs
   pkgsets [<path>]                 the package configs visible and the config selected
   namespace [<path>]               the names of lib.caisson and lib.caisson-core
-  value <path> <value path>        a path under the manifest's value, as nix eval --json prints it
+  value <path> <value path>        a path under the value of the manifest, as nix eval --json prints it
   options <path> [<substring>]     the options whose path holds the substring
-  option <path> <option>           one option: documentation, value, declarations, definitions
+  option <path> <option>           an option: documentation, value, declarations, definitions
   package <set path> <package>     how a package of a package set was made
   profiles [<path>]                the Nix profiles of a configuration and what sets each
   checks                           the checks of the caisson top for a system
@@ -110,7 +110,7 @@ configuration that fails with another error as failed.
             "\
 usage: topside <caisson-top> [<global options>] record [<path>]
 
-Prints every field of the manifest's record under a separate heading. A
+Prints every field of the record of the manifest under a separate heading. A
 field holding manifests prints their attribute paths, and a field
 another verb prints in full is cut to its names or a count, marked with
 that verb.
@@ -120,7 +120,7 @@ that verb.
             "\
 usage: topside <caisson-top> [<global options>] ancestors [<path>]
 
-Prints the manifest's ancestors from the caisson top down, and the nearest
+Prints the ancestors of the manifest from the caisson top down, and the nearest
 ancestor of each integration, as the record holds them.
 "
         }
@@ -152,11 +152,11 @@ usage: topside <caisson-top> [<global options>] history [<path>]
                [--ancestors] [--recursive]
                [--operation <registry|layer|declaration>]
 
-Prints the events whose manifest is the manifest at the attribute path:
-operation, key, origin. --ancestors prints the blocks of its ancestors
+Prints the events whose manifest is the manifest at the attribute path,
+each with its operation, key, and origin. --ancestors prints the blocks of its ancestors
 first, from the caisson top down. --recursive adds the blocks of the manifests
 of the configurations nested in the configuration, at any depth.
---operation keeps the events of one operation.
+--operation keeps the events of the operation given.
 "
         }
         "selections" => {
@@ -199,7 +199,7 @@ manifest runs on, names only.
             "\
 usage: topside <caisson-top> [<global options>] value <path> <value path>
 
-Prints <value path> under the manifest's value as nix eval --json prints
+Prints <value path> under the value of the manifest as nix eval --json prints
 it. The attribute path `.` is the caisson top. The value of a module system evaluation result holds
 config and options; the value of a package set is the set.
 "
@@ -218,7 +218,7 @@ declaration event whose module, with its imports, holds that file.
             "\
 usage: topside <caisson-top> [<global options>] option <path> <option path>
 
-Prints an option: its type, default, example and description, its merged
+Prints an option: its type, default, example, and description, its merged
 value, where it is declared and where it is defined, with the highest
 priority named as the lib of the evaluation result names it.
 "
@@ -231,10 +231,10 @@ usage: topside <caisson-top> [<global options>] package
 Prints how the package at the attribute path <package> of the set was
 made: the steps from the last override down to the callPackage, each
 with the names it touched and its position, and at the bottom the
-function's file, the set it resolved from, and the arguments it took
+file of the function, the set it resolved from, and the arguments it took
 from the set. The package config keeps a traced copy of the set, which
 records the callPackage and override steps, and the chain is read from
-that copy. topside refuses the chain when the package's drvPath in the
+that copy. topside refuses the chain when the drvPath of the package in the
 set differs from its drvPath in the traced copy.
 "
         }
@@ -247,7 +247,7 @@ profiles, as the profile adapter of its integration records them: for
 each profile its path, what sets it, and the store path it holds once
 the configuration is applied. A profile set by the activation is set
 when the program runs. A profile set by a switch is part of the system
-of the nearest NixOS, nix-darwin or system-manager configuration above
+of the nearest NixOS, nix-darwin, or system-manager configuration above
 the configuration, which a switch to that configuration changes. A path may name shell variables such as $HOME,
 which the activation expands.
 "
@@ -257,9 +257,9 @@ which the activation expands.
 usage: topside <caisson-top> [<global options>] checks [--system <system>]
 
 Lists the checks the check record of the caisson top holds for the
-system, the system topside runs on when --system is not given: each
-check's name, its category, the system features its derivation
-requires, the stages that select it and its description, then the
+system, the system topside runs on when --system is not given: the
+name of each check, its category, the system features its derivation
+requires, the stages that select it, and its description, then the
 configuration that declares each check and the positions of the code
 that declare it, the categories the caisson top declares, with the
 volatile ones marked, and its stages, with the number of checks each
@@ -279,8 +279,8 @@ each: present when its outputs were in the local store already, built,
 or failed with the nix log command that shows why. It exits nonzero when
 a check failed.
 
-The names, --category and --stage select checks. A check is selected
-when, for each of the names, --category and --stage that is given, it
+The names, --category, and --stage select checks. A check is selected
+when, for each of the names, --category, and --stage that is given, it
 matches a value given: its name is a name given, its category a
 category given, or the `select` of a stage given returns true for its
 entry of the check record. With
@@ -305,7 +305,7 @@ check as failed.
 
 --no-run builds nothing: it runs nix build --max-jobs 0 --builders ''
 --keep-going, so Nix only substitutes from the caches, and reports each
-check as present, fetched or needing a build. The selection is
+check as present, fetched, or needing a build. The selection is
 certifiable when no check needs a build, and the verb exits nonzero
 when a check needs a build. --no-run refuses --rerun-volatile.
 
@@ -324,33 +324,33 @@ Moves the named pinned dependencies of the caisson top, or every
 dependency when none is named. It prints the pin system with the file
 that holds the refs and the file that holds the revisions, then the
 plan: for each dependency the updater, where its pin stands, where it
-goes and the writer's route. Then it writes the pin files and prints
+goes, and the route of the writer. Then it writes the pin files and prints
 each change and the command that made it. --dry-run stops after the
 plan and writes nothing.
 
 An updater decides where a dependency goes next. --updater names the
 updater for every dependency the command moves, and --arg passes it an
 argument, repeated for more. The updater native moves a dependency the
-way its pin system's tool does: nix flake update <name> for a flake
+way the tool of its pin system does: nix flake update <name> for a flake
 input, npins update <name> for an npins pin, along whatever the pin
 tracks. Without --updater, a dependency moves by the default updater
-and arguments that upgrades.<name> names in the project's call to
-mkLib, as the record holds them at dependencies.<name>.upgrade, and
+and arguments that upgrades.<name> names in the call to mkLib of the
+project, as the record holds them at dependencies.<name>.upgrade, and
 natively where upgrades names none. A row whose updater the
 command line chose over another default says so, with the default.
 
 topside ships the updaters tag and release:
 
-  tag      the greatest tag of the dependency's git remote whose name
+  tag      the greatest tag of the git remote of the dependency whose name
            matches the argument pattern, a regular expression as
            builtins.match reads it, greatest in builtins.compareVersions
            order; it runs git ls-remote --tags
-  release  the newest release of a github:, gitlab: or sourcehut:
+  release  the newest release of a github:, gitlab:, or sourcehut:
            repository that is not a preview: flagged as a prerelease by
            the forge, or a tag matching previewPattern, by default rc,
-           alpha, beta, pre, dev or nightly in the tag in lower case;
-           prefix and upperBound mean what npins' --release-prefix and
-           --upper-bound mean
+           alpha, beta, pre, dev, or nightly in the tag in lower case;
+           prefix and upperBound mean what --release-prefix and
+           --upper-bound of npins mean
 
 An updater name resolves against the updaters file,
 $XDG_CONFIG_HOME/topside/updaters, a JSON object from each name to the
@@ -371,7 +371,7 @@ remote.
 The flake writer sets a new ref by replacing the url of the input in
 flake.nix, which must write it once as a string literal, and runs nix
 flake lock. The npins writer adds the pin again at the chosen tag with
---frozen. Under npins, release is npins' release tracking: npins update
+--frozen. Under npins, release is the release tracking of npins: npins update
 for a pin that tracks releases, and the pin added again as
 release-tracked otherwise. A writer puts the pin files back and fails
 when the lock resolves the ref to another revision than the updater
@@ -863,7 +863,7 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
         .map_err(Failure)
 }
 
-/// The evaluations of one command: the caisson top, the arguments every query
+/// The evaluations of a command: the caisson top, the arguments every query
 /// takes, and the args topside has for the deferred configurations it
 /// finalizes, by the JSON of their attribute path.
 struct Session<'a> {

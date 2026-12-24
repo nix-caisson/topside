@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 //
-// The `tag` updater topside ships: the greatest tag of the dependency's
-// git remote whose name matches the `pattern` argument. The pattern is
+// The `tag` updater topside ships picks the greatest tag of the git
+// remote of the dependency whose name matches the `pattern` argument. The pattern is
 // a regular expression as `builtins.match` reads it, matched against
 // the whole name, and greatest is `builtins.compareVersions` order, so
 // what a pattern selects is what Nix calls the newest. It runs `git
-// ls-remote --tags` against the remote the dependency's url names and
+// ls-remote --tags` against the remote the url of the dependency names and
 // talks to nothing else; the answer is the tag and the commit it names.
 
 #[allow(dead_code)]
@@ -38,7 +38,7 @@ fn choose(request: &Request) -> Result<(String, String), String> {
     request.check_args("tag", &["pattern"])?;
     let pattern = request
         .string_arg("pattern")?
-        .ok_or("tag takes the argument pattern, the regular expression a tag's name must match")?;
+        .ok_or("tag takes the argument pattern, the regular expression a tag name must match")?;
     let remote = remote::git_remote(&request.url).ok_or_else(|| {
         format!(
             "the dependency {} is fetched from {}, which names no git repository",

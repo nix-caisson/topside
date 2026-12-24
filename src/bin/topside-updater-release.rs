@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: MIT
 //
-// The `release` updater topside ships: the newest release of the
-// dependency's forge repository that is not a preview. It reads the
+// The `release` updater topside ships picks the newest release of the
+// forge repository of the dependency that is not a preview. It reads the
 // releases API of GitHub and GitLab, newest first, and the tags of a
 // SourceHut repository, which has no releases API, greatest first in
 // `builtins.compareVersions` order. A release is a preview when the
-// forge flags it as a prerelease, a draft or an upcoming release, or
+// forge flags it as a prerelease, a draft, or an upcoming release, or
 // when its tag, in lower case, matches the preview pattern.
 //
 // Its arguments, each a string interpreted in a fixed way, are those of
-// npins' release tracking, with npins' meanings:
+// the release tracking of npins, with the meanings npins gives them:
 //
 //   prefix          a tag must start with it (npins --release-prefix)
 //   upperBound      the version, the tag after the prefix and a leading
@@ -18,7 +18,7 @@
 //   previewPattern  replaces the default preview pattern, a regular
 //                   expression as `builtins.match` reads it
 //
-// The host comes from the dependency's url, and the credential from
+// The host comes from the url of the dependency, and the credential from
 // $TOPSIDE_PASSWORD, which topside sets to the token Nix would use for
 // that host. $TOPSIDE_TEST_FORGE_API replaces the API base, for tests.
 
@@ -41,7 +41,7 @@ use std::process::{Command, ExitCode};
 use updater_kit::Request;
 
 /// The tags that name a preview, unless the previewPattern argument
-/// replaces it: rc, alpha, beta, pre, dev or nightly, standing apart
+/// replaces it: rc, alpha, beta, pre, dev, or nightly, standing apart
 /// from other letters, in the tag in lower case.
 const PREVIEW_PATTERN: &str = "(.*[^a-z])?(rc|alpha|beta|pre|dev|nightly)([^a-z].*)?";
 
@@ -52,10 +52,10 @@ const PAGE_SIZE: usize = 100;
 #[derive(Clone, Debug, PartialEq)]
 struct Release {
     tag: String,
-    /// Whether the forge marks it as a prerelease, draft or upcoming
+    /// Whether the forge marks it as a prerelease, draft, or upcoming
     /// release.
     flagged: bool,
-    /// The commit, when the forge's listing names it.
+    /// The commit, when the listing of the forge names it.
     commit: Option<String>,
 }
 
@@ -63,7 +63,7 @@ struct Selection<'a> {
     prefix: &'a str,
     upper_bound: Option<&'a str>,
     preview_pattern: &'a str,
-    /// Greatest version first rather than the forge's order.
+    /// Greatest version first rather than the order of the forge.
     by_version: bool,
 }
 
@@ -135,7 +135,7 @@ fn api_base(forge: &Forge) -> String {
 }
 
 /// The header that carries the token of $TOPSIDE_PASSWORD to the
-/// forge's API, as Nix sends an `access-tokens` entry: a GitHub token
+/// API of the forge, as Nix sends an `access-tokens` entry: a GitHub token
 /// as a bearer token, and a GitLab token prefixed `PAT:` (or bare) as a
 /// private token and `OAuth2:` as a bearer token.
 fn auth_header(forge: &Forge, token: &str) -> String {
@@ -227,7 +227,7 @@ fn choose(request: &Request) -> Result<(String, String), String> {
         .unwrap_or_else(|| PREVIEW_PATTERN.to_string());
     let forge = remote::forge_of(&request.url).ok_or_else(|| {
         format!(
-            "release reads the releases of a github:, gitlab: or sourcehut: repository, and the dependency {} is fetched from {}",
+            "release reads the releases of a github:, gitlab:, or sourcehut: repository, and the dependency {} is fetched from {}",
             request.name, request.url
         )
     })?;

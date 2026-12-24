@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //
-// Nix syntax: names quoted the way nixpkgs' `lib.strings.escapeNixIdentifier`
-// quotes them, strings the way `escapeNixString` writes them, attribute
+// Nix syntax: names quoted the way `lib.strings.escapeNixIdentifier` of
+// nixpkgs quotes them, strings the way `escapeNixString` writes them, attribute
 // paths parsed and printed, and plain data written as a Nix expression.
 
 use crate::json::Json;
@@ -10,7 +10,7 @@ const KEYWORDS: [&str; 10] = [
     "assert", "else", "if", "in", "inherit", "let", "or", "rec", "then", "with",
 ];
 
-/// Whether `s` is a Nix identifier, by the lexer's rule that
+/// Whether `s` is a Nix identifier, by the rule of the Nix lexer that
 /// `escapeNixIdentifier` applies: `[a-zA-Z_][a-zA-Z0-9_'-]*` and no keyword.
 pub fn is_identifier(s: &str) -> bool {
     let mut chars = s.chars();
@@ -68,7 +68,7 @@ pub fn attr_path<S: AsRef<str>>(segments: &[S]) -> String {
         .join(".")
 }
 
-/// An option's location as the manual writes it: the placeholders
+/// The location of an option as the manual writes it: the placeholders
 /// `<name>` and `*` of submodule options stay bare.
 pub fn option_path<S: AsRef<str>>(segments: &[S]) -> String {
     segments

@@ -13,7 +13,7 @@
 //
 // and writes `{ "ref": "<ref>", "rev": "<revision>" }` on standard
 // output, or exits nonzero with its reason on standard error. It does
-// not write the repository, compute hashes or build anything.
+// not write the repository, compute hashes, or build anything.
 
 use crate::json::{self, Json};
 use crate::nix;

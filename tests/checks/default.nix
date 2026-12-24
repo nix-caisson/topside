@@ -11,7 +11,7 @@
 #   from checks no store holds yet;
 # - TOPSIDE_CHECKS_PROBE stands for what the volatile check reaches
 #   outside the build: the check passes when it is `pass` and fails
-#   otherwise. It is handed to the check's builder, not written into
+#   otherwise. It is handed to the builder of the check, not written into
 #   its program, so the name of the pass marker, which carries the hash
 #   of the program, stays the same whatever it holds.
 #

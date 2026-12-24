@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The home-manager module of topside: it installs the tool and writes the
+# The home-manager module of topside installs the tool and writes the
 # updaters file, $XDG_CONFIG_HOME/topside/updaters, from
 # `programs.topside.updaters`. The file is a JSON object from each
 # updater name to the main program of its package, which `topside
@@ -40,7 +40,7 @@ in
     assertions = [
       {
         assertion = !(cfg.updaters ? native);
-        message = "programs.topside.updaters.native cannot be set: native names the pin system's updater, which runs no program.";
+        message = "programs.topside.updaters.native cannot be set: native names the updater of the pin system, which runs no program.";
       }
     ];
     home.packages = [ cfg.package ];

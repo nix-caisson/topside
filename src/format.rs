@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
 //
 // The text each verb prints, from the plain data its query returned.
-// Every function here is pure: the data and the label of the caisson top in,
-// the text out, so the tests format captured data without nix.
+// Every function here is pure: it takes the data and the label of the
+// caisson top and returns the text, so the tests format captured data
+// without nix.
 
 use crate::json::Json;
 use crate::nix;
@@ -381,8 +382,8 @@ fn tag_of(events: &Json, projects: &Json, file: &str) -> Option<String> {
 
 // ---------------------------------------------------------------- tree
 
-/// `tree`: the heading, the package configs, then one line per
-/// configuration, indented by depth, with its integration, name, system
+/// `tree`: the heading, the package configs, then a line per
+/// configuration, indented by depth, with its integration, name, system,
 /// and published name. A system gets no separate line: the
 /// configurations evaluated for it carry it in their system column.
 /// With `paths`, each line ends with the attribute path of the manifest,
@@ -464,7 +465,7 @@ fn published_names(exported: &[(Vec<String>, String)], path: &Json) -> String {
 
 /// The name a manifest that is not published is reached by, through the
 /// nearest manifest above it that is: the published name followed by
-/// the names of the configurations between, one level each, as
+/// the names of the configurations between, a level each, as
 /// `deployment.web`. A system between them counts as no level.
 /// Empty when nothing above it is published.
 fn continued_name(exported: &[(Vec<String>, String)], path: &Json) -> String {
@@ -849,7 +850,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                 .collect();
             (words(&items, 8), None)
         }
-        // Each arg with its source, grouped by source and never cut,
+        // Each arg with its source, grouped by source and not cut,
         // since where the args came from is what the field is read for.
         "argsSource" => {
             let mut groups: Vec<(String, Vec<String>)> = Vec::new();
@@ -1395,7 +1396,7 @@ pub fn ecosystems(ctx: &Ctx, data: &Json) -> String {
 // --------------------------------------------------------------- profiles
 
 /// What sets a profile, in words: the activation of the configuration,
-/// or a switch to the NixOS, nix-darwin or system-manager configuration
+/// or a switch to the NixOS, nix-darwin, or system-manager configuration
 /// above it. caisson records a switch as the `setBy` value
 /// `systemConfiguration`.
 fn set_by_text(set_by: &str, system_configuration: &Json) -> String {
@@ -1585,7 +1586,7 @@ fn without_column(p: &Json) -> Json {
 // ---------------------------------------------------------------- option
 
 /// A labelled line of `option`, the text in a separate column, with
-/// the lines of a text of several lines one under another.
+/// the lines of a multi-line text one under another.
 fn labelled(label: &str, text: &str) -> String {
     let mut out = String::new();
     for (i, line) in text.lines().enumerate() {

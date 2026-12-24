@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: MIT
 #
-# The bindings every topside query starts from. topside applies this
-# file's function to the verb's arguments and evaluates the verb's body
-# with the result in scope:
+# The bindings every topside query starts from. topside applies the
+# function of this file to the arguments of the verb and evaluates the
+# body of the verb with the result in scope:
 #
 #   root: let args = { … }; in with (<this file> args); let … in <body>
 #
 # `root` is what `nix eval` evaluated: the `caisson.manifest` output of a
 # flake, or the value of a file. Everything here is builtins only, since
 # the only libraries are those of the flake or file topside reads, and
-# every binding forces only what the verb's body asks of it.
+# every binding forces only what the body of the verb asks of it.
 args: rec {
 
   isManifest = v: builtins.isAttrs v && (v._type or null) == "caisson-manifest";
@@ -18,7 +18,7 @@ args: rec {
   # is the flake output attribute path a value is published under. An
   # output holds a single value (`colmenaHive`), values by name
   # (`nixosConfigurations.<name>`), values by system and name
-  # (`packages.<system>.<name>`) or a single value by system, so the
+  # (`packages.<system>.<name>`), or a single value by system, so the
   # walk descends until `isLeaf` holds rather than to a fixed depth.
   publishedOf =
     isLeaf: record:
@@ -69,7 +69,7 @@ args: rec {
 
   # The manifest a value carries, as `manifestOf` finds it: the value
   # itself, `caisson.manifest`, `config.caisson.manifest`, or the phase
-  # manifests of a lib or of a package set's `lib`.
+  # manifests of a lib or of the `lib` of a package set.
   locate =
     v:
     if isManifest v then
@@ -89,7 +89,7 @@ args: rec {
   # the entry that `deferChild` of caisson-core makes, with `finalize`.
   isDeferred = v: builtins.isAttrs v && (v._type or null) == "caisson-deferred";
 
-  # One arg a deferred configuration takes, a leaf of `argsNeeded`.
+  # An arg a deferred configuration takes, a leaf of `argsNeeded`.
   isArg = v: builtins.isAttrs v && (v._type or null) == "caisson-arg";
 
   # The args topside has for each deferred configuration, by the JSON of
@@ -99,7 +99,7 @@ args: rec {
   # each value.
   deferredArgs = if (args.deferredJson or "") == "" then { } else builtins.fromJSON args.deferredJson;
 
-  # The sentences of `sources` at one place and under it, without repeats.
+  # The sentences of `sources` at a place and under it, without repeats.
   sentencesOf =
     sources:
     if builtins.isString sources then
@@ -179,7 +179,7 @@ args: rec {
     else
       state;
 
-  # One step of a walk, the attribute `segment` of the value it stands
+  # A step of a walk, the attribute `segment` of the value it stands
   # on.
   stepInto =
     stop: what: start: state: segment:
@@ -276,8 +276,8 @@ args: rec {
   # entry with the args topside has and reads the program that the
   # `discoverArgs` of its manifest gives for the system topside runs on,
   # or null. `cacheable` finalizes the entry and lists the args that the
-  # `argsNeeded` of its manifest marks cacheable. Reading the program's
-  # store path instantiates the program and what it is built from, so
+  # `argsNeeded` of its manifest marks cacheable. Reading the store path
+  # of the program instantiates the program and what it is built from, so
   # only `discovery` reads it.
   entryInfo =
     path: entry:
@@ -315,7 +315,7 @@ args: rec {
     );
 
   # What `tree` reads of a manifest for the line that lists it: its
-  # type, name and system, and the names of its children by integration.
+  # type, name, and system, and the names of its children by integration.
   listingOf = m: {
     type = m.type or null;
     name = m.name or null;

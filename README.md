@@ -23,7 +23,7 @@ manifests of the configurations nested in the caisson top under
 `children`, so
 topside can read the manifest of any configuration from the manifest
 of the caisson top. The verbs call the fields of a manifest its record.
-The manifest of the caisson top also holds two records that collect
+The manifest of the caisson top also holds records that collect
 facts from the whole project:
 
 - The export record, `exportRecord`, lists each output name the
@@ -89,12 +89,12 @@ directory. `--attr <path>` selects an attribute of the file first.
 instead of text.
 
 `topside --help` lists the verbs, and `topside <verb> --help` describes
-one.
+that verb.
 
 ## Attribute paths
 
-A verb reads one manifest, named by its attribute path under the manifest
-of the caisson top. The path is the expression: `topside history
+A verb reads a manifest, named by its attribute path under the manifest
+of the caisson top. The path follows `caisson.manifest` in the expression: `topside history
 children.system.x86_64-linux.children.nixos.laptop` reads
 `.#caisson.manifest.children.system.x86_64-linux.children.nixos.laptop`.
 A configuration evaluated per system is nested in its system, so a NixOS
@@ -124,28 +124,28 @@ A deferred configuration waits for args, values a deployment tool
 supplies after the flake is evaluated. Its parent holds it as an entry,
 and the child configurations of a deferred configuration are left
 unevaluated when the flake is evaluated.
-topside finalizes it by calling the entry's `finalize` with the args it
-has, when a verb's attribute path goes through it, and `tree` finalizes
+topside finalizes it by calling the `finalize` of the entry with the args it
+has, when the attribute path of a verb goes through it, and `tree` finalizes
 each deferred configuration it lists. The manifest `finalize` returns
 says which args the configuration needs in `argsNeeded`. Like any
 manifest, it holds the child configurations of the configuration: a
 finalized configuration gives its children their part of its args.
 
-topside merges the args from two sources: the args it cached earlier,
-and the args the discovery program of the configuration prints when
-`--discover-deferred` asks for them, which win over the cached ones.
+topside merges the args it cached earlier with the args the discovery
+program of the configuration prints when `--discover-deferred` asks for
+them, which win over the cached ones.
 caisson-core fills each arg topside lacks with
 an error that names the arg, so an evaluation that needs it stops and
 topside says which arg it waits for.
 
-`--discover-deferred` runs the discovery program that the manifest's
-`discoverArgs` gives for the system topside runs on, in the directory of
+`--discover-deferred` runs the discovery program that the
+`discoverArgs` of the manifest gives for the system topside runs on, in the directory of
 the caisson top. The program may reach the state of the deployment and the
 network. topside keeps the args the configuration marks cacheable in a
 file only you can read, under `$XDG_CACHE_HOME/topside/deferred`, and
 passes the args to `nix eval` inline, so none of them goes into the Nix
 store. topside prints where the args came from and when the cached ones
-were found, and never prints their values. `record` of a finalized
+were found, and does not print their values. `record` of a finalized
 configuration lists the args it needs and where each came from.
 
 The output is Nix syntax. A name that is not an identifier is quoted the
@@ -174,8 +174,9 @@ $ alice=$laptop.children.system.x86_64-linux.children.home-manager.alice
 
 `tree [<path>] [--paths]` lists the package configs and their systems,
 then the configurations nested in the configuration whose manifest is
-at the attribute path, as a tree. Each line
-holds the integration, the name, the system the configuration is
+at the attribute path, as a tree. An integration is the part of
+caisson that evaluates a kind of configuration, such as `nixos` or
+`home-manager`. Each line holds the integration, the name, the system the configuration is
 evaluated for, and the name it is published under. `--paths` ends each
 line with the attribute path of the manifest, which the other verbs
 take.
@@ -214,7 +215,7 @@ configurations
 
 ### record
 
-`record [<path>]` prints the manifest's full attribute path once, then
+`record [<path>]` prints the full attribute path of the manifest once, then
 every field of its record on a separate line. Manifests in a field are
 named in short, by their integration and name, the system they are evaluated for
 and the configuration they sit inside. A field that another verb prints
@@ -280,13 +281,13 @@ homeConfigurations."alice@laptop"   from children.system.x86_64-linux.children.n
 
 ### history
 
-`history [<path>]` prints the events of the manifest's history: the
+`history [<path>]` prints the events in the history of the manifest: the
 operation, the key in the syntax of what it names, and the origin. Each
 block is headed by its manifest in short, as `record` names manifests.
 `--ancestors` prints the blocks of the ancestors first, from the
 caisson top down. `--recursive` adds the blocks of the manifests of the
 configurations nested in the configuration, at any depth. `--operation
-<registry|layer|declaration>` keeps the events of one operation.
+<registry|layer|declaration>` keeps the events of the operation given.
 
 ```
 $ topside --flake . history $laptop
@@ -367,7 +368,7 @@ $ topside --flake . namespace $laptop
 
 ### value
 
-`value <path> <value path>` prints a path under the manifest's `value` as
+`value <path> <value path>` prints a path under the `value` of the manifest as
 `nix eval --json` prints it. The value of a module system evaluation result holds
 `config` and `options`, and the value of a package set is the set.
 
@@ -384,7 +385,7 @@ $ topside --flake . value pkgSets.default.children.nixpkgs.x86_64-linux hello.ve
 substring, each with its type, the file and line number that declare it,
 and the declaration event whose module, with its imports, holds that
 file. `--describe`
-matches descriptions too. The search reads names, types and declarations
+matches descriptions too. The search reads names, types, and declarations
 and forces no option value.
 
 ```
@@ -395,7 +396,7 @@ services.openssh.enable   boolean   nixpkgs: nixos/modules/services/networking/s
 ### option
 
 `option <path> <option path>` prints an option: its type, default,
-example and description, its merged value, where it is declared and where
+example, and description, its merged value, where it is declared and where
 it is defined. The highest priority is printed with the name the lib
 of the evaluation result gives it.
 
@@ -416,13 +417,13 @@ services.openssh.enable  in children.system.x86_64-linux.children.nixos.laptop
 `package pkgSets.<config>.children.nixpkgs.<system> <package>` prints
 how the package at the attribute path `<package>` of a set was made:
 the steps from the last override down to the `callPackage`, the names
-each step touched and its position, and at the bottom the function's
-file, the set it resolved from, and the arguments it took from the
+each step touched and its position, and at the bottom the file of the
+function, the set it resolved from, and the arguments it took from the
 set. A package config keeps a second, traced copy of each of its sets,
 `traced` on the manifest of the package config. The traced copy
 records the `callPackage` and override steps that made each package,
-and topside reads the chain from it. topside compares the package's
-`drvPath` in the set and in its traced copy, and refuses to print a
+and topside reads the chain from it. topside compares the
+`drvPath` of the package in the set and in its traced copy, and refuses to print a
 chain when they differ.
 
 ```
@@ -443,14 +444,14 @@ manifest as `activation.profileAdapter`. The profile adapter is a
 function of the manifest that returns the program that activates the
 configuration and, for each Nix profile the configuration sets, the
 path of the profile, the store path it holds, and whether the
-activation or a switch sets it. caisson's home-manager integration
+activation or a switch sets it. The home-manager integration of caisson
 records a profile adapter for each home-manager configuration. The
 verb prints the program that activates the configuration, and for each
 profile what
 sets it, its path, and the store path it holds once the configuration
 is applied. A profile set by the activation changes when that program
 runs. A profile set by a switch is part of the system of the nearest
-NixOS, nix-darwin or system-manager configuration above the
+NixOS, nix-darwin, or system-manager configuration above the
 configuration, so a switch to that configuration changes it. A
 home-manager configuration nested in a NixOS configuration that sets
 `caisson.useUserPackages` has its packages set by a switch to that
@@ -480,7 +481,7 @@ the caisson top holds for a system, the system topside runs on unless
 `checks.<system>.<name>` of the outputs of the caisson top, and its
 entry in the record says what it checks. Each line holds the name, the
 category, the system features the derivation requires, the stages that
-select the check and its description. The configuration that declares
+select the check, and its description. The configuration that declares
 each check and the positions of the code that declare it follow, then
 the categories the caisson top declares, the volatile ones marked, and
 its stages with the number of checks each selects.
@@ -510,7 +511,7 @@ stages
 builds the selected checks with `nix build`, from the derivations at
 `caisson.manifest.outputs.checks.<system>.<name>`, so it depends on
 nothing the flake publishes under `checks`. A check is selected when,
-for each of the names, `--category` and `--stage` that is given, it
+for each of the names, `--category`, and `--stage` that is given, it
 matches a value given: its name, its category, or a stage
 whose `select` returns true for its entry of the check record. With no
 selector every check the record holds for the system is selected.
@@ -526,7 +527,7 @@ selectors leave out keeps the stage uncertified.
 
 The examples below are the output for `tests/checks`, a project
 without a flake whose checks build in seconds. Its caisson top is a
-configuration of caisson's `structural` integration, the integration
+configuration of the `structural` integration of caisson, the integration
 for configurations that declare other configurations and publish
 them. The examples run with
 `TOPSIDE_CHECKS_NONCE=readme` and, unless the example sets it,
@@ -613,8 +614,8 @@ fetches it like any other check, since fetching needs no feature.
 
 `upgrade [<dependency>...] [--updater <name>] [--arg <key> <value>]...
 [--dry-run]` moves the named pinned dependencies of the caisson top, or
-every dependency when none is named. It reads each dependency's pin
-system and pin files from the record, as `dependencies` prints them,
+every dependency when none is named. It reads the pin
+system and pin files of each dependency from the record, as `dependencies` prints them,
 and prints the pin system with the file that holds the refs and the
 file that holds the revisions. Then it prints the plan, a row per
 dependency: the updater, where the pin stands, where it goes, and the
@@ -625,7 +626,7 @@ stops after the plan and writes nothing.
 An updater decides where a dependency goes next. `--updater` names the
 updater of every dependency the command moves, and `--arg` passes it an
 argument, repeated for more. The updater `native` moves a dependency the
-way its pin system's tool does, along whatever the pin tracks: the flake
+way the tool of its pin system does, along whatever the pin tracks: the flake
 writer runs `nix flake update <name>`, and the npins writer runs `npins
 update <name>`. Without `--updater` a dependency moves by the default
 that `upgrades.<name>` of `mkLib` names for it, an updater name and its
@@ -661,33 +662,33 @@ npins update beta
 
 #### The updaters topside ships
 
-`tag` picks the greatest tag of the dependency's git remote whose name
+`tag` picks the greatest tag of the git remote of the dependency whose name
 matches the argument `pattern`. The pattern is a regular expression as
 `builtins.match` reads it, matched against the whole name, and greatest
 is `builtins.compareVersions` order, so what a pattern selects is what
 Nix calls the newest. It runs `git ls-remote --tags` against the remote
-the dependency's url names, and answers with the commit a tag names,
+the url of the dependency names, and answers with the commit a tag names,
 the commit inside an annotated tag.
 
-`release` picks the newest release of a `github:`, `gitlab:` or
+`release` picks the newest release of a `github:`, `gitlab:`, or
 `sourcehut:` repository that is not a preview. It reads the releases API
 of GitHub and GitLab, newest first. SourceHut has no releases API, so it
 reads the tags of a SourceHut repository with `git ls-remote --tags`,
 greatest version first. A release is a preview when the forge flags it
-as a prerelease, a draft or an upcoming release, or when its tag, in
+as a prerelease, a draft, or an upcoming release, or when its tag, in
 lower case, matches the preview pattern. The default preview pattern
-matches `rc`, `alpha`, `beta`, `pre`, `dev` or `nightly` where no other
+matches `rc`, `alpha`, `beta`, `pre`, `dev`, or `nightly` where no other
 letter is next to it, and the argument `previewPattern` replaces it.
-The arguments `prefix` and `upperBound` mean what npins'
-`--release-prefix` and `--upper-bound` mean: a tag must start with the
+The arguments `prefix` and `upperBound` mean what
+`--release-prefix` and `--upper-bound` of npins mean: a tag must start with the
 prefix, and the version after the prefix and a leading `v` must be
-lower than the bound. The token for the forge's API comes from
+lower than the bound. The token for the API of the forge comes from
 `$TOPSIDE_PASSWORD`.
 
 Every argument of a shipped updater is data interpreted in a fixed way;
-none names a program, a file to run or a host. The host comes from the
-dependency's url. The package installs the updaters as programs under
-`libexec/topside`, with git, curl and nix appended to their `PATH`.
+none names a program, a file to run, or a host. The host comes from the
+url of the dependency. The package installs the updaters as programs under
+`libexec/topside`, with git, curl, and nix appended to their `PATH`.
 
 ```
 $ topside --flake . upgrade alpha --updater tag --arg pattern '^v[0-9]+\.[0-9]+\.[0-9]+$'
@@ -723,7 +724,7 @@ An updater is a program. It reads a JSON request on its standard input:
 It writes a JSON answer on its standard output, the ref it chose and the
 full revision that ref resolves to, `{ "ref": "v0.5.1", "rev": "6b21…" }`,
 or exits nonzero with its reason on its standard error, which the plan
-prints. It does not write the repository, compute hashes or build
+prints. It does not write the repository, compute hashes, or build
 anything. It runs in a cleared environment: `PATH`, `TOPSIDE_HOST`, the
 host the dependency is fetched from, the credential for that host
 (below), and the variables of the caller's environment that say how to
@@ -764,7 +765,7 @@ programs.topside = {
 };
 ```
 
-Each package's main program, `lib.getExe`, is the program the file maps
+The main program of each package, `lib.getExe`, is the program the file maps
 the name to. A user without home-manager writes the file by hand.
 
 #### Credentials
@@ -808,7 +809,7 @@ needs to reach any host, so passing it gives an updater no access to a
 host it was not named for.
 
 No token or password for another host is in the environment. The
-writer's relock runs the pin system's tool in the caller's environment,
+relock of the writer runs the tool of the pin system in the caller's environment,
 where `nix flake lock` reads the same settings.
 
 #### The writers
@@ -816,14 +817,14 @@ where `nix flake lock` reads the same settings.
 A move of the revision alone keeps the ref. The flake writer moves a
 ref by setting the url of the input in `flake.nix` and running `nix
 flake lock`. It renders the url of the input as `nix flake metadata`
-records it and as the url with the new ref, both with
+records it and as the url with the new ref, each with
 `builtins.flakeRefToString`. It replaces the url where `flake.nix`
 writes it as that string literal exactly once, and otherwise refuses,
 naming the input and the string. An answer that keeps the ref and names
 another revision is written into the lock alone, with `nix flake lock
 --override-input`. The npins writer adds the pin again at the chosen tag
 with `--frozen`, so `npins update` leaves it alone. Under npins,
-`release` is npins' release tracking: a pin that tracks releases with
+`release` is the release tracking of npins: a pin that tracks releases with
 the prefix and bound asked for is updated with `npins update`, and any
 other pin is added again as release-tracked. A writer that finds the
 lock resolved the ref to another revision than the updater saw puts the
@@ -844,12 +845,12 @@ writes only a flake that is a directory on this machine.
 topside exits with status 1 when no manifest is at an attribute path,
 when a path under a value does not exist, when an evaluation waits for
 an arg of a deferred configuration that topside lacks, and when nix
-fails. It prints a message of topside for the first three and the error nix
-printed for the last. A usage error exits with status 1 and names the
+fails. When nix fails it prints the error nix printed, and otherwise a
+message that topside writes. A usage error exits with status 1 and names the
 flag or argument at fault. `check` exits with status 1 when a check
 failed, and under `--no-run` when a check needs a build. `upgrade`
 exits with status 1 when it names a dependency the caisson top lacks,
-when a dependency was refused, and when a writer's tool fails.
+when a dependency was refused, and when the tool of a writer fails.
 
 ## Tests
 
@@ -865,7 +866,7 @@ installed under a name, and checks the updaters file it writes.
 `tests/golden.sh` runs the built package against the fixture flake for
 every verb, as text and as JSON, and compares the output with
 `tests/golden`. It also reads `tests/shapes.nix`, the shapes of an
-export record, `tests/profiles.nix`, the profile adapters of two
+export record, `tests/profiles.nix`, the profile adapters of
 home-manager configurations, and `tests/deferred.nix`, a deferred configuration whose
 discovery program is built from the nixpkgs the fixture pins. `tests/golden.sh --update` rewrites the golden files and
 the captures in `tests/data`. Arguments `--override-input <input> <ref>`
@@ -890,17 +891,17 @@ npins keeps. Their dependencies are local git repositories the script
 creates, with commits of fixed dates so their revisions are the same on
 every run, and moves on before running topside. It compares what each
 run prints with `tests/golden/upgrade-*.txt` and checks the pin files
-the run wrote, or left alone under `--dry-run` and a refusal. Both
-caisson tops declare `upgrades`: alpha moves by `tag` with a pattern
+the run wrote, or left alone under `--dry-run` and a refusal. Each
+caisson top declares `upgrades`: alpha moves by `tag` with a pattern
 under the flake and by `release` under npins, so the runs without
 `--updater` read the defaults, and a run with `--updater` marks the
 override. The cases
-cover native moves under both pin systems, `tag` under both, `release`
+cover native moves and `tag` under each pin system, `release`
 under npins and, on a forge whose answers are files the script writes,
 under a flake, a url that `flake.nix` writes twice, a pattern no tag
 matches, and an argument an updater does not take. Updaters the
 script installs in a temporary updaters file cover a tag that moved
-between the answer and the write, under both pin systems, with the pin
+between the answer and the write, under each pin system, with the pin
 files checked to be put back, and the environment an updater receives,
 checked to hold the token for the host of its dependency and no token
 of another host, and to give `git credential fill` a password for that
@@ -910,7 +911,7 @@ setting of the caller and no other git setting. The release updater
 reads the forge from `$TOPSIDE_TEST_FORGE_API`, which replaces the API
 base for a test; topside passes it on and then passes no credential.
 It needs
-git, jq and npins on the `PATH`:
+git, jq, and npins on the `PATH`:
 
 ```console
 $ nix shell --inputs-from . 'nixpkgs#npins' 'nixpkgs#jq' -c tests/upgrade.sh

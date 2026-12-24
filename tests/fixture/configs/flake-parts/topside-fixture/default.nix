@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The flake's configuration: the NixOS configuration `laptop`, found by
+# The configuration of the flake: the NixOS configuration `laptop`, found by
 # its name among the registered configurations, on the package config
 # `other`, and the stage `evaluation`, which selects the checks of the
 # category `eval`.
