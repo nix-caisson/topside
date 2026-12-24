@@ -11,7 +11,7 @@ home-manager alice (x86_64-linux) in nixos laptop
   ancestors              lib  caisson top (flake-parts)  system x86_64-linux  … (5 in all)   (ancestors)
   nearest                caisson top (flake-parts)  nixos laptop (x86_64-linux)  system x86_64-linux   (ancestors)
   root                   no revision   (dependencies)
-  dependencies           caisson (overridden)  flake-parts  home-manager  nixpkgs  nixpkgs-lib   (dependencies)
+  dependencies           caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib   (dependencies)
   projects               caisson
   moduleProjects         caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
   systems                x86_64-linux

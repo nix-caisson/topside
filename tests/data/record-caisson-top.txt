@@ -1,5 +1,5 @@
 caisson top (flake-parts)
-  path                   path:/repo/tests/fixture?lastModified=1798086569&narHash=sha256-h%2BBFxTbcmS8Y9h4k0GwVwwG2AtHo33xD3BbVa2M6Pjs%3D
+  path                   path:/repo/tests/fixture?lastModified=1798091103&narHash=sha256-ulb7ICJlZbLH1CDwbvixUQuEs4kcaMgZNkZJda70%2B%2Bw%3D
   type                   flake-parts
   name                   topside-fixture
   parent                 lib
@@ -10,7 +10,7 @@ caisson top (flake-parts)
   ancestors              lib   (ancestors)
   nearest                (none)   (ancestors)
   root                   no revision   (dependencies)
-  dependencies           caisson (overridden)  flake-parts  home-manager  nixpkgs  nixpkgs-lib   (dependencies)
+  dependencies           caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib   (dependencies)
   projects               caisson
   moduleProjects         caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
   systems                x86_64-linux

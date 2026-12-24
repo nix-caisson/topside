@@ -107,7 +107,7 @@
       "code": [
         {
           "file": "lib-overlays/integrations/default.nix",
-          "line": 2612
+          "line": 2688
         }
       ],
       "description": "every registry entry that defines an option under `caisson` imports a module that declares it",

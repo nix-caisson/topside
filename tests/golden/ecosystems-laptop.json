@@ -23,7 +23,7 @@
   },
   "pins": {
     "caisson": {
-      "overridden": true,
+      "overridden": false,
       "rev": "<rev>",
       "url": "github:nix-caisson/caisson"
     },
