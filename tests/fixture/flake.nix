@@ -38,9 +38,7 @@
         # flake-parts and home-manager come from the dependencies of
         # those names.
         defaultEcosystemSrc = dependencies: { nixos = dependencies.nixpkgs; };
-        configs = lib: lib.caisson.mkModules ./configs;
-        pkgSets = lib: lib.caisson.nixpkgs.mkConfigurations { };
-        pkgOverlays = lib: lib.caisson.mkPkgOverlays ./pkg-overlays;
+        inherit (caisson.lib.caisson.conventions ./.) configs pkgSets pkgOverlays;
       };
     in
     lib.caisson.flake-parts.mkTopConfiguration { };
