@@ -755,9 +755,8 @@ and the write.
 
 A dependency whose updater is not installed, fails, or answers a move
 its writer cannot make is refused, and then nothing is written and the
-verb exits with status 1. A record written by a caisson older than
-`upgrades` holds no default, and without `--updater` its dependencies
-are refused too. A flake input that
+verb exits with status 1. A dependency whose record holds no
+`upgrade` has no default, and without `--updater` it is refused too. A flake input that
 follows another input has no lock entry, so it is listed and moves with
 the input it follows. `upgrade` refuses `--override-input`, which
 replaces an input for an evaluation, not in the pin files, and it

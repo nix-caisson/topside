@@ -104,8 +104,7 @@ else
   {
     manifest = manifestPathOf manifest;
     inherit system;
-    # Whether the caisson top records checks: the manifest a caisson
-    # older than the check record writes has no `checkRecord`.
+    # Whether the caisson top records checks, in `checkRecord`.
     recorded = record != null;
     systems = if record == null then [ ] else builtins.attrNames record;
     checks = shown;

@@ -139,8 +139,7 @@ pub struct Choice {
 
 /// The updater of a dependency: the one `--updater` names, or else the
 /// default the root declaration names, which the record holds at
-/// `dependencies.<name>.upgrade`. None when neither is there: the record
-/// was written by a caisson that predates the defaults.
+/// `dependencies.<name>.upgrade`. None when neither is there.
 pub fn choose(dependency: &Dependency, options: &Options) -> Option<Choice> {
     match &options.updater {
         Some(updater) => Some(Choice {
