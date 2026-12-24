@@ -113,6 +113,7 @@
         "nixos",
         "nixpkgs"
       ],
+      "conventions": null,
       "darwin": [
         "class",
         "configurationsModule",
@@ -123,7 +124,6 @@
         "mkTopConfiguration",
         "types"
       ],
-      "defaultDirs": null,
       "dependencies": [
         "caisson",
         "flake-parts",

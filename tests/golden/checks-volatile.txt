@@ -13,7 +13,7 @@ declared
   cheap           the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:70
   needs-feature   the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:80
   probe           the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:92
-  registries      the caisson top   lib-overlays/integrations/default.nix:2612
+  registries      the caisson top   lib-overlays/integrations/default.nix:<line>
   unbuilt         the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:75
 
 categories

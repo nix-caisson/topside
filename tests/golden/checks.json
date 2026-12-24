@@ -31,7 +31,7 @@
       "code": [
         {
           "file": "lib-overlays/home-manager/default.nix",
-          "line": 674
+          "line": "<line>"
         },
         {
           "file": "configs/nixos/laptop/default.nix",
@@ -68,7 +68,7 @@
       "code": [
         {
           "file": "lib-overlays/integrations/default.nix",
-          "line": 2688
+          "line": "<line>"
         }
       ],
       "description": "every registry entry that defines an option under `caisson` imports a module that declares it",
@@ -86,7 +86,7 @@
       "code": [
         {
           "file": "lib-overlays/nixos/default.nix",
-          "line": 158
+          "line": "<line>"
         },
         {
           "file": "configs/flake-parts/topside-fixture/default.nix",
