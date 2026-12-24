@@ -10,7 +10,7 @@
   # Same channel as the main flake, so partition evaluations agree with
   # the exported package set.
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  # The check of the home-manager module evaluates a home-manager
+  # The home-manager module's check evaluates a home-manager
   # configuration.
   inputs.home-manager.url = "github:nix-community/home-manager";
   inputs.home-manager.inputs.nixpkgs.follows = "nixpkgs";

@@ -1,15 +1,15 @@
 # SPDX-License-Identifier: MIT
 #
-# The bindings every topside query starts from. topside applies the
-# function of this file to the arguments of the verb and evaluates the
-# body of the verb with the result in scope:
+# The bindings every topside query starts from. topside applies this
+# file's function to the verb's arguments and evaluates the verb's body
+# with the result in scope:
 #
 #   root: let args = { … }; in with (<this file> args); let … in <body>
 #
 # `root` is what `nix eval` evaluated: the `caisson.manifest` output of a
 # flake, or the value of a file. Everything here is builtins only, since
 # the only libraries are those of the flake or file topside reads, and
-# every binding forces only what the body of the verb asks of it.
+# every binding forces only what the verb's body asks of it.
 args: rec {
 
   isManifest = v: builtins.isAttrs v && (v._type or null) == "caisson-manifest";
@@ -69,7 +69,7 @@ args: rec {
 
   # The manifest a value carries, as `manifestOf` finds it: the value
   # itself, `caisson.manifest`, `config.caisson.manifest`, or the phase
-  # manifests of a lib or of the `lib` of a package set.
+  # manifests of a lib or of a package set's `lib`.
   locate =
     v:
     if isManifest v then
@@ -276,8 +276,8 @@ args: rec {
   # entry with the args topside has and reads the program that the
   # `discoverArgs` of its manifest gives for the system topside runs on,
   # or null. `cacheable` finalizes the entry and lists the args that the
-  # `argsNeeded` of its manifest marks cacheable. Reading the store path
-  # of the program instantiates the program and what it is built from, so
+  # `argsNeeded` of its manifest marks cacheable. Reading the program's
+  # store path instantiates the program and what it is built from, so
   # only `discovery` reads it.
   entryInfo =
     path: entry:

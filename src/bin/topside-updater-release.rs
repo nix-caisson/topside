@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //
 // The `release` updater topside ships picks the newest release of the
-// forge repository of the dependency that is not a preview. It reads the
+// dependency's forge repository that is not a preview. It reads the
 // releases API of GitHub and GitLab, newest first, and the tags of a
 // SourceHut repository, which has no releases API, greatest first in
 // `builtins.compareVersions` order. A release is a preview when the
@@ -9,7 +9,7 @@
 // when its tag, in lower case, matches the preview pattern.
 //
 // Its arguments, each a string interpreted in a fixed way, are those of
-// the release tracking of npins, with the meanings npins gives them:
+// npins' release tracking, with npins' meanings:
 //
 //   prefix          a tag must start with it (npins --release-prefix)
 //   upperBound      the version, the tag after the prefix and a leading
@@ -18,7 +18,7 @@
 //   previewPattern  replaces the default preview pattern, a regular
 //                   expression as `builtins.match` reads it
 //
-// The host comes from the url of the dependency, and the credential from
+// The host comes from the dependency's url, and the credential from
 // $TOPSIDE_PASSWORD, which topside sets to the token Nix would use for
 // that host. $TOPSIDE_TEST_FORGE_API replaces the API base, for tests.
 
@@ -55,7 +55,7 @@ struct Release {
     /// Whether the forge marks it as a prerelease, draft, or upcoming
     /// release.
     flagged: bool,
-    /// The commit, when the listing of the forge names it.
+    /// The commit, when the forge's listing names it.
     commit: Option<String>,
 }
 
@@ -63,7 +63,7 @@ struct Selection<'a> {
     prefix: &'a str,
     upper_bound: Option<&'a str>,
     preview_pattern: &'a str,
-    /// Greatest version first rather than the order of the forge.
+    /// Greatest version first rather than the forge's order.
     by_version: bool,
 }
 
@@ -135,7 +135,7 @@ fn api_base(forge: &Forge) -> String {
 }
 
 /// The header that carries the token of $TOPSIDE_PASSWORD to the
-/// API of the forge, as Nix sends an `access-tokens` entry: a GitHub token
+/// forge's API, as Nix sends an `access-tokens` entry: a GitHub token
 /// as a bearer token, and a GitLab token prefixed `PAT:` (or bare) as a
 /// private token and `OAuth2:` as a bearer token.
 fn auth_header(forge: &Forge, token: &str) -> String {

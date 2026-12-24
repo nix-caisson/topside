@@ -221,7 +221,7 @@ TOPSIDE_TEST_FORGE_API=file://$base/forge case_ flake-release-dry-run caisson --
 # Installed updaters, mapped by the updaters file. `stale` answers the
 # tag v2.0.0 of alpha with the commit of v1.0.0, as an updater would
 # whose tag moved between its answer and the write. `environment`
-# writes the environment it runs in, and what the git credential helper
+# writes the environment it runs in, and what git's credential helper
 # gives it for the host of its dependency and for another host, to
 # $base/environment, then answers as the release of the test forge.
 commit alpha

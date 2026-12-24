@@ -2,7 +2,7 @@
 #
 # `option`: an option of the evaluation result at the attribute path, its
 # documentation, its merged value, where it is declared and where it is
-# defined, and the names the lib gives the priorities. A path through a
+# defined, and the lib's names for the priorities. A path through a
 # submodule option of a set of submodules (`users.users.alice.home`)
 # reaches the option its submodule declares. The definitions of that
 # instance of the submodule are not on the declaration, so they are

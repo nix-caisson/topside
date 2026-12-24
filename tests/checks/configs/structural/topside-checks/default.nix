@@ -12,7 +12,7 @@
 # - `probe`, of the category `online`: a fixed-output derivation whose
 #   output is the pass marker, a file holding `pass`, and whose name
 #   carries the hash of the store path of the program it runs. The
-#   program passes when the `probe` variable of the builder is `pass`
+#   program passes when the builder's `probe` variable is `pass`
 #   (tests/checks/default.nix).
 { ... }:
 { lib, ... }:

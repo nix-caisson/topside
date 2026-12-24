@@ -40,7 +40,7 @@ in
     assertions = [
       {
         assertion = !(cfg.updaters ? native);
-        message = "programs.topside.updaters.native cannot be set: native names the updater of the pin system, which runs no program.";
+        message = "programs.topside.updaters.native cannot be set: native names the pin system's updater, which runs no program.";
       }
     ];
     home.packages = [ cfg.package ];

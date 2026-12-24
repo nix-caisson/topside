@@ -8,7 +8,7 @@
 // each writer changed and the command it ran. `--dry-run` stops after
 // the plan.
 //
-// `native` moves a dependency the way the tool of the pin system does:
+// `native` moves a dependency the way the pin system's updater does:
 // the flake writer runs `nix flake update <name>`, the npins writer
 // `npins update <name>`. The plan reads where a native move goes from
 // the same tools run against a copy of the lock: `nix flake update
@@ -78,7 +78,7 @@ pub struct DefaultUpdater {
     pub args: Vec<(String, Json)>,
 }
 
-/// The default of the `upgrade` record of a dependency.
+/// The default of a dependency's `upgrade` record.
 fn default_of(upgrade: &Json) -> Option<DefaultUpdater> {
     let updater = upgrade.get("updater").as_str()?;
     Some(DefaultUpdater {
@@ -180,7 +180,7 @@ pub struct Row {
     pub from: Point,
     /// Where the dependency goes; None when nothing was run for it.
     pub to: Option<Point>,
-    /// The route of the writer, or why nothing was run.
+    /// The writer's route, or why nothing was run.
     pub by: String,
     /// What follows the route on the row: the arguments, and notes.
     pub notes: Vec<String>,
@@ -241,8 +241,8 @@ pub fn header(label: &str, dependencies: &[Dependency]) -> String {
     )
 }
 
-/// The plan: a table of the rows under the column names, the hint of
-/// each row on a line under it.
+/// The plan: a table of the rows under the column names, each row's
+/// hint on a line under it.
 pub fn plan_text(rows: &[Row]) -> String {
     let mut table_rows = vec![vec![
         "source".to_string(),
@@ -286,7 +286,7 @@ pub enum Written {
     Ran(String),
 }
 
-/// The lines of the writers, the changes of a run of consecutive changes
+/// The writers' lines, the changes of a run of consecutive changes
 /// aligned two spaces apart.
 pub fn written_text(lines: &[Written]) -> String {
     let mut out = String::new();
@@ -501,7 +501,7 @@ struct Moves {
     npins_moves: Vec<NpinsMove>,
 }
 
-/// The flags of the npins writer for a pin file: none for npins/sources.json,
+/// The npins writer's flags for a pin file: none for npins/sources.json,
 /// which npins reads by default, `-d <dir>` for another sources.json,
 /// `--lock-file <file>` for a file of another name.
 fn npins_flags(file: &str) -> Vec<String> {
@@ -582,7 +582,7 @@ fn occurrences(text: &str, needle: &str) -> usize {
     text.matches(needle).count()
 }
 
-/// The words of `npins add` that name the repository of a pin again, from
+/// The words of `npins add` that name a pin's repository again, from
 /// its `repository` in sources.json.
 fn npins_repository_words(pin: &Json) -> Result<Vec<String>, String> {
     let repository = pin.get("repository");
@@ -624,7 +624,7 @@ fn npins_repository_words(pin: &Json) -> Result<Vec<String>, String> {
 /// How a dependency moves.
 enum Route {
     Native,
-    /// `release` under npins: the release tracking of npins.
+    /// `release` under npins: npins' release tracking.
     NpinsRelease,
     Program {
         path: PathBuf,
@@ -739,7 +739,7 @@ fn plan_npins_native(
     Ok(())
 }
 
-/// Plan `release` under npins: the release tracking of npins. A pin that
+/// Plan `release` under npins: npins' release tracking. A pin that
 /// tracks releases with the bound and prefix asked for is updated; any
 /// other pin is added again as release-tracked. npins runs on a copy of
 /// the pin file, and the row reads the copy.
@@ -819,7 +819,7 @@ fn plan_npins_release(
 }
 
 /// Plan the move an updater program answered, under the writer of the
-/// pin system of the dependency.
+/// dependency's pin system.
 fn plan_program_move(
     layout: &Layout,
     dependency: &Dependency,
@@ -1139,7 +1139,7 @@ impl Backup {
 
 /// Whether the revision npins recorded for `reference` is `rev`: the
 /// commit itself, or for an annotated tag the tag object that names it,
-/// as `git ls-remote` of the repository of the pin shows.
+/// as `git ls-remote` of the pin's repository shows.
 fn npins_resolved_to(remote: Option<&str>, recorded: &str, reference: &str, rev: &str) -> bool {
     if recorded == rev {
         return true;
@@ -1161,7 +1161,7 @@ fn npins_resolved_to(remote: Option<&str>, recorded: &str, reference: &str, rev:
     lines.contains(&(recorded, tag.as_str())) && lines.contains(&(rev, peeled.as_str()))
 }
 
-/// Make the moves of the plan, returning the lines of the writers.
+/// Make the moves of the plan, returning the writers' lines.
 fn write(
     layout: &Layout,
     dependencies: &[Dependency],
@@ -1256,7 +1256,7 @@ fn write(
     Ok(lines)
 }
 
-/// The moves of refs and revisions by the flake writer: set each url in
+/// The flake writer's moves of refs and revisions: set each url in
 /// flake.nix, run `nix flake lock`, and refuse, putting the pin files
 /// back, when the lock resolved a ref to a revision other than the one
 /// the updater saw.
@@ -1337,7 +1337,7 @@ fn write_flake_moves(
     Ok(())
 }
 
-/// The move of the npins writer for a pin: run its command and refuse,
+/// An npins writer's move for a pin: run its command and refuse,
 /// putting the pin files back, when npins resolved the ref to another
 /// revision than the updater saw.
 fn write_npins_move(

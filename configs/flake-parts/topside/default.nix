@@ -19,8 +19,8 @@ in
 
   imports = [ inputs.flake-parts.flakeModules.partitions ];
 
-  # The package of the tool is the `default` entry of the package overlay
-  # registry of this flake (pkg-overlays/, registered on mkLib): the package set
+  # The tool's package is the `default` entry of this flake's package
+  # overlay registry (pkg-overlays/, registered on mkLib): the package set
   # applies it by default, and the flake exports it as `pkgOverlays` and
   # as the plain `overlays.default`.
   caisson.nixpkgs = {

@@ -187,7 +187,7 @@ let
               };
             };
         };
-        # Each member finalized with its part of the args of the composite.
+        # Each member finalized with its part of the composite's args.
         finalized = builtins.mapAttrs (
           member: childrenOf:
           (deferChild {

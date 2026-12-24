@@ -9,7 +9,7 @@
 //                                  `access-tokens` setting of Nix
 //   https tarball                  the entry for the host in the file
 //                                  the `netrc-file` setting names
-//   git+https, https git remote    what the git credential helper returns
+//   git+https, https git remote    what git's credential helper returns
 //                                  for the host
 //   git+ssh, ssh git remote        the ssh agent
 //
@@ -25,7 +25,7 @@ use std::process::{Command, Stdio};
 pub struct Credential {
     pub username: Option<String>,
     pub password: Option<String>,
-    /// Pass the socket of the ssh agent.
+    /// Pass the ssh agent's socket.
     pub ssh_agent: bool,
 }
 
@@ -93,7 +93,7 @@ fn nix_setting(name: &str) -> String {
         .unwrap_or_default()
 }
 
-/// What the git credential helper returns for `https://<host>`, asked
+/// What git's credential helper returns for `https://<host>`, asked
 /// without a prompt.
 fn git_credential(host: &str) -> Option<(String, String)> {
     let mut child = Command::new("git")
@@ -122,7 +122,7 @@ fn git_credential(host: &str) -> Option<(String, String)> {
     Some((field("username")?, field("password")?))
 }
 
-/// The username a forge token goes with when git uses https.
+/// The username a forge token goes with over git's https.
 fn forge_username(url: &str) -> &'static str {
     if url.starts_with("gitlab:") {
         "oauth2"

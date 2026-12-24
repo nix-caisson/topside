@@ -126,7 +126,7 @@ impl Forge {
     }
 }
 
-/// The git remote a url names: the https remote of the forge for a forge
+/// The git remote a url names: the forge's https remote for a forge
 /// scheme, the url without `git+` and its query for a `git+` url, and a
 /// plain git url as written. None for a url that names no repository.
 pub fn git_remote(url: &str) -> Option<String> {
