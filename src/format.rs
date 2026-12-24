@@ -1150,8 +1150,8 @@ fn key_of(event: &Json) -> Key {
     }
 }
 
-/// Whether the name path `path` is of a configuration declared inside
-/// the configuration at `base`.
+/// Whether the name path `path` is of a configuration nested in the
+/// configuration at `base`.
 fn is_inside(path: &Json, base: &Json) -> bool {
     let (p, b) = (path.as_array(), base.as_array());
     p.len() > b.len() && p[..b.len()] == *b
@@ -1325,7 +1325,7 @@ pub fn selections(ctx: &Ctx, data: &Json) -> String {
     } else {
         out.push_str(&table(&rows, 4));
     }
-    out.push_str("  added to the defaults of the configurations declared inside it\n");
+    out.push_str("  added to the defaults of its descendants\n");
     let mut rows = Vec::new();
     for (class, entries) in data.get("addedForChildren").members() {
         for entry in entries.as_array() {

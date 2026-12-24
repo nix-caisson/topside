@@ -6,5 +6,5 @@ children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.
   added above, by class
     hjem          from children.system.x86_64-linux.children.nixos.laptop   modules/nixos/default/caisson
     homeManager   from children.system.x86_64-linux.children.nixos.laptop   modules/nixos/default/caisson
-  added to the defaults of the configurations declared inside it
+  added to the defaults of its descendants
     (none)

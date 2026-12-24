@@ -28,7 +28,7 @@ let
     notes = [ ];
     code = [ ];
   };
-  # A manifest declared inside the last of `above`, the manifests from
+  # A child manifest of the last of `above`, the manifests from
   # the caisson top down to its parent.
   manifest =
     above: fields:
@@ -232,7 +232,7 @@ let
               in
               here;
           };
-        # The manifests declared inside the last of `above`, made from
+        # The child manifests of the last of `above`, made from
         # the fields of `children`, by integration and then name.
         manifestsOf =
           above: children:

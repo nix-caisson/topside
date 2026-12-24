@@ -2,8 +2,8 @@
 #
 # `selections`: the applied selections of the manifest at the attribute
 # path, the default selections it gets per class with the level and
-# file that added each, and what the manifest adds to the defaults of
-# the configurations declared inside it.
+# file that added each, and what the configuration adds to the defaults
+# of its descendants.
 p: with p; {
   manifest = manifestPathOf manifest;
   moduleImports = manifest.moduleImports or null;

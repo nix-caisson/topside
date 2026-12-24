@@ -2,7 +2,7 @@
 #
 # The flake topside's golden tests read: a flake-parts caisson top holding the
 # NixOS configuration `laptop`, with the home-manager configuration
-# `alice` inside it, and the package configs `default` and `other`.
+# `alice` nested in `laptop`, and the package configs `default` and `other`.
 # `laptop` is constructed with `defaultPkgs` selecting `other`, so it
 # runs on `other`, and so does `alice`, which selects no set.
 {

@@ -60,7 +60,7 @@ A verb reads one manifest, named by its attribute path under the manifest
 of the caisson top. The path is the expression: `topside history
 children.system.x86_64-linux.children.nixos.laptop` reads
 `.#caisson.manifest.children.system.x86_64-linux.children.nixos.laptop`.
-A configuration evaluated per system is declared inside its system, so a NixOS
+A configuration evaluated per system is nested in its system, so a NixOS
 configuration of a flake-parts caisson top lives under
 `children.system.<system>`.
 A package config lives under `pkgSets.<name>`, and its set for a system
@@ -68,10 +68,10 @@ under `pkgSets.<name>.children.nixpkgs.<system>`. A name the caisson
 top publishes, as `tree` prints it, is an attribute path too:
 `nixosConfigurations.laptop` reaches the configuration published under
 that name, through the export record of the caisson top. The names after a published
-name are the names of the configurations declared inside it, one level
-each, a system not counting as a level: `deployment.web` is the
-configuration `web` declared inside the configuration published as
-`deployment`.
+name are the names of the child configurations of the published
+configuration, a name per level of nesting, with a system not counting
+as a level. `deployment.web` is the configuration `web` that the
+configuration published as `deployment` declares.
 `tree` prints such a name for a configuration that is not published
 itself. A path whose first name is a field of the manifest of the caisson
 top is read as a manifest path. No path, or `.`, is the caisson top.
@@ -80,13 +80,13 @@ top is read as a manifest path. No path, or `.`, is the caisson top.
 
 A deferred configuration waits for args, values a deployment tool
 supplies after the flake is evaluated. Its parent holds it as an entry,
-and no configuration declared inside it is evaluated at flake time.
+and the child configurations of a deferred configuration are left
+unevaluated when the flake is evaluated.
 topside finalizes it by calling the entry's `finalize` with the args it
 has, when a verb's attribute path goes through it, and `tree` finalizes
 each deferred configuration it lists. The manifest `finalize` returns
-says which args the configuration needs in `argsNeeded`, and holds the
-configurations declared inside it as any manifest
-does: a finalized configuration gives its children their part of its
+says which args the configuration needs in `argsNeeded`. Like any
+manifest, it holds the child configurations of the configuration: a finalized configuration gives its children their part of its
 args.
 
 topside merges the args from two sources: the args it cached earlier,
@@ -119,7 +119,8 @@ is an annotation and not data.
 
 The examples below are the output for the fixture flake in
 `tests/fixture`, a flake-parts caisson top holding the NixOS configuration
-`laptop` with the home-manager configuration `alice` inside it. They use
+`laptop`, with the home-manager configuration `alice` nested in
+`laptop`. They use
 these names:
 
 ```console
@@ -130,8 +131,8 @@ $ alice=$laptop.children.system.x86_64-linux.children.home-manager.alice
 ### tree
 
 `tree [<path>] [--paths]` lists the package configs and their systems,
-then the configurations declared inside the manifest at the attribute
-path, nested. Each line
+then the configurations nested in the configuration whose manifest is
+at the attribute path, as a tree. Each line
 holds the integration, the name, the system the configuration is
 evaluated for, and the name it is published under. `--paths` ends each
 line with the attribute path of the manifest, which the other verbs
@@ -151,7 +152,7 @@ configurations
 ```
 
 A deferred configuration ends its line with where its args came from,
-and the configurations declared inside it follow. A configuration whose
+and the lines of its child configurations follow. A configuration whose
 evaluation needs an arg topside lacks is marked as blocked on that arg,
 and a configuration that fails otherwise is marked as failed, and the branches
 beside it are listed. For the deferred configuration in
@@ -239,7 +240,7 @@ operation, the key in the syntax of what it names, and the origin. Each
 block is headed by its manifest in short, as `record` names manifests.
 `--ancestors` prints the blocks of the ancestors first, from the
 caisson top down. `--recursive` adds the blocks of the manifests of the
-configurations declared inside it, at every level. `--operation
+configurations nested in the configuration, at any depth. `--operation
 <registry|layer|declaration>` keeps the events of one operation.
 
 ```
@@ -255,8 +256,8 @@ nixos laptop (x86_64-linux)
 
 `selections [<path>]` prints the applied `moduleImports` and how it
 came to be, the default selection the configuration gets with the level
-and file that added each entry, and what the manifest adds to the
-defaults of the configurations declared inside it.
+and file that added each entry, and what the configuration adds to the
+defaults of its descendants.
 
 ```
 $ topside --flake . selections $alice
@@ -377,7 +378,7 @@ is applied. A profile set by the activation changes when that program
 runs. A profile set by a switch is part of the system of the nearest
 NixOS, nix-darwin or system-manager configuration above the
 configuration, so a switch to that configuration changes it. A
-home-manager configuration inside a NixOS configuration that sets
+home-manager configuration nested in a NixOS configuration that sets
 `caisson.useUserPackages` has its packages set by a switch to that
 NixOS configuration, in `/etc/profiles/per-user/<user>`. A path may name shell variables such
 as `$HOME`, which the activation expands for the user.

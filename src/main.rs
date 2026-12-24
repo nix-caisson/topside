@@ -46,9 +46,9 @@ as JSON. --discover-deferred is described below.
 A <path> is the attribute path of a manifest under the manifest of the
 caisson top, such as children.system.x86_64-linux.children.nixos.laptop.
 A name the caisson top publishes, as tree prints it, is a path too: nixosConfigurations.laptop
-reaches the configuration published under that name, and the names after
-it are the names of the configurations declared inside, one level each:
-deployment.web. No path, or `.`, is the caisson top.
+reaches the configuration published under that name. The names after a
+published name are the names of its child configurations, a name per
+level of nesting: deployment.web is the child web of deployment. No path, or `.`, is the caisson top.
 
 A deferred configuration waits for args a deployment tool supplies after
 the flake is evaluated. topside finalizes it with the args it cached
@@ -59,7 +59,7 @@ args the configuration marks cacheable, readable by you alone, under
 $XDG_CACHE_HOME/topside.
 
 verbs:
-  tree [<path>]                    the manifests declared inside, by integration and name
+  tree [<path>]                    the nested manifests, by integration and name
   record [<path>]                  every field of the record, each cut short
   ancestors [<path>]               the chain from the caisson top and the nearest of each integration
   dependencies [<path>]            the pinned dependencies and the root
@@ -89,8 +89,9 @@ fn verb_help(verb: &str) -> Option<&'static str> {
             "\
 usage: topside <caisson-top> [<global options>] tree [<path>] [--paths]
 
-Lists the configurations declared inside the manifest at the attribute
-path, the caisson top when no path is given, nested. Each line holds
+Lists the configurations nested in the configuration whose manifest is
+at the attribute path, as a tree. With no path, it lists the
+configurations nested in the caisson top. Each line holds
 the integration, the name, the system the configuration is evaluated
 for, and the name it is published under, read from the exportRecord of
 the caisson top. Beside the caisson top it lists the package configs and their systems.
@@ -99,7 +100,7 @@ the caisson top. Beside the caisson top it lists the package configs and their s
 the other verbs take.
 
 A deferred configuration is listed with where its args came from, and
-the configurations declared inside it. A configuration whose evaluation
+its child configurations follow it. A configuration whose evaluation
 waits for an arg topside lacks is listed as blocked on that arg, and a
 configuration that fails with another error as failed.
 --discover-deferred finds the args first.
@@ -151,7 +152,7 @@ usage: topside <caisson-top> [<global options>] history [<path>]
 Prints the events whose manifest is the manifest at the attribute path:
 operation, key, origin. --ancestors prints the blocks of its ancestors
 first, from the caisson top down. --recursive adds the blocks of the manifests
-of the configurations declared inside it, at every level.
+of the configurations nested in the configuration, at any depth.
 --operation keeps the events of one operation.
 "
         }
@@ -162,8 +163,7 @@ usage: topside <caisson-top> [<global options>] selections [<path>]
 Prints the applied moduleImports and how it came to be (the default, the
 default appended to, or a reset), the default selection the
 configuration gets with the level and file that added each entry, and
-what the manifest adds to the defaults of the configurations declared
-inside it.
+what the configuration adds to the defaults of its descendants.
 "
         }
         "ecosystems" => {

@@ -256,9 +256,9 @@ args: rec {
   # prints. Its entry in the export record of the caisson top names the configuration it came from by a name
   # path, and each `{ type; name; }` of that name path is
   # `children.<type>.<name>` in the manifest. The names after a
-  # published name are the names of configurations declared inside it,
-  # one level each, so `deployment.web` is the configuration `web`
-  # declared inside the configuration published as `deployment`.
+  # published name are the names of its child configurations, a name per
+  # level of nesting. `deployment.web` is the configuration `web` that
+  # the configuration published as `deployment` declares.
   at = top: segments: (resolve false (walkTo false top segments)).value;
 
   # The deferred entry the walk to an attribute path stops at, with
@@ -367,7 +367,7 @@ args: rec {
         else if found == [ ] then
           throw "topside: ${what}: `${builtins.concatStringsSep "." here.path}` holds no configuration named `${name}`"
         else if builtins.length found > 1 then
-          throw "topside: ${what}: more than one configuration declared inside `${builtins.concatStringsSep "." here.path}` is named `${name}`; give the attribute path of the configuration to read: ${
+          throw "topside: ${what}: more than one configuration nested in `${builtins.concatStringsSep "." here.path}` is named `${name}`; give the attribute path of the configuration to read: ${
             builtins.concatStringsSep ", " (map (s: builtins.concatStringsSep "." (here.path ++ s)) found)
           }"
         else
