@@ -70,8 +70,8 @@ pub struct Dependency {
     pub default: Option<DefaultUpdater>,
 }
 
-/// The default updater of a dependency, as the root declaration names
-/// it: `native` where the declaration names none.
+/// The default updater of a dependency, as `upgrades.<name>` of the
+/// `mkLib` call names it: `native` where `mkLib` names none.
 #[derive(Clone, Debug, PartialEq)]
 pub struct DefaultUpdater {
     pub updater: String,
@@ -138,9 +138,8 @@ pub struct Choice {
 }
 
 /// The updater of a dependency: the one `--updater` names, or else the
-/// default the root declaration names, which the record holds at
-/// `dependencies.<name>.upgrade`. None when neither is there: the record
-/// was written by a caisson that predates the defaults.
+/// default that `upgrades.<name>` of `mkLib` names, which the record holds at
+/// `dependencies.<name>.upgrade`. None when neither is there.
 pub fn choose(dependency: &Dependency, options: &Options) -> Option<Choice> {
     match &options.updater {
         Some(updater) => Some(Choice {
@@ -161,13 +160,13 @@ pub fn choose(dependency: &Dependency, options: &Options) -> Option<Choice> {
 }
 
 /// The note of a row whose updater the command line chose over another
-/// default of the root declaration.
+/// default named in `mkLib`.
 pub fn override_note(dependency: &Dependency, choice: &Choice) -> Option<String> {
     let default = dependency.default.as_ref()?;
     let same = default.updater == choice.updater && default.args == choice.args;
     (choice.from_command_line && !same).then(|| {
         format!(
-            "(command line; the root declaration's default is {})",
+            "(command line; the default in mkLib is {})",
             default.updater
         )
     })
@@ -536,7 +535,7 @@ const REF_TYPES: [&str; 5] = ["github", "gitlab", "sourcehut", "git", "mercurial
 
 /// The `original` attrs of a flake input moved to `reference`, or to
 /// `rev` of the ref it names: a forge url names a ref or a revision,
-/// and a git url both.
+/// and a git url names a ref and a revision.
 fn moved_original(original: &Json, reference: Option<&str>, rev: Option<&str>) -> Json {
     let forge = matches!(
         original.get("type").as_str(),
@@ -1033,7 +1032,7 @@ fn plan(
             continue;
         }
         let Some(choice) = chosen else {
-            row.by = "the record holds no default updater for it, since a caisson older than the upgrades of mkLib wrote it; name the updater with --updater".to_string();
+            row.by = "the record of this dependency has no `upgrade` field, so it holds no default updater; name the updater with --updater".to_string();
             row.refused = true;
             rows.push(row);
             continue;
@@ -1528,7 +1527,7 @@ mod tests {
         let chosen = choose(&nixpkgs, &tag).unwrap();
         assert_eq!(
             override_note(&nixpkgs, &chosen).as_deref(),
-            Some("(command line; the root declaration's default is native)")
+            Some("(command line; the default in mkLib is native)")
         );
         let declared = json::parse(
             r#"{ "updater": "tag", "args": { "pattern": "^v.*$" }, "position": { "file": "flake.nix", "line": 61 } }"#,

@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: MIT
 #
-# `tree`: the manifests declared inside the manifest at the attribute path, by
-# integration and then name, each with its type, name and system, the
-# package configs beside the caisson top, and its export record to say
-# what left under which name. Only names and the plain fields of each child are read.
+# `tree`: the manifests nested in the manifest at the attribute path, by
+# integration and then name, each with its type, name, and system, the
+# package configs beside the caisson top, and the export record of the
+# caisson top, which gives the output name each configuration is
+# published under. Only names and the plain fields of each child are read.
 #
 # A deferred configuration is a node with `deferred` set, what topside
 # needs to know of it (`entryInfo`), and no children: topside finalizes

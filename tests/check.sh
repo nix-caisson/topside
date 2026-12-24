@@ -3,7 +3,7 @@
 #
 # The tests of `topside check`: the verb run on the caisson top in
 # tests/checks, building into the local Nix store, with what it prints,
-# its exit status and the validity of the outputs in the store checked
+# its exit status, and the validity of the outputs in the store checked
 # after each run.
 #
 #   tests/check.sh

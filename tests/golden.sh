@@ -19,7 +19,12 @@
 #
 # What changes from one checkout or revision to the next is replaced
 # before comparing: the path of the repository, store path hashes,
-# revisions, narHashes and lastModified times.
+# revisions, narHashes, and lastModified times. The line and column of
+# a position in a file under lib-overlays/ are replaced too. Those
+# files are the sources of caisson and caisson-core, and their line
+# numbers move with each change to caisson's main branch, which
+# --override-input reads. The path of the file stays in the golden
+# file.
 
 set -euo pipefail
 
@@ -59,7 +64,9 @@ normalize() {
     -e 's/"lastModifiedDate": "[0-9]+"/"lastModifiedDate": "0"/g' \
     -e 's/lastModified=[0-9]+/lastModified=0/g' \
     -e 's|narHash=sha256-[A-Za-z0-9%+/]+|narHash=sha256-<hash>|g' \
-    -e 's/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} UTC/<time> UTC/g'
+    -e 's/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} UTC/<time> UTC/g' \
+    -e 's#(lib-overlays/[A-Za-z0-9_./-]+\.nix):[0-9]+(:[0-9]+)?#\1:<line>#g' \
+    -e '/"file": "[^"]*lib-overlays\/[^"]*"/{n;s/"line": [0-9]+/"line": "<line>"/;}'
 }
 
 laptop=children.system.x86_64-linux.children.nixos.laptop
@@ -85,7 +92,7 @@ run() {
   fi
 }
 
-# check <name> <verb> [<argument>...]: the text and the JSON of one case.
+# check <name> <verb> [<argument>...]: the text and the JSON of a case.
 check() {
   local name=$1
   shift

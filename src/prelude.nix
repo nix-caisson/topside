@@ -18,7 +18,7 @@ args: rec {
   # is the flake output attribute path a value is published under. An
   # output holds a single value (`colmenaHive`), values by name
   # (`nixosConfigurations.<name>`), values by system and name
-  # (`packages.<system>.<name>`) or a single value by system, so the
+  # (`packages.<system>.<name>`), or a single value by system, so the
   # walk descends until `isLeaf` holds rather than to a fixed depth.
   publishedOf =
     isLeaf: record:
@@ -39,8 +39,9 @@ args: rec {
     in
     walk [ ] record;
 
-  # An entry of an export record: what re-export recorded for a value it
-  # published, with the name path of the configuration it came from.
+  # An entry of an export record: what caisson recorded when it
+  # published a value under an output name, with the name path of the
+  # configuration the value came from.
   isExportEntry = v: builtins.isAttrs v && builtins.isAttrs (v.from or null) && v.from ? namePath;
 
   # The entries of an export record, each with its `path`.
@@ -88,7 +89,7 @@ args: rec {
   # the entry that `deferChild` of caisson-core makes, with `finalize`.
   isDeferred = v: builtins.isAttrs v && (v._type or null) == "caisson-deferred";
 
-  # One arg a deferred configuration takes, a leaf of `argsNeeded`.
+  # An arg a deferred configuration takes, a leaf of `argsNeeded`.
   isArg = v: builtins.isAttrs v && (v._type or null) == "caisson-arg";
 
   # The args topside has for each deferred configuration, by the JSON of
@@ -98,7 +99,7 @@ args: rec {
   # each value.
   deferredArgs = if (args.deferredJson or "") == "" then { } else builtins.fromJSON args.deferredJson;
 
-  # The sentences of `sources` at one place and under it, without repeats.
+  # The sentences of `sources` at a place and under it, without repeats.
   sentencesOf =
     sources:
     if builtins.isString sources then
@@ -178,7 +179,7 @@ args: rec {
     else
       state;
 
-  # One step of a walk, the attribute `segment` of the value it stands
+  # A step of a walk, the attribute `segment` of the value it stands
   # on.
   stepInto =
     stop: what: start: state: segment:
@@ -256,9 +257,9 @@ args: rec {
   # prints. Its entry in the export record of the caisson top names the configuration it came from by a name
   # path, and each `{ type; name; }` of that name path is
   # `children.<type>.<name>` in the manifest. The names after a
-  # published name are the names of configurations declared inside it,
-  # one level each, so `deployment.web` is the configuration `web`
-  # declared inside the configuration published as `deployment`.
+  # published name are the names of its child configurations, a name per
+  # level of nesting. `deployment.web` is the configuration `web` that
+  # the configuration published as `deployment` declares.
   at = top: segments: (resolve false (walkTo false top segments)).value;
 
   # The deferred entry the walk to an attribute path stops at, with
@@ -314,7 +315,7 @@ args: rec {
     );
 
   # What `tree` reads of a manifest for the line that lists it: its
-  # type, name and system, and the names of its children by integration.
+  # type, name, and system, and the names of its children by integration.
   listingOf = m: {
     type = m.type or null;
     name = m.name or null;
@@ -367,7 +368,7 @@ args: rec {
         else if found == [ ] then
           throw "topside: ${what}: `${builtins.concatStringsSep "." here.path}` holds no configuration named `${name}`"
         else if builtins.length found > 1 then
-          throw "topside: ${what}: more than one configuration declared inside `${builtins.concatStringsSep "." here.path}` is named `${name}`; give the attribute path of the configuration to read: ${
+          throw "topside: ${what}: more than one configuration nested in `${builtins.concatStringsSep "." here.path}` is named `${name}`; give the attribute path of the configuration to read: ${
             builtins.concatStringsSep ", " (map (s: builtins.concatStringsSep "." (here.path ++ s)) found)
           }"
         else

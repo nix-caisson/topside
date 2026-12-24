@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //
-// The `tag` updater topside ships: the greatest tag of the dependency's
-// git remote whose name matches the `pattern` argument. The pattern is
+// The `tag` updater topside ships picks the greatest tag of the
+// dependency's git remote whose name matches the `pattern` argument. The pattern is
 // a regular expression as `builtins.match` reads it, matched against
 // the whole name, and greatest is `builtins.compareVersions` order, so
 // what a pattern selects is what Nix calls the newest. It runs `git

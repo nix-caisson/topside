@@ -2,7 +2,7 @@
 #
 # The manifest of a caisson top, written by hand, for `profiles`: the NixOS
 # configuration `laptop` with the home-manager configurations `alice`
-# and `bob` inside it, each with a profile adapter in the shape the
+# and `bob` nested in `laptop`, each with a profile adapter in the shape the
 # home-manager integration of caisson records. A switch to `laptop`
 # sets the packages of `alice`, and the activation of `bob` sets his. `laptop`
 # records no profile adapter. tests/golden.sh reads it with `--file`,
@@ -20,7 +20,7 @@ let
   };
 
   # The result of the childless evaluation of `laptop`, as the
-  # ancestors of the configurations inside it hold it.
+  # ancestors of `alice` and `bob` hold it.
   laptopChildless = manifest {
     type = "nixos";
     name = "laptop";

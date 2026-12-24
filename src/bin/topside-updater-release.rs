@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 //
-// The `release` updater topside ships: the newest release of the
+// The `release` updater topside ships picks the newest release of the
 // dependency's forge repository that is not a preview. It reads the
 // releases API of GitHub and GitLab, newest first, and the tags of a
 // SourceHut repository, which has no releases API, greatest first in
 // `builtins.compareVersions` order. A release is a preview when the
-// forge flags it as a prerelease, a draft or an upcoming release, or
+// forge flags it as a prerelease, a draft, or an upcoming release, or
 // when its tag, in lower case, matches the preview pattern.
 //
 // Its arguments, each a string interpreted in a fixed way, are those of
@@ -41,7 +41,7 @@ use std::process::{Command, ExitCode};
 use updater_kit::Request;
 
 /// The tags that name a preview, unless the previewPattern argument
-/// replaces it: rc, alpha, beta, pre, dev or nightly, standing apart
+/// replaces it: rc, alpha, beta, pre, dev, or nightly, standing apart
 /// from other letters, in the tag in lower case.
 const PREVIEW_PATTERN: &str = "(.*[^a-z])?(rc|alpha|beta|pre|dev|nightly)([^a-z].*)?";
 
@@ -52,7 +52,7 @@ const PAGE_SIZE: usize = 100;
 #[derive(Clone, Debug, PartialEq)]
 struct Release {
     tag: String,
-    /// Whether the forge marks it as a prerelease, draft or upcoming
+    /// Whether the forge marks it as a prerelease, draft, or upcoming
     /// release.
     flagged: bool,
     /// The commit, when the forge's listing names it.
@@ -227,7 +227,7 @@ fn choose(request: &Request) -> Result<(String, String), String> {
         .unwrap_or_else(|| PREVIEW_PATTERN.to_string());
     let forge = remote::forge_of(&request.url).ok_or_else(|| {
         format!(
-            "release reads the releases of a github:, gitlab: or sourcehut: repository, and the dependency {} is fetched from {}",
+            "release reads the releases of a github:, gitlab:, or sourcehut: repository, and the dependency {} is fetched from {}",
             request.name, request.url
         )
     })?;

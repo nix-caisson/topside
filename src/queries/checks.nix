@@ -9,7 +9,7 @@
 # `args.checkRead` says how much of each entry is read:
 #
 # - `record`: every field `checks` prints;
-# - `selection`: the name, the category, `volatile` and the stages,
+# - `selection`: the name, the category, `volatile`, and the stages,
 #   which is what `check` selects by, so no derivation is evaluated;
 # - `derivations`: for the checks named in `args.checkNames`, every
 #   field, and what `check` builds: the store path of the derivation of
@@ -104,8 +104,7 @@ else
   {
     manifest = manifestPathOf manifest;
     inherit system;
-    # Whether the caisson top records checks: the manifest a caisson
-    # older than the check record writes has no `checkRecord`.
+    # Whether the caisson top records checks, in `checkRecord`.
     recorded = record != null;
     systems = if record == null then [ ] else builtins.attrNames record;
     checks = shown;

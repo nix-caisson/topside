@@ -6,14 +6,14 @@
 # every verb's text and JSON with tests/golden. The golden tests read
 # the fixture on caisson's main branch rather than the revision the
 # fixture's lock pins, so the run says whether topside reads the records
-# caisson writes today. Then the tests of `check`, which build the
-# checks of tests/checks into the store of the runner. Then the tests of
+# caisson writes today. Then come the tests of `check`, which build the
+# checks of tests/checks into the store of the runner. Then come the tests of
 # `upgrade`, which move the pins of copies of the caisson tops in
 # tests/upgrade against local git repositories, evaluated with caisson
 # main.
 #
 # Nix runs with flakes and the sandbox, and reads the caisson,
-# nix-community and numtide caches without credentials. The job pushes
+# nix-community, and numtide caches without credentials. The job pushes
 # nothing.
 
 name: check

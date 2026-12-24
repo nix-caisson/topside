@@ -8,9 +8,9 @@
 # `argsNeeded` of that manifest.
 #
 # The caisson top holds the composite `deployment`, a deferred configuration
-# published under that name. It waits for three args: `system`, which is
+# published under that name. It waits for the args `system`, which is
 # cacheable, `outputs.web.address`, which is not, and
-# `outputs.web.port`, which is. Its discovery program prints all three,
+# `outputs.web.port`, which is. Its discovery program prints each of them,
 # the port from $FIXTURE_PORT when that is set. Finalized, it gives its
 # members `db` and `web` their part of its args and holds their
 # manifests: `db` holds the NixOS configuration `db`, evaluated for the
@@ -28,7 +28,7 @@ let
     notes = [ ];
     code = [ ];
   };
-  # A manifest declared inside the last of `above`, the manifests from
+  # A child manifest of the last of `above`, the manifests from
   # the caisson top down to its parent.
   manifest =
     above: fields:
@@ -54,7 +54,7 @@ let
 
   # The functions of caisson-core that make and finalize a deferred
   # configuration, written out: `mkArg`, `isArg`, `fillArgs`,
-  # `mkDeferredConfiguration` and `deferChild`.
+  # `mkDeferredConfiguration`, and `deferChild`.
   mkArg =
     {
       cacheable ? false,
@@ -232,7 +232,7 @@ let
               in
               here;
           };
-        # The manifests declared inside the last of `above`, made from
+        # The child manifests of the last of `above`, made from
         # the fields of `children`, by integration and then name.
         manifestsOf =
           above: children:

@@ -61,7 +61,7 @@ let
     else
       [ ];
   # The options under a set of them, each name walked separately. The
-  # root of an option tree is such a set and never an option, so it is
+  # root of an option tree is such a set and not an option, so it is
   # walked from its names: forcing it whole would read a declaration
   # under `_type` that a module may have made.
   walkSet = node: builtins.concatMap (name: walk node.${name}) (builtins.attrNames node);

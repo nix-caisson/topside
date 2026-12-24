@@ -193,7 +193,7 @@
       "special": true,
       "summary": {
         "caisson": {
-          "overridden": true
+          "overridden": false
         },
         "flake-parts": {
           "overridden": false
@@ -693,10 +693,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798082167,
-        "lastModifiedDate": "20261224031607",
-        "narHash": "sha256-bWIqjUNh3depFKsLG30KV4/inpbWQrnFOUZDjz3JQjM=",
-        "path": "/nix/store/bj6m55sn9b63fryj6iwr407vspp170d6-source",
+        "lastModified": 1798091103,
+        "lastModifiedDate": "20261224054503",
+        "narHash": "sha256-ulb7ICJlZbLH1CDwbvixUQuEs4kcaMgZNkZJda70++w=",
+        "path": "/nix/store/4zj0il3nmx223qmrscdsm9gnvv0825mj-source",
         "rev": null,
         "shortRev": null
       }

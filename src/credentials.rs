@@ -14,7 +14,7 @@
 //   git+ssh, ssh git remote        the ssh agent
 //
 // The settings are read as `nix config show` reports them, so a token
-// declared for Nix is used by both the lock and the updater.
+// declared for Nix is used by the lock and the updater alike.
 
 use crate::remote;
 use std::io::Write;
