@@ -784,6 +784,11 @@ programs.topside = {
 Each package's main program, `lib.getExe`, is the program the file maps
 the name to. A user without home-manager writes the file by hand.
 
+`programs.topside.shellAlias = "cts";` adds the shell alias `cts` for
+`topside` to `home.shellAliases`, so interactive shells run topside as
+`cts`. Without home-manager, the line `alias cts=topside` in the shell's
+configuration does the same.
+
 #### Credentials
 
 topside gives an updater the credential Nix would use to fetch its
