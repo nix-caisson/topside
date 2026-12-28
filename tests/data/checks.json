@@ -31,7 +31,7 @@
       "code": [
         {
           "file": "lib-overlays/home-manager/default.nix",
-          "line": 691
+          "line": 860
         },
         {
           "file": "configs/nixos/laptop/default.nix",
@@ -68,10 +68,10 @@
       "code": [
         {
           "file": "lib-overlays/integrations/default.nix",
-          "line": 2798
+          "line": 4811
         }
       ],
-      "description": "every registry entry that defines an option under `caisson` imports a module that declares it",
+      "description": "every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it",
       "name": "registries",
       "namePath": [],
       "requiredFeatures": [],
@@ -86,7 +86,7 @@
       "code": [
         {
           "file": "lib-overlays/nixos/default.nix",
-          "line": 158
+          "line": 219
         },
         {
           "file": "configs/flake-parts/topside-fixture/default.nix",

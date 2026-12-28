@@ -63,7 +63,7 @@
       },
       {
         "file": "modules/nixos/default/caisson",
-        "key": "modules.homeManager.nixos-parent",
+        "key": "modules.homeManager.caisson/nixos-parent",
         "level": [
           {
             "name": "x86_64-linux",
@@ -79,7 +79,7 @@
     "position": null,
     "selected": [
       "modules.homeManager.caisson/default",
-      "modules.homeManager.nixos-parent"
+      "modules.homeManager.caisson/nixos-parent"
     ]
   }
 }

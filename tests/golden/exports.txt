@@ -1,5 +1,5 @@
 homeConfigurations."alice@laptop"   from children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice
   named alice@laptop from its name and the name of the NixOS configuration it is under
-  code: caisson: lib-overlays/home-manager/default.nix:<line>
+  code: lib-overlays/home-manager/default.nix:<line>
 nixosConfigurations.laptop          from children.system.x86_64-linux.children.nixos.laptop
-  code: caisson: lib-overlays/nixos/default.nix:<line>
+  code: lib-overlays/nixos/default.nix:<line>

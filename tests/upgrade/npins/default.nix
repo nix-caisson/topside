@@ -8,10 +8,9 @@
 # evaluated with.
 let
   caisson = builtins.getFlake "@CAISSON@";
-  pins = caisson.lib.caisson.pins;
   lib = caisson.lib.caisson.mkLib {
-    inherit (pins.npins ./npins) dependencies;
-    root = pins.gitRoot ./.;
+    dependencies = caisson.lib.caisson.pins.npins ./npins;
+    root = caisson.lib.caisson.roots.git ./.;
     name = "upgrade-npins";
     # alpha follows releases by default; beta moves natively.
     upgrades.alpha.updater = "release";

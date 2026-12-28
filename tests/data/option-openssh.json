@@ -12,7 +12,7 @@
   },
   "definitions": [
     {
-      "file": "/nix/store/pdqkh9h00mjkqc8ff9mjlv9bn0b71xql-source/configs/nixos/laptop",
+      "file": "/nix/store/lr1m1fgnkw23a8v7igmk7dvlcacc994g-source/configs/nixos/laptop",
       "value": true
     }
   ],
@@ -73,7 +73,7 @@
       ],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/nixos/core",
         "project": "caisson"
       },
       "type": "nixos"
@@ -93,7 +93,7 @@
       ],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/nixos/default",
         "project": "caisson"
       },
       "type": "nixos"
@@ -134,6 +134,26 @@
       "operation": "declaration",
       "origin": {
         "file": "caisson-nixos:pkgSet",
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 6,
+      "key": "caisson.nixos.flakeSource",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-nixos:flakeSource",
         "project": "caisson"
       },
       "type": "nixos"
@@ -193,11 +213,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/pdqkh9h00mjkqc8ff9mjlv9bn0b71xql-source"
+      "prefix": "/nix/store/lr1m1fgnkw23a8v7igmk7dvlcacc994g-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/89z6y6v2xs3wbym8j32b2mvkh9i4qqgy-source"
+      "prefix": "/nix/store/xjwm8dmnz8dx7c4dbmasb9k4j62ahxml-source"
     },
     {
       "name": "flake-parts",
@@ -217,7 +237,7 @@
     },
     {
       "name": "caisson-core",
-      "prefix": "/nix/store/z8cxp6691drb0826isdlbw7f3jssvc0h-source"
+      "prefix": "/nix/store/pmrc8bkjmnpcdlafkss7pqfnjdnqhgsb-source"
     },
     {
       "name": "flake-parts",

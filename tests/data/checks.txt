@@ -1,14 +1,14 @@
-path:/repo/tests/fixture?lastModified=1798108985&narHash=sha256-feU/CJQ0ZZK8VnxgfLiEnUg2gI3gVoYfj9PmeBZyP6E%3D   3 checks for x86_64-linux
+path:/repo/tests/fixture?lastModified=1798497800&narHash=sha256-LB2ZEuvVutnxc/eYJYoRdU1btckVtTcaUQr87WGxdMo%3D   3 checks for x86_64-linux
 
 name         category   needs   stages       description
 activation   build                           the activation package of the home-manager configuration builds
-registries   eval               evaluation   every registry entry that defines an option under `caisson` imports a module that declares it
+registries   eval               evaluation   every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it
 toplevel     build                           the system closure of the NixOS configuration builds
 
 declared
-  activation   nixos laptop / home-manager alice   lib-overlays/home-manager/default.nix:691, configs/nixos/laptop/default.nix:18
-  registries   the caisson top                     lib-overlays/integrations/default.nix:2798
-  toplevel     nixos laptop                        lib-overlays/nixos/default.nix:158, configs/flake-parts/topside-fixture/default.nix:10
+  activation   nixos laptop / home-manager alice   lib-overlays/home-manager/default.nix:860, configs/nixos/laptop/default.nix:18
+  registries   the caisson top                     lib-overlays/integrations/default.nix:4811
+  toplevel     nixos laptop                        lib-overlays/nixos/default.nix:219, configs/flake-parts/topside-fixture/default.nix:10
 
 categories
   build       The artifact itself builds: a system closure, an activation package, a package.

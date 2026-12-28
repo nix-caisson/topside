@@ -60,7 +60,7 @@
         },
         "position": {
           "file": "flake.nix",
-          "line": 29
+          "line": 30
         },
         "updater": "tag"
       }

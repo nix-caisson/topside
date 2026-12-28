@@ -5,7 +5,7 @@ broken          build                                                 a build th
 cheap           eval                                         quick    an empty file builds
 needs-feature   eval                topside-absent-feature   quick    an empty file builds on a machine with a feature no Nix has
 probe           online (volatile)                            online   the probe passes
-registries      eval                                         quick    every registry entry that defines an option under `caisson` imports a module that declares it
+registries      eval                                         quick    every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it
 unbuilt         eval                                         quick    another empty file builds
 
 declared

@@ -39,7 +39,7 @@ in
   partitionedAttrs.formatter = "formatter";
 
   partitions.formatter = {
-    extraInputs = (lib.caisson.pins.flake-compat ../../../tests/dependencies).dependencies;
+    extraInputs = lib.caisson.pins.flake-compat ../../../tests/dependencies;
     module =
       { inputs, ... }:
       {
@@ -49,7 +49,7 @@ in
   };
 
   partitions.checks = {
-    extraInputs = (lib.caisson.pins.flake-compat ../../../tests/dependencies).dependencies;
+    extraInputs = lib.caisson.pins.flake-compat ../../../tests/dependencies;
     module =
       { inputs, self, ... }:
       {

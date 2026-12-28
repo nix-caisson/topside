@@ -3,8 +3,8 @@
     {
       "code": [
         {
-          "file": "/nix/store/89z6y6v2xs3wbym8j32b2mvkh9i4qqgy-source/lib-overlays/home-manager/default.nix",
-          "line": 673
+          "file": "lib-overlays/home-manager/default.nix",
+          "line": 842
         }
       ],
       "from": {
@@ -38,8 +38,8 @@
     {
       "code": [
         {
-          "file": "/nix/store/89z6y6v2xs3wbym8j32b2mvkh9i4qqgy-source/lib-overlays/nixos/default.nix",
-          "line": 150
+          "file": "lib-overlays/nixos/default.nix",
+          "line": 211
         }
       ],
       "from": {
@@ -69,11 +69,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/pdqkh9h00mjkqc8ff9mjlv9bn0b71xql-source"
+      "prefix": "/nix/store/lr1m1fgnkw23a8v7igmk7dvlcacc994g-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/89z6y6v2xs3wbym8j32b2mvkh9i4qqgy-source"
+      "prefix": "/nix/store/xjwm8dmnz8dx7c4dbmasb9k4j62ahxml-source"
     },
     {
       "name": "flake-parts",
@@ -93,7 +93,7 @@
     },
     {
       "name": "caisson-core",
-      "prefix": "/nix/store/z8cxp6691drb0826isdlbw7f3jssvc0h-source"
+      "prefix": "/nix/store/pmrc8bkjmnpcdlafkss7pqfnjdnqhgsb-source"
     },
     {
       "name": "flake-parts",

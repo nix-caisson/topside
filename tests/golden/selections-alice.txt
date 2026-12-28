@@ -1,8 +1,8 @@
 children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  (home-manager)
-  moduleImports   default   modules.homeManager."caisson/default" modules.homeManager.nixos-parent
+  moduleImports   default   modules.homeManager."caisson/default" modules.homeManager."caisson/nixos-parent"
   default selection here
-    modules.homeManager."caisson/default"   the registry entry named default
-    modules.homeManager.nixos-parent        from children.system.x86_64-linux.children.nixos.laptop   modules/nixos/default/caisson
+    modules.homeManager."caisson/default"        the registry entry named default
+    modules.homeManager."caisson/nixos-parent"   from children.system.x86_64-linux.children.nixos.laptop   modules/nixos/default/caisson
   added above, by class
     hjem          from children.system.x86_64-linux.children.nixos.laptop   modules/nixos/default/caisson
     homeManager   from children.system.x86_64-linux.children.nixos.laptop   modules/nixos/default/caisson
