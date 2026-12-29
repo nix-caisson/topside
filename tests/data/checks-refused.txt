@@ -1,0 +1,17 @@
+--file tests/check-records.nix --attr refused   2 checks for x86_64-linux
+
+name          category   needs   stages   description
+fine          build              quick    the check fine
+misdeclared   online                      refused: caisson: the check `misdeclared` of the configuration at the caisson top, declared at checks: /repo/tests/check-records.nix:1, is of the volatile category `online`, and its derivation is not a fixed-output derivation.
+
+declared
+  fine          the caisson top   checks: /repo/tests/check-records.nix:1
+  misdeclared   the caisson top   checks: /repo/tests/check-records.nix:1
+
+categories
+  build               The artifact builds.
+  online   volatile   A check that calls a service outside the build.
+
+stages
+  online   0 checks   the checks that call a service
+  quick    1 check    the checks that build

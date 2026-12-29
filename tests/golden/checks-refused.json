@@ -1,0 +1,74 @@
+{
+  "categories": {
+    "build": {
+      "description": "The artifact builds.",
+      "volatile": false
+    },
+    "online": {
+      "description": "A check that calls a service outside the build.",
+      "volatile": true
+    }
+  },
+  "checks": [
+    {
+      "category": "build",
+      "code": [
+        {
+          "file": "/repo/tests/check-records.nix",
+          "line": 1,
+          "project": "checks"
+        }
+      ],
+      "description": "the check fine",
+      "name": "fine",
+      "namePath": [],
+      "refused": null,
+      "requiredFeatures": [],
+      "stages": [
+        "quick"
+      ],
+      "top": null,
+      "undecidedStages": [],
+      "volatile": false
+    },
+    {
+      "category": "online",
+      "code": [
+        {
+          "file": "/repo/tests/check-records.nix",
+          "line": 1,
+          "project": "checks"
+        }
+      ],
+      "description": "a volatile check that is not a fixed-output derivation",
+      "name": "misdeclared",
+      "namePath": [],
+      "refused": "caisson: the check `misdeclared` of the configuration at the caisson top,\ndeclared at checks: /repo/tests/check-records.nix:1, is of the volatile category\n`online`, and its derivation is not a fixed-output derivation.",
+      "requiredFeatures": [],
+      "stages": [],
+      "top": null,
+      "undecidedStages": [
+        "online"
+      ],
+      "volatile": null
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "recorded": true,
+  "stages": {
+    "online": {
+      "description": "the checks that call a service"
+    },
+    "quick": {
+      "description": "the checks that build"
+    }
+  },
+  "system": "x86_64-linux",
+  "systems": [
+    "x86_64-linux"
+  ]
+}

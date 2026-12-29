@@ -1,0 +1,6 @@
+--file tests/check-records.nix --attr refused   1 of 2 checks for x86_64-linux selected   (stage quick)   --no-run: nothing is built
+
+fine   build   present   /nix/store/<hash>-fine
+
+certifiable: every selected check is in the local store
+stage quick: certified

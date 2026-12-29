@@ -507,9 +507,18 @@ system, the system topside runs on when --system is not given: each
 check's name, its category, the system features its derivation
 requires, the stages that select it, and its description, then the
 configuration that declares each check and the positions of the code
-that declare it, the categories the caisson top declares, with the
-volatile ones marked, and its stages, with the number of checks each
-selects.
+that declare it, the categories, with the volatile ones marked, and the
+stages of the caisson top, with the number of checks each selects. The
+categories are those declared for the checks the caisson top gathers: a
+category declared by the caisson top or by any configuration nested in
+it. A caisson whose manifest does not record that union lists the
+categories the caisson top declares.
+
+caisson refuses some fields of a misdeclared check when they are read,
+such as whether a check of a volatile category is volatile when its
+derivation is not a fixed-output derivation. The line of such a check
+shows the refusal in place of its description, and the other checks
+are listed as usual.
 "
         }
         "check" => {
@@ -531,7 +540,15 @@ matches a value given: its name is a name given, its category a
 category given, or the `select` of a stage given returns true for its
 entry of the check record. With
 none given, every check the record holds for the system is selected,
-the system topside runs on unless --system names another.
+the system topside runs on unless --system names another. --category
+takes a category declared for the checks the caisson top gathers, as
+check list lists them, or a category a check names.
+
+A check whose entry caisson refuses, as check list shows, cannot be
+built. When the selection holds such a check, or a stage given whose
+`select` throws for it, the command builds nothing and prints the
+refusal of each such check by name. A selection without one is built
+as usual.
 
 --stage also reports whether the stage is certified: whether every
 check the stage selects passed in this run. A check of the stage that
@@ -1212,6 +1229,9 @@ impl Session<'_> {
             "selection"
         })?;
         if verb == "checks" {
+            let refused = checks::refused_names(&record);
+            let messages = self.refusals(&refused)?;
+            let record = checks::with_refusals(record, &messages);
             if command.json {
                 return Ok(format!("{}\n", record.pretty()).into());
             }
@@ -1236,6 +1256,14 @@ impl Session<'_> {
         };
         let all = checks::entries_of(&record);
         checks::check_selectors(&options, &record, &all).map_err(usage_error)?;
+        let refused: Vec<String> = checks::refused_in(&all, &options)
+            .iter()
+            .map(|entry| entry.name.clone())
+            .collect();
+        if !refused.is_empty() {
+            let messages = self.refusals(&refused)?;
+            return Err(Failure(checks::refused_selection_text(&messages)));
+        }
         let names: Vec<String> = checks::select(&all, &options)
             .iter()
             .map(|entry| entry.name.clone())
@@ -1275,6 +1303,22 @@ impl Session<'_> {
             text,
             ok: report.ok(),
         })
+    }
+
+    /// The message of the refusal of each check of `names`, whose
+    /// entry throws when it is read: an evaluation for each that reads
+    /// the entry in full and fails with the refusal.
+    fn refusals(&mut self, names: &[String]) -> Result<Vec<(String, String)>, Failure> {
+        let mut messages = Vec::new();
+        for name in names {
+            self.check_names = vec![name.clone()];
+            let message = match self.eval_checks("refusal") {
+                Err(Failure(text)) => checks::refusal_message(&text),
+                Ok(json) => json.text(),
+            };
+            messages.push((name.clone(), message));
+        }
+        Ok(messages)
     }
 
     /// The `checks` query at the caisson top, reading what `read` names

@@ -2,9 +2,9 @@
 #
 # `check list` and `check build`: the check record of the caisson top for the
 # system `args.checkSystem`, each entry with the stages that select it,
-# and the categories and stages the caisson top declares. A stage
-# selects a check when its `select` returns true for the entry of the
-# check record.
+# the categories declared for its checks, and the stages the caisson top
+# declares. A stage selects a check when its `select` returns true for
+# the entry of the check record.
 #
 # `args.checkRead` says how much of each entry is read:
 #
@@ -16,7 +16,10 @@
 #   the check, `caisson.manifest.outputs.checks.<system>.<name>`, the
 #   store paths of its outputs, and, for a check whose category is
 #   volatile, `inputs`, the installables of its inputs, read from the
-#   string context of the attributes the derivation was made from.
+#   string context of the attributes the derivation was made from;
+# - `refusal`: the entry of the check named in `args.checkNames`, read
+#   in full and unguarded, so that the evaluation fails with the message
+#   of the refusal that `guarded` caught.
 p:
 with p;
 let
@@ -88,18 +91,85 @@ let
           };
     };
 
+  # The value of `x` read in full, or null when reading it throws.
+  orNull =
+    x:
+    let
+      tried = builtins.tryEval (builtins.deepSeq x x);
+    in
+    if tried.success then tried.value else null;
+
+  # An entry read with `read` (`recordOf` or `selectionOf`), guarded
+  # so that a check whose entry throws when a field is read leaves the
+  # other checks readable. caisson refuses some fields of a misdeclared
+  # check when they are read, such as `volatile` for a check of a
+  # volatile category whose derivation is not a fixed-output
+  # derivation. An entry that reads in full has `refused = null` and
+  # `undecidedStages = [ ]`. Otherwise `refused` is true, each field
+  # that throws is null, `stages` holds the stages whose `select`
+  # returns true for the entry, and `undecidedStages` the stages whose
+  # `select` throws for it. topside reads the message of the refusal
+  # in a separate evaluation, with `args.checkRead` set to `refusal`.
+  guarded =
+    readEntry: name: entry:
+    let
+      full = readEntry name entry;
+      tried = builtins.tryEval (builtins.deepSeq full full);
+      selects = builtins.map (stage: {
+        inherit stage;
+        tried = builtins.tryEval (declaredStages.${stage}.select entry == true);
+      }) stageNames;
+      partial = builtins.mapAttrs (_: orNull) full // {
+        inherit name;
+        stages = builtins.map (s: s.stage) (builtins.filter (s: s.tried.success && s.tried.value) selects);
+        refused = true;
+        undecidedStages = builtins.map (s: s.stage) (builtins.filter (s: !s.tried.success) selects);
+      };
+    in
+    if tried.success then
+      tried.value
+      // {
+        refused = null;
+        undecidedStages = [ ];
+      }
+    else
+      partial;
+
   shown =
     if read == "derivations" then
-      builtins.map (name: recordOf name entries.${name} // derivationOf name entries.${name}) (
+      builtins.map (name: guarded recordOf name entries.${name} // derivationOf name entries.${name}) (
         builtins.filter (name: builtins.elem name args.checkNames) (builtins.attrNames entries)
       )
     else
       builtins.attrValues (
-        builtins.mapAttrs (if read == "record" then recordOf else selectionOf) entries
+        builtins.mapAttrs (guarded (if read == "record" then recordOf else selectionOf)) entries
       );
+
+  # The categories of the checks the caisson top gathers. A category
+  # declared by the caisson top or by any configuration nested in it is
+  # declared for every check the caisson top gathers. The manifest of
+  # the caisson top holds that union in `checkCategoryRecord`. A
+  # manifest without that field, from an older caisson, is read for
+  # `checkCategories`, the categories the caisson top declares.
+  declaredCategories =
+    if manifest ? checkCategoryRecord then
+      manifest.checkCategoryRecord
+    else
+      manifest.checkCategories or { };
+
+  # The first refusal of the entry of `name` when it is read in full,
+  # unguarded, which fails the evaluation with the message of the
+  # refusal.
+  refusal =
+    let
+      name = builtins.head args.checkNames;
+    in
+    builtins.deepSeq (recordOf name entries.${name}) "topside: the entry of `${name}` reads in full";
 in
 if (args.manifestPath or [ ]) != [ ] then
   throw "topside: checks are recorded at the caisson top; run the command without an attribute path"
+else if read == "refusal" then
+  refusal
 else
   {
     manifest = manifestPathOf manifest;
@@ -110,6 +180,6 @@ else
     checks = shown;
     categories = builtins.mapAttrs (_: category: {
       inherit (category) description volatile;
-    }) (manifest.checkCategories or { });
+    }) declaredCategories;
     stages = builtins.mapAttrs (_: stage: { inherit (stage) description; }) declaredStages;
   }

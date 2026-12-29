@@ -1,0 +1,40 @@
+{
+  "categories": {
+    "build": {
+      "description": "The artifact builds.",
+      "volatile": false
+    }
+  },
+  "checks": [
+    {
+      "category": "lab",
+      "code": [
+        {
+          "file": "/repo/tests/check-records.nix",
+          "line": 1,
+          "project": "checks"
+        }
+      ],
+      "description": "the check lab-check",
+      "name": "lab-check",
+      "namePath": [],
+      "refused": null,
+      "requiredFeatures": [],
+      "stages": [],
+      "top": null,
+      "undecidedStages": [],
+      "volatile": false
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "recorded": true,
+  "stages": {},
+  "system": "x86_64-linux",
+  "systems": [
+    "x86_64-linux"
+  ]
+}

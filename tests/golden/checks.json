@@ -60,9 +60,11 @@
           "type": "home-manager"
         }
       ],
+      "refused": null,
       "requiredFeatures": [],
       "stages": [],
       "top": null,
+      "undecidedStages": [],
       "volatile": false
     },
     {
@@ -77,11 +79,13 @@
       "description": "every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it",
       "name": "registries",
       "namePath": [],
+      "refused": null,
       "requiredFeatures": [],
       "stages": [
         "evaluation"
       ],
       "top": null,
+      "undecidedStages": [],
       "volatile": false
     },
     {
@@ -110,9 +114,11 @@
           "type": "nixos"
         }
       ],
+      "refused": null,
       "requiredFeatures": [],
       "stages": [],
       "top": null,
+      "undecidedStages": [],
       "volatile": false
     }
   ],

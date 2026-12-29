@@ -37,18 +37,37 @@ pub struct Entry {
     pub drv_path: Option<String>,
     pub outputs: Vec<String>,
     pub inputs: Vec<String>,
+    /// Whether reading the entry throws: caisson refuses a field of a
+    /// misdeclared check when it is read. The message of the refusal,
+    /// empty until topside reads it (`with_refusals`).
+    pub refused: Option<String>,
+    /// The stages whose `select` throws for the entry.
+    pub undecided_stages: Vec<String>,
 }
 
 fn strings(json: &Json) -> Vec<String> {
     json.strings().into_iter().map(str::to_string).collect()
 }
 
+/// The `refused` field of an entry: null for an entry that reads in
+/// full, true from the query for one that does not, and the message of
+/// the refusal once topside has read it.
+fn refused_of(json: &Json) -> Option<String> {
+    match json.get("refused") {
+        Json::Null => None,
+        Json::String(message) => Some(message.clone()),
+        _ => Some(String::new()),
+    }
+}
+
 impl Entry {
     pub fn from_json(json: &Json) -> Entry {
         Entry {
             name: json.get("name").text(),
-            category: json.get("category").text(),
+            category: json.get("category").as_str().unwrap_or("").to_string(),
             volatile: json.get("volatile").as_bool() == Some(true),
+            refused: refused_of(json),
+            undecided_stages: strings(json.get("undecidedStages")),
             stages: strings(json.get("stages")),
             required_features: strings(json.get("requiredFeatures")),
             drv_path: json.get("drvPath").as_str().map(str::to_string),
@@ -66,8 +85,127 @@ pub fn entries_of(data: &Json) -> Vec<Entry> {
         .collect()
 }
 
+/// The names of the checks whose entries are refused.
+pub fn refused_names(data: &Json) -> Vec<String> {
+    data.get("checks")
+        .as_array()
+        .iter()
+        .filter(|check| refused_of(check).is_some())
+        .map(|check| check.get("name").text())
+        .collect()
+}
+
+/// `data` with the message of each refusal in `messages`, by the name
+/// of its check, as the `refused` field of the entry of that check.
+pub fn with_refusals(data: Json, messages: &[(String, String)]) -> Json {
+    let Json::Object(members) = data else {
+        return data;
+    };
+    let entry = |check: Json| -> Json {
+        let name = check.get("name").text();
+        let Some((_, message)) = messages.iter().find(|(n, _)| *n == name) else {
+            return check;
+        };
+        match check {
+            Json::Object(fields) => Json::Object(
+                fields
+                    .into_iter()
+                    .map(|(key, value)| {
+                        if key == "refused" {
+                            (key, Json::String(message.clone()))
+                        } else {
+                            (key, value)
+                        }
+                    })
+                    .collect(),
+            ),
+            other => other,
+        }
+    };
+    Json::Object(
+        members
+            .into_iter()
+            .map(|(key, value)| match (key.as_str(), value) {
+                ("checks", Json::Array(checks)) => {
+                    (key, Json::Array(checks.into_iter().map(entry).collect()))
+                }
+                (_, value) => (key, value),
+            })
+            .collect(),
+    )
+}
+
+/// The message of a refusal, from the failure of the evaluation that
+/// reads the entry in full: the last error nix printed, with the
+/// indentation nix put before its lines taken off.
+pub fn refusal_message(failure: &str) -> String {
+    let lines: Vec<&str> = failure.lines().collect();
+    let Some(start) = lines
+        .iter()
+        .rposition(|line| line.trim_start().starts_with("error: "))
+    else {
+        return failure.trim().to_string();
+    };
+    let indent = lines[start].len() - lines[start].trim_start().len();
+    let first = lines[start].trim_start();
+    let mut kept: Vec<String> = vec![first
+        .strip_prefix("error: ")
+        .unwrap_or(first)
+        .trim_end()
+        .to_string()];
+    for line in &lines[start + 1..] {
+        let cut = line.len() - line.trim_start().len();
+        kept.push(line[cut.min(indent)..].trim_end().to_string());
+    }
+    while kept.last().is_some_and(|line| line.is_empty()) {
+        kept.pop();
+    }
+    kept.join("\n")
+}
+
+/// The refused entries that `options` selects or may select: those a
+/// name given names, whose category is unknown or a category given,
+/// and that a stage given selects or whose `select` throws for them.
+/// `check build` refuses a selection that holds one.
+pub fn refused_in<'a>(entries: &'a [Entry], options: &Options) -> Vec<&'a Entry> {
+    entries
+        .iter()
+        .filter(|entry| entry.refused.is_some())
+        .filter(|entry| options.names.is_empty() || options.names.contains(&entry.name))
+        .filter(|entry| {
+            options.categories.is_empty()
+                || entry.category.is_empty()
+                || options.categories.contains(&entry.category)
+        })
+        .filter(|entry| {
+            options.stages.is_empty()
+                || entry
+                    .stages
+                    .iter()
+                    .chain(&entry.undecided_stages)
+                    .any(|s| options.stages.contains(s))
+        })
+        .collect()
+}
+
+/// The text of the refusal of a selection that holds refused entries,
+/// each by name with the message of its refusal.
+pub fn refused_selection_text(messages: &[(String, String)]) -> String {
+    let mut text = format!(
+        "topside: the selection holds {} whose {} caisson refuses, so nothing is built; select other checks, or fix the {}:",
+        if messages.len() == 1 { "a check" } else { "checks" },
+        if messages.len() == 1 { "entry" } else { "entries" },
+        if messages.len() == 1 { "check" } else { "checks" },
+    );
+    for (name, message) in messages {
+        text.push_str(&format!("\n\n`{name}`:\n{message}"));
+    }
+    text
+}
+
 /// The names of the stages and the categories the query found: those
-/// the caisson top declares, and the categories its checks name.
+/// declared for the checks of the caisson top, and the categories its
+/// checks name.
 fn known_categories(data: &Json, entries: &[Entry]) -> Vec<String> {
     let mut known: Vec<String> = data
         .get("categories")
@@ -76,7 +214,7 @@ fn known_categories(data: &Json, entries: &[Entry]) -> Vec<String> {
         .map(|(name, _)| name.clone())
         .collect();
     for entry in entries {
-        if !known.contains(&entry.category) {
+        if !entry.category.is_empty() && !known.contains(&entry.category) {
             known.push(entry.category.clone());
         }
     }
@@ -311,8 +449,12 @@ fn code_text(code: &Json) -> String {
 
 /// The configuration that declares a check, from its name path: the
 /// caisson top, or the integration and name of each configuration from
-/// the caisson top down, the systems left out.
+/// the caisson top down, the systems left out. A refused entry whose
+/// name path throws has none.
 fn from_text(name_path: &Json) -> String {
+    if name_path.is_null() {
+        return String::new();
+    }
     let parts: Vec<String> = name_path
         .as_array()
         .iter()
@@ -335,7 +477,8 @@ fn from_text(name_path: &Json) -> String {
 /// The text of `check list`: the checks of the record for the system, a
 /// line each, with the configuration that declares the check and the
 /// positions that declare it under the line, then the categories and
-/// the stages.
+/// the stages. The line of a check whose entry caisson refuses shows
+/// the refusal in place of the description.
 pub fn list(top: &str, data: &Json) -> String {
     let system = data.get("system").text();
     let mut out = String::new();
@@ -372,15 +515,24 @@ pub fn list(top: &str, data: &Json) -> String {
             "description".to_string(),
         ]];
         for check in checks {
+            // A refused entry shows the refusal, on one line, in place
+            // of its description.
+            let description = match refused_of(check) {
+                Some(message) => format!(
+                    "refused: {}",
+                    message.split_whitespace().collect::<Vec<_>>().join(" ")
+                ),
+                None => check.get("description").as_str().unwrap_or("").to_string(),
+            };
             rows.push(vec![
                 check.get("name").text(),
                 category_text(
-                    &check.get("category").text(),
+                    check.get("category").as_str().unwrap_or(""),
                     check.get("volatile").as_bool() == Some(true),
                 ),
                 features_text(&strings(check.get("requiredFeatures"))),
                 strings(check.get("stages")).join(" "),
-                check.get("description").as_str().unwrap_or("").to_string(),
+                description,
             ]);
         }
         out.push('\n');
@@ -1074,6 +1226,96 @@ mod tests {
             stage_gaps("pull-request", &all, &results),
             [("unit".to_string(), "not selected".to_string())]
         );
+    }
+
+    #[test]
+    fn a_refusal_is_the_last_error_nix_printed() {
+        let failure = "topside: nix failed:\nerror:\n       … while evaluating the attribute 'volatile'\n         at /x.nix:3:5:\n\n       (stack trace truncated; use '--show-trace' to show the full trace)\n\n       error: caisson: the check `bad` of the configuration at the caisson top,\n       declared at /x.nix:3, is of the volatile category\n         `online`.\n";
+        assert_eq!(
+            refusal_message(failure),
+            "caisson: the check `bad` of the configuration at the caisson top,\ndeclared at /x.nix:3, is of the volatile category\n  `online`."
+        );
+        assert_eq!(
+            refusal_message("topside: no such thing"),
+            "topside: no such thing"
+        );
+    }
+
+    fn refused(name: &str, category: &str, stages: &[&str], undecided: &[&str]) -> Entry {
+        Entry {
+            refused: Some(String::new()),
+            undecided_stages: undecided.iter().map(|s| s.to_string()).collect(),
+            ..entry(name, category, stages)
+        }
+    }
+
+    #[test]
+    fn a_selection_holds_the_refused_entries_it_may_select() {
+        let mut entries = sample();
+        entries.push(refused("probe", "online", &["merge"], &["online"]));
+        entries.push(refused("odd", "", &[], &[]));
+        let held = |options: Options| names(&refused_in(&entries, &options));
+        // Every check, a name, and a category: the category of the
+        // entry, or any category for an entry whose category throws.
+        assert_eq!(held(Options::default()), ["probe", "odd"]);
+        assert_eq!(
+            held(Options {
+                names: vec!["probe".into(), "lint".into()],
+                ..Options::default()
+            }),
+            ["probe"]
+        );
+        assert_eq!(
+            held(Options {
+                categories: vec!["eval".into()],
+                ..Options::default()
+            }),
+            ["odd"]
+        );
+        // A stage that selects the entry or whose `select` throws for
+        // it, and not a stage whose `select` returns false for it.
+        assert_eq!(
+            held(Options {
+                stages: vec!["online".into()],
+                ..Options::default()
+            }),
+            ["probe"]
+        );
+        assert_eq!(
+            held(Options {
+                stages: vec!["merge".into()],
+                names: vec!["probe".into()],
+                ..Options::default()
+            }),
+            ["probe"]
+        );
+        assert!(held(Options {
+            stages: vec!["pull-request".into()],
+            ..Options::default()
+        })
+        .is_empty());
+        assert!(held(Options {
+            names: vec!["lint".into()],
+            ..Options::default()
+        })
+        .is_empty());
+    }
+
+    #[test]
+    fn refusals_replace_the_mark_of_their_entries() {
+        let data = crate::json::parse(
+            r#"{"checks":[{"name":"fine","refused":null},{"name":"bad","refused":true}],"system":"x86_64-linux"}"#,
+        )
+        .unwrap();
+        assert_eq!(refused_names(&data), ["bad"]);
+        let data = with_refusals(data, &[("bad".to_string(), "caisson: no".to_string())]);
+        assert_eq!(
+            data.compact(),
+            r#"{"checks":[{"name":"fine","refused":null},{"name":"bad","refused":"caisson: no"}],"system":"x86_64-linux"}"#
+        );
+        let entries = entries_of(&data);
+        assert_eq!(entries[0].refused, None);
+        assert_eq!(entries[1].refused.as_deref(), Some("caisson: no"));
     }
 
     #[test]

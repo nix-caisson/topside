@@ -126,6 +126,9 @@ files:
   that `NPINS_OVERRIDE_<name>` replaced;
 - `tests/profiles.nix`, the profile adapters of home-manager
   configurations;
+- `tests/check-records.nix`, a check whose entry caisson refuses
+  beside a check it does not, and categories that nested
+  configurations declare;
 - `tests/deferred.nix`, a deferred configuration whose discovery
   program is built from the nixpkgs the fixture pins.
 

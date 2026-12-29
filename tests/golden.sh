@@ -132,7 +132,9 @@ exit $status"
   json=$(run --json "$@" 2>&1) || true
   compare "$name.txt" "$text"
   compare "$name.json" "$json"
-  if $update && ((status == 0)); then
+  # `check build` prints a report of what it built, not a query's data,
+  # so the unit tests have nothing of it to format.
+  if $update && ((status == 0)) && [[ "$1 $2" != "check build" ]]; then
     printf '%s\n' "$json" | sed -e "s|$repo|/repo|g" >"$data/$name.json"
     printf '%s\n' "$text" | sed -e "s|$repo|/repo|g" >"$data/$name.txt"
     printf '%s\n' "$@" >"$data/$name.args"
@@ -255,6 +257,28 @@ check error-profiles profile list children.nixos.laptop
 # feature. Listing them builds nothing.
 top=(--file tests/checks)
 check checks-volatile check list
+
+# The check records of tests/check-records.nix. A check whose
+# `volatile` field caisson refuses shows the refusal on its line of
+# `check list`, beside the other checks. `check build` refuses a
+# selection that holds it, by name, by every check, or by a stage whose
+# `select` reads `volatile`, and builds a selection without it. The
+# categories are those of `checkCategoryRecord` when the manifest holds
+# it, so a category no check names is selectable, and those of
+# `checkCategories` when it does not.
+x86=(--system x86_64-linux)
+top=(--file tests/check-records.nix --attr refused)
+check checks-refused check list "${x86[@]}"
+check check-build-refused check build "${x86[@]}" --no-run
+check check-build-refused-name check build misdeclared "${x86[@]}" --no-run
+check check-build-refused-stage check build --stage online "${x86[@]}" --no-run
+check check-build-beside-refused check build --stage quick "${x86[@]}" --no-run
+top=(--file tests/check-records.nix --attr category-record)
+check checks-category-record check list "${x86[@]}"
+check check-build-category-record check build --category idle "${x86[@]}" --no-run
+top=(--file tests/check-records.nix --attr declared-categories)
+check checks-declared-categories check list "${x86[@]}"
+check check-build-declared-categories check build --category idle "${x86[@]}" --no-run
 
 # A deferred configuration, tests/deferred.nix: listed with its members
 # blocked before anything is found, finalized with the args its

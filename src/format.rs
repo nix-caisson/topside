@@ -642,6 +642,7 @@ const RECORD_ORDER: &[&str] = &[
     "checks",
     "checkRecord",
     "checkCategories",
+    "checkCategoryRecord",
     "checkStages",
     "history",
     "namespaces",
