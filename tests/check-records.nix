@@ -99,7 +99,7 @@ in
     checkCategories = {
       inherit build;
       online = {
-        description = "A check that reaches a service outside the build.";
+        description = "A check that calls a service outside the build.";
         volatile = true;
       };
     };
@@ -109,7 +109,7 @@ in
         select = entry: entry.category == "build";
       };
       online = {
-        description = "the checks that reach a service";
+        description = "the checks that call a service";
         select = entry: entry.volatile;
       };
     };

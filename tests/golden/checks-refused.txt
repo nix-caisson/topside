@@ -10,8 +10,8 @@ declared
 
 categories
   build               The artifact builds.
-  online   volatile   A check that reaches a service outside the build.
+  online   volatile   A check that calls a service outside the build.
 
 stages
-  online   0 checks   the checks that reach a service
+  online   0 checks   the checks that call a service
   quick    1 check    the checks that build
