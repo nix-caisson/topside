@@ -59,9 +59,9 @@ impl PinSystem {
 pub struct Dependency {
     pub name: String,
     pub system: PinSystem,
-    /// `pin.dir`: the directory of the pin files, which mkLib keeps
-    /// when the caisson top has no root or the directory lies outside
-    /// it.
+    /// The directory of the pin files, `pin.dir`. mkLib keeps it when
+    /// the caisson top has no root or when the directory lies outside
+    /// the root.
     pub dir: Option<PathBuf>,
     pub refs: String,
     pub revisions: String,
@@ -91,9 +91,9 @@ fn default_of(upgrade: &Json) -> Option<DefaultUpdater> {
     })
 }
 
-/// The dependencies in the data of the `dependencies` query: the pinned
-/// ones, and the names of those without a pin system, such as a path,
-/// which no pin system moves.
+/// The pinned dependencies in the data of the `dependencies` query, and
+/// the names of the dependencies without a pin system, such as a path.
+/// No pin system moves a dependency without one.
 pub fn dependencies_of(data: &Json) -> Result<(Vec<Dependency>, Vec<String>), String> {
     let mut out = Vec::new();
     let mut pinless = Vec::new();
@@ -450,10 +450,11 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
             })
         }
         Source::File { path, .. } => {
-            // The root of a flakeless caisson top is the location its
-            // root records, unless it records none or one in the store;
-            // then the directory of the file stands for it. A dependency whose
-            // pin keeps `dir` reads its pin files there instead.
+            // The root of a flakeless caisson top is the location that
+            // its root records. When the root records no location, or a
+            // location in the store, the directory of the file stands
+            // for the root. A dependency whose pin keeps `dir` reads its
+            // pin files there instead.
             let root = data.get("root").get("path").as_str().unwrap_or("");
             let dir = if !root.is_empty() && !root.starts_with("/nix/store/") {
                 PathBuf::from(root)
@@ -477,15 +478,15 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
 
 /// The directory a dependency's pin files are relative to: `pin.dir`,
 /// or else the directory `layout` takes for the root of the caisson
-/// top, when it has one on this machine.
+/// top, when that root is a directory on this machine.
 fn pin_dir(layout: &Layout, dependency: &Dependency) -> Option<PathBuf> {
     dependency.dir.clone().or_else(|| layout.dir.clone())
 }
 
-/// The flake whose lock pins a flake input: the flake caisson top, or
-/// for a caisson top read from a file, such as one whose pins
-/// `pins.flake-compat` reads from a flake.lock, the directory that
-/// holds the lock, as a `path:` flake.
+/// The flake whose lock pins a flake input. For a flake caisson top,
+/// that flake is the caisson top. For a caisson top read from a file,
+/// such as one whose pins `pins.flake-compat` reads from a flake.lock,
+/// it is the directory that holds the lock, as a `path:` flake.
 fn flake_of(layout: &Layout, dependency: &Dependency) -> Result<String, Failure> {
     if let Some(reference) = &layout.flake {
         return Ok(reference.clone());
@@ -494,7 +495,7 @@ fn flake_of(layout: &Layout, dependency: &Dependency) -> Result<String, Failure>
     match lock.as_deref().and_then(Path::parent) {
         Some(dir) if !dir.as_os_str().is_empty() => Ok(format!("path:{}", dir.display())),
         _ => Err(Failure(format!(
-            "topside: no directory on this machine is known to hold {}, the lock of the flake input {}, so upgrade cannot move it",
+            "topside: no directory on this machine is known to hold {}, the lock of the flake input {}, so upgrade cannot move the input",
             dependency.revisions, dependency.name
         ))),
     }
@@ -551,8 +552,9 @@ struct NpinsMove {
     expect: Option<(String, String)>,
 }
 
-/// What the writers do once the plan holds: the native flake moves by
-/// flake, and the native npins moves by directory and pin file.
+/// What the writers do once the plan holds. The native flake moves are
+/// grouped by flake, and the native npins moves by directory and pin
+/// file.
 #[derive(Default)]
 struct Moves {
     flake_native: Vec<(String, Vec<String>)>,
@@ -886,9 +888,9 @@ fn plan_npins_release(
 }
 
 /// Plan the move an updater program answered, under the writer of the
-/// dependency's pin system: for a flake input, the flake `flake` whose
-/// lock is `lock`, and for an npins pin, the file `sources` read from
-/// `dir`.
+/// dependency's pin system. A flake input moves in the flake `flake`,
+/// whose lock is `lock`. An npins pin moves in the file `sources`, read
+/// from `dir`.
 #[allow(clippy::too_many_arguments)]
 fn plan_program_move(
     dir: &Path,

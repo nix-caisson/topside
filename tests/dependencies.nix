@@ -1,14 +1,15 @@
 # SPDX-License-Identifier: MIT
 #
-# Two caisson tops written by hand, for the dependencies `dependency
-# list` prints that the fixture flake does not hold. tests/golden.sh
-# reads each with `--file` and `--attr`, so they need no inputs.
+# Two caisson tops written by hand. They hold dependencies that
+# `dependency list` prints and that the fixture flake does not hold.
+# tests/golden.sh reads each with `--file` and `--attr`, so they need
+# no inputs.
 #
 #   pinless            a flake input beside two dependencies without a
-#                      `pin`: a path and a string that names a store
-#                      path, which no pin system moves. Its root
+#                      `pin`, a path and a string that names a store
+#                      path. No pin system moves those two. Its root
 #                      records the location of the tree, this
-#                      directory, apart from the store copy.
+#                      directory, as well as the store copy.
 #   npins-overridden   npins pins, two of them replaced by
 #                      NPINS_OVERRIDE_<name>, which caisson records with
 #                      `overridden = true` and no `rev` or `narHash`.

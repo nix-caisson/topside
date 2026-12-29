@@ -117,15 +117,21 @@ updaters file it writes, the package it installs, and the alias.
 `tests/fixture` for every command, as text and as JSON, and compares
 the output with `tests/golden`. The fixture is a flake-parts caisson
 top holding the NixOS configuration `laptop`, with the home-manager
-configuration `alice` nested in `laptop`. The script also reads
-`tests/shapes.nix`, the shapes of an export record and a namespace
-record, `tests/dependencies.nix`, dependencies without a pin and
-npins pins that `NPINS_OVERRIDE_<name>` replaced,
-`tests/profiles.nix`, the profile adapters of home-manager
-configurations, `tests/check-records.nix`, a check whose entry caisson
-refuses beside a check it does not, and categories that nested
-configurations declare, and `tests/deferred.nix`, a deferred configuration
-whose discovery program is built from the nixpkgs the fixture pins.
+configuration `alice` nested in `laptop`. The script also reads these
+files:
+
+- `tests/shapes.nix`, the shapes of an export record and a namespace
+  record;
+- `tests/dependencies.nix`, dependencies without a pin and npins pins
+  that `NPINS_OVERRIDE_<name>` replaced;
+- `tests/profiles.nix`, the profile adapters of home-manager
+  configurations;
+- `tests/check-records.nix`, a check whose entry caisson refuses
+  beside a check it does not, and categories that nested
+  configurations declare;
+- `tests/deferred.nix`, a deferred configuration whose discovery
+  program is built from the nixpkgs the fixture pins.
+
 `tests/golden.sh --update` rewrites the golden files and the captures
 in `tests/data` from the runs. Arguments `--override-input <input>
 <ref>` are passed to every run that reads the fixture, so the fixture
@@ -160,19 +166,19 @@ marker is there, fails again while the marker stays, and passes again.
 caisson tops in `tests/upgrade`. One is a flake, one is a flakeless
 caisson top whose pins npins keeps, and one is a flakeless caisson top
 whose pins `pins.flake-compat` reads from a flake.lock. The last lies
-in a subdirectory of its root, which holds the flake.lock, and the
-script runs it from another directory. The flake also holds a
-dependency without a pin, which a run of every dependency leaves out
-and a run that names it refuses. Their pinned dependencies are local
-git repositories the script creates, with commits of fixed dates so
-their revisions are the same on every run, and moves on before running
-topside. It compares what each run prints with
-`tests/golden/upgrade-*.txt` and checks the pin files the run wrote, or
-left alone under `--dry-run` and a refusal. The flake and the npins
-caisson top declare `upgrades`: alpha moves by
-`tag` with a pattern under the flake and by `release` under npins, so
-the runs without `--updater` read the defaults, and a run with
-`--updater` marks the override. The cases cover native moves and `tag`
+in a subdirectory of its root, which holds the flake.lock. The script
+runs topside on it from another directory. The flake also holds a
+dependency without a pin. A run of every dependency leaves that
+dependency out, and topside refuses a run that names it. The pinned
+dependencies of the caisson tops are local git repositories that the
+script creates and moves on before running topside. Their commits have
+fixed dates, so their revisions are the same on every run. The script
+compares what each run prints with `tests/golden/upgrade-*.txt` and
+checks the pin files the run wrote, or left alone under `--dry-run`
+and a refusal. The flake and the npins caisson top declare `upgrades`:
+alpha moves by `tag` with a pattern under the flake and by `release`
+under npins, so the runs without `--updater` read the defaults, and a
+run with `--updater` marks the override. The cases cover native moves and `tag`
 under each pin system, `release` under npins and, on a forge whose
 answers are files the script writes, under a flake, a url that
 `flake.nix` writes twice, a pattern no tag matches, and an argument an
