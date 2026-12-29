@@ -9,7 +9,7 @@
         "follows": null,
         "lastModified": 0,
         "narHash": "sha256-<hash>",
-        "overridden": false,
+        "overridden": true,
         "rev": "<rev>",
         "system": "flake",
         "url": "github:nix-caisson/caisson"

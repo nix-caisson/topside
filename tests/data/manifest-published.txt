@@ -1,0 +1,57 @@
+home-manager alice (x86_64-linux) in nixos laptop
+  path                       children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice
+  type                       home-manager
+  name                       alice
+  system                     x86_64-linux
+  parent                     system x86_64-linux
+  childless                  false
+  childlessManifest          home-manager alice (x86_64-linux) in nixos laptop, childless
+  value                      _module  _type  activation-script  activationPackage  … (13 in all)   (value show)
+  outputs                    activationPackage  checks  exports  standaloneActivationPackage  username
+  ancestors                  lib  caisson top (flake-parts)  system x86_64-linux  … (5 in all)   (ancestor list)
+  nearest                    caisson top (flake-parts)  nixos laptop (x86_64-linux)  system x86_64-linux   (ancestor list)
+  root                       no revision   (dependency list)
+  dependencies               caisson (overridden)  flake-parts  home-manager  nixpkgs  nixpkgs-lib   (dependency list)
+  projects                   caisson
+  moduleProjects             caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
+  systems                    x86_64-linux
+  ecosystems                 home-manager: home-manager, dependencies  … (2 in all)   (ecosystem list)
+  defaultEcosystemSrc        nixos
+  libOverlays                45 entries
+  pkgOverlays                default
+  modules                    caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
+  configs                    flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
+  pkgSets                    default  other   (pkgset list)
+  pkgSet                     pkgSets.other, selected by nixos laptop (x86_64-linux)   (pkgset list)
+  defaultPkgs                «lambda»
+  defaultModuleImports       flake: 0 added  hjem: 1 added  homeManager: 1 added  nixos: 0 added   (selection show)
+  moduleImports              (default) modules.homeManager."caisson/default"  … (2 in all)   (selection show)
+  inputs                     lib  home-manager alice (x86_64-linux) in nixos laptop, childless
+  children                   (none)   (configuration tree)
+  checks                     x86_64-linux
+  checkCategories            build  eval  format  qemu  unit  vm
+  checkStages                { }
+  history                    8 events here after 184 inherited, 192 in the list   (history show)
+  namespaces                 lib.caisson: 68 names  lib.caisson-core: 46 names   (namespace show)
+  activation                 identity  marker  profileAdapter
+  childrenCode               { }
+  class                      "homeManager"
+  configGroup                "home-manager"
+  crossChildLevel            null
+  crossChildLevelPath        null
+  defaultEcosystemSrcNames   nixos
+  discoverArgs               «lambda»
+  evalDataDirProjects        { }
+  evalDataDirs               { }
+  evaluatorArgs              { }
+  exportsTo                  attrset  name  value
+  exportsToPosition          file  line  project
+  forChildren                defaultPkgs  extraDefaultModuleImports  systems  unsafeCrossChildReferences
+  forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences
+  forNearestChildren         extraDefaultModuleImports  unsafeCrossChildReferences
+  libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (45 in all)
+  nearestPending             { }
+  pkgOverlayProjects         default
+  registryEntries            "modules.generic.caisson/caisson"  … (8 in all)
+  sourceDirProjects          { }
+  sourceDirs                 { }

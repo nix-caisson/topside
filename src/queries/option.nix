@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `option`: an option of the evaluation result at the attribute path, its
+# `option show`: an option of the evaluation result at the attribute path, its
 # documentation, its merged value, where it is declared and where it is
 # defined, and the lib's names for the priorities. A path through a
 # submodule option of a set of submodules (`users.users.alice.home`)
@@ -24,7 +24,7 @@ let
           inherit crossed;
         }
       else
-        throw "topside: `${args.pathText}` is a set of options rather than an option; `options` lists them"
+        throw "topside: `${args.pathText}` is a set of options rather than an option; `option list` lists them"
     else
       let
         segment = builtins.head segments;

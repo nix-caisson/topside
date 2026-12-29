@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 #
-# The tests of `upgrade`: topside moves the pins of temporary copies of
+# The tests of `dependency upgrade`: topside moves the pins of temporary copies of
 # the caisson tops in tests/upgrade, a flake and a flakeless caisson top
 # pinned by npins, whose dependencies are local git repositories this
 # script creates as remotes and moves on. Each case compares what
@@ -123,7 +123,7 @@ compare() {
 case_() {
   local name=$1 text status=0
   shift
-  text=$("$TOPSIDE" "${top[@]}" upgrade "$@" 2>&1) || status=$?
+  text=$("$TOPSIDE" "${top[@]}" dependency upgrade "$@" 2>&1) || status=$?
   if ((status != 0)); then
     text="$text
 exit $status"

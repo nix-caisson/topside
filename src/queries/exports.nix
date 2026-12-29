@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `exports`: the export record of the manifest at the attribute path, or
+# `export list`: the export record of the manifest at the attribute path, or
 # of the caisson top when no path is given, as plain data.
 p: with p; {
   manifest = manifestPathOf manifest;

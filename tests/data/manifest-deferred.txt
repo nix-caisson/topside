@@ -1,0 +1,13 @@
+composite deployment
+  path           children.composite.deployment
+  type           composite
+  name           deployment
+  parent         caisson top (structural)
+  childless      false
+  ancestors      caisson top (structural)   (ancestor list)
+  nearest        (none)   (ancestor list)
+  inputs         (none)
+  children       resource db in composite deployment  resource web in composite deployment   (configuration tree)
+  argsNeeded     outputs.web.address  outputs.web.port (cacheable)  system (cacheable)
+  argsSource     outputs.web.address: not given by topside; outputs.web.port, system: cached 2026-12-29 09:22 UTC
+  discoverArgs   «lambda»

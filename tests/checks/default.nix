@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The caisson top tests/check.sh runs `topside check` on: a structural
+# The caisson top tests/check.sh runs `topside check build` on: a structural
 # caisson top, read with `--file`, whose configuration,
 # configs/structural/topside-checks, declares cheap checks that build in
 # seconds. It is read with `--impure`, as `--file` reads, because the

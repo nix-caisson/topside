@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: MIT
 //
-// topside: inspect a flake that uses caisson from the terminal. Every
-// inspection verb reads the published manifest with one `nix eval --json`
-// and prints what the record already says; `check` also builds the checks
-// the record lists.
+// topside: inspect a flake that uses caisson from the terminal. A
+// command is a noun and a verb. Every command that reads reads the
+// published manifest with one `nix eval --json` and prints what the
+// record already says; `check build` also builds the checks the record
+// lists, and `dependency upgrade` moves the pinned dependencies.
 
 mod checks;
 mod credentials;
@@ -23,10 +24,11 @@ use format::{Ctx, HistoryOptions};
 use json::Json;
 use std::process::ExitCode;
 
-const USAGE: &str = "\
+/// The part of `topside --help` before the commands.
+const USAGE_HEAD: &str = "\
 topside: inspect a flake that uses caisson from the terminal
 
-usage: topside <caisson-top> [<global options>] <verb> [<argument>...]
+usage: topside <caisson-top> [<global options>] <noun> <verb> [<argument>...]
 
 <caisson-top>      [--flake <ref> | --file <path>] [--attr <path>]
 <global options>   [--json] [--override-input <input> <ref>]...
@@ -39,16 +41,17 @@ the flake in the nearest directory upward that holds a flake.nix, and where
 none does, the default.nix of the current directory. --attr selects an
 attribute of the file first.
 
-<global options> stands for the options every verb takes. --override-input
-is passed to nix and may be repeated. --json prints the data the verb read,
-as JSON. --discover-deferred is described below.
+<global options> stands for the options every command takes.
+--override-input is passed to nix and may be repeated. --json prints the
+data the command read, as JSON. --discover-deferred is described below.
 
 A <path> is the attribute path of a manifest under the manifest of the
 caisson top, such as children.system.x86_64-linux.children.nixos.laptop.
-A name the caisson top publishes, as tree prints it, is a path too: nixosConfigurations.laptop
-reaches the configuration published under that name. The names after a
-published name are the names of its child configurations, a name per
-level of nesting: deployment.web is the child web of deployment. No path, or `.`, is the caisson top.
+A name the caisson top publishes, as configuration tree prints it, is a
+path too: nixosConfigurations.laptop names the configuration published
+under that name. The names after a published name are the names of its
+child configurations, a name per level of nesting: deployment.web is the
+child web of deployment. No path, or `.`, is the caisson top.
 
 A deferred configuration waits for args a deployment tool supplies after
 the flake is evaluated. topside finalizes it with the args it cached
@@ -58,67 +61,301 @@ program, which may reach a state store and the network, and caches the
 args the configuration marks cacheable, readable by you alone, under
 $XDG_CACHE_HOME/topside.
 
-verbs:
-  tree [<path>]                    the nested manifests, by integration and name
-  record [<path>]                  every field of the record, each cut short
-  ancestors [<path>]               the chain from the caisson top and the nearest of each integration
-  dependencies [<path>]            the pinned dependencies and the source tree
-  exports [<path>]                 the export record
-  history [<path>]                 the events of the manifest's history
-  selections [<path>]              the applied module selection and its default
-  ecosystems [<path>]              the source of each ecosystem, such as nixpkgs
-  pkgsets [<path>]                 the package configs visible and the config selected
-  namespace [<path>]               the names of lib.caisson and lib.caisson-core
-  value <path> <value path>        a path under the manifest's value, as nix eval --json prints it
-  options <path> [<substring>]     the options whose path holds the substring
-  option <path> <option>           an option: documentation, value, declarations, definitions
-  package <set path> <package>     how a package of a package set was made
-  profiles [<path>]                the Nix profiles of a configuration and what sets each
-  checks                           the checks of the caisson top for a system
-  check [<name>...]                build the selected checks; --stage, --category,
-                                   --rerun-volatile, --no-run, --require-features
-  upgrade [<dependency>...]        move pinned dependencies; --updater, --arg,
-                                   --dry-run
-
-`topside <verb> --help` describes a verb.
+A command is a noun and a verb. list prints a collection, show prints
+one thing in full, and tree prints nested configurations as a tree;
+these only read. build builds derivations with nix build, and upgrade
+moves pins and writes the pin files.
 ";
 
-fn verb_help(verb: &str) -> Option<&'static str> {
-    Some(match verb {
+/// A command: its noun and verb, the query that reads its data and
+/// names it inside topside, the fewest positional arguments it needs
+/// and the most it takes, its arguments as its usage writes them, and
+/// what it prints, a line each, as `topside --help` lists it.
+struct Spec {
+    noun: &'static str,
+    verb: &'static str,
+    key: &'static str,
+    needed: usize,
+    most: usize,
+    args: &'static str,
+    summary: &'static [&'static str],
+}
+
+/// The commands, a noun's commands together.
+const COMMANDS: &[Spec] = &[
+    Spec {
+        noun: "configuration",
+        verb: "tree",
+        key: "tree",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the nested configurations, drawn as a tree"],
+    },
+    Spec {
+        noun: "manifest",
+        verb: "show",
+        key: "record",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["every field of the manifest's record, each cut short"],
+    },
+    Spec {
+        noun: "ancestor",
+        verb: "list",
+        key: "ancestors",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the chain from the caisson top and the nearest of each integration"],
+    },
+    Spec {
+        noun: "dependency",
+        verb: "list",
+        key: "dependencies",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the pinned dependencies and the source tree"],
+    },
+    Spec {
+        noun: "dependency",
+        verb: "upgrade",
+        key: "upgrade",
+        needed: 0,
+        most: usize::MAX,
+        args: "[<dependency>...]",
+        summary: &["move pinned dependencies; --updater, --arg, --dry-run"],
+    },
+    Spec {
+        noun: "export",
+        verb: "list",
+        key: "exports",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the export record"],
+    },
+    Spec {
+        noun: "history",
+        verb: "show",
+        key: "history",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the events of the manifest's history"],
+    },
+    Spec {
+        noun: "selection",
+        verb: "show",
+        key: "selections",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the applied module selection and its default"],
+    },
+    Spec {
+        noun: "ecosystem",
+        verb: "list",
+        key: "ecosystems",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the source of each ecosystem, such as nixpkgs"],
+    },
+    Spec {
+        noun: "pkgset",
+        verb: "list",
+        key: "pkgsets",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the package configs visible and the config selected"],
+    },
+    Spec {
+        noun: "namespace",
+        verb: "show",
+        key: "namespace",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the names of lib.caisson and lib.caisson-core"],
+    },
+    Spec {
+        noun: "value",
+        verb: "show",
+        key: "value",
+        needed: 2,
+        most: 2,
+        args: "<path> <value path>",
+        summary: &["a path under the manifest's value, as nix eval --json prints it"],
+    },
+    Spec {
+        noun: "option",
+        verb: "list",
+        key: "options",
+        needed: 1,
+        most: 2,
+        args: "<path> [<substring>]",
+        summary: &["the options whose path holds the substring"],
+    },
+    Spec {
+        noun: "option",
+        verb: "show",
+        key: "option",
+        needed: 2,
+        most: 2,
+        args: "<path> <option>",
+        summary: &["an option: documentation, value, declarations, definitions"],
+    },
+    Spec {
+        noun: "package",
+        verb: "show",
+        key: "package",
+        needed: 2,
+        most: 2,
+        args: "<set path> <package>",
+        summary: &["how a package of a package set was made"],
+    },
+    Spec {
+        noun: "profile",
+        verb: "list",
+        key: "profiles",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the Nix profiles of a configuration and what sets each"],
+    },
+    Spec {
+        noun: "check",
+        verb: "list",
+        key: "checks",
+        needed: 0,
+        most: 0,
+        args: "[--system <system>]",
+        summary: &["the checks of the caisson top for a system"],
+    },
+    Spec {
+        noun: "check",
+        verb: "build",
+        key: "check",
+        needed: 0,
+        most: usize::MAX,
+        args: "[<name>...]",
+        summary: &[
+            "build the selected checks; --stage, --category,",
+            "--rerun-volatile, --no-run, --require-features",
+        ],
+    },
+];
+
+/// The name of a command as a user types it: `option show`.
+fn command_name(spec: &Spec) -> String {
+    format!("{} {}", spec.noun, spec.verb)
+}
+
+/// Lines of commands, each a head and the lines of its summary: the
+/// summaries start in one column, three spaces after the widest head.
+fn command_lines(rows: &[(String, &[&str])]) -> String {
+    let width = rows
+        .iter()
+        .map(|(head, _)| head.chars().count())
+        .max()
+        .unwrap_or(0);
+    let mut out = String::new();
+    for (head, summary) in rows {
+        for (i, line) in summary.iter().enumerate() {
+            let shown = if i == 0 { head.as_str() } else { "" };
+            let pad = width - shown.chars().count();
+            out.push_str(&format!("  {shown}{}   {line}\n", " ".repeat(pad)));
+        }
+    }
+    out
+}
+
+/// `topside --help`: the usage, then the commands, a noun's commands
+/// together.
+fn usage() -> String {
+    let rows: Vec<(String, &[&str])> = COMMANDS
+        .iter()
+        .map(|spec| {
+            (
+                format!("{} {}", command_name(spec), spec.args),
+                spec.summary,
+            )
+        })
+        .collect();
+    format!(
+        "{USAGE_HEAD}\ncommands:\n{}\n`topside <noun>` lists the verbs of a noun, and `topside <noun> <verb> --help`\ndescribes a command.\n",
+        command_lines(&rows)
+    )
+}
+
+/// The usage of a noun, which `topside <noun>` prints: its verbs.
+fn noun_usage(noun: &str) -> String {
+    let rows: Vec<(String, &[&str])> = COMMANDS
+        .iter()
+        .filter(|spec| spec.noun == noun)
+        .map(|spec| (format!("{} {}", spec.verb, spec.args), spec.summary))
+        .collect();
+    format!(
+        "usage: topside <caisson-top> [<global options>] {noun} <verb> [<argument>...]\n\nverbs of {noun}:\n{}\n`topside {noun} <verb> --help` describes a command.\n",
+        command_lines(&rows)
+    )
+}
+
+/// The help of a command, by its key.
+fn command_help(key: &str) -> Option<&'static str> {
+    Some(match key {
         "tree" => {
             "\
-usage: topside <caisson-top> [<global options>] tree [<path>] [--paths]
+usage: topside <caisson-top> [<global options>] configuration tree [<path>] [--paths]
 
-Lists the configurations nested in the configuration whose manifest is
-at the attribute path, as a tree. With no path, it lists the
-configurations nested in the caisson top. Each line holds
-the integration, the name, the system the configuration is evaluated
-for, and the name it is published under, read from the exportRecord of
-the caisson top. Beside the caisson top it lists the package configs and their systems.
+Draws the configurations nested in the configuration whose manifest is
+at the attribute path as a tree. With no path, it draws the
+configurations nested in the caisson top. The first line is the root:
+the caisson top's name, its integration in parentheses, and the flake
+reference or the --file path that names it. With a path, the root is
+the configuration at the path.
 
---paths ends each line with the attribute path of the manifest, which
-the other verbs take.
+Each configuration is a line under its parent, joined to it by the
+connectors ├──, └──, and │. A line holds the name, then the integration
+and the system the configuration is evaluated for in parentheses. A
+configuration evaluated for no system shows its integration alone. The
+name the configuration is published under, read from the exportRecord
+of the caisson top, follows in a column aligned across the tree.
 
-A deferred configuration is listed with where its args came from, and
-its child configurations follow it. A configuration whose evaluation
-waits for an arg topside lacks is listed as blocked on that arg, and a
-configuration that fails with another error as failed.
+--paths adds the attribute path of each manifest, which the other
+commands take, as a further aligned column.
+
+A deferred configuration ends its line with where its args came from,
+and its child configurations follow it. A configuration whose
+evaluation waits for an arg topside lacks ends its line as blocked on
+that arg, and a configuration that fails with another error as failed.
 --discover-deferred finds the args first.
+
+The package configs are not drawn; pkgset list prints them. --json
+prints the data the command read: the tree, the export record of the
+caisson top, and, when the tree starts at the caisson top, its package
+configs.
 "
         }
         "record" => {
             "\
-usage: topside <caisson-top> [<global options>] record [<path>]
+usage: topside <caisson-top> [<global options>] manifest show [<path>]
 
-Prints every field of the manifest's record under a separate heading. A
-field holding manifests prints their attribute paths, and a field
-another verb prints in full is cut to its names or a count, marked with
-that verb.
+Prints every field of the manifest's record on a separate line. A
+field holding manifests prints each by its short name, such as lib,
+system x86_64-linux, or nixos laptop (x86_64-linux), and --json prints
+the kind, the attribute path, and the integration of each. A field
+another command prints in full is cut to its names or a count, marked
+with that command.
 "
         }
         "ancestors" => {
             "\
-usage: topside <caisson-top> [<global options>] ancestors [<path>]
+usage: topside <caisson-top> [<global options>] ancestor list [<path>]
 
 Prints the manifest's ancestors from the caisson top down, and the nearest
 ancestor of each integration, as the record holds them.
@@ -126,7 +363,7 @@ ancestor of each integration, as the record holds them.
         }
         "dependencies" => {
             "\
-usage: topside <caisson-top> [<global options>] dependencies [<path>]
+usage: topside <caisson-top> [<global options>] dependency list [<path>]
 
 Prints the pin system and its files, the root, and each pinned
 dependency with its default updater, url, revision, and narHash. The
@@ -140,7 +377,7 @@ it.
         }
         "exports" => {
             "\
-usage: topside <caisson-top> [<global options>] exports [<path>]
+usage: topside <caisson-top> [<global options>] export list [<path>]
 
 Prints the export record: each published name, the manifest it came
 from, the notes, and the positions of the code that named it.
@@ -148,7 +385,7 @@ from, the notes, and the positions of the code that named it.
         }
         "history" => {
             "\
-usage: topside <caisson-top> [<global options>] history [<path>]
+usage: topside <caisson-top> [<global options>] history show [<path>]
                [--ancestors] [--recursive]
                [--operation <registry|layer|declaration>]
 
@@ -161,7 +398,7 @@ of the configurations nested in the configuration, at any depth.
         }
         "selections" => {
             "\
-usage: topside <caisson-top> [<global options>] selections [<path>]
+usage: topside <caisson-top> [<global options>] selection show [<path>]
 
 Prints the applied moduleImports and how it came to be (the default, the
 default appended to, or a reset), the default selection the
@@ -171,7 +408,7 @@ what the configuration adds to the defaults of its descendants.
         }
         "ecosystems" => {
             "\
-usage: topside <caisson-top> [<global options>] ecosystems [<path>]
+usage: topside <caisson-top> [<global options>] ecosystem list [<path>]
 
 Lists the source of each ecosystem the configuration is built from, such
 as nixpkgs, NixOS, home-manager, and the nixpkgs library, with the
@@ -180,7 +417,7 @@ pinned revision of the source and how the source was chosen.
         }
         "pkgsets" => {
             "\
-usage: topside <caisson-top> [<global options>] pkgsets [<path>]
+usage: topside <caisson-top> [<global options>] pkgset list [<path>]
 
 Prints the package configs visible at the manifest, their systems and
 overlays, and the package config the manifest runs on with the level
@@ -189,7 +426,7 @@ that selected it.
         }
         "namespace" => {
             "\
-usage: topside <caisson-top> [<global options>] namespace [<path>]
+usage: topside <caisson-top> [<global options>] namespace show [<path>]
 
 Prints the names of lib.caisson and lib.caisson-core in the lib the
 manifest runs on, names only.
@@ -197,7 +434,7 @@ manifest runs on, names only.
         }
         "value" => {
             "\
-usage: topside <caisson-top> [<global options>] value <path> <value path>
+usage: topside <caisson-top> [<global options>] value show <path> <value path>
 
 Prints <value path> under the manifest's value as nix eval --json prints
 it. The attribute path `.` is the caisson top. The value of a module system evaluation result holds
@@ -206,7 +443,8 @@ config and options; the value of a package set is the set.
         }
         "options" => {
             "\
-usage: topside <caisson-top> [<global options>] options <path> [<substring>] [--describe]
+usage: topside <caisson-top> [<global options>] option list <path> [<substring>]
+               [--describe]
 
 Lists the options of the evaluation result whose path holds the substring, each
 with its type, the file and line number that declare it, and the
@@ -216,7 +454,7 @@ declaration event whose module, with its imports, holds that file.
         }
         "option" => {
             "\
-usage: topside <caisson-top> [<global options>] option <path> <option path>
+usage: topside <caisson-top> [<global options>] option show <path> <option path>
 
 Prints an option: its type, default, example, and description, its merged
 value, where it is declared and where it is defined, with the highest
@@ -225,7 +463,7 @@ priority named as the lib of the evaluation result names it.
         }
         "package" => {
             "\
-usage: topside <caisson-top> [<global options>] package
+usage: topside <caisson-top> [<global options>] package show
                pkgSets.<config>.children.nixpkgs.<system> <package>
 
 Prints how the package at the attribute path <package> of the set was
@@ -240,7 +478,7 @@ set differs from its drvPath in the traced copy.
         }
         "profiles" => {
             "\
-usage: topside <caisson-top> [<global options>] profiles [<path>]
+usage: topside <caisson-top> [<global options>] profile list [<path>]
 
 Prints the program that activates the configuration and its Nix
 profiles, as the profile adapter of its integration records them: for
@@ -254,7 +492,7 @@ which the activation expands.
         }
         "checks" => {
             "\
-usage: topside <caisson-top> [<global options>] checks [--system <system>]
+usage: topside <caisson-top> [<global options>] check list [--system <system>]
 
 Lists the checks the check record of the caisson top holds for the
 system, the system topside runs on when --system is not given: each
@@ -268,7 +506,7 @@ selects.
         }
         "check" => {
             "\
-usage: topside <caisson-top> [<global options>] check [<name>...]
+usage: topside <caisson-top> [<global options>] check build [<name>...]
                [--stage <stage>]... [--category <category>]...
                [--system <system>] [--rerun-volatile | --no-run]
                [--require-features]
@@ -306,7 +544,7 @@ check as failed.
 --no-run builds nothing: it runs nix build --max-jobs 0 --builders ''
 --keep-going, so Nix only substitutes from the caches, and reports each
 check as present, fetched, or needing a build. The selection is
-certifiable when no check needs a build, and the verb exits nonzero
+certifiable when no check needs a build, and the command exits nonzero
 when a check needs a build. --no-run refuses --rerun-volatile.
 
 A check whose derivation requires a system feature the local Nix lacks
@@ -317,8 +555,8 @@ warning. --require-features counts such a check as failed instead.
         }
         "upgrade" => {
             "\
-usage: topside <caisson-top> [<global options>] upgrade [<dependency>...]
-               [--updater <name>] [--arg <key> <value>]... [--dry-run]
+usage: topside <caisson-top> [<global options>] dependency upgrade
+               [<dependency>...] [--updater <name>] [--arg <key> <value>]... [--dry-run]
 
 Moves the named pinned dependencies of the caisson top, or every
 dependency when none is named. It prints the pin system with the file
@@ -395,6 +633,7 @@ struct Command {
     json: bool,
     help: bool,
     overrides: Vec<(String, String)>,
+    noun: Option<String>,
     verb: Option<String>,
     positional: Vec<String>,
     ancestors: bool,
@@ -494,7 +733,9 @@ fn parse_command(args: &[String]) -> Result<Command, Failure> {
                 return Err(usage_error(format!("unknown flag {flag}")));
             }
             _ => {
-                if command.verb.is_none() {
+                if command.noun.is_none() {
+                    command.noun = Some(arg.to_string());
+                } else if command.verb.is_none() {
                     command.verb = Some(arg.to_string());
                 } else {
                     command.positional.push(arg.to_string());
@@ -506,33 +747,12 @@ fn parse_command(args: &[String]) -> Result<Command, Failure> {
     Ok(command)
 }
 
-/// The verbs, with the fewest positional arguments each needs and the
-/// most it takes.
-const VERBS: &[(&str, usize, usize)] = &[
-    ("tree", 0, 1),
-    ("record", 0, 1),
-    ("ancestors", 0, 1),
-    ("dependencies", 0, 1),
-    ("exports", 0, 1),
-    ("history", 0, 1),
-    ("selections", 0, 1),
-    ("ecosystems", 0, 1),
-    ("pkgsets", 0, 1),
-    ("namespace", 0, 1),
-    ("value", 2, 2),
-    ("options", 1, 2),
-    ("option", 2, 2),
-    ("package", 2, 2),
-    ("profiles", 0, 1),
-    ("checks", 0, 0),
-    ("check", 0, usize::MAX),
-    ("upgrade", 0, usize::MAX),
-];
-
 const OPERATIONS: [&str; 3] = ["registry", "layer", "declaration"];
 
-fn query_body(verb: &str) -> &'static str {
-    match verb {
+/// The query a command evaluates, by the command's key, and the
+/// internal queries `deferred` and `force`.
+fn query_body(key: &str) -> &'static str {
+    match key {
         "tree" => include_str!("queries/tree.nix"),
         "record" => include_str!("queries/record.nix"),
         "ancestors" => include_str!("queries/ancestors.nix"),
@@ -551,7 +771,7 @@ fn query_body(verb: &str) -> &'static str {
         "checks" | "check" => include_str!("queries/checks.nix"),
         "deferred" => include_str!("queries/deferred.nix"),
         "force" => include_str!("queries/force.nix"),
-        _ => unreachable!("an unknown verb is refused before its query"),
+        _ => unreachable!("an unknown command is refused before its query"),
     }
 }
 
@@ -572,7 +792,7 @@ fn regex_literal(text: &str) -> String {
     out
 }
 
-/// The attribute path `package` is given must reach a set:
+/// The attribute path `package show` is given must reach a set:
 /// `pkgSets.<config>.children.nixpkgs.<system>`.
 fn check_package_path(segments: &[String]) -> Result<(), Failure> {
     let shape_ok = segments.len() == 5
@@ -583,15 +803,15 @@ fn check_package_path(segments: &[String]) -> Result<(), Failure> {
         Ok(())
     } else {
         Err(usage_error(format!(
-            "package reads a package of a package set; the attribute path of a set is pkgSets.<config>.children.nixpkgs.<system>, and `{}` is not one",
+            "package show reads a package of a package set; the attribute path of a set is pkgSets.<config>.children.nixpkgs.<system>, and `{}` is not one",
             nix::attr_path(segments)
         )))
     }
 }
 
 /// What a command prints on its standard output, and whether it
-/// succeeded: `check` prints its report and exits nonzero when a check
-/// failed.
+/// succeeded: `check build` prints its report and exits nonzero when a
+/// check failed.
 struct Printed {
     text: String,
     ok: bool,
@@ -603,9 +823,10 @@ impl From<String> for Printed {
     }
 }
 
-/// Refuse the flags of `checks` and `check` on another verb, and
-/// `--no-run` beside `--rerun-volatile`.
-fn check_flags(verb: &str, command: &Command) -> Result<(), Failure> {
+/// Refuse the flags of `check list` and `check build` on another
+/// command, and `--no-run` beside `--rerun-volatile`. `key` is the
+/// command's key.
+fn check_flags(key: &str, command: &Command) -> Result<(), Failure> {
     let check_only = [
         ("--stage", !command.stages.is_empty()),
         ("--category", !command.categories.is_empty()),
@@ -614,13 +835,13 @@ fn check_flags(verb: &str, command: &Command) -> Result<(), Failure> {
         ("--require-features", command.require_features),
     ];
     for (flag, given) in check_only {
-        if given && verb != "check" {
-            return Err(usage_error(format!("{flag} is a flag of check")));
+        if given && key != "check" {
+            return Err(usage_error(format!("{flag} is a flag of check build")));
         }
     }
-    if command.system.is_some() && verb != "check" && verb != "checks" {
+    if command.system.is_some() && key != "check" && key != "checks" {
         return Err(usage_error(
-            "--system is a flag of checks and check".to_string(),
+            "--system is a flag of check list and check build".to_string(),
         ));
     }
     let upgrade_only = [
@@ -629,13 +850,15 @@ fn check_flags(verb: &str, command: &Command) -> Result<(), Failure> {
         ("--dry-run", command.dry_run),
     ];
     for (flag, given) in upgrade_only {
-        if given && verb != "upgrade" {
-            return Err(usage_error(format!("{flag} is a flag of upgrade")));
+        if given && key != "upgrade" {
+            return Err(usage_error(format!(
+                "{flag} is a flag of dependency upgrade"
+            )));
         }
     }
-    if verb == "upgrade" && !command.overrides.is_empty() {
+    if key == "upgrade" && !command.overrides.is_empty() {
         return Err(usage_error(
-            "upgrade moves the pins in the pin files, and --override-input replaces an input for an evaluation alone; drop --override-input"
+            "dependency upgrade moves the pins in the pin files, and --override-input replaces an input for an evaluation alone; drop --override-input"
                 .to_string(),
         ));
     }
@@ -650,22 +873,49 @@ fn check_flags(verb: &str, command: &Command) -> Result<(), Failure> {
 
 fn run(args: &[String]) -> Result<Printed, Failure> {
     let command = parse_command(args)?;
-    let Some(verb) = command.verb.clone() else {
+    let Some(noun) = command.noun.clone() else {
         if command.help {
-            return Ok(USAGE.to_string().into());
+            return Ok(usage().into());
         }
-        return Err(usage_error("no verb given".to_string()));
+        return Err(usage_error("no command given".to_string()));
     };
-    let Some(&(_, needed, most)) = VERBS.iter().find(|(name, _, _)| *name == verb) else {
-        return Err(usage_error(format!("unknown verb `{verb}`")));
+    if !COMMANDS.iter().any(|spec| spec.noun == noun) {
+        return Err(usage_error(format!("unknown command `{noun}`")));
+    }
+    // A noun alone prints its verbs: on the standard output for
+    // --help, and as a usage error otherwise.
+    let Some(given_verb) = command.verb.clone() else {
+        if command.help {
+            return Ok(noun_usage(&noun).into());
+        }
+        return Err(Failure(noun_usage(&noun)));
     };
+    let Some(spec) = COMMANDS
+        .iter()
+        .find(|spec| spec.noun == noun && spec.verb == given_verb)
+    else {
+        let verbs: Vec<&str> = COMMANDS
+            .iter()
+            .filter(|spec| spec.noun == noun)
+            .map(|spec| spec.verb)
+            .collect();
+        return Err(usage_error(format!(
+            "`{noun}` has no verb `{given_verb}`; its verbs are {}",
+            verbs.join(", ")
+        )));
+    };
+    let name = command_name(spec);
+    // Inside topside a command is named by its key, which also names
+    // its query.
+    let verb = spec.key.to_string();
+    let (needed, most) = (spec.needed, spec.most);
     if command.help {
-        return Ok(verb_help(&verb).unwrap_or(USAGE).to_string().into());
+        return Ok(command_help(&verb).unwrap_or_default().to_string().into());
     }
     check_flags(&verb, &command)?;
     if command.positional.len() < needed || command.positional.len() > most {
         return Err(usage_error(format!(
-            "`{verb}` takes {}",
+            "`{name}` takes {}",
             match (needed, most) {
                 (0, 0) => "no arguments".to_string(),
                 (0, 1) => "at most an attribute path".to_string(),
@@ -677,7 +927,7 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
     if let Some(operation) = &command.operation {
         if verb != "history" || !OPERATIONS.contains(&operation.as_str()) {
             return Err(usage_error(format!(
-                "--operation is a flag of history, one of {}",
+                "--operation is a flag of history show, one of {}",
                 OPERATIONS.join(", ")
             )));
         }
@@ -730,8 +980,8 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
         overrides: command.overrides.clone(),
     };
 
-    // The arguments of `check` are names of checks, and the checks are
-    // read at the caisson top.
+    // The arguments of `check build` are names of checks, and the
+    // checks are read at the caisson top.
     let is_check = verb == "check" || verb == "checks";
     let manifest_path_text = if is_check || verb == "upgrade" {
         String::new()
@@ -747,7 +997,7 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
         "value" | "option" | "package" => {
             let path = nix::parse_attr_path(&second).map_err(usage_error)?;
             if path.is_empty() && verb != "value" {
-                return Err(usage_error(format!("`{verb}` takes a path")));
+                return Err(usage_error(format!("`{name}` takes a path")));
             }
             path
         }
@@ -776,7 +1026,7 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
         check_names: Vec::new(),
     };
 
-    // The verb reads one evaluation, which finalizes each deferred
+    // The command reads one evaluation, which finalizes each deferred
     // configuration on the way to the manifest with the args topside
     // has for it. Without --discover-deferred those are the cached
     // args, read from the cache alone. With it, topside first finds the
@@ -880,7 +1130,7 @@ struct Session<'a> {
     /// sources (`deferredArgs` in the prelude).
     args: Vec<(String, Json)>,
     label: Option<(String, String)>,
-    /// The system whose checks `checks` and `check` read.
+    /// The system whose checks `check list` and `check build` read.
     check_system: String,
     /// What the `checks` query reads of each check: `record`,
     /// `selection` or `derivations`.
@@ -897,7 +1147,7 @@ struct Gathered {
     problem: Option<String>,
 }
 
-/// What stopped an evaluation, as `tree` prints it.
+/// What stopped an evaluation, as `configuration tree` prints it.
 fn stopped_note(failure: &Failure) -> String {
     match deferred::outcome(failure) {
         deferred::Outcome::Blocked(arg) => format!("blocked on {arg}"),
@@ -932,8 +1182,9 @@ impl Session<'_> {
         ])
     }
 
-    /// `checks` and `check`. `checks` prints the check record for the
-    /// system. `check` reads the record without evaluating any
+    /// `check list` and `check build`, by their keys `checks` and
+    /// `check`. `check list` prints the check record for the system.
+    /// `check build` reads the record without evaluating any
     /// derivation, selects from it, reads the derivations of the
     /// selected checks in a second evaluation, and runs them.
     fn checks(&mut self, verb: &str, command: &Command) -> Result<Printed, Failure> {
@@ -1234,7 +1485,7 @@ impl Session<'_> {
     }
 
     /// What stopped the evaluation of the manifest at `path`, which
-    /// `tree` marked as stopped.
+    /// the `tree` query marked as stopped.
     fn stopped_at(&self, path: &[String]) -> String {
         match self.eval_raw("force", path) {
             Ok(_) => "failed".to_string(),
@@ -1242,9 +1493,10 @@ impl Session<'_> {
         }
     }
 
-    /// Finalize each deferred configuration in the data of `tree`, in a
-    /// separate evaluation, and put what it holds under it, or the
-    /// note of what stopped it. A manifest `tree` marked as stopped gets
+    /// Finalize each deferred configuration in the data of the `tree`
+    /// query, in a separate evaluation, and put what it holds under it,
+    /// or the note of what stopped it. A manifest the query marked as
+    /// stopped gets
     /// the note of what stopped it.
     fn settle_tree(&mut self, data: &mut Json) -> Result<(), Failure> {
         if let Json::Object(members) = data {
@@ -1401,8 +1653,17 @@ mod tests {
 
     #[test]
     fn flags_go_anywhere() {
-        let c = parse(&["history", "--flake", ".", "a.b", "--recursive", "--json"]);
-        assert_eq!(c.verb.as_deref(), Some("history"));
+        let c = parse(&[
+            "history",
+            "--flake",
+            ".",
+            "show",
+            "a.b",
+            "--recursive",
+            "--json",
+        ]);
+        assert_eq!(c.noun.as_deref(), Some("history"));
+        assert_eq!(c.verb.as_deref(), Some("show"));
         assert_eq!(c.flake.as_deref(), Some("."));
         assert_eq!(c.positional, ["a.b"]);
         assert!(c.recursive && c.json);
@@ -1419,6 +1680,7 @@ mod tests {
             "github:a/b",
             "--flake",
             ".",
+            "configuration",
             "tree",
         ]);
         assert_eq!(
@@ -1431,32 +1693,80 @@ mod tests {
     }
 
     #[test]
-    fn unknown_flags_and_verbs_are_refused() {
+    fn unknown_flags_and_commands_are_refused() {
         assert!(parse_command(&["--nope".to_string()]).is_err());
-        assert!(run(&["--flake".into(), ".".into(), "frobnicate".into()]).is_err());
-        assert!(run(&[
-            "--flake".into(),
-            ".".into(),
-            "--file".into(),
-            "x".into(),
-            "tree".into()
-        ])
-        .is_err());
-        assert!(run(&["--flake".into(), ".".into(), "value".into(), ".".into()]).is_err());
+        assert!(refused(&["--flake", ".", "frobnicate"]).contains("unknown command `frobnicate`"));
+        assert!(
+            refused(&["--flake", ".", "--file", "x", "configuration", "tree"]).contains("not both")
+        );
+        assert!(refused(&["--flake", ".", "value", "show", "."])
+            .contains("`value show` takes an attribute path and one more argument"));
+        assert!(refused(&["--flake", ".", "option", "frobnicate"])
+            .contains("`option` has no verb `frobnicate`; its verbs are list, show"));
+    }
+
+    /// The commands of topside before it named them by noun and verb are
+    /// unknown commands.
+    #[test]
+    fn single_word_commands_are_refused() {
+        for word in [
+            "tree",
+            "record",
+            "ancestors",
+            "dependencies",
+            "exports",
+            "selections",
+            "ecosystems",
+            "pkgsets",
+            "options",
+            "profiles",
+            "checks",
+            "upgrade",
+        ] {
+            assert!(
+                refused(&["--flake", ".", word]).contains("unknown command"),
+                "{word} is not refused"
+            );
+        }
+    }
+
+    /// A noun alone is a usage error that prints the noun's verbs, and
+    /// with --help it prints them on the standard output.
+    #[test]
+    fn a_noun_alone_prints_its_verbs() {
+        let message = refused(&["--flake", ".", "option"]);
+        assert!(
+            message.starts_with("usage: topside <caisson-top> [<global options>] option <verb>")
+        );
+        assert!(message.contains("\n  list <path> [<substring>]   the options whose path holds"));
+        assert!(message.contains("\n  show <path> <option>        an option:"));
+        let help = run(&["check".into(), "--help".into()]).unwrap().text;
+        assert!(help.contains("verbs of check:"));
+        assert!(help.contains("\n  build [<name>...]"));
     }
 
     #[test]
     fn help_needs_no_caisson_top() {
-        assert!(run(&["--help".into()])
-            .unwrap()
-            .text
-            .starts_with("topside:"));
-        assert!(run(&["history".into(), "--help".into()])
+        let usage = run(&["--help".into()]).unwrap().text;
+        assert!(usage.starts_with("topside:"));
+        assert!(usage.contains("\n  configuration tree [<path>]"));
+        assert!(run(&["history".into(), "show".into(), "--help".into()])
             .unwrap()
             .text
             .contains("--recursive"));
-        for (verb, _, _) in VERBS {
-            assert!(verb_help(verb).is_some(), "{verb} has no help");
+        for spec in COMMANDS {
+            let name = command_name(spec);
+            let help = command_help(spec.key).unwrap_or_else(|| panic!("{name} has no help"));
+            assert!(
+                help.starts_with(&format!(
+                    "usage: topside <caisson-top> [<global options>] {name}"
+                )),
+                "the help of {name} does not start with its usage"
+            );
+            assert!(
+                usage.contains(&format!("\n  {name} ")),
+                "--help lists no {name}"
+            );
         }
     }
 
@@ -1473,6 +1783,7 @@ mod tests {
             "--flake",
             ".",
             "check",
+            "build",
             "a",
             "--stage",
             "pull-request",
@@ -1486,33 +1797,50 @@ mod tests {
             "--rerun-volatile",
             "--require-features",
         ]);
-        assert_eq!(c.verb.as_deref(), Some("check"));
+        assert_eq!(c.noun.as_deref(), Some("check"));
+        assert_eq!(c.verb.as_deref(), Some("build"));
         assert_eq!(c.positional, ["a", "b"]);
         assert_eq!(c.stages, ["pull-request"]);
         assert_eq!(c.categories, ["eval", "unit"]);
         assert_eq!(c.system.as_deref(), Some("aarch64-linux"));
         assert!(c.rerun_volatile && c.require_features && !c.no_run);
-        assert!(parse(&["check", "--no-run"]).no_run);
+        assert!(parse(&["check", "build", "--no-run"]).no_run);
     }
 
     /// These are refused before anything is evaluated, so they need no
     /// caisson top.
     #[test]
     fn check_flags_are_refused_where_they_mean_nothing() {
+        assert!(refused(&[
+            "--flake",
+            ".",
+            "check",
+            "build",
+            "--no-run",
+            "--rerun-volatile"
+        ])
+        .contains("--no-run builds nothing"));
         assert!(
-            refused(&["--flake", ".", "check", "--no-run", "--rerun-volatile"])
-                .contains("--no-run builds nothing")
+            refused(&["--flake", ".", "configuration", "tree", "--stage", "x"])
+                .contains("--stage is a flag of check build")
         );
-        assert!(refused(&["--flake", ".", "tree", "--stage", "x"])
-            .contains("--stage is a flag of check"));
-        assert!(refused(&["--flake", ".", "checks", "--no-run"])
-            .contains("--no-run is a flag of check"));
-        assert!(
-            refused(&["--flake", ".", "record", "--system", "x86_64-linux"])
-                .contains("--system is a flag of checks and check")
-        );
-        assert!(refused(&["--flake", ".", "checks", "a"]).contains("`checks` takes no arguments"));
-        assert!(refused(&["--flake", ".", "check", "--stage"]).contains("--stage takes a value"));
+        assert!(refused(&["--flake", ".", "check", "list", "--no-run"])
+            .contains("--no-run is a flag of check build"));
+        assert!(refused(&[
+            "--flake",
+            ".",
+            "manifest",
+            "show",
+            "--system",
+            "x86_64-linux"
+        ])
+        .contains("--system is a flag of check list and check build"));
+        assert!(refused(&["--flake", ".", "check", "list", "a"])
+            .contains("`check list` takes no arguments"));
+        assert!(refused(&["--flake", ".", "check", "build", "--stage"])
+            .contains("--stage takes a value"));
+        assert!(refused(&["--flake", ".", "export", "list", "--dry-run"])
+            .contains("--dry-run is a flag of dependency upgrade"));
     }
 
     #[test]

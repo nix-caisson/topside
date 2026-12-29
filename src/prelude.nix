@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: MIT
 #
 # The bindings every topside query starts from. topside applies this
-# file's function to the verb's arguments and evaluates the verb's body
+# file's function to the command's arguments and evaluates the body of
+# the command's query
 # with the result in scope:
 #
 #   root: let args = { … }; in with (<this file> args); let … in <body>
@@ -9,7 +10,7 @@
 # `root` is what `nix eval` evaluated: the `caisson.manifest` output of a
 # flake, or the value of a file. Everything here is builtins only, since
 # the only libraries are those of the flake or file topside reads, and
-# every binding forces only what the verb's body asks of it.
+# every binding forces only what the query's body asks of it.
 args: rec {
 
   isManifest = v: builtins.isAttrs v && (v._type or null) == "caisson-manifest";
@@ -253,8 +254,8 @@ args: rec {
 
   # A path is read under the manifest of the caisson top. A path whose
   # first name is no field of that manifest is a name the caisson top
-  # publishes, such as the `nixosConfigurations.laptop` that `tree`
-  # prints. Its entry in the export record of the caisson top names the configuration it came from by a name
+  # publishes, such as the `nixosConfigurations.laptop` that
+  # `configuration tree` prints. Its entry in the export record of the caisson top names the configuration it came from by a name
   # path, and each `{ type; name; }` of that name path is
   # `children.<type>.<name>` in the manifest. The names after a
   # published name are the names of its child configurations, a name per
@@ -314,7 +315,7 @@ args: rec {
         { }
     );
 
-  # What `tree` reads of a manifest for the line that lists it: its
+  # What `configuration tree` reads of a manifest for the line that lists it: its
   # type, name, and system, and the names of its children by integration.
   listingOf = m: {
     type = m.type or null;
@@ -599,7 +600,7 @@ args: rec {
     else
       v;
 
-  # A short account of any field of a manifest, for `record`.
+  # A short account of any field of a manifest, for `manifest show`.
   summaryOf =
     v:
     let
@@ -650,7 +651,7 @@ args: rec {
         value = v;
       };
 
-  # An event of `history` as plain data: a lib layer event also holds the
+  # An event of `history show` as plain data: a lib layer event also holds the
   # stages it composed, which are left out.
   eventOf = e: {
     operation = e.operation or null;

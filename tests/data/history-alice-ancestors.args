@@ -1,3 +1,4 @@
 history
+show
 children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice
 --ancestors

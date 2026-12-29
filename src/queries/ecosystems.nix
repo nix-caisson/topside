@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `ecosystems`: where each part of the stack of the manifest at the
+# `ecosystem list`: where each part of the stack of the manifest at the
 # attribute path came from, with the pin of each source from the lib
 # manifest.
 p: with p; {

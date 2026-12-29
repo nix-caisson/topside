@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //
-// `checks` prints the check record of the caisson top, and `check`
-// builds the checks it selects with `nix build`. The selection, the plan
+// `check list` prints the check record of the caisson top, and `check
+// build` builds the checks it selects with `nix build`. The selection, the plan
 // of what to do with each selected check, and the text are pure, so the
 // tests run them without nix; building and the queries of the store
 // run nix.
@@ -12,7 +12,7 @@ use crate::nix;
 use std::collections::HashSet;
 use std::process::{Command, Stdio};
 
-/// The flags of `check` that choose and run the checks.
+/// The flags of `check build` that choose and run the checks.
 #[derive(Debug, Default, Clone, PartialEq)]
 pub struct Options {
     /// The names given as arguments.
@@ -92,7 +92,7 @@ pub fn check_selectors(options: &Options, data: &Json, entries: &[Entry]) -> Res
     for name in &options.names {
         if !entries.iter().any(|entry| &entry.name == name) {
             return Err(format!(
-                "the check record lists no check `{name}` for {system}; `topside checks` lists them"
+                "the check record lists no check `{name}` for {system}; `topside check list` lists them"
             ));
         }
     }
@@ -152,7 +152,7 @@ pub fn missing_features(required: &[String], available: &[String]) -> Vec<String
         .collect()
 }
 
-/// What `check` does with a selected check.
+/// What `check build` does with a selected check.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Plan {
     /// Build it, substituting what the caches hold.
@@ -332,7 +332,7 @@ fn from_text(name_path: &Json) -> String {
     }
 }
 
-/// The text of `checks`: the checks of the record for the system, a
+/// The text of `check list`: the checks of the record for the system, a
 /// line each, with the configuration that declares the check and the
 /// positions that declare it under the line, then the categories and
 /// the stages.
@@ -476,7 +476,7 @@ fn outcome_detail(entry: &Entry, outcome: &Outcome) -> String {
     }
 }
 
-/// What a run of `check` found, for the text and the JSON.
+/// What a run of `check build` found, for the text and the JSON.
 pub struct Report {
     pub system: String,
     pub total: usize,

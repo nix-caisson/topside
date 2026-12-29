@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `tree`: the manifests nested in the manifest at the attribute path, by
+# `configuration tree`: the manifests nested in the manifest at the attribute path, by
 # integration and then name, each with its type, name, and system, the
 # package configs beside the caisson top, and the export record of the
 # caisson top, which gives the output name each configuration is
@@ -72,10 +72,13 @@ in
 {
   manifest = manifestPathOf manifest;
   # The manifest at the attribute path is no branch: when its listing
-  # throws, the error is the error of the evaluation.
+  # throws, the error is the error of the evaluation. Its nodes carry
+  # manifest paths, also when the attribute path starts with a
+  # published name, so the published names and `--paths` read them.
   root =
     let
-      node = nodeOf args.manifestPath manifest;
+      at = manifestPathOf manifest;
+      node = nodeOf (if at.kind == "path" then at.path else args.manifestPath) manifest;
     in
     if node.stopped or false then builtins.deepSeq (listingOf manifest) node else node;
   pkgSets =

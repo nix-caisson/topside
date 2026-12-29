@@ -1,0 +1,13 @@
+caisson top (structural)
+  path           --file tests/shapes.nix
+  type           structural
+  name           shapes
+  parent         (none)
+  childless      false
+  value          options   (value show)
+  ancestors      (none)   (ancestor list)
+  nearest        (none)   (ancestor list)
+  inputs         (none)
+  children       (none)   (configuration tree)
+  exports        colmenaHive  legacyPackages.x86_64-linux  … (4 in all)   (export list)
+  exportRecord   colmenaHive from children.caisson-colmena.default  … (4 in all)   (export list)
