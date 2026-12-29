@@ -8,7 +8,7 @@ that uses [caisson](https://github.com/nix-caisson/caisson) evaluates
 its outermost configuration with `mkTopConfiguration` in its
 `flake.nix` or `default.nix`, and caisson calls that configuration the
 caisson top ([Getting
-started](https://nix-caisson.github.io/getting-started.html)). The
+started](https://nix-caisson.github.io/docs/getting-started.html)). The
 caisson top publishes a manifest for each library, package set, and
 configuration it builds. topside reads that manifest with `nix eval
 --json` and prints what the manifest already says. The `package` verb
@@ -41,12 +41,11 @@ facts from the whole project:
 A project calls `mkLib` in its `flake.nix` or `default.nix` to compose
 its library. The call declares the dependencies of the project, its
 source tree, and its package configs ([Getting
-started](https://nix-caisson.github.io/getting-started.html)). A
+started](https://nix-caisson.github.io/docs/getting-started.html)). A
 package config declares a nixpkgs package set, with its overlays and
 nixpkgs configuration, and gives a set for each system. The call
-declares each package config as `pkgSets.<name>` ([Package sets and
-other
-projects](https://nix-caisson.github.io/guides/package-sets-and-projects.html)).
+declares each package config as `pkgSets.<name>` ([Package
+configs](https://nix-caisson.github.io/docs/guides/package-configs.html)).
 The
 library is composed by
 [caisson-core](https://github.com/nix-caisson/caisson-core), the
@@ -332,7 +331,7 @@ that passes no `moduleImports` gets the default selection: the modules
 registered under the name `default` for its class, followed by the
 modules that the configurations above it add for their descendants
 ([Modules and default
-selections](https://nix-caisson.github.io/guides/modules.html)). The
+selections](https://nix-caisson.github.io/docs/guides/modules.html)). The
 verb prints the applied `moduleImports` and whether it is the default
 selection, the default selection appended to, or a replacement. It
 then prints the default selection, with the configuration and file
@@ -352,7 +351,7 @@ $ topside --flake . selections $alice
 configuration is built from, such as nixpkgs, NixOS, home-manager, and
 the nixpkgs library, with the pinned revision of the source and how
 the source was chosen ([Ecosystem
-sources](https://nix-caisson.github.io/concepts/ecosystem-sources.html)).
+sources](https://nix-caisson.github.io/docs/concepts/ecosystem-sources.html)).
 
 ```
 $ topside --flake . ecosystems $laptop
