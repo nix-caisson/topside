@@ -4,7 +4,8 @@
       "code": [
         {
           "file": "lib-overlays/home-manager/default.nix",
-          "line": "<line>"
+          "line": "<line>",
+          "project": "caisson"
         }
       ],
       "from": {
@@ -39,7 +40,8 @@
       "code": [
         {
           "file": "lib-overlays/nixos/default.nix",
-          "line": "<line>"
+          "line": "<line>",
+          "project": "caisson"
         }
       ],
       "from": {

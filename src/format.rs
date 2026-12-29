@@ -254,8 +254,26 @@ pub fn located(projects: &Json, file: &str) -> String {
     file.to_string()
 }
 
-fn position(projects: &Json, p: &Json) -> String {
-    let file = located(projects, &p.get("file").text());
+/// The file of a position as the project it lies in and the file within
+/// it, `<project>: <file>`. caisson writes the project whose source holds
+/// the file in `project`, and a null `project` for a file in no source it
+/// knows, which prints as it is. A position from a caisson that writes no
+/// `project` is placed by the store path of its file (`located`).
+pub fn position_file(projects: &Json, p: &Json) -> String {
+    let file = p.get("file").text();
+    if !p.has("project") {
+        return located(projects, &file);
+    }
+    match p.get("project").as_str() {
+        Some(project) => format!("{project}: {file}"),
+        None => file,
+    }
+}
+
+/// A position as `<project>: <file>:<line>:<column>` (`position_file`),
+/// without the line or the column where the position has none.
+pub fn position(projects: &Json, p: &Json) -> String {
+    let file = position_file(projects, p);
     match (p.get("line").as_i64(), p.get("column").as_i64()) {
         (Some(line), Some(column)) => format!("{file}:{line}:{column}"),
         (Some(line), None) => format!("{file}:{line}"),
@@ -1071,7 +1089,8 @@ pub fn dependencies(data: &Json) -> String {
             notes.push(args.join("  "));
         }
         let position = upgrade.get("position");
-        if let Some(file) = position.get("file").as_str() {
+        if position.get("file").as_str().is_some() {
+            let file = position_file(&Json::Null, position);
             notes.push(match position.get("line").as_i64() {
                 Some(line) => format!("default declared in {file} line {line}"),
                 None => format!("default declared in {file}"),
@@ -1276,7 +1295,7 @@ pub fn selections(ctx: &Ctx, data: &Json) -> String {
         ];
         let p = imports.get("position");
         if !p.is_null() {
-            row.push(format!("{}:{}", p.get("file").text(), p.get("line").text()));
+            row.push(position(&Json::Null, p));
         }
         rows.push(row);
     }
@@ -1857,6 +1876,33 @@ mod tests {
             "/nix/store/bbb-sourcex/y"
         );
         assert_eq!(located(&projects, "/etc/z"), "/etc/z");
+    }
+
+    #[test]
+    fn positions_print_by_their_project() {
+        let projects =
+            crate::json::parse(r#"[{"name":"caisson","prefix":"/nix/store/bbb-source"}]"#).unwrap();
+        let named = crate::json::parse(
+            r#"{"project":"caisson","file":"lib-overlays/nixos/default.nix","line":12}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            position(&projects, &named),
+            "caisson: lib-overlays/nixos/default.nix:12"
+        );
+        let unknown =
+            crate::json::parse(r#"{"project":null,"file":"configs/x.nix","line":null}"#).unwrap();
+        assert_eq!(position(&projects, &unknown), "configs/x.nix");
+        // A position from a caisson that writes no project, placed by
+        // its store path.
+        let older = crate::json::parse(
+            r#"{"file":"/nix/store/bbb-source/lib-overlays/nixos/default.nix","line":12}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            position(&projects, &older),
+            "caisson: lib-overlays/nixos/default.nix:12"
+        );
     }
 
     #[test]

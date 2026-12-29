@@ -297,7 +297,8 @@
         "kind": "set",
         "names": [
           "file",
-          "line"
+          "line",
+          "project"
         ]
       }
     },
@@ -667,7 +668,7 @@
       "special": true,
       "summary": {
         "caisson": 68,
-        "caisson-core": 43
+        "caisson-core": 45
       }
     },
     "nearest": {
@@ -815,10 +816,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798497800,
-        "lastModifiedDate": "20261228224320",
-        "narHash": "sha256-LB2ZEuvVutnxc/eYJYoRdU1btckVtTcaUQr87WGxdMo=",
-        "path": "/nix/store/lr1m1fgnkw23a8v7igmk7dvlcacc994g-source",
+        "lastModified": 1798503048,
+        "lastModifiedDate": "20261229001048",
+        "narHash": "sha256-FhDKswCOFJEOq9ZoFJRawjmwSVW4YKvHQMS2UNX/Pv0=",
+        "path": "/nix/store/fn5010xayk8008ajr7sa91dnqb94bfzb-source",
         "rev": null,
         "shortRev": null
       }

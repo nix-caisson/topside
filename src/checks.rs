@@ -304,10 +304,7 @@ fn category_text(category: &str, volatile: bool) -> String {
 fn code_text(code: &Json) -> String {
     code.as_array()
         .iter()
-        .map(|p| match p.get("line").as_i64() {
-            Some(line) => format!("{}:{line}", p.get("file").text()),
-            None => p.get("file").text(),
-        })
+        .map(|p| crate::format::position(&Json::Null, p))
         .collect::<Vec<_>>()
         .join(", ")
 }

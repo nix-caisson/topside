@@ -6,9 +6,9 @@ registries   eval               evaluation   every registry entry can be read, a
 toplevel     build                           the system closure of the NixOS configuration builds
 
 declared
-  activation   nixos laptop / home-manager alice   lib-overlays/home-manager/default.nix:<line>, configs/nixos/laptop/default.nix:18
-  registries   the caisson top                     lib-overlays/integrations/default.nix:<line>
-  toplevel     nixos laptop                        lib-overlays/nixos/default.nix:<line>, configs/flake-parts/topside-fixture/default.nix:10
+  activation   nixos laptop / home-manager alice   caisson: lib-overlays/home-manager/default.nix:<line>, topside-fixture: configs/nixos/laptop/default.nix:18
+  registries   the caisson top                     caisson: lib-overlays/integrations/default.nix:<line>
+  toplevel     nixos laptop                        caisson: lib-overlays/nixos/default.nix:<line>, topside-fixture: configs/flake-parts/topside-fixture/default.nix:10
 
 categories
   build       The artifact itself builds: a system closure, an activation package, a package.
