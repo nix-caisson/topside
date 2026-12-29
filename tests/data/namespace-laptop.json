@@ -14,8 +14,8 @@
   "namespaces": {
     "caisson": {
       "caisson-colmena": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "ecosystemAccountOf",
         "ecosystemSrcOf",
         "exportsTo",
@@ -31,8 +31,8 @@
       "caisson-disko": [
         "checkDeclarationsOf",
         "checks",
+        "childrenModule",
         "class",
-        "configurationsModule",
         "devicesOptions",
         "diskoLibOf",
         "ecosystemAccountOf",
@@ -47,8 +47,8 @@
         "types"
       ],
       "caisson-facter": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -57,8 +57,8 @@
         "types"
       ],
       "caisson-microvm": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "ecosystemAccountOf",
         "ecosystemSrcOf",
         "mkConfiguration",
@@ -68,8 +68,8 @@
         "types"
       ],
       "caisson-nixops4-composite": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkCompositeConfiguration",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
@@ -79,9 +79,9 @@
       ],
       "caisson-nixops4-resource": [
         "absoluteMemberPathOf",
+        "childrenModule",
         "class",
         "componentModule",
-        "configurationsModule",
         "discoverArgsOf",
         "ecosystemAccountOf",
         "ecosystemSrcOf",
@@ -100,8 +100,8 @@
       "callConsumerFlake": null,
       "callFlake": null,
       "colmena": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkModule",
@@ -122,8 +122,8 @@
         "nixpkgs-lib"
       ],
       "disko": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -198,8 +198,8 @@
       ],
       "finalizeTop": null,
       "flake-parts": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -208,8 +208,8 @@
         "types"
       ],
       "hjem": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "manifestOf",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
@@ -219,10 +219,10 @@
         "types"
       ],
       "home-manager": [
+        "childrenModule",
         "class",
         "compose",
         "configuration",
-        "configurationsModule",
         "evaluate",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
@@ -246,16 +246,18 @@
         "belongsHere",
         "caissonModule",
         "checkDeclarationsOf",
+        "checkNodesOf",
         "checkRecordOf",
         "checkedAncestorsOf",
         "checksMarkerOf",
         "checksOf",
         "checksOutputOf",
+        "childrenModuleFor",
+        "childrenModuleOfLib",
         "childrenOf",
+        "classOfModule",
         "configModuleOf",
         "configurationClasses",
-        "configurationsModuleFor",
-        "configurationsModuleOfLib",
         "coreModules",
         "declarationEventsOf",
         "defaultModuleImports",
@@ -275,6 +277,7 @@
         "ecosystemUnit",
         "entriesOf",
         "exportedSelectionOf",
+        "exportsOf",
         "flakeSourceOf",
         "frameworkModules",
         "inEcosystem",
@@ -293,6 +296,8 @@
         "moduleImportsOf",
         "moduleOverPkgSetPlaceholder",
         "modulesOverPkgSetPlaceholder",
+        "named",
+        "namedByPath",
         "namespacesOf",
         "nearestOf",
         "pkgSetAccountOf",
@@ -311,6 +316,7 @@
         "profilesActivatedBy",
         "profilesSetBySystemConfiguration",
         "projectOfFile",
+        "publicationOf",
         "publish",
         "raiseRefusal",
         "recordOf",
@@ -318,10 +324,12 @@
         "refusalModuleRaising",
         "resolveEcosystemSrc",
         "safeName",
+        "select",
         "selectedEcosystemSrc",
         "selectionAccountOf",
         "showCode",
         "showDefinitionFile",
+        "showNamePath",
         "showPath",
         "standaloneActivationOf",
         "systemConfigurationActivation",
@@ -331,8 +339,8 @@
         "uncheckedModule"
       ],
       "kubenix": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -469,8 +477,8 @@
         "treefmt"
       ],
       "nemacs": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -479,8 +487,8 @@
         "types"
       ],
       "nix-darwin": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -489,8 +497,8 @@
         "types"
       ],
       "nix-topology": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -499,8 +507,8 @@
         "types"
       ],
       "nix-unit": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -508,8 +516,8 @@
         "types"
       ],
       "nixidy": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -518,8 +526,8 @@
         "types"
       ],
       "nixops4": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -527,9 +535,9 @@
         "types"
       ],
       "nixos": [
+        "childrenModule",
         "class",
         "compose",
-        "configurationsModule",
         "exportsTo",
         "mkConfiguration",
         "mkConfigurationFull",
@@ -547,8 +555,8 @@
         "types"
       ],
       "nixos-test": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -556,8 +564,8 @@
         "types"
       ],
       "nixpkgs": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -571,8 +579,8 @@
         "types"
       ],
       "nixvim": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -581,8 +589,8 @@
         "types"
       ],
       "nvf": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -622,8 +630,8 @@
       ],
       "sourceDirs": [],
       "structural": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -632,8 +640,8 @@
         "types"
       ],
       "system-manager": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -642,8 +650,8 @@
         "types"
       ],
       "terranix": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",
@@ -652,8 +660,8 @@
         "types"
       ],
       "treefmt-nix": [
+        "childrenModule",
         "class",
-        "configurationsModule",
         "mkConfiguration",
         "mkConfigurationWithEcosystemArgs",
         "mkConfigurations",

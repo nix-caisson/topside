@@ -7,10 +7,10 @@
           "revisions": "flake.lock"
         },
         "follows": null,
-        "lastModified": 1798526576,
-        "narHash": "sha256-xqRBPRAxerBVCHthsdXfPNIDUHR9fZ+SRsasgxjgb4k=",
-        "overridden": false,
-        "rev": "5aaf89bdb6e08d5508f541de58c1b36a84e8dbf1",
+        "lastModified": 1798534663,
+        "narHash": "sha256-FEtR1oyC0WAvmjnxqjKUSgtCfr4wFDESD+2XiZ3Fqz8=",
+        "overridden": true,
+        "rev": "7282bb3f0ed404230fd1ece34dadc86b5a73d78d",
         "system": "flake",
         "url": "github:nix-caisson/caisson"
       },

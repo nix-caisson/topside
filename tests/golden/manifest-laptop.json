@@ -202,7 +202,7 @@
       "special": true,
       "summary": {
         "caisson": {
-          "overridden": false
+          "overridden": true
         },
         "flake-parts": {
           "overridden": false
