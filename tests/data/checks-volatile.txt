@@ -5,16 +5,16 @@ broken          build                                                 a build th
 cheap           eval                                         quick    an empty file builds
 needs-feature   eval                topside-absent-feature   quick    an empty file builds on a machine with a feature no Nix has
 probe           online (volatile)                            online   the probe passes
-registries      eval                                         quick    every registry entry that defines an option under `caisson` imports a module that declares it
+registries      eval                                         quick    every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it
 unbuilt         eval                                         quick    another empty file builds
 
 declared
-  broken          the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:87
-  cheap           the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:70
-  needs-feature   the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:80
-  probe           the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:92
-  registries      the caisson top   lib-overlays/integrations/default.nix:2798
-  unbuilt         the caisson top   /repo/tests/checks/configs/structural/topside-checks/default.nix:75
+  broken          the caisson top   topside-checks: /repo/tests/checks/configs/structural/topside-checks/default.nix:87
+  cheap           the caisson top   topside-checks: /repo/tests/checks/configs/structural/topside-checks/default.nix:70
+  needs-feature   the caisson top   topside-checks: /repo/tests/checks/configs/structural/topside-checks/default.nix:80
+  probe           the caisson top   topside-checks: /repo/tests/checks/configs/structural/topside-checks/default.nix:92
+  registries      the caisson top   caisson: lib-overlays/integrations/default.nix:4824
+  unbuilt         the caisson top   topside-checks: /repo/tests/checks/configs/structural/topside-checks/default.nix:75
 
 categories
   build               The artifact itself builds: a system closure, an activation package, a package.

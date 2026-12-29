@@ -128,6 +128,13 @@
         "value": "nixos"
       }
     },
+    "configGroup": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "nixos"
+      }
+    },
     "configs": {
       "special": true,
       "summary": {
@@ -168,6 +175,15 @@
       }
     },
     "defaultEcosystemSrc": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "nixos"
+        ]
+      }
+    },
+    "defaultEcosystemSrcNames": {
       "special": false,
       "summary": {
         "kind": "set",
@@ -228,6 +244,20 @@
         }
       }
     },
+    "evalDataDirProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "evalDataDirs": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
     "evaluatorArgs": {
       "special": false,
       "summary": {
@@ -251,7 +281,8 @@
         "kind": "set",
         "names": [
           "file",
-          "line"
+          "line",
+          "project"
         ]
       }
     },
@@ -291,8 +322,8 @@
       "special": true,
       "summary": {
         "inherited": 177,
-        "own": 6,
-        "total": 191
+        "own": 7,
+        "total": 192
       }
     },
     "inputs": {
@@ -340,6 +371,59 @@
           }
         }
       ]
+    },
+    "libOverlayProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "caisson-core/attrsets",
+          "caisson-core/compose",
+          "caisson-core/functions",
+          "caisson-core/lifecycle",
+          "caisson-core/lists",
+          "caisson-core/readers",
+          "caisson-core/resolve",
+          "caisson-core/strings",
+          "caisson/caisson-colmena",
+          "caisson/caisson-disko",
+          "caisson/caisson-facter",
+          "caisson/caisson-microvm",
+          "caisson/caisson-nixops4-composite",
+          "caisson/caisson-nixops4-resource",
+          "caisson/colmena",
+          "caisson/core",
+          "caisson/default",
+          "caisson/denish",
+          "caisson/disko",
+          "caisson/flake-parts",
+          "caisson/framework",
+          "caisson/hjem",
+          "caisson/home-manager",
+          "caisson/home-manager-minimal",
+          "caisson/integrations",
+          "caisson/kubenix",
+          "caisson/microvm",
+          "caisson/nemacs",
+          "caisson/nix-darwin",
+          "caisson/nix-topology",
+          "caisson/nix-unit",
+          "caisson/nixidy",
+          "caisson/nixops4",
+          "caisson/nixos",
+          "caisson/nixos-minimal",
+          "caisson/nixos-test",
+          "caisson/nixpkgs",
+          "caisson/nixpkgs-lib",
+          "caisson/nixvim",
+          "caisson/nvf",
+          "caisson/structural",
+          "caisson/system-manager",
+          "caisson/terranix",
+          "caisson/tooling",
+          "caisson/treefmt-nix"
+        ]
+      }
     },
     "libOverlays": {
       "special": true,
@@ -578,8 +662,8 @@
     "namespaces": {
       "special": true,
       "summary": {
-        "caisson": 60,
-        "caisson-core": 39
+        "caisson": 68,
+        "caisson-core": 45
       }
     },
     "nearest": {
@@ -638,6 +722,15 @@
         "type": "system"
       }
     },
+    "pkgOverlayProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "default"
+        ]
+      }
+    },
     "pkgOverlays": {
       "special": true,
       "summary": [
@@ -678,15 +771,14 @@
       "summary": {
         "kind": "set",
         "names": [
-          "modules.generic.activation-marker",
-          "modules.generic.caisson",
-          "modules.generic.hjem-activation",
-          "modules.generic.home-manager-activation",
-          "modules.generic.profile-activation",
-          "modules.generic.top-level-checks",
+          "modules.generic.caisson/activation-marker",
+          "modules.generic.caisson/caisson",
+          "modules.generic.caisson/hjem-activation",
+          "modules.generic.caisson/home-manager-activation",
+          "modules.generic.caisson/profile-activation",
+          "modules.generic.caisson/top-level-checks",
           "modules.nixos.caisson/core",
-          "modules.nixos.caisson/default",
-          "modules.nixos.core"
+          "modules.nixos.caisson/default"
         ]
       }
     },
@@ -696,12 +788,26 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798108985,
-        "lastModifiedDate": "20261224104305",
-        "narHash": "sha256-feU/CJQ0ZZK8VnxgfLiEnUg2gI3gVoYfj9PmeBZyP6E=",
-        "path": "/nix/store/pdqkh9h00mjkqc8ff9mjlv9bn0b71xql-source",
+        "lastModified": 1798503048,
+        "lastModifiedDate": "20261229001048",
+        "narHash": "sha256-FhDKswCOFJEOq9ZoFJRawjmwSVW4YKvHQMS2UNX/Pv0=",
+        "path": "/nix/store/fn5010xayk8008ajr7sa91dnqb94bfzb-source",
         "rev": null,
         "shortRev": null
+      }
+    },
+    "sourceDirProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "sourceDirs": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
       }
     },
     "system": {

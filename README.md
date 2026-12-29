@@ -262,18 +262,20 @@ $ topside --flake . ancestors $alice
 
 `dependencies [<path>]` prints the pin system and its files, the root,
 and each pinned dependency with its default updater, url, revision,
-and narHash. The root is the source tree of the project, such as
-`self` of a flake. The call to `mkLib` declares the dependencies and
+and narHash. The root is the source tree of the project, as a root
+reader of caisson gives it, such as `roots.flake self ./.` in a
+flake. The call to `mkLib` declares the dependencies and
 the root, and its argument `upgrades.<name>` can name a default
 updater for a dependency. Such a default is followed by its arguments
-and the file and line number that declared it. A dependency that
+and the project, file, and line number that declared it. A dependency that
 `--override-input` replaced is marked as
 overridden.
 
 ```
 $ topside --flake . dependencies
 pins from flake   (refs in flake.nix, revisions in flake.lock)
-  home-manager   tag      github:nix-community/home-manager     rev a26f7158…   narHash sha256-p/e3…   (pattern "^release-[0-9]{2}\\.[0-9]{2}$"; default declared in flake.nix line 29)
+root   topside-fixture   /nix/store/…-source   no revision
+  home-manager   tag      github:nix-community/home-manager     rev a26f7158…   narHash sha256-p/e3…   (pattern "^release-[0-9]{2}\\.[0-9]{2}$"; default declared in topside-fixture: flake.nix line 30)
   nixpkgs        native   github:NixOS/nixpkgs/nixos-unstable   rev 20b1ddd1…   narHash sha256-B44W…
 ```
 
@@ -281,13 +283,18 @@ pins from flake   (refs in flake.nix, revisions in flake.lock)
 
 `exports [<path>]` prints the export record: each published name, the
 manifest it came from, the notes the integrations wrote, and the
-positions of the code that named it.
+positions of the code that named it. A position prints as
+`<project>: <file>:<line>`, with the project that the manifest records
+for the file. A position whose project is null prints its file alone.
+For a manifest from a caisson that records no project, topside finds
+the project of a file in the Nix store from the store paths of the
+root, the dependencies, and the inputs of the listed projects.
 
 ```
 $ topside --flake . exports
 homeConfigurations."alice@laptop"   from children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice
   named alice@laptop from its name and the name of the NixOS configuration it is under
-  code: caisson: lib-overlays/home-manager/default.nix:553
+  code: caisson: lib-overlays/home-manager/default.nix:842
 ```
 
 ### history
@@ -501,15 +508,15 @@ its stages with the number of checks each selects.
 $ topside --flake . checks
 git+file:///home/me/tree   3 checks for x86_64-linux
 
-name                      category   needs   stages       description
-laptop-alice-activation   build                           the activation package of the home-manager configuration builds
-laptop-toplevel           build                           the system closure of the NixOS configuration builds
-registries                eval               evaluation   every registry entry that defines an option under `caisson` imports a module that declares it
+name         category   needs   stages       description
+activation   build                           the activation package of the home-manager configuration builds
+registries   eval               evaluation   every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it
+toplevel     build                           the system closure of the NixOS configuration builds
 
 declared
-  laptop-alice-activation   nixos laptop / home-manager alice   lib-overlays/home-manager/default.nix:669, configs/nixos/laptop/default.nix:18
-  laptop-toplevel           nixos laptop                        lib-overlays/nixos/default.nix:154, configs/flake-parts/topside-fixture/default.nix:10
-  registries                the caisson top                     lib-overlays/integrations/default.nix:2550
+  activation   nixos laptop / home-manager alice   caisson: lib-overlays/home-manager/default.nix:860, topside-fixture: configs/nixos/laptop/default.nix:18
+  registries   the caisson top                     caisson: lib-overlays/integrations/default.nix:4824
+  toplevel     nixos laptop                        caisson: lib-overlays/nixos/default.nix:219, topside-fixture: configs/flake-parts/topside-fixture/default.nix:10
 
 stages
   evaluation   1 check   the checks that only evaluate

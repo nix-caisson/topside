@@ -1947,7 +1947,7 @@
       "manifest": [],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/flake/core",
         "project": "caisson"
       },
       "type": "flake-parts"
@@ -1969,7 +1969,7 @@
       "manifest": [],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/flake/default",
         "project": "caisson"
       },
       "type": "flake-parts"
@@ -2040,7 +2040,7 @@
       ],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/nixos/core",
         "project": "caisson"
       },
       "type": "nixos"
@@ -2060,7 +2060,7 @@
       ],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/nixos/default",
         "project": "caisson"
       },
       "type": "nixos"
@@ -2101,6 +2101,26 @@
       "operation": "declaration",
       "origin": {
         "file": "caisson-nixos:pkgSet",
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 6,
+      "key": "caisson.nixos.flakeSource",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-nixos:flakeSource",
         "project": "caisson"
       },
       "type": "nixos"
@@ -2156,7 +2176,7 @@
       ],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/homeManager/core",
         "project": "caisson"
       },
       "type": "home-manager"
@@ -2184,7 +2204,7 @@
       ],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/homeManager/default",
         "project": "caisson"
       },
       "type": "home-manager"

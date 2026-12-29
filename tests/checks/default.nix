@@ -19,16 +19,15 @@
 let
   fixture = builtins.getFlake "path:${toString ../fixture}";
   caisson = fixture.inputs.caisson;
-  pins = caisson.lib.caisson.pins;
   lib = caisson.lib.caisson.mkLib {
-    inherit (pins.flake-compat ../fixture) dependencies;
-    root = pins.gitRoot ../..;
+    dependencies = caisson.lib.caisson.pins.flake-compat ../fixture;
+    root = caisson.lib.caisson.roots.git ./.;
     name = "topside-checks";
     systems = [ builtins.currentSystem ];
     projects = dependencies: {
       inherit (dependencies) caisson;
     };
-    inherit (caisson.lib.caisson.conventions ./.) configs pkgSets;
+    conventions = caisson.lib.caisson.conventions;
   };
 in
 # The configuration registered under the name the composition declares,

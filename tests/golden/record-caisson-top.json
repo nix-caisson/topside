@@ -102,6 +102,13 @@
         "value": "flake"
       }
     },
+    "configGroup": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "flake-parts"
+      }
+    },
     "configs": {
       "special": true,
       "summary": {
@@ -142,6 +149,15 @@
       }
     },
     "defaultEcosystemSrc": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "nixos"
+        ]
+      }
+    },
+    "defaultEcosystemSrcNames": {
       "special": false,
       "summary": {
         "kind": "set",
@@ -193,6 +209,20 @@
           "from": "dependencies",
           "source": "nixpkgs-lib"
         }
+      }
+    },
+    "evalDataDirProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "evalDataDirs": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
       }
     },
     "evaluatorArgs": {
@@ -288,7 +318,7 @@
       "summary": {
         "inherited": 171,
         "own": 6,
-        "total": 191
+        "total": 192
       }
     },
     "inputs": {
@@ -323,6 +353,59 @@
           }
         }
       ]
+    },
+    "libOverlayProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "caisson-core/attrsets",
+          "caisson-core/compose",
+          "caisson-core/functions",
+          "caisson-core/lifecycle",
+          "caisson-core/lists",
+          "caisson-core/readers",
+          "caisson-core/resolve",
+          "caisson-core/strings",
+          "caisson/caisson-colmena",
+          "caisson/caisson-disko",
+          "caisson/caisson-facter",
+          "caisson/caisson-microvm",
+          "caisson/caisson-nixops4-composite",
+          "caisson/caisson-nixops4-resource",
+          "caisson/colmena",
+          "caisson/core",
+          "caisson/default",
+          "caisson/denish",
+          "caisson/disko",
+          "caisson/flake-parts",
+          "caisson/framework",
+          "caisson/hjem",
+          "caisson/home-manager",
+          "caisson/home-manager-minimal",
+          "caisson/integrations",
+          "caisson/kubenix",
+          "caisson/microvm",
+          "caisson/nemacs",
+          "caisson/nix-darwin",
+          "caisson/nix-topology",
+          "caisson/nix-unit",
+          "caisson/nixidy",
+          "caisson/nixops4",
+          "caisson/nixos",
+          "caisson/nixos-minimal",
+          "caisson/nixos-test",
+          "caisson/nixpkgs",
+          "caisson/nixpkgs-lib",
+          "caisson/nixvim",
+          "caisson/nvf",
+          "caisson/structural",
+          "caisson/system-manager",
+          "caisson/terranix",
+          "caisson/tooling",
+          "caisson/treefmt-nix"
+        ]
+      }
     },
     "libOverlays": {
       "special": true,
@@ -561,8 +644,8 @@
     "namespaces": {
       "special": true,
       "summary": {
-        "caisson": 60,
-        "caisson-core": 39
+        "caisson": 68,
+        "caisson-core": 45
       }
     },
     "nearest": {
@@ -588,7 +671,8 @@
       "summary": [
         "checks",
         "exports",
-        "flake"
+        "flake",
+        "packageNames"
       ]
     },
     "parent": {
@@ -597,6 +681,15 @@
         "kind": "lib",
         "path": [],
         "type": "lib"
+      }
+    },
+    "pkgOverlayProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "default"
+        ]
       }
     },
     "pkgOverlays": {
@@ -632,9 +725,8 @@
         "names": [
           "modules.flake.caisson/core",
           "modules.flake.caisson/default",
-          "modules.flake.core",
-          "modules.flake.nixpkgs",
-          "modules.generic.caisson"
+          "modules.flake.caisson/nixpkgs",
+          "modules.generic.caisson/caisson"
         ]
       }
     },
@@ -650,6 +742,20 @@
         "path": "/nix/store/<hash>-source",
         "rev": null,
         "shortRev": null
+      }
+    },
+    "sourceDirProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "sourceDirs": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
       }
     },
     "systems": {

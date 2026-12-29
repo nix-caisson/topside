@@ -69,7 +69,7 @@
       ],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/homeManager/core",
         "project": "caisson"
       },
       "type": "home-manager"
@@ -97,7 +97,7 @@
       ],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/homeManager/default",
         "project": "caisson"
       },
       "type": "home-manager"

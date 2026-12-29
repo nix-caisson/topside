@@ -2,7 +2,8 @@ nixos laptop (x86_64-linux)
   declaration
     nixos                             nixpkgs: nixos/modules/module-list.nix   (one unit)
     caisson.nixos                     caisson: modules/nixos/core
-    modules.nixos."caisson/core"      caisson
-    modules.nixos."caisson/default"   caisson                                  (class default)
+    modules.nixos."caisson/core"      caisson: modules/nixos/core
+    modules.nixos."caisson/default"   caisson: modules/nixos/default           (class default)
     configs.nixos.laptop              topside-fixture: configs/nixos/laptop
     caisson.nixos.pkgSet              caisson: caisson-nixos:pkgSet
+    caisson.nixos.flakeSource         caisson: caisson-nixos:flakeSource

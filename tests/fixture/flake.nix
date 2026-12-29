@@ -19,10 +19,11 @@
   };
 
   outputs =
-    inputs@{ caisson, ... }:
+    inputs@{ self, caisson, ... }:
     let
       lib = caisson.lib.caisson.mkLib {
-        inherit (caisson.lib.caisson.pins.flake inputs) dependencies root;
+        dependencies = caisson.lib.caisson.pins.flake inputs;
+        root = caisson.lib.caisson.roots.flake self ./.;
         name = "topside-fixture";
         # home-manager moves to its newest release branch by default;
         # the other dependencies move natively.
@@ -38,7 +39,7 @@
         # flake-parts and home-manager come from the dependencies of
         # those names.
         defaultEcosystemSrc = dependencies: { nixos = dependencies.nixpkgs; };
-        inherit (caisson.lib.caisson.conventions ./.) configs pkgSets pkgOverlays;
+        conventions = caisson.lib.caisson.conventions;
       };
     in
     lib.caisson.flake-parts.mkTopConfiguration { };

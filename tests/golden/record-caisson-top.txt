@@ -1,48 +1,56 @@
 caisson top (flake-parts)
   path                   path:/repo/tests/fixture?lastModified=0&narHash=sha256-<hash>
-  type                   flake-parts
-  name                   topside-fixture
-  parent                 lib
-  childless              false
-  childlessManifest      caisson top (flake-parts), childless
-  value                  _module  _type  class  config  extendModules  graph  options  type   (value)
-  outputs                checks  exports  flake
-  ancestors              lib   (ancestors)
-  nearest                (none)   (ancestors)
-  root                   no revision   (dependencies)
-  dependencies           caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib   (dependencies)
-  projects               caisson
-  moduleProjects         caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
-  systems                x86_64-linux
-  ecosystems             flake-parts: flake-parts, dependencies  … (2 in all)   (ecosystems)
-  defaultEcosystemSrc    nixos
-  libOverlays            45 entries
-  pkgOverlays            default
-  modules                caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
-  configs                flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
-  pkgSets                default  other   (pkgsets)
-  pkgSet                 no single set: evaluated once for every system   (pkgsets)
-  defaultModuleImports   flake: 0 added   (selections)
-  moduleImports          (default) modules.flake."caisson/default"   (selections)
-  inputs                 lib  caisson top (flake-parts), childless  system x86_64-linux
-  children               system x86_64-linux   (tree)
-  exportRecord           homeConfigurations."alice@laptop" from children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  … (2 in all)   (exports)
-  checks                 x86_64-linux
-  checkRecord            x86_64-linux 3   (checks)
-  checkCategories        build  eval  format  qemu  unit  vm
-  checkStages            evaluation
-  history                6 events here after 171 inherited, 191 in the list   (history)
-  namespaces             lib.caisson: 60 names  lib.caisson-core: 39 names   (namespace)
-  childrenCode           nixos
-  class                  "flake"
-  crossChildFrom         { }
-  crossChildLevel        null
-  crossChildLevelPath    null
-  discoverArgs           «lambda»
-  evaluatorArgs          { }
-  forChildren            defaultPkgs  extraDefaultModuleImports  systems  unsafeCrossChildReferences
-  forDirectChildren      extraDefaultModuleImports  unsafeCrossChildReferences
-  forNearestChildren     extraDefaultModuleImports  unsafeCrossChildReferences
-  nearestCrossPending    { }
-  nearestPending         { }
-  registryEntries        "modules.flake.caisson/core"  … (5 in all)
+  type                       flake-parts
+  name                       topside-fixture
+  parent                     lib
+  childless                  false
+  childlessManifest          caisson top (flake-parts), childless
+  value                      _module  _type  class  config  extendModules  graph  options  type   (value)
+  outputs                    checks  exports  flake  packageNames
+  ancestors                  lib   (ancestors)
+  nearest                    (none)   (ancestors)
+  root                       no revision   (dependencies)
+  dependencies               caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib   (dependencies)
+  projects                   caisson
+  moduleProjects             caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
+  systems                    x86_64-linux
+  ecosystems                 flake-parts: flake-parts, dependencies  … (2 in all)   (ecosystems)
+  defaultEcosystemSrc        nixos
+  libOverlays                45 entries
+  pkgOverlays                default
+  modules                    caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
+  configs                    flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
+  pkgSets                    default  other   (pkgsets)
+  pkgSet                     no single set: evaluated once for every system   (pkgsets)
+  defaultModuleImports       flake: 0 added   (selections)
+  moduleImports              (default) modules.flake."caisson/default"   (selections)
+  inputs                     lib  caisson top (flake-parts), childless  system x86_64-linux
+  children                   system x86_64-linux   (tree)
+  exportRecord               homeConfigurations."alice@laptop" from children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  … (2 in all)   (exports)
+  checks                     x86_64-linux
+  checkRecord                x86_64-linux 3   (checks)
+  checkCategories            build  eval  format  qemu  unit  vm
+  checkStages                evaluation
+  history                    6 events here after 171 inherited, 192 in the list   (history)
+  namespaces                 lib.caisson: 68 names  lib.caisson-core: 45 names   (namespace)
+  childrenCode               nixos
+  class                      "flake"
+  configGroup                "flake-parts"
+  crossChildFrom             { }
+  crossChildLevel            null
+  crossChildLevelPath        null
+  defaultEcosystemSrcNames   nixos
+  discoverArgs               «lambda»
+  evalDataDirProjects        { }
+  evalDataDirs               { }
+  evaluatorArgs              { }
+  forChildren                defaultPkgs  extraDefaultModuleImports  systems  unsafeCrossChildReferences
+  forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences
+  forNearestChildren         extraDefaultModuleImports  unsafeCrossChildReferences
+  libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (45 in all)
+  nearestCrossPending        { }
+  nearestPending             { }
+  pkgOverlayProjects         default
+  registryEntries            "modules.flake.caisson/core"  … (4 in all)
+  sourceDirProjects          { }
+  sourceDirs                 { }

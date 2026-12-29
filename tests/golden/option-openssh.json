@@ -73,7 +73,7 @@
       ],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/nixos/core",
         "project": "caisson"
       },
       "type": "nixos"
@@ -93,7 +93,7 @@
       ],
       "operation": "declaration",
       "origin": {
-        "file": null,
+        "file": "modules/nixos/default",
         "project": "caisson"
       },
       "type": "nixos"
@@ -134,6 +134,26 @@
       "operation": "declaration",
       "origin": {
         "file": "caisson-nixos:pkgSet",
+        "project": "caisson"
+      },
+      "type": "nixos"
+    },
+    {
+      "index": 6,
+      "key": "caisson.nixos.flakeSource",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-nixos:flakeSource",
         "project": "caisson"
       },
       "type": "nixos"

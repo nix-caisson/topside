@@ -14,10 +14,11 @@
   };
 
   outputs =
-    inputs@{ caisson, ... }:
+    inputs@{ self, caisson, ... }:
     let
       lib = caisson.lib.caisson.mkLib {
-        inherit (caisson.lib.caisson.pins.flake inputs) dependencies root;
+        dependencies = caisson.lib.caisson.pins.flake inputs;
+        root = caisson.lib.caisson.roots.flake self ./.;
         name = "topside";
         systems = [
           "x86_64-linux"
@@ -28,14 +29,10 @@
           inherit (dependencies) caisson;
         };
 
-        # modules/ holds the home-manager module,
+        # The registrations, read from the directories under the root's
+        # path. modules/ holds the home-manager module,
         # modules/homeManager/topside.
-        inherit (caisson.lib.caisson.conventions ./.)
-          configs
-          modules
-          pkgSets
-          pkgOverlays
-          ;
+        conventions = caisson.lib.caisson.conventions;
       };
     in
     lib.caisson.flake-parts.mkTopConfiguration { };

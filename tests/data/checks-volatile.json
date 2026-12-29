@@ -35,7 +35,8 @@
       "code": [
         {
           "file": "/repo/tests/checks/configs/structural/topside-checks/default.nix",
-          "line": 87
+          "line": 87,
+          "project": "topside-checks"
         }
       ],
       "description": "a build that fails",
@@ -51,7 +52,8 @@
       "code": [
         {
           "file": "/repo/tests/checks/configs/structural/topside-checks/default.nix",
-          "line": 70
+          "line": 70,
+          "project": "topside-checks"
         }
       ],
       "description": "an empty file builds",
@@ -69,7 +71,8 @@
       "code": [
         {
           "file": "/repo/tests/checks/configs/structural/topside-checks/default.nix",
-          "line": 80
+          "line": 80,
+          "project": "topside-checks"
         }
       ],
       "description": "an empty file builds on a machine with a feature no Nix has",
@@ -89,7 +92,8 @@
       "code": [
         {
           "file": "/repo/tests/checks/configs/structural/topside-checks/default.nix",
-          "line": 92
+          "line": 92,
+          "project": "topside-checks"
         }
       ],
       "description": "the probe passes",
@@ -107,10 +111,11 @@
       "code": [
         {
           "file": "lib-overlays/integrations/default.nix",
-          "line": 2798
+          "line": 4824,
+          "project": "caisson"
         }
       ],
-      "description": "every registry entry that defines an option under `caisson` imports a module that declares it",
+      "description": "every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it",
       "name": "registries",
       "namePath": [],
       "requiredFeatures": [],
@@ -125,7 +130,8 @@
       "code": [
         {
           "file": "/repo/tests/checks/configs/structural/topside-checks/default.nix",
-          "line": 75
+          "line": 75,
+          "project": "topside-checks"
         }
       ],
       "description": "another empty file builds",

@@ -3,8 +3,9 @@
     {
       "code": [
         {
-          "file": "/nix/store/<hash>-source/lib-overlays/home-manager/default.nix",
-          "line": "<line>"
+          "file": "lib-overlays/home-manager/default.nix",
+          "line": "<line>",
+          "project": "caisson"
         }
       ],
       "from": {
@@ -38,8 +39,9 @@
     {
       "code": [
         {
-          "file": "/nix/store/<hash>-source/lib-overlays/nixos/default.nix",
-          "line": "<line>"
+          "file": "lib-overlays/nixos/default.nix",
+          "line": "<line>",
+          "project": "caisson"
         }
       ],
       "from": {

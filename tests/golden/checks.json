@@ -31,11 +31,13 @@
       "code": [
         {
           "file": "lib-overlays/home-manager/default.nix",
-          "line": "<line>"
+          "line": "<line>",
+          "project": "caisson"
         },
         {
           "file": "configs/nixos/laptop/default.nix",
-          "line": 18
+          "line": 18,
+          "project": "topside-fixture"
         }
       ],
       "description": "the activation package of the home-manager configuration builds",
@@ -68,10 +70,11 @@
       "code": [
         {
           "file": "lib-overlays/integrations/default.nix",
-          "line": "<line>"
+          "line": "<line>",
+          "project": "caisson"
         }
       ],
-      "description": "every registry entry that defines an option under `caisson` imports a module that declares it",
+      "description": "every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it",
       "name": "registries",
       "namePath": [],
       "requiredFeatures": [],
@@ -86,11 +89,13 @@
       "code": [
         {
           "file": "lib-overlays/nixos/default.nix",
-          "line": "<line>"
+          "line": "<line>",
+          "project": "caisson"
         },
         {
           "file": "configs/flake-parts/topside-fixture/default.nix",
-          "line": 10
+          "line": 10,
+          "project": "topside-fixture"
         }
       ],
       "description": "the system closure of the NixOS configuration builds",
