@@ -27,7 +27,6 @@ let
     projects = dependencies: {
       inherit (dependencies) caisson;
     };
-    conventions = caisson.lib.caisson.conventions;
   };
 in
 # The configuration registered under the name the composition declares,

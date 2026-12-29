@@ -39,7 +39,6 @@
         # flake-parts and home-manager come from the dependencies of
         # those names.
         defaultEcosystemSrc = dependencies: { nixos = dependencies.nixpkgs; };
-        conventions = caisson.lib.caisson.conventions;
       };
     in
     lib.caisson.flake-parts.mkTopConfiguration { };

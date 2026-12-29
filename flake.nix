@@ -31,11 +31,6 @@
         projects = dependencies: {
           inherit (dependencies) caisson;
         };
-
-        # The registrations, read from the directories under the root's
-        # path. modules/ holds the home-manager module,
-        # modules/homeManager/topside.
-        conventions = caisson.lib.caisson.conventions;
       };
     in
     lib.caisson.flake-parts.mkTopConfiguration { };
