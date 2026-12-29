@@ -13,8 +13,8 @@ in
 {
   manifest = manifestPathOf manifest;
   name = l.name or null;
-  # The root as mkLib records it, with `path`, the location of the tree,
-  # as a string or null, and `storePath`, the store path in `outPath`.
+  # The root as mkLib records it. `path` is the location of the tree, as
+  # a string or null, and `storePath` is the store path in `outPath`.
   # `toJSON` prints a set that holds `outPath` as that path alone, so
   # the store path goes under another name.
   root =

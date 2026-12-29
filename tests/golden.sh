@@ -229,10 +229,10 @@ check options-shapes option list . enable
 # The namespaces of `lib.caisson` and `lib.caisson-core`, written by hand.
 check namespace-shapes namespace show
 
-# The dependencies of tests/dependencies.nix: dependencies without a
-# pin beside a flake input, under a root that records the location of
-# its tree, and npins pins that NPINS_OVERRIDE_<name> replaced, whose
-# marks the case keeps.
+# The dependencies of tests/dependencies.nix. pinless holds
+# dependencies without a pin beside a flake input, under a root that
+# records the location of its tree. npins-overridden holds npins pins
+# that NPINS_OVERRIDE_<name> replaced, and its case keeps their marks.
 top=(--file tests/dependencies.nix --attr pinless)
 check dependencies-pinless dependency list
 top=(--file tests/dependencies.nix --attr npins-overridden)

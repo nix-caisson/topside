@@ -1052,9 +1052,10 @@ pub fn ancestors(ctx: &Ctx, data: &Json) -> String {
 
 // ----------------------------------------------------------- dependencies
 
-/// The note on an overridden pin: what replaced the source, by pin
-/// system. `NPINS_OVERRIDE_<name>` names the pin with each byte that is
-/// not an ASCII letter or digit written as `_`, as npins reads it.
+/// The note on an overridden pin, which says what replaced the source
+/// under the pin's system. `NPINS_OVERRIDE_<name>` names the pin with
+/// each byte that is not an ASCII letter or digit written as `_`, as
+/// npins reads the variable.
 fn overridden_note(name: &str, pin: &Json) -> String {
     match pin.get("system").as_str() {
         Some("npins") => {
@@ -1117,8 +1118,8 @@ pub fn dependencies(data: &Json) -> String {
     } else {
         "no revision".to_string()
     };
-    // The location of the tree, or the store path of a root recorded
-    // without one.
+    // The location of the tree, or the store path when the root records
+    // no location.
     let location = root
         .get("path")
         .as_str()
