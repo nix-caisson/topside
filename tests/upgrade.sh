@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 #
-# The tests of `dependency upgrade`: topside moves the pins of temporary copies of
-# the caisson tops in tests/upgrade, a flake and a flakeless caisson top
-# pinned by npins, whose dependencies are local git repositories this
-# script creates as remotes and moves on. Each case compares what
-# topside printed with tests/golden/upgrade-<case>.txt and checks the
-# pin files it wrote.
+# The tests of `dependency upgrade`. topside moves the pins of
+# temporary copies of the caisson tops in tests/upgrade: a flake, a
+# flakeless caisson top pinned by npins, and a flakeless caisson top
+# pinned by a flake.lock that pins.flake-compat reads. Their pinned
+# dependencies are local git repositories that this script creates as
+# remotes and moves on. Each case compares what topside printed with
+# tests/golden/upgrade-<case>.txt and checks the pin files it wrote.
 #
 #   tests/upgrade.sh [--update] [--caisson <flake ref>]
 #
@@ -105,7 +106,7 @@ normalize() {
 }
 
 failures=0
-golden=tests/golden
+golden=$repo/tests/golden
 
 compare() {
   local file=$golden/upgrade-$1.txt actual
@@ -142,10 +143,23 @@ same_file() {
 
 # ------------------------------------------------------------------ flake
 
-mkdir "$base/flake"
+mkdir -p "$base/flake/extra"
+echo "a dependency without a pin" >"$base/flake/extra/README"
 sed -e "s|@BASE@|$base|g" -e "s|@CAISSON@|$caisson|g" \
   tests/upgrade/flake/flake.nix >"$base/flake/flake.nix"
 nix flake lock "path:$base/flake" 2>/dev/null
+
+# The flakeless caisson top whose pins pins.flake-compat reads from a
+# flake.lock. It is a git repository with the flake in its root
+# directory and the caisson top in nix/default.nix.
+compat=$base/compat
+mkdir -p "$compat/nix"
+sed -e "s|@BASE@|$base|g" tests/upgrade/flake-compat/flake.nix >"$compat/flake.nix"
+sed -e "s|@CAISSON@|$caisson|g" tests/upgrade/flake-compat/nix/default.nix >"$compat/nix/default.nix"
+nix flake lock "path:$compat" 2>/dev/null
+git init -q -b main "$compat"
+git -C "$compat" add flake.nix flake.lock nix/default.nix
+git -C "$compat" commit -q -m init
 
 # The npins caisson top pins the remotes as they stand now.
 mkdir -p "$base/npins"
@@ -195,6 +209,9 @@ case_ flake-dry-run --dry-run
 same_file "$lock" "$base/flake.lock.before" "--dry-run wrote flake.lock"
 
 case_ flake-unknown nope
+# extra has no pin, so a run of every dependency skips it, and a run
+# that names it is refused.
+case_ flake-pinless extra
 case_ flake-not-installed alpha --updater hydra
 same_file "$lock" "$base/flake.lock.before" "a refused dependency wrote flake.lock"
 
@@ -286,6 +303,22 @@ grep -qx 'password=token-for-github' "$base/credential-github" ||
   fail "git did not give the updater the token for github.com"
 grep -q 'password=' "$base/credential-other" &&
   fail "git gave the updater a password for example.org"
+
+# ----------------------------------------------------------- flake-compat
+
+# The flakeless caisson top whose flake.lock pins.flake-compat reads.
+# The script runs topside from the directory above the repository, so
+# the flake to update comes from the root the caisson top records and
+# not from the current directory or the directory of the file.
+cd "$base"
+top=(--file compat/nix/default.nix)
+cp "$compat/flake.lock" "$base/compat.lock.before"
+case_ flake-compat-dry-run --dry-run
+same_file "$compat/flake.lock" "$base/compat.lock.before" "--dry-run wrote the flake.lock of compat"
+case_ flake-compat-native beta
+[[ $(jq -r .nodes.beta.locked.rev "$compat/flake.lock") == "$(head_of beta)" ]] ||
+  fail "native did not lock beta of compat to the head of main"
+cd "$repo"
 
 # ------------------------------------------------------------------ npins
 

@@ -1,0 +1,51 @@
+{
+  "dependencies": {
+    "extra": {
+      "pin": {},
+      "upgrade": null
+    },
+    "nixpkgs": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": null,
+        "narHash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "overridden": false,
+        "rev": "0000000000000000000000000000000000000000",
+        "system": "flake",
+        "url": "github:NixOS/nixpkgs/nixos-unstable"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "tree": {
+      "pin": {},
+      "upgrade": null
+    }
+  },
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "name": "pinless",
+  "root": {
+    "dirty": false,
+    "dirtyRev": null,
+    "dirtyShortRev": null,
+    "lastModified": null,
+    "lastModifiedDate": null,
+    "narHash": null,
+    "path": "/repo/tests",
+    "rev": null,
+    "revCount": null,
+    "shortRev": null,
+    "storePath": "/nix/store/00000000000000000000000000000000-source",
+    "submodules": null
+  }
+}

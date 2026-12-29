@@ -143,6 +143,7 @@
     "rev": null,
     "revCount": null,
     "shortRev": null,
+    "storePath": "/nix/store/<hash>-source",
     "submodules": null
   }
 }

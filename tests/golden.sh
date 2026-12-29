@@ -229,6 +229,17 @@ check options-shapes option list . enable
 # The namespaces of `lib.caisson` and `lib.caisson-core`, written by hand.
 check namespace-shapes namespace show
 
+# The dependencies of tests/dependencies.nix. pinless holds
+# dependencies without a pin beside a flake input, under a root that
+# records the location of its tree. npins-overridden holds npins pins
+# that NPINS_OVERRIDE_<name> replaced, and its case keeps their marks.
+top=(--file tests/dependencies.nix --attr pinless)
+check dependencies-pinless dependency list
+top=(--file tests/dependencies.nix --attr npins-overridden)
+keep_overrides=true
+check dependencies-npins-overridden dependency list
+keep_overrides=false
+
 # The profile adapters of tests/profiles.nix: a home-manager
 # configuration whose packages a switch to the NixOS configuration
 # sets, a home-manager configuration whose activation sets them, and a

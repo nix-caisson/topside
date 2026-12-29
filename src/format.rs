@@ -1052,12 +1052,40 @@ pub fn ancestors(ctx: &Ctx, data: &Json) -> String {
 
 // ----------------------------------------------------------- dependencies
 
+/// The note on an overridden pin, which says what replaced the source
+/// under the pin's system. `NPINS_OVERRIDE_<name>` names the pin with
+/// each byte that is not an ASCII letter or digit written as `_`, as
+/// npins reads the variable.
+fn overridden_note(name: &str, pin: &Json) -> String {
+    match pin.get("system").as_str() {
+        Some("npins") => {
+            let variable: String = name
+                .bytes()
+                .map(|b| {
+                    if b.is_ascii_alphanumeric() {
+                        b as char
+                    } else {
+                        '_'
+                    }
+                })
+                .collect();
+            format!("overridden for this evaluation: NPINS_OVERRIDE_{variable} replaced the pin")
+        }
+        _ => "overridden for this evaluation: the source differs from the lock".to_string(),
+    }
+}
+
 pub fn dependencies(data: &Json) -> String {
     let dependencies = data.get("dependencies");
     let mut systems: Vec<String> = Vec::new();
     let mut files: Vec<String> = Vec::new();
     for (_, dependency) in dependencies.members() {
         let pin = dependency.get("pin");
+        // A dependency without a pin system, such as a path, has no pin
+        // files.
+        if pin.get("system").is_null() {
+            continue;
+        }
         let system = pin.get("system").text();
         if !systems.contains(&system) {
             systems.push(system);
@@ -1090,16 +1118,28 @@ pub fn dependencies(data: &Json) -> String {
     } else {
         "no revision".to_string()
     };
+    // The location of the tree, or the store path when the root records
+    // no location.
+    let location = root
+        .get("path")
+        .as_str()
+        .or_else(|| root.get("storePath").as_str())
+        .unwrap_or("(no path)")
+        .to_string();
     let mut rows = vec![vec![
         "root".to_string(),
         data.get("name").as_str().unwrap_or("(unnamed)").to_string(),
-        root.get("path").text(),
+        location,
         revision,
     ]];
     out.push_str(&table(&rows, 0));
     rows.clear();
     for (name, dependency) in dependencies.members() {
         let pin = dependency.get("pin");
+        if pin.get("system").is_null() {
+            rows.push(vec![nix::escape_identifier(name), "(no pin)".to_string()]);
+            continue;
+        }
         // The default updater that `upgrades.<name>` of `mkLib` names, recorded at
         // `upgrade` with its arguments and the position that declared
         // it; a null position is the native default.
@@ -1117,7 +1157,10 @@ pub fn dependencies(data: &Json) -> String {
                 Some(rev) => format!("rev {rev}"),
                 None => "no revision".to_string(),
             },
-            format!("narHash {}", pin.get("narHash").text()),
+            match pin.get("narHash").as_str() {
+                Some(hash) => format!("narHash {hash}"),
+                None => "no narHash".to_string(),
+            },
         ];
         let mut notes = Vec::new();
         let args: Vec<String> = upgrade
@@ -1138,9 +1181,7 @@ pub fn dependencies(data: &Json) -> String {
             });
         }
         if pin.get("overridden").as_bool() == Some(true) {
-            notes.push(
-                "overridden for this evaluation: the source differs from the lock".to_string(),
-            );
+            notes.push(overridden_note(name, pin));
         }
         if !pin.get("follows").is_null() {
             notes.push(format!("follows {}", nix::value(pin.get("follows"))));

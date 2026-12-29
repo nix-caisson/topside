@@ -1,0 +1,77 @@
+{
+  "dependencies": {
+    "caisson": {
+      "pin": {
+        "files": {
+          "refs": "npins/sources.json",
+          "revisions": "npins/sources.json"
+        },
+        "hash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "overridden": true,
+        "system": "npins",
+        "url": "https://github.com/nix-caisson/caisson.git"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "nixpkgs": {
+      "pin": {
+        "files": {
+          "refs": "npins/sources.json",
+          "revisions": "npins/sources.json"
+        },
+        "hash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "narHash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "overridden": false,
+        "rev": "0000000000000000000000000000000000000000",
+        "system": "npins",
+        "url": "https://github.com/NixOS/nixpkgs.git"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "nixpkgs.lib": {
+      "pin": {
+        "files": {
+          "refs": "npins/sources.json",
+          "revisions": "npins/sources.json"
+        },
+        "hash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+        "overridden": true,
+        "system": "npins",
+        "url": "https://github.com/nix-community/nixpkgs.lib.git"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    }
+  },
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "name": "npins-overridden",
+  "root": {
+    "dirty": false,
+    "dirtyRev": null,
+    "dirtyShortRev": null,
+    "lastModified": null,
+    "lastModifiedDate": null,
+    "narHash": null,
+    "path": null,
+    "rev": null,
+    "revCount": null,
+    "shortRev": null,
+    "storePath": "/nix/store/00000000000000000000000000000000-source",
+    "submodules": null
+  }
+}

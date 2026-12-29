@@ -9,6 +9,8 @@
 #   beta    follows the branch main, moved natively
 #   gamma   pinned to a tag whose url is written a second time below,
 #           so the flake writer refuses to set it
+#   extra   a path, a dependency without a pin, which no pin system
+#           moves; the script creates the directory
 {
   description = "A flake caisson top whose pins topside upgrade moves";
 
@@ -28,7 +30,9 @@
     inputs@{ caisson, ... }:
     let
       lib = caisson.lib.caisson.mkLib {
-        dependencies = caisson.lib.caisson.pins.flake inputs;
+        dependencies = caisson.lib.caisson.pins.flake inputs // {
+          extra = ./extra;
+        };
         root = caisson.lib.caisson.roots.flake inputs ./.;
         name = "upgrade-flake";
         # alpha moves by the tag updater by default; the other
