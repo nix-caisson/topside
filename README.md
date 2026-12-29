@@ -122,7 +122,9 @@ configuration `alice` nested in `laptop`. The script also reads
 record, `tests/dependencies.nix`, dependencies without a pin and
 npins pins that `NPINS_OVERRIDE_<name>` replaced,
 `tests/profiles.nix`, the profile adapters of home-manager
-configurations, and `tests/deferred.nix`, a deferred configuration
+configurations, `tests/check-records.nix`, a check whose entry caisson
+refuses beside a check it does not, and categories that nested
+configurations declare, and `tests/deferred.nix`, a deferred configuration
 whose discovery program is built from the nixpkgs the fixture pins.
 `tests/golden.sh --update` rewrites the golden files and the captures
 in `tests/data` from the runs. Arguments `--override-input <input>

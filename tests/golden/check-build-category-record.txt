@@ -1,0 +1,3 @@
+--file tests/check-records.nix --attr category-record   0 of 1 check for x86_64-linux selected   (category idle)   --no-run: nothing is built
+
+certifiable: every selected check is in the local store

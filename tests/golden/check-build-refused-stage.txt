@@ -1,0 +1,7 @@
+topside: the selection holds a check whose entry caisson refuses, so nothing is built; select other checks, or fix the check:
+
+`misdeclared`:
+caisson: the check `misdeclared` of the configuration at the caisson top,
+declared at checks: /repo/tests/check-records.nix:1, is of the volatile category
+`online`, and its derivation is not a fixed-output derivation.
+exit 1

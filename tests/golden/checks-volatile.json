@@ -42,9 +42,11 @@
       "description": "a build that fails",
       "name": "broken",
       "namePath": [],
+      "refused": null,
       "requiredFeatures": [],
       "stages": [],
       "top": null,
+      "undecidedStages": [],
       "volatile": false
     },
     {
@@ -59,11 +61,13 @@
       "description": "an empty file builds",
       "name": "cheap",
       "namePath": [],
+      "refused": null,
       "requiredFeatures": [],
       "stages": [
         "quick"
       ],
       "top": null,
+      "undecidedStages": [],
       "volatile": false
     },
     {
@@ -78,6 +82,7 @@
       "description": "an empty file builds on a machine with a feature no Nix has",
       "name": "needs-feature",
       "namePath": [],
+      "refused": null,
       "requiredFeatures": [
         "topside-absent-feature"
       ],
@@ -85,6 +90,7 @@
         "quick"
       ],
       "top": null,
+      "undecidedStages": [],
       "volatile": false
     },
     {
@@ -99,11 +105,13 @@
       "description": "the probe passes",
       "name": "probe",
       "namePath": [],
+      "refused": null,
       "requiredFeatures": [],
       "stages": [
         "online"
       ],
       "top": null,
+      "undecidedStages": [],
       "volatile": true
     },
     {
@@ -118,11 +126,13 @@
       "description": "every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it",
       "name": "registries",
       "namePath": [],
+      "refused": null,
       "requiredFeatures": [],
       "stages": [
         "quick"
       ],
       "top": null,
+      "undecidedStages": [],
       "volatile": false
     },
     {
@@ -137,11 +147,13 @@
       "description": "another empty file builds",
       "name": "unbuilt",
       "namePath": [],
+      "refused": null,
       "requiredFeatures": [],
       "stages": [
         "quick"
       ],
       "top": null,
+      "undecidedStages": [],
       "volatile": false
     }
   ],

@@ -1,0 +1,12 @@
+--file tests/check-records.nix --attr category-record   1 check for x86_64-linux
+
+name        category   needs   stages   description
+lab-check   lab                         the check lab-check
+
+declared
+  lab-check   the caisson top   checks: /repo/tests/check-records.nix:1
+
+categories
+  build      The artifact builds.
+  idle       Declared by a nested configuration, named by no check.
+  lab        Declared by a nested configuration.
