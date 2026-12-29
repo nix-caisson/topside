@@ -217,7 +217,7 @@
       "special": true,
       "summary": {
         "caisson": {
-          "overridden": true
+          "overridden": false
         },
         "flake-parts": {
           "overridden": false
@@ -229,6 +229,9 @@
           "overridden": false
         },
         "nixpkgs-lib": {
+          "overridden": false
+        },
+        "spare": {
           "overridden": false
         }
       }
@@ -802,10 +805,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798528938,
-        "lastModifiedDate": "20261229072218",
-        "narHash": "sha256-PuGVaO1cm3Nci3o6bx81yiPJKm9NDb/JL6hWWEVYkJQ=",
-        "path": "/nix/store/yp99j5ss9432l2y7c2rpqq7ck4s32pyj-source",
+        "lastModified": 1798542694,
+        "lastModifiedDate": "20261229111134",
+        "narHash": "sha256-hDnMQNBK0HRsC1hbfesI3D2AxdazfYeMkmG8JEi6pjQ=",
+        "path": "/nix/store/iiqmn29mq8w7d9ymklq2f9imf78iqjwy-source",
         "rev": null,
         "revCount": null,
         "shortRev": null,

@@ -9,7 +9,8 @@
 #
 # --update rewrites the golden files, and the captures in tests/data
 # that the unit tests format. --override-input is passed to every
-# topside run, so the fixture can be read on another caisson than its
+# topside run that reads the fixture, except the case of an overridden
+# dependency, so the fixture can be read on another caisson than its
 # lock pins:
 #
 #   tests/golden.sh --override-input caisson github:nix-caisson/caisson
@@ -17,14 +18,23 @@
 # topside is the build of this repository (`nix build .#topside`), or
 # the program named by $TOPSIDE.
 #
-# What changes from one checkout or revision to the next is replaced
-# before comparing: the path of the repository, store path hashes,
-# revisions, narHashes, and lastModified times. The line and column of
-# a position in a file under lib-overlays/ are replaced too. Those
-# files are the sources of caisson and caisson-core, and their line
-# numbers move with each change to caisson's main branch, which
-# --override-input reads. The path of the file stays in the golden
-# file.
+# The golden files match on the caisson revision the fixture's lock
+# pins and on caisson's main branch alike. What changes from one checkout or
+# revision to the next is replaced before comparing: the path of the
+# repository, store path hashes, revisions, narHashes, and
+# lastModified times. A position in a file under lib-overlays/ is
+# replaced by its project and lib-overlays/<file>:<line>. Those files
+# are the sources of caisson and caisson-core, which move and change
+# with each change to caisson's main branch. Whether a dependency is
+# overridden is replaced by the mark of a dependency that is not, since
+# it says whether --override-input named a revision other than the one
+# in the lock. The case of an overridden dependency keeps the mark: it
+# reads the fixture with its `spare` input replaced by the flake
+# in tests/override-spare, a source that differs from the lock on
+# every run, and with no other override. The namespaces of
+# `lib.caisson` hold the names caisson defines, so the case of the
+# fixture compares the namespaces the fixture determines, and the case
+# of tests/shapes.nix compares the whole of a record written by hand.
 
 set -euo pipefail
 
@@ -65,9 +75,24 @@ normalize() {
     -e 's/lastModified=[0-9]+/lastModified=0/g' \
     -e 's|narHash=sha256-[A-Za-z0-9%+/]+|narHash=sha256-<hash>|g' \
     -e 's/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} UTC/<time> UTC/g' \
-    -e 's#(lib-overlays/[A-Za-z0-9_./-]+\.nix):[0-9]+(:[0-9]+)?#\1:<line>#g' \
-    -e '/"file": "[^"]*lib-overlays\/[^"]*"/{n;s/"line": [0-9]+/"line": "<line>"/;}'
+    -e 's#lib-overlays/[A-Za-z0-9_./-]+\.nix:[0-9]+(:[0-9]+)?#lib-overlays/<file>:<line>#g' \
+    -e '/"file": "[^"]*lib-overlays\/[^"]*"/{s#"file": "([^"]*)lib-overlays/[^"]*\.nix"#"file": "\1lib-overlays/<file>"#;n;s/"line": [0-9]+/"line": "<line>"/;}'
 }
+
+# The marks of an overridden dependency, replaced by those of a
+# dependency that is not overridden: the note after its pin in
+# `dependency list`, the mark after its name in `manifest show` and
+# `ecosystem list`, and `overridden` in the JSON.
+unoverride() {
+  sed -E \
+    -e 's/ +\(overridden( for this evaluation: the source differs from the lock)?\)$//' \
+    -e 's/ \(overridden\)//g' \
+    -e 's/"overridden": true/"overridden": false/'
+}
+
+# Whether compare keeps the marks of an overridden dependency, which
+# the case of an overridden dependency sets.
+keep_overrides=false
 
 laptop=children.system.x86_64-linux.children.nixos.laptop
 alice=$laptop.children.system.x86_64-linux.children.home-manager.alice
@@ -119,9 +144,24 @@ exit $status"
   fi
 }
 
+# check_namespaces <name> <path>: the text of `namespace show` for the
+# manifest at <path>, cut to its heading and the namespaces the fixture
+# determines, with the gap after the first column cut to three spaces.
+# The width of the first column is that of the longest namespace
+# caisson defines.
+check_namespaces() {
+  local name=$1 text
+  text=$(run namespace show "$2" 2>&1 | sed -n -E -e '1p' \
+    -e 's/^(  lib\.caisson\.(configs|dependencies|evalDataDirs|pkgOverlays|sourceDirs)) {3,}/\1   /p') || true
+  compare "$name.txt" "$text"
+}
+
 compare() {
   local file=$golden/$1 actual
   actual=$(printf '%s\n' "$2" | normalize)
+  if ! $keep_overrides; then
+    actual=$(printf '%s\n' "$actual" | unoverride)
+  fi
   if $update; then
     printf '%s\n' "$actual" >"$file"
   elif ! diff -u "$file" <(printf '%s\n' "$actual"); then
@@ -147,7 +187,7 @@ check selections-alice selection show "$alice"
 check ecosystems-laptop ecosystem list "$laptop"
 check ecosystems-default ecosystem list pkgSets.default
 check pkgsets-alice pkgset list "$alice"
-check namespace-laptop namespace show "$laptop"
+check_namespaces namespace-laptop "$laptop"
 check value-hostname value show "$laptop" config.networking.hostName
 check value-unfree value show pkgSets.other config.allowUnfree
 check value-version value show "$set_x86" hello.version
@@ -168,6 +208,16 @@ check error-package package show pkgSets.default hello
 check error-noun-alone option
 check error-unknown-verb option frobnicate
 
+# An overridden dependency: the fixture read with its `spare` input
+# replaced by tests/override-spare, and with none of the overrides
+# given to golden.sh, so `spare` is the one overridden dependency.
+given_overrides=("${overrides[@]}")
+overrides=(--override-input spare path:./tests/override-spare)
+keep_overrides=true
+check dependencies-overridden dependency list
+keep_overrides=false
+overrides=("${given_overrides[@]}")
+
 # Every shape of an export record: a single value, values by name,
 # values by system and name, and a single value by system.
 top=(--file tests/shapes.nix)
@@ -176,6 +226,8 @@ check exports-shapes export list
 check manifest-shapes manifest show
 # An option tree with declarations that throw beside a declaration that does not.
 check options-shapes option list . enable
+# The namespaces of `lib.caisson` and `lib.caisson-core`, written by hand.
+check namespace-shapes namespace show
 
 # The profile adapters of tests/profiles.nix: a home-manager
 # configuration whose packages a switch to the NixOS configuration

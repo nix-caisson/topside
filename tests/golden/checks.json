@@ -30,7 +30,7 @@
       "category": "build",
       "code": [
         {
-          "file": "lib-overlays/home-manager/default.nix",
+          "file": "lib-overlays/<file>",
           "line": "<line>",
           "project": "caisson"
         },
@@ -69,7 +69,7 @@
       "category": "eval",
       "code": [
         {
-          "file": "lib-overlays/integrations/registries-check.nix",
+          "file": "lib-overlays/<file>",
           "line": "<line>",
           "project": "caisson"
         }
@@ -88,7 +88,7 @@
       "category": "build",
       "code": [
         {
-          "file": "lib-overlays/nixos/default.nix",
+          "file": "lib-overlays/<file>",
           "line": "<line>",
           "project": "caisson"
         },

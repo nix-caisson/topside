@@ -118,17 +118,28 @@ updaters file it writes, the package it installs, and the alias.
 the output with `tests/golden`. The fixture is a flake-parts caisson
 top holding the NixOS configuration `laptop`, with the home-manager
 configuration `alice` nested in `laptop`. The script also reads
-`tests/shapes.nix`, the shapes of an export record, `tests/profiles.nix`,
-the profile adapters of home-manager configurations, and
-`tests/deferred.nix`, a deferred configuration whose discovery program
-is built from the nixpkgs the fixture pins. `tests/golden.sh --update`
-rewrites the golden files and the captures in `tests/data` from the
-runs. Arguments `--override-input <input> <ref>` are passed to every
-run, so the fixture can be read on another caisson:
+`tests/shapes.nix`, the shapes of an export record and a namespace
+record, `tests/profiles.nix`, the profile adapters of home-manager
+configurations, and `tests/deferred.nix`, a deferred configuration
+whose discovery program is built from the nixpkgs the fixture pins.
+`tests/golden.sh --update` rewrites the golden files and the captures
+in `tests/data` from the runs. Arguments `--override-input <input>
+<ref>` are passed to every run that reads the fixture, so the fixture
+can be read on another caisson:
 
 ```console
 $ tests/golden.sh --override-input caisson github:nix-caisson/caisson
 ```
+
+The golden files match on the caisson revision the fixture's lock pins
+and on caisson's main branch alike. Before comparing, the script replaces what
+differs between caisson revisions and is not what a case checks: the
+file and line of a position in the sources of caisson and caisson-core,
+and whether a dependency is overridden. The fixture's case of
+`namespace show` compares the namespaces the fixture determines. The
+case `dependencies-overridden` keeps the override marks: it reads the
+fixture with its `spare` input replaced by the flake in
+`tests/override-spare`, and with no other override.
 
 `tests/check.sh` runs `check build` on `tests/checks` and builds into
 the local Nix store. It names its checks with a fresh nonce, so each

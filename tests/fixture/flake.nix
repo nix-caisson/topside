@@ -16,6 +16,12 @@
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs-lib";
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    # The dependency the golden case of an overridden dependency
+    # replaces with the flake in tests/override-spare. The names of the
+    # dependencies fit on the `dependencies` line of `manifest show`
+    # with caisson marked as overridden, so the golden tests print that
+    # line whole on caisson main too.
+    spare.url = "github:nix-systems/default";
   };
 
   outputs =
