@@ -15,5 +15,5 @@
   services.openssh.enable = true;
   system.stateVersion = "25.05";
   users.users.alice.isNormalUser = true;
-  caisson.home-manager.configurations.alice = lib.caisson.home-manager.mkConfiguration { };
+  caisson.children.home-manager.alice = lib.caisson.home-manager.mkConfiguration { };
 }

@@ -127,13 +127,6 @@
         ]
       }
     },
-    "crossChildFrom": {
-      "special": false,
-      "summary": {
-        "kind": "set",
-        "names": []
-      }
-    },
     "crossChildLevel": {
       "special": false,
       "summary": {
@@ -645,19 +638,12 @@
       "special": true,
       "summary": {
         "caisson": 68,
-        "caisson-core": 45
+        "caisson-core": 46
       }
     },
     "nearest": {
       "special": true,
       "summary": {}
-    },
-    "nearestCrossPending": {
-      "special": false,
-      "summary": {
-        "kind": "set",
-        "names": []
-      }
     },
     "nearestPending": {
       "special": false,

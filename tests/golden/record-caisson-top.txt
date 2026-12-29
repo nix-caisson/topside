@@ -32,11 +32,10 @@ caisson top (flake-parts)
   checkCategories            build  eval  format  qemu  unit  vm
   checkStages                evaluation
   history                    6 events here after 171 inherited, 192 in the list   (history)
-  namespaces                 lib.caisson: 68 names  lib.caisson-core: 45 names   (namespace)
+  namespaces                 lib.caisson: 68 names  lib.caisson-core: 46 names   (namespace)
   childrenCode               nixos
   class                      "flake"
   configGroup                "flake-parts"
-  crossChildFrom             { }
   crossChildLevel            null
   crossChildLevelPath        null
   defaultEcosystemSrcNames   nixos
@@ -48,7 +47,6 @@ caisson top (flake-parts)
   forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences
   forNearestChildren         extraDefaultModuleImports  unsafeCrossChildReferences
   libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (45 in all)
-  nearestCrossPending        { }
   nearestPending             { }
   pkgOverlayProjects         default
   registryEntries            "modules.flake.caisson/core"  … (4 in all)

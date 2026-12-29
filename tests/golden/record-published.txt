@@ -32,12 +32,11 @@ home-manager alice (x86_64-linux) in nixos laptop
   checkCategories            build  eval  format  qemu  unit  vm
   checkStages                { }
   history                    8 events here after 184 inherited, 192 in the list   (history)
-  namespaces                 lib.caisson: 68 names  lib.caisson-core: 45 names   (namespace)
+  namespaces                 lib.caisson: 68 names  lib.caisson-core: 46 names   (namespace)
   activation                 identity  marker  profileAdapter
   childrenCode               { }
   class                      "homeManager"
   configGroup                "home-manager"
-  crossChildFrom             { }
   crossChildLevel            null
   crossChildLevelPath        null
   defaultEcosystemSrcNames   nixos
@@ -51,7 +50,6 @@ home-manager alice (x86_64-linux) in nixos laptop
   forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences
   forNearestChildren         extraDefaultModuleImports  unsafeCrossChildReferences
   libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (45 in all)
-  nearestCrossPending        { }
   nearestPending             { }
   pkgOverlayProjects         default
   registryEntries            "modules.generic.caisson/caisson"  … (8 in all)
