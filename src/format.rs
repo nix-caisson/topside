@@ -1113,7 +1113,10 @@ pub fn dependencies(data: &Json) -> String {
             nix::escape_identifier(name),
             updater,
             pin.get("url").text(),
-            format!("rev {}", pin.get("rev").text()),
+            match pin.get("rev").as_str() {
+                Some(rev) => format!("rev {rev}"),
+                None => "no revision".to_string(),
+            },
             format!("narHash {}", pin.get("narHash").text()),
         ];
         let mut notes = Vec::new();
