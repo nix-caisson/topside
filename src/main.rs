@@ -346,7 +346,9 @@ configs.
 usage: topside <caisson-top> [<global options>] manifest show [<path>]
 
 Prints every field of the manifest's record on a separate line. A
-field holding manifests prints their attribute paths, and a field
+field holding manifests prints each by its short name, such as lib,
+system x86_64-linux, or nixos laptop (x86_64-linux), and --json prints
+the kind, the attribute path, and the integration of each. A field
 another command prints in full is cut to its names or a count, marked
 with that command.
 "
