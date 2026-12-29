@@ -80,9 +80,11 @@ in
 pkgs.callPackage "${sources.topside}/pkg-overlays/default/packages/topside" { }
 ```
 
-The home-manager module of this flake, `topside/topside` in the module
-registry of its `mkLib` and the file `modules/homeManager/topside`,
-installs topside. `programs.topside.updaters` installs updater
+The home-manager module of this flake, the file
+`modules/homeManager/topside`, installs topside. The `mkLib` of this
+flake registers it as `modules.homeManager.topside`, and a project
+that lists topside in `projects` reads it as
+`modules.homeManager."topside/topside"`. `programs.topside.updaters` installs updater
 programs for `dependency upgrade` under names, and
 `programs.topside.shellAlias` adds a shell alias for `topside`:
 
