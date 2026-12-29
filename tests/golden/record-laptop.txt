@@ -32,12 +32,11 @@ nixos laptop (x86_64-linux)
   checkCategories            build  eval  format  qemu  unit  vm
   checkStages                { }
   history                    7 events here after 177 inherited, 192 in the list   (history)
-  namespaces                 lib.caisson: 68 names  lib.caisson-core: 45 names   (namespace)
+  namespaces                 lib.caisson: 68 names  lib.caisson-core: 46 names   (namespace)
   activation                 identity  marker  standsAlone
   childrenCode               home-manager
   class                      "nixos"
   configGroup                "nixos"
-  crossChildFrom             { }
   crossChildLevel            null
   crossChildLevelPath        null
   defaultEcosystemSrcNames   nixos
@@ -51,7 +50,6 @@ nixos laptop (x86_64-linux)
   forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences
   forNearestChildren         extraDefaultModuleImports  unsafeCrossChildReferences
   libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (45 in all)
-  nearestCrossPending        { }
   nearestPending             { }
   pkgOverlayProjects         default
   registryEntries            "modules.generic.caisson/activation-marker"  … (8 in all)

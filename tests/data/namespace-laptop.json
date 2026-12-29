@@ -152,7 +152,6 @@
         "class",
         "configGroup",
         "configs",
-        "crossChildFrom",
         "crossChildLevel",
         "crossChildLevelPath",
         "defaultEcosystemSrc",
@@ -180,7 +179,6 @@
         "name",
         "namespaces",
         "nearest",
-        "nearestCrossPending",
         "nearestPending",
         "outputs",
         "parent",
@@ -709,6 +707,7 @@
       "selectedSourceName",
       "strings",
       "types",
+      "withEvaluation",
       "withManifests"
     ]
   }
