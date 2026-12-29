@@ -1,11 +1,11 @@
 children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  (home-manager)
   ancestors, from the caisson top
-    lib           path:/repo/tests/fixture?lastModified=1798528938&narHash=sha256-PuGVaO1cm3Nci3o6bx81yiPJKm9NDb/JL6hWWEVYkJQ%3D
-    flake-parts   path:/repo/tests/fixture?lastModified=1798528938&narHash=sha256-PuGVaO1cm3Nci3o6bx81yiPJKm9NDb/JL6hWWEVYkJQ%3D
+    lib           path:/repo/tests/fixture?lastModified=1798542694&narHash=sha256-hDnMQNBK0HRsC1hbfesI3D2AxdazfYeMkmG8JEi6pjQ%3D
+    flake-parts   path:/repo/tests/fixture?lastModified=1798542694&narHash=sha256-hDnMQNBK0HRsC1hbfesI3D2AxdazfYeMkmG8JEi6pjQ%3D
     system        children.system.x86_64-linux
     nixos         children.system.x86_64-linux.children.nixos.laptop
     system        children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux
   nearest, by integration
-    flake-parts   path:/repo/tests/fixture?lastModified=1798528938&narHash=sha256-PuGVaO1cm3Nci3o6bx81yiPJKm9NDb/JL6hWWEVYkJQ%3D
+    flake-parts   path:/repo/tests/fixture?lastModified=1798542694&narHash=sha256-hDnMQNBK0HRsC1hbfesI3D2AxdazfYeMkmG8JEi6pjQ%3D
     nixos         children.system.x86_64-linux.children.nixos.laptop
     system        children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux

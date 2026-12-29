@@ -1,0 +1,28 @@
+{
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "namespaces": {
+    "caisson": {
+      "caisson-colmena": [
+        "hiveOf",
+        "mkConfiguration"
+      ],
+      "conventions": null,
+      "elide": null,
+      "evalDataDirs": [],
+      "nixos": [
+        "mkConfiguration",
+        "mkModule",
+        "types"
+      ]
+    },
+    "caisson-core": [
+      "attrsets",
+      "compose",
+      "lists"
+    ]
+  }
+}

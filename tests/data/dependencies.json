@@ -7,10 +7,10 @@
           "revisions": "flake.lock"
         },
         "follows": null,
-        "lastModified": 1798534663,
-        "narHash": "sha256-FEtR1oyC0WAvmjnxqjKUSgtCfr4wFDESD+2XiZ3Fqz8=",
-        "overridden": true,
-        "rev": "7282bb3f0ed404230fd1ece34dadc86b5a73d78d",
+        "lastModified": 1798524621,
+        "narHash": "sha256-xqRBPRAxerBVCHthsdXfPNIDUHR9fZ+SRsasgxjgb4k=",
+        "overridden": false,
+        "rev": "dca7dcac3c3954c98352d32979c96a72016d1b1f",
         "system": "flake",
         "url": "github:nix-caisson/caisson"
       },
@@ -60,7 +60,7 @@
         },
         "position": {
           "file": "flake.nix",
-          "line": 30,
+          "line": 36,
           "project": "topside-fixture"
         },
         "updater": "tag"
@@ -105,6 +105,26 @@
         "position": null,
         "updater": "native"
       }
+    },
+    "spare": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": null,
+        "lastModified": 1791244623,
+        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
+        "overridden": false,
+        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
+        "system": "flake",
+        "url": "github:nix-systems/default"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
     }
   },
   "manifest": {
@@ -117,10 +137,10 @@
     "dirty": false,
     "dirtyRev": null,
     "dirtyShortRev": null,
-    "lastModified": 1798528938,
-    "lastModifiedDate": "20261229072218",
-    "narHash": "sha256-PuGVaO1cm3Nci3o6bx81yiPJKm9NDb/JL6hWWEVYkJQ=",
-    "path": "/nix/store/yp99j5ss9432l2y7c2rpqq7ck4s32pyj-source",
+    "lastModified": 1798542694,
+    "lastModifiedDate": "20261229111134",
+    "narHash": "sha256-hDnMQNBK0HRsC1hbfesI3D2AxdazfYeMkmG8JEi6pjQ=",
+    "path": "/nix/store/iiqmn29mq8w7d9ymklq2f9imf78iqjwy-source",
     "rev": null,
     "revCount": null,
     "shortRev": null,

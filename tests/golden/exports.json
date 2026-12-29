@@ -3,7 +3,7 @@
     {
       "code": [
         {
-          "file": "lib-overlays/home-manager/default.nix",
+          "file": "lib-overlays/<file>",
           "line": "<line>",
           "project": "caisson"
         }
@@ -39,7 +39,7 @@
     {
       "code": [
         {
-          "file": "lib-overlays/nixos/default.nix",
+          "file": "lib-overlays/<file>",
           "line": "<line>",
           "project": "caisson"
         }
@@ -91,6 +91,10 @@
     },
     {
       "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "spare",
       "prefix": "/nix/store/<hash>-source"
     },
     {

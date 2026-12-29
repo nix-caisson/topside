@@ -64,7 +64,7 @@
   },
   "pins": {
     "caisson": {
-      "overridden": true,
+      "overridden": false,
       "rev": "<rev>",
       "url": "github:nix-caisson/caisson"
     },
@@ -87,6 +87,11 @@
       "overridden": false,
       "rev": "<rev>",
       "url": "github:nix-community/nixpkgs.lib"
+    },
+    "spare": {
+      "overridden": false,
+      "rev": "<rev>",
+      "url": "github:nix-systems/default"
     }
   }
 }

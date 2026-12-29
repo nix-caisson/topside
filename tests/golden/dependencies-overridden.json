@@ -1,0 +1,148 @@
+{
+  "dependencies": {
+    "caisson": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": null,
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": false,
+        "rev": "<rev>",
+        "system": "flake",
+        "url": "github:nix-caisson/caisson"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "flake-parts": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": null,
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": false,
+        "rev": "<rev>",
+        "system": "flake",
+        "url": "github:hercules-ci/flake-parts"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "home-manager": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": null,
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": false,
+        "rev": "<rev>",
+        "system": "flake",
+        "url": "github:nix-community/home-manager"
+      },
+      "upgrade": {
+        "args": {
+          "pattern": "^release-[0-9]{2}\\.[0-9]{2}$"
+        },
+        "position": {
+          "file": "flake.nix",
+          "line": 36,
+          "project": "topside-fixture"
+        },
+        "updater": "tag"
+      }
+    },
+    "nixpkgs": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": null,
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": false,
+        "rev": "<rev>",
+        "system": "flake",
+        "url": "github:NixOS/nixpkgs/nixos-unstable"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "nixpkgs-lib": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": null,
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": false,
+        "rev": "<rev>",
+        "system": "flake",
+        "url": "github:nix-community/nixpkgs.lib"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "spare": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": null,
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": true,
+        "system": "flake",
+        "url": "github:nix-systems/default"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    }
+  },
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "flake-parts"
+  },
+  "name": "topside-fixture",
+  "root": {
+    "dirty": false,
+    "dirtyRev": null,
+    "dirtyShortRev": null,
+    "lastModified": 0,
+    "lastModifiedDate": "0",
+    "narHash": "sha256-<hash>",
+    "path": "/nix/store/<hash>-source",
+    "rev": null,
+    "revCount": null,
+    "shortRev": null,
+    "submodules": null
+  }
+}

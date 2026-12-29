@@ -5,7 +5,8 @@
 # (`nixosConfigurations.<name>`), values by system and name
 # (`packages.<system>.<name>`), or a single value by system
 # (`legacyPackages.<system>`). It also holds an option tree with
-# declarations that throw. tests/golden.sh reads it with `--file`, so it
+# declarations that throw, and the names of `lib.caisson` and
+# `lib.caisson-core`. tests/golden.sh reads it with `--file`, so it
 # needs no inputs.
 let
   segment = type: name: { inherit type name; };
@@ -30,6 +31,30 @@ in
   inputs = [ ];
   childless = false;
   children = { };
+  # The names of `lib.caisson` and `lib.caisson-core`: namespaces with
+  # their names, a namespace with none, and values that are not
+  # attribute sets, which caisson records as null.
+  namespaces = {
+    caisson = {
+      caisson-colmena = [
+        "hiveOf"
+        "mkConfiguration"
+      ];
+      evalDataDirs = [ ];
+      nixos = [
+        "mkConfiguration"
+        "mkModule"
+        "types"
+      ];
+      conventions = null;
+      elide = null;
+    };
+    caisson-core = [
+      "attrsets"
+      "compose"
+      "lists"
+    ];
+  };
   exportRecord = {
     colmenaHive = entry [ (segment "caisson-colmena" "default") ];
     nixosConfigurations.laptop = entry [ (segment "nixos" "laptop") ];

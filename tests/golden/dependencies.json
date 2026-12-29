@@ -9,7 +9,7 @@
         "follows": null,
         "lastModified": 0,
         "narHash": "sha256-<hash>",
-        "overridden": true,
+        "overridden": false,
         "rev": "<rev>",
         "system": "flake",
         "url": "github:nix-caisson/caisson"
@@ -60,7 +60,7 @@
         },
         "position": {
           "file": "flake.nix",
-          "line": 30,
+          "line": 36,
           "project": "topside-fixture"
         },
         "updater": "tag"
@@ -99,6 +99,26 @@
         "rev": "<rev>",
         "system": "flake",
         "url": "github:nix-community/nixpkgs.lib"
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "spare": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": null,
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": false,
+        "rev": "<rev>",
+        "system": "flake",
+        "url": "github:nix-systems/default"
       },
       "upgrade": {
         "args": {},

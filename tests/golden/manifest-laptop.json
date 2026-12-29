@@ -202,7 +202,7 @@
       "special": true,
       "summary": {
         "caisson": {
-          "overridden": true
+          "overridden": false
         },
         "flake-parts": {
           "overridden": false
@@ -214,6 +214,9 @@
           "overridden": false
         },
         "nixpkgs-lib": {
+          "overridden": false
+        },
+        "spare": {
           "overridden": false
         }
       }

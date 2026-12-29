@@ -215,11 +215,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/yp99j5ss9432l2y7c2rpqq7ck4s32pyj-source"
+      "prefix": "/nix/store/iiqmn29mq8w7d9ymklq2f9imf78iqjwy-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/qzsrl6nia1hymzi7n48vv074811g1l1p-source"
+      "prefix": "/nix/store/3wqyvsf7705mgzmra29ikia2i8m8awfb-source"
     },
     {
       "name": "flake-parts",
@@ -236,6 +236,10 @@
     {
       "name": "nixpkgs-lib",
       "prefix": "/nix/store/maxk78bmn4pqy33sk9fd92iblnv2clsc-source"
+    },
+    {
+      "name": "spare",
+      "prefix": "/nix/store/3wgddllhk35g2vr8ybjczx2lkqnrsjw5-source"
     },
     {
       "name": "caisson-core",

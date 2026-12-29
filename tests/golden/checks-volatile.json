@@ -110,7 +110,7 @@
       "category": "eval",
       "code": [
         {
-          "file": "lib-overlays/integrations/default.nix",
+          "file": "lib-overlays/<file>",
           "line": "<line>",
           "project": "caisson"
         }

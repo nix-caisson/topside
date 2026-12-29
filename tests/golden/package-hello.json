@@ -75,6 +75,10 @@
       "prefix": "/nix/store/<hash>-source"
     },
     {
+      "name": "spare",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
       "name": "caisson-core",
       "prefix": "/nix/store/<hash>-source"
     },

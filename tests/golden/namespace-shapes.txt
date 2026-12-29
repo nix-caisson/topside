@@ -1,0 +1,6 @@
+--file tests/shapes.nix  (structural)
+  lib.caisson.caisson-colmena   hiveOf  mkConfiguration
+  lib.caisson.evalDataDirs      (none)
+  lib.caisson.nixos             mkConfiguration  mkModule  types
+  lib.caisson                   conventions  elide   (values that are not attribute sets)
+  lib.caisson-core              attrsets  compose  lists

@@ -116,6 +116,13 @@
         "value": "shapes"
       }
     },
+    "namespaces": {
+      "special": true,
+      "summary": {
+        "caisson": 5,
+        "caisson-core": 3
+      }
+    },
     "nearest": {
       "special": true,
       "summary": {}
