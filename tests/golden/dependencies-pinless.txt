@@ -1,0 +1,5 @@
+pins from flake   (refs in flake.nix, revisions in flake.lock)
+root   pinless   /repo/tests   no revision
+  extra     (no pin)
+  nixpkgs   native   github:NixOS/nixpkgs/nixos-unstable   rev <rev>   narHash sha256-<hash>
+  tree      (no pin)

@@ -113,7 +113,7 @@
           "revisions": "flake.lock"
         },
         "follows": null,
-        "lastModified": 1798542683,
+        "lastModified": 1798567348,
         "narHash": "sha256-eMF5angCSdxNLwyXFAWs3JWjVmk6cwHj8JEludfnNzQ=",
         "overridden": true,
         "system": "flake",
@@ -136,13 +136,14 @@
     "dirty": false,
     "dirtyRev": null,
     "dirtyShortRev": null,
-    "lastModified": 1798542694,
-    "lastModifiedDate": "20261229111134",
+    "lastModified": 1798567348,
+    "lastModifiedDate": "20261229180228",
     "narHash": "sha256-hDnMQNBK0HRsC1hbfesI3D2AxdazfYeMkmG8JEi6pjQ=",
     "path": "/nix/store/iiqmn29mq8w7d9ymklq2f9imf78iqjwy-source",
     "rev": null,
     "revCount": null,
     "shortRev": null,
+    "storePath": "/nix/store/iiqmn29mq8w7d9ymklq2f9imf78iqjwy-source",
     "submodules": null
   }
 }

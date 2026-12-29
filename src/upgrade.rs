@@ -52,13 +52,17 @@ impl PinSystem {
 }
 
 /// A pinned dependency as the record holds it: its pin system, its pin
-/// files relative to the root of the caisson top, the url its pin files
-/// write, and the input path it follows, for a flake input declared as
-/// a `follows`.
+/// files relative to `dir` or else to the root of the caisson top, the
+/// url its pin files write, and the input path it follows, for a flake
+/// input declared as a `follows`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Dependency {
     pub name: String,
     pub system: PinSystem,
+    /// `pin.dir`: the directory of the pin files, which mkLib keeps
+    /// when the caisson top has no root or the directory lies outside
+    /// it.
+    pub dir: Option<PathBuf>,
     pub refs: String,
     pub revisions: String,
     pub url: String,
@@ -87,18 +91,25 @@ fn default_of(upgrade: &Json) -> Option<DefaultUpdater> {
     })
 }
 
-/// The dependencies in the data of the `dependencies` query.
-pub fn dependencies_of(data: &Json) -> Result<Vec<Dependency>, String> {
+/// The dependencies in the data of the `dependencies` query: the pinned
+/// ones, and the names of those without a pin system, such as a path,
+/// which no pin system moves.
+pub fn dependencies_of(data: &Json) -> Result<(Vec<Dependency>, Vec<String>), String> {
     let mut out = Vec::new();
+    let mut pinless = Vec::new();
     for (name, dependency) in data.get("dependencies").members() {
         let pin = dependency.get("pin");
-        let system = match pin.get("system").as_str() {
-            Some("flake") => PinSystem::Flake,
-            Some("npins") => PinSystem::Npins,
+        let system = match pin.get("system") {
+            Json::Null => {
+                pinless.push(name.clone());
+                continue;
+            }
+            Json::String(s) if s == "flake" => PinSystem::Flake,
+            Json::String(s) if s == "npins" => PinSystem::Npins,
             other => {
                 return Err(format!(
                     "topside: the dependency {name} is pinned by {}, which has no writer; upgrade moves flake inputs and npins pins",
-                    other.unwrap_or("an unknown pin system")
+                    other.text()
                 ))
             }
         };
@@ -110,9 +121,16 @@ pub fn dependencies_of(data: &Json) -> Result<Vec<Dependency>, String> {
             ),
             _ => None,
         };
+        // `pin.dir` is a path, which the query marks, or an absolute
+        // path in a string.
+        let dir = match pin.get("dir") {
+            Json::String(s) => Some(PathBuf::from(s)),
+            marked => marked.get("path").as_str().map(PathBuf::from),
+        };
         out.push(Dependency {
             name: name.clone(),
             system,
+            dir,
             refs: pin.get("files").get("refs").text(),
             revisions: pin.get("files").get("revisions").text(),
             url: pin.get("url").as_str().unwrap_or("").to_string(),
@@ -125,7 +143,7 @@ pub fn dependencies_of(data: &Json) -> Result<Vec<Dependency>, String> {
             default: default_of(dependency.get("upgrade")),
         });
     }
-    Ok(out)
+    Ok((out, pinless))
 }
 
 /// The updater a dependency moves by, with its arguments, and whether
@@ -432,9 +450,10 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
             })
         }
         Source::File { path, .. } => {
-            // The root of a flakeless caisson top is the directory it
-            // names, unless the root was copied to the store; then the
-            // directory of the file stands for it.
+            // The root of a flakeless caisson top is the location its
+            // root records, unless that lies in the store; then the
+            // directory of the file stands for it. A dependency whose
+            // pin keeps `dir` reads its pin files there instead.
             let root = data.get("root").get("path").as_str().unwrap_or("");
             let dir = if !root.is_empty() && !root.starts_with("/nix/store/") {
                 PathBuf::from(root)
@@ -456,9 +475,44 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
     }
 }
 
+/// The directory a dependency's pin files are relative to: `pin.dir`,
+/// or else the root of the caisson top when it is on this machine.
+fn pin_dir(layout: &Layout, dependency: &Dependency) -> Option<PathBuf> {
+    dependency.dir.clone().or_else(|| layout.dir.clone())
+}
+
+/// The flake whose lock pins a flake input: the flake caisson top, or
+/// for a caisson top read from a file, such as one whose pins
+/// `pins.flake-compat` reads from a flake.lock, the directory that
+/// holds the lock, as a `path:` flake.
+fn flake_of(layout: &Layout, dependency: &Dependency) -> Result<String, Failure> {
+    if let Some(reference) = &layout.flake {
+        return Ok(reference.clone());
+    }
+    let lock = pin_dir(layout, dependency).map(|dir| dir.join(&dependency.revisions));
+    match lock.as_deref().and_then(Path::parent) {
+        Some(dir) if !dir.as_os_str().is_empty() => Ok(format!("path:{}", dir.display())),
+        _ => Err(Failure(format!(
+            "topside: no directory on this machine is known to hold {}, the lock of the flake input {}, so upgrade cannot move it",
+            dependency.revisions, dependency.name
+        ))),
+    }
+}
+
+/// The flake lock that pins a flake input before a write: what `nix
+/// flake metadata` read for a flake caisson top, and the lock file for
+/// a caisson top read from a file.
+fn lock_of(layout: &Layout, dependency: &Dependency) -> Result<Json, Failure> {
+    if layout.flake.is_some() {
+        return Ok(layout.lock.clone());
+    }
+    flake_of(layout, dependency)?;
+    lock_after(layout, dependency)
+}
+
 /// The flake lock file a flake writer reads after a write.
 fn lock_after(layout: &Layout, dependency: &Dependency) -> Result<Json, Failure> {
-    match &layout.dir {
+    match pin_dir(layout, dependency) {
         Some(dir) => read_json(&dir.join(&dependency.revisions)),
         None => Ok(layout.lock.clone()),
     }
@@ -473,6 +527,8 @@ fn lock_after(layout: &Layout, dependency: &Dependency) -> Result<Json, Failure>
 #[derive(Clone, Debug)]
 struct FlakeMove {
     name: String,
+    /// The flake whose lock pins the input (`flake_of`).
+    flake: String,
     /// The url string flake.nix writes and the url that replaces it.
     set: Option<(String, String)>,
     /// The url `--override-input` takes, for a move of the revision.
@@ -485,6 +541,8 @@ struct FlakeMove {
 /// them.
 #[derive(Clone, Debug)]
 struct NpinsMove {
+    /// The directory the pin file is relative to (`pin_dir`).
+    dir: PathBuf,
     file: String,
     name: String,
     /// The words after `npins` and its pin file flags.
@@ -492,12 +550,13 @@ struct NpinsMove {
     expect: Option<(String, String)>,
 }
 
-/// What the writers do once the plan holds.
+/// What the writers do once the plan holds: the native flake moves by
+/// flake, and the native npins moves by directory and pin file.
 #[derive(Default)]
 struct Moves {
-    flake_native: Vec<String>,
+    flake_native: Vec<(String, Vec<String>)>,
     flake_moves: Vec<FlakeMove>,
-    npins_native: Vec<(String, Vec<String>)>,
+    npins_native: Vec<(PathBuf, String, Vec<String>)>,
     npins_moves: Vec<NpinsMove>,
 }
 
@@ -646,10 +705,11 @@ fn route_of(installed: &Installed, dependency: &Dependency, choice: &Choice) -> 
     }
 }
 
-/// Plan the native moves of flake inputs: `nix flake update` writes the
-/// lock it would write to a copy, and the rows compare it with the lock.
+/// Plan the native moves of the inputs of the flake `reference`: `nix
+/// flake update` writes the lock it would write to a copy, and the rows
+/// compare it with the lock.
 fn plan_flake_native(
-    layout: &Layout,
+    reference: &str,
     rows: &mut [Row],
     names: &[String],
     moves: &mut Moves,
@@ -657,13 +717,13 @@ fn plan_flake_native(
     if names.is_empty() {
         return Ok(());
     }
-    let reference = layout.flake.clone().unwrap_or_default();
+    let mut moving = Vec::new();
     let scratch = Scratch::new()?;
     let output = scratch.0.join("flake.lock");
     let mut command = nix_command();
     command.args(["flake", "update"]);
     command.args(names);
-    command.args(["--flake", &reference, "--output-lock-file"]);
+    command.args(["--flake", reference, "--output-lock-file"]);
     command.arg(&output);
     run_tool(
         command,
@@ -678,9 +738,12 @@ fn plan_flake_native(
             row.by = "(unchanged)".to_string();
         } else {
             row.by = format!("nix flake update {}", row.name);
-            moves.flake_native.push(row.name.clone());
+            moving.push(row.name.clone());
         }
         row.to = Some(to);
+    }
+    if !moving.is_empty() {
+        moves.flake_native.push((reference.to_string(), moving));
     }
     Ok(())
 }
@@ -734,7 +797,9 @@ fn plan_npins_native(
         row.to = Some(to);
     }
     if !moving.is_empty() {
-        moves.npins_native.push((file.to_string(), moving));
+        moves
+            .npins_native
+            .push((dir.to_path_buf(), file.to_string(), moving));
     }
     Ok(())
 }
@@ -808,6 +873,7 @@ fn plan_npins_release(
         row.by = "(unchanged)".to_string();
     } else {
         moves.npins_moves.push(NpinsMove {
+            dir: dir.to_path_buf(),
             file: dependency.refs.clone(),
             name: dependency.name.clone(),
             words,
@@ -819,9 +885,14 @@ fn plan_npins_release(
 }
 
 /// Plan the move an updater program answered, under the writer of the
-/// dependency's pin system.
+/// dependency's pin system: for a flake input, the flake `flake` whose
+/// lock is `lock`, and for an npins pin, the file `sources` read from
+/// `dir`.
+#[allow(clippy::too_many_arguments)]
 fn plan_program_move(
-    layout: &Layout,
+    dir: &Path,
+    flake: &str,
+    lock: &Json,
     dependency: &Dependency,
     answer: &Answer,
     row: &mut Row,
@@ -841,8 +912,7 @@ fn plan_program_move(
     let ref_moved = row.from.reference.as_deref() != Some(answer.reference.as_str());
     match dependency.system {
         PinSystem::Flake => {
-            let Some(LockInput::Node { original, .. }) =
-                pins::lock_input(&layout.lock, &dependency.name)
+            let Some(LockInput::Node { original, .. }) = pins::lock_input(lock, &dependency.name)
             else {
                 row.refused = true;
                 row.notes
@@ -865,6 +935,7 @@ fn plan_program_move(
             flake_moves.push((
                 FlakeMove {
                     name: dependency.name.clone(),
+                    flake: flake.to_string(),
                     set: None,
                     override_url: None,
                     rev: answer.rev.clone(),
@@ -904,6 +975,7 @@ fn plan_program_move(
             }
             words.push("--frozen".to_string());
             moves.npins_moves.push(NpinsMove {
+                dir: dir.to_path_buf(),
                 file: dependency.refs.clone(),
                 name: dependency.name.clone(),
                 words,
@@ -940,12 +1012,12 @@ fn settle_flake_moves(
             moves.flake_moves.push(flake_move);
             continue;
         }
-        let refs_file = dependencies
-            .iter()
-            .find(|d| d.name == flake_move.name)
+        let dependency = dependencies.iter().find(|d| d.name == flake_move.name);
+        let refs_file = dependency
             .map(|d| d.refs.clone())
             .unwrap_or_else(|| "flake.nix".to_string());
-        if let Some(dir) = &layout.dir {
+        let dir = dependency.and_then(|d| pin_dir(layout, d));
+        if let Some(dir) = &dir {
             let text = std::fs::read_to_string(dir.join(&refs_file)).map_err(|e| {
                 Failure(format!(
                     "topside: reading {}: {e}",
@@ -982,11 +1054,10 @@ fn plan(
 ) -> Result<(Vec<Row>, Moves), Failure> {
     let mut rows = Vec::new();
     let mut moves = Moves::default();
-    let mut flake_native = Vec::new();
-    let mut npins_native: Vec<(String, Vec<String>)> = Vec::new();
+    let mut flake_native: Vec<(String, Vec<String>)> = Vec::new();
+    let mut npins_native: Vec<(PathBuf, String, Vec<String>)> = Vec::new();
     let mut pending_flake = Vec::new();
-    let mut sources_cache: Vec<(String, Json)> = Vec::new();
-    let dir = layout.dir.clone().unwrap_or_default();
+    let mut sources_cache: Vec<(PathBuf, Json)> = Vec::new();
     let installed = Installed::load().map_err(Failure)?;
     for dependency in dependencies {
         let chosen = choose(dependency, options);
@@ -998,23 +1069,26 @@ fn plan(
                 .unwrap_or_else(|| "(none)".to_string()),
             ..Row::default()
         };
+        let dir = pin_dir(layout, dependency).unwrap_or_default();
         let mut sources = Json::Null;
+        let mut flake = String::new();
+        let mut lock = Json::Null;
         match dependency.system {
             PinSystem::Flake => {
-                if let Some(input) = pins::lock_input(&layout.lock, &dependency.name) {
+                flake = flake_of(layout, dependency)?;
+                lock = lock_of(layout, dependency)?;
+                if let Some(input) = pins::lock_input(&lock, &dependency.name) {
                     row.from = pins::flake_point(&input);
                 }
             }
             PinSystem::Npins => {
-                if !sources_cache.iter().any(|(f, _)| *f == dependency.refs) {
-                    sources_cache.push((
-                        dependency.refs.clone(),
-                        read_json(&dir.join(&dependency.refs))?,
-                    ));
+                let file = dir.join(&dependency.refs);
+                if !sources_cache.iter().any(|(f, _)| *f == file) {
+                    sources_cache.push((file.clone(), read_json(&file)?));
                 }
                 sources = sources_cache
                     .iter()
-                    .find(|(f, _)| *f == dependency.refs)
+                    .find(|(f, _)| *f == file)
                     .map(|(_, s)| s.clone())
                     .unwrap_or(Json::Null);
                 if let Some(pin) = pins::npins_pin(&sources, &dependency.name) {
@@ -1055,12 +1129,21 @@ fn plan(
                 row.refused = true;
             }
             Route::Native => match dependency.system {
-                PinSystem::Flake => flake_native.push(dependency.name.clone()),
+                PinSystem::Flake => match flake_native.iter_mut().find(|(f, _)| *f == flake) {
+                    Some((_, names)) => names.push(dependency.name.clone()),
+                    None => flake_native.push((flake.clone(), vec![dependency.name.clone()])),
+                },
                 PinSystem::Npins => {
-                    match npins_native.iter_mut().find(|(f, _)| *f == dependency.refs) {
-                        Some((_, names)) => names.push(dependency.name.clone()),
-                        None => npins_native
-                            .push((dependency.refs.clone(), vec![dependency.name.clone()])),
+                    match npins_native
+                        .iter_mut()
+                        .find(|(d, f, _)| *d == dir && *f == dependency.refs)
+                    {
+                        Some((_, _, names)) => names.push(dependency.name.clone()),
+                        None => npins_native.push((
+                            dir.clone(),
+                            dependency.refs.clone(),
+                            vec![dependency.name.clone()],
+                        )),
                     }
                 }
             },
@@ -1084,7 +1167,9 @@ fn plan(
                 let env = updaters::environment(&dependency.url);
                 match updaters::run(&path, &request, &env) {
                     Ok(answer) => plan_program_move(
-                        layout,
+                        &dir,
+                        &flake,
+                        &lock,
                         dependency,
                         &answer,
                         &mut row,
@@ -1106,9 +1191,11 @@ fn plan(
         }
         rows.push(row);
     }
-    plan_flake_native(layout, &mut rows, &flake_native, &mut moves)?;
-    for (file, names) in &npins_native {
-        plan_npins_native(&dir, file, &mut rows, names, &mut moves)?;
+    for (flake, names) in &flake_native {
+        plan_flake_native(flake, &mut rows, names, &mut moves)?;
+    }
+    for (dir, file, names) in &npins_native {
+        plan_npins_native(dir, file, &mut rows, names, &mut moves)?;
     }
     settle_flake_moves(layout, dependencies, pending_flake, &mut rows, &mut moves)?;
     Ok((rows, moves))
@@ -1169,16 +1256,14 @@ fn write(
     moves: &Moves,
 ) -> Result<Vec<Written>, Failure> {
     let mut lines = Vec::new();
-    let Some(dir) = &layout.dir else {
-        return Err(Failure(format!(
-            "topside: the flake {} is not a directory on this machine, so upgrade cannot write its pin files; --dry-run prints the plan alone",
-            layout.flake.clone().unwrap_or_default()
-        )));
-    };
-    let dependency_of = |name: &str| dependencies.iter().find(|d| d.name == name);
-    let row_of = |name: &str| rows.iter().find(|r| r.name == name);
     let mut touched: Vec<PathBuf> = Vec::new();
     for dependency in dependencies {
+        let Some(dir) = pin_dir(layout, dependency) else {
+            return Err(Failure(format!(
+                "topside: the flake {} is not a directory on this machine, so upgrade cannot write its pin files; --dry-run prints the plan alone",
+                layout.flake.clone().unwrap_or_default()
+            )));
+        };
         for file in [&dependency.refs, &dependency.revisions] {
             let path = dir.join(file);
             if !touched.contains(&path) {
@@ -1186,16 +1271,17 @@ fn write(
             }
         }
     }
+    let dependency_of = |name: &str| dependencies.iter().find(|d| d.name == name);
+    let row_of = |name: &str| rows.iter().find(|r| r.name == name);
     let backup = Backup::take(&touched);
-    let reference = layout.flake.clone().unwrap_or_default();
 
-    if !moves.flake_native.is_empty() {
+    for (reference, names) in &moves.flake_native {
         let mut words = vec!["nix".to_string(), "flake".to_string(), "update".to_string()];
-        words.extend(moves.flake_native.iter().cloned());
+        words.extend(names.iter().cloned());
         let mut command = nix_command();
-        command.args(&words[1..]).args(["--flake", &reference]);
+        command.args(&words[1..]).args(["--flake", reference]);
         run_tool(command, &command_text(&words))?;
-        for name in &moves.flake_native {
+        for name in names {
             let (Some(dependency), Some(row)) = (dependency_of(name), row_of(name)) else {
                 continue;
             };
@@ -1219,15 +1305,26 @@ fn write(
         lines.push(Written::Ran(command_text(&words)));
     }
 
-    if !moves.flake_moves.is_empty() {
-        let result = write_flake_moves(layout, dir, dependencies, moves, &reference, &mut lines);
+    let mut flakes: Vec<&str> = Vec::new();
+    for flake_move in &moves.flake_moves {
+        if !flakes.contains(&flake_move.flake.as_str()) {
+            flakes.push(&flake_move.flake);
+        }
+    }
+    for reference in flakes {
+        let of_flake: Vec<&FlakeMove> = moves
+            .flake_moves
+            .iter()
+            .filter(|m| m.flake == reference)
+            .collect();
+        let result = write_flake_moves(layout, dependencies, &of_flake, reference, &mut lines);
         if let Err(failure) = result {
             backup.restore();
             return Err(failure);
         }
     }
 
-    for (file, names) in &moves.npins_native {
+    for (dir, file, names) in &moves.npins_native {
         let mut words = vec!["npins".to_string()];
         words.extend(npins_flags(file));
         words.push("update".to_string());
@@ -1247,7 +1344,7 @@ fn write(
     }
 
     for npins_move in &moves.npins_moves {
-        let result = write_npins_move(dir, dependencies, rows, npins_move, &mut lines);
+        let result = write_npins_move(dependencies, rows, npins_move, &mut lines);
         if let Err(failure) = result {
             backup.restore();
             return Err(failure);
@@ -1256,30 +1353,28 @@ fn write(
     Ok(lines)
 }
 
-/// The flake writer's moves of refs and revisions: set each url in
-/// flake.nix, run `nix flake lock`, and refuse, putting the pin files
-/// back, when the lock resolved a ref to a revision other than the one
-/// the updater saw.
+/// The flake writer's moves of refs and revisions in the flake
+/// `reference`: set each url in flake.nix, run `nix flake lock`, and
+/// refuse, putting the pin files back, when the lock resolved a ref to
+/// a revision other than the one the updater saw.
 fn write_flake_moves(
     layout: &Layout,
-    dir: &Path,
     dependencies: &[Dependency],
-    moves: &Moves,
+    flake_moves: &[&FlakeMove],
     reference: &str,
     lines: &mut Vec<Written>,
 ) -> Result<(), Failure> {
-    let refs_file = |name: &str| {
-        dependencies
-            .iter()
-            .find(|d| d.name == name)
-            .map(|d| d.refs.clone())
-            .unwrap_or_else(|| "flake.nix".to_string())
-    };
-    for flake_move in &moves.flake_moves {
+    for flake_move in flake_moves {
         let Some((old, new)) = &flake_move.set else {
             continue;
         };
-        let file = refs_file(&flake_move.name);
+        let dependency = dependencies.iter().find(|d| d.name == flake_move.name);
+        let file = dependency
+            .map(|d| d.refs.clone())
+            .unwrap_or_else(|| "flake.nix".to_string());
+        let dir = dependency
+            .and_then(|d| pin_dir(layout, d))
+            .unwrap_or_default();
         let path = dir.join(&file);
         let text = std::fs::read_to_string(&path)
             .map_err(|e| Failure(format!("topside: reading {}: {e}", path.display())))?;
@@ -1295,7 +1390,7 @@ fn write_flake_moves(
         ]));
     }
     let mut words = vec!["nix".to_string(), "flake".to_string(), "lock".to_string()];
-    for flake_move in &moves.flake_moves {
+    for flake_move in flake_moves {
         if let Some(url) = &flake_move.override_url {
             words.extend([
                 "--override-input".to_string(),
@@ -1308,7 +1403,7 @@ fn write_flake_moves(
     command.args(["flake", "lock", reference]).args(&words[3..]);
     run_tool(command, &command_text(&words))?;
     let mut ran = command_text(&words);
-    for flake_move in &moves.flake_moves {
+    for flake_move in flake_moves {
         let Some(dependency) = dependencies.iter().find(|d| d.name == flake_move.name) else {
             continue;
         };
@@ -1341,12 +1436,12 @@ fn write_flake_moves(
 /// putting the pin files back, when npins resolved the ref to another
 /// revision than the updater saw.
 fn write_npins_move(
-    dir: &Path,
     dependencies: &[Dependency],
     rows: &[Row],
     npins_move: &NpinsMove,
     lines: &mut Vec<Written>,
 ) -> Result<(), Failure> {
+    let dir = &npins_move.dir;
     let mut words = vec!["npins".to_string()];
     words.extend(npins_flags(&npins_move.file));
     words.extend(npins_move.words.iter().cloned());
@@ -1398,8 +1493,13 @@ pub struct Outcome {
 /// `upgrade` on the caisson top, given the data of the `dependencies`
 /// query and the caisson top as it prints.
 pub fn run(top: &Top, data: &Json, label: &str, options: &Options) -> Result<Outcome, Failure> {
-    let all = dependencies_of(data).map_err(Failure)?;
+    let (all, pinless) = dependencies_of(data).map_err(Failure)?;
     for name in &options.names {
+        if pinless.contains(name) {
+            return Err(Failure(format!(
+                "topside: the dependency {name} has no pin, so no pin system moves it"
+            )));
+        }
         if !all.iter().any(|d| d.name == *name) {
             let known: Vec<&str> = all.iter().map(|d| d.name.as_str()).collect();
             return Err(Failure(format!(
@@ -1501,6 +1601,7 @@ mod tests {
         Dependency {
             name: name.to_string(),
             system,
+            dir: None,
             refs: refs.to_string(),
             revisions: revisions.to_string(),
             url: String::new(),
@@ -1719,13 +1820,89 @@ nix flake update beta nixpkgs
             } }"#,
         )
         .unwrap();
-        let deps = dependencies_of(&data).unwrap();
+        let (deps, pinless) = dependencies_of(&data).unwrap();
         assert_eq!(deps[0].url, "github:o/a");
         assert_eq!(deps[1].follows, Some(vec!["a".to_string()]));
+        assert!(pinless.is_empty());
         let other = json::parse(
             r#"{ "dependencies": { "a": { "pin": { "system": "niv", "files": {} } } } }"#,
         )
         .unwrap();
         assert!(dependencies_of(&other).unwrap_err().contains("niv"));
+    }
+
+    #[test]
+    fn a_dependency_without_a_pin_is_not_moved() {
+        let data = json::parse(
+            r#"{ "dependencies": {
+              "a": { "pin": { "system": "flake", "files": { "refs": "flake.nix", "revisions": "flake.lock" }, "url": "github:o/a" } },
+              "extra": { "pin": {}, "upgrade": null }
+            } }"#,
+        )
+        .unwrap();
+        let (deps, pinless) = dependencies_of(&data).unwrap();
+        assert_eq!(deps.len(), 1);
+        assert_eq!(deps[0].name, "a");
+        assert_eq!(pinless, ["extra"]);
+    }
+
+    fn file_layout(dir: Option<&str>) -> Layout {
+        Layout {
+            dir: dir.map(PathBuf::from),
+            flake: None,
+            lock: Json::Null,
+        }
+    }
+
+    #[test]
+    fn a_flake_input_of_a_file_names_the_directory_of_its_lock() {
+        let mut nixpkgs = dependency("nixpkgs", PinSystem::Flake, "flake.nix", "flake.lock");
+        assert_eq!(
+            flake_of(&file_layout(Some("/w/p")), &nixpkgs).unwrap(),
+            "path:/w/p"
+        );
+        let nested = dependency(
+            "nixpkgs",
+            PinSystem::Flake,
+            "sub/flake.nix",
+            "sub/flake.lock",
+        );
+        assert_eq!(
+            flake_of(&file_layout(Some("/w/p")), &nested).unwrap(),
+            "path:/w/p/sub"
+        );
+        nixpkgs.dir = Some(PathBuf::from("/w/pins"));
+        assert_eq!(
+            flake_of(&file_layout(Some("/w/p")), &nixpkgs).unwrap(),
+            "path:/w/pins"
+        );
+        nixpkgs.dir = None;
+        assert!(flake_of(&file_layout(None), &nixpkgs)
+            .unwrap_err()
+            .0
+            .contains("no directory"));
+        let flake = Layout {
+            dir: None,
+            flake: Some("github:o/r".to_string()),
+            lock: Json::Null,
+        };
+        assert_eq!(flake_of(&flake, &nixpkgs).unwrap(), "github:o/r");
+    }
+
+    #[test]
+    fn pin_files_are_read_from_the_pin_directory_and_else_the_root() {
+        let data = json::parse(
+            r#"{ "dependencies": {
+              "a": { "pin": { "system": "npins", "dir": { "__topside": "path", "path": "/w/npins" }, "files": { "refs": "sources.json", "revisions": "sources.json" } } },
+              "b": { "pin": { "system": "npins", "dir": "/w/other", "files": { "refs": "sources.json", "revisions": "sources.json" } } },
+              "c": { "pin": { "system": "npins", "files": { "refs": "npins/sources.json", "revisions": "npins/sources.json" } } }
+            } }"#,
+        )
+        .unwrap();
+        let (deps, _) = dependencies_of(&data).unwrap();
+        let layout = file_layout(Some("/w"));
+        assert_eq!(pin_dir(&layout, &deps[0]), Some(PathBuf::from("/w/npins")));
+        assert_eq!(pin_dir(&layout, &deps[1]), Some(PathBuf::from("/w/other")));
+        assert_eq!(pin_dir(&layout, &deps[2]), Some(PathBuf::from("/w")));
     }
 }

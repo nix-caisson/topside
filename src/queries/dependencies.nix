@@ -13,12 +13,21 @@ in
 {
   manifest = manifestPathOf manifest;
   name = l.name or null;
+  # The root as mkLib records it, with `path`, the location of the tree,
+  # as a string or null, and `storePath`, the store path in `outPath`.
+  # `toJSON` prints a set that holds `outPath` as that path alone, so
+  # the store path goes under another name.
   root =
     if builtins.isAttrs (l.root or null) then
-      builtins.mapAttrs (_: plainOf 1) (builtins.removeAttrs l.root [ "outPath" ])
+      builtins.mapAttrs (_: plainOf 1) (
+        builtins.removeAttrs l.root [
+          "outPath"
+          "path"
+        ]
+      )
       // {
-        # Not `outPath`, which `toJSON` would print in place of the set.
-        path = toString (l.root.outPath or "");
+        path = if (l.root.path or null) == null then null else toString l.root.path;
+        storePath = toString (l.root.outPath or "");
       }
     else
       null;

@@ -1,0 +1,5 @@
+pins from npins   (refs in npins/sources.json, revisions in npins/sources.json)
+root   npins-overridden   /nix/store/<hash>-source   no revision
+  caisson         native   https://github.com/nix-caisson/caisson.git         no revision                                    no narHash   (overridden for this evaluation: NPINS_OVERRIDE_caisson replaced the pin)
+  nixpkgs         native   https://github.com/NixOS/nixpkgs.git               rev <rev>   narHash sha256-<hash>
+  "nixpkgs.lib"   native   https://github.com/nix-community/nixpkgs.lib.git   no revision                                    no narHash   (overridden for this evaluation: NPINS_OVERRIDE_nixpkgs_lib replaced the pin)

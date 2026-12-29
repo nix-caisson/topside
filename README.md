@@ -119,7 +119,9 @@ the output with `tests/golden`. The fixture is a flake-parts caisson
 top holding the NixOS configuration `laptop`, with the home-manager
 configuration `alice` nested in `laptop`. The script also reads
 `tests/shapes.nix`, the shapes of an export record and a namespace
-record, `tests/profiles.nix`, the profile adapters of home-manager
+record, `tests/dependencies.nix`, dependencies without a pin and
+npins pins that `NPINS_OVERRIDE_<name>` replaced,
+`tests/profiles.nix`, the profile adapters of home-manager
 configurations, and `tests/deferred.nix`, a deferred configuration
 whose discovery program is built from the nixpkgs the fixture pins.
 `tests/golden.sh --update` rewrites the golden files and the captures
@@ -139,7 +141,9 @@ and whether a dependency is overridden. The fixture's case of
 `namespace show` compares the namespaces the fixture determines. The
 case `dependencies-overridden` keeps the override marks: it reads the
 fixture with its `spare` input replaced by the flake in
-`tests/override-spare`, and with no other override.
+`tests/override-spare`, and with no other override. The case
+`dependencies-npins-overridden`, read from `tests/dependencies.nix`,
+keeps them too.
 
 `tests/check.sh` runs `check build` on `tests/checks` and builds into
 the local Nix store. It names its checks with a fresh nonce, so each
@@ -151,8 +155,13 @@ check that fails with no marker, passes, counts as passed while its
 marker is there, fails again while the marker stays, and passes again.
 
 `tests/upgrade.sh` runs `dependency upgrade` on temporary copies of the
-caisson tops in `tests/upgrade`: a flake, and a flakeless caisson top
-whose pins npins keeps. Their dependencies are local git repositories
+caisson tops in `tests/upgrade`. One is a flake, one is a flakeless
+caisson top whose pins npins keeps, and one is a flakeless caisson top
+whose pins `pins.flake-compat` reads from a flake.lock. The last lies
+in a subdirectory of its root, which holds the flake.lock, and the
+script runs it from another directory. The flake also holds a
+dependency without a pin, which a run of every dependency leaves out
+and a run that names it refuses. Their dependencies are local git repositories
 the script creates, with commits of fixed dates so their revisions are
 the same on every run, and moves on before running topside. It
 compares what each run prints with `tests/golden/upgrade-*.txt` and

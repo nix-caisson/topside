@@ -365,12 +365,18 @@ usage: topside <caisson-top> [<global options>] dependency list [<path>]
 
 Prints the pin system and its files, the root, and each pinned
 dependency with its default updater, url, revision, and narHash. The
-root is the source tree of the project, such as self of a flake. The
-project declares them in its call to mkLib, and topside reads them from
-the manifest of the library that the configuration at the attribute
-path runs on. A default updater that upgrades.<name> of mkLib names is
-followed by its arguments and the file and line number that declared
-it.
+root is the source tree of the project, such as self of a flake, printed
+as the location its path records, or as its store path when it records
+none. The project declares them in its call to mkLib, and topside reads
+them from the manifest of the library that the configuration at the
+attribute path runs on. A default updater that upgrades.<name> of mkLib
+names is followed by its arguments and the file and line number that
+declared it. A dependency without a pin, such as a path, prints as
+(no pin), and no pin system moves it.
+
+A pin overridden for this evaluation says what replaced it: for a flake
+input, a source that differs from the lock, such as one --override-input
+names, and for an npins pin, the variable NPINS_OVERRIDE_<name>.
 "
         }
         "exports" => {
@@ -557,7 +563,9 @@ usage: topside <caisson-top> [<global options>] dependency upgrade
                [<dependency>...] [--updater <name>] [--arg <key> <value>]... [--dry-run]
 
 Moves the named pinned dependencies of the caisson top, or every
-dependency when none is named. It prints the pin system with the file
+pinned dependency when none is named. A dependency without a pin, such
+as a path, is left out, and naming one is refused. It prints the pin
+system with the file
 that holds the refs and the file that holds the revisions, then the
 plan: for each dependency the updater, where its pin stands, where it
 goes, and the writer's route. Then it writes the pin files and prints
@@ -603,6 +611,12 @@ credential Nix would use
 for that host and no other: TOPSIDE_USERNAME and TOPSIDE_PASSWORD, a
 git credential helper for that host alone, or SSH_AUTH_SOCK for an ssh
 remote.
+
+The pin files lie in the directory a pin records, or else under the
+root of the caisson top. For a caisson top read with --file whose flake
+inputs come from a flake.lock, such as through pins.flake-compat, the
+flake writer works on the directory that holds the lock, as a path:
+flake.
 
 The flake writer sets a new ref by replacing the url of the input in
 flake.nix, which must write it once as a string literal, and runs nix
