@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: MIT
 #
 # `manifest show`: every field of the manifest at the attribute path,
-# each cut to a short account. A field holding manifests is printed by
-# their attribute paths, a function as `«lambda»`, and the fields
-# another command prints in full by their names or counts.
+# each cut to a short account. A field holding manifests gives their
+# attribute paths, which the text output prints as short names. A
+# function prints as `«lambda»`, and the fields another command prints
+# in full print as their names or counts.
 p:
 with p;
 let
