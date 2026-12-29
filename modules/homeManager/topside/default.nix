@@ -4,7 +4,9 @@
 # updaters file, $XDG_CONFIG_HOME/topside/updaters, from
 # `programs.topside.updaters`. The file is a JSON object from each
 # updater name to the main program of its package, which `topside
-# upgrade` resolves a name against before the updaters it ships.
+# upgrade` resolves a name against before the updaters it ships. When
+# `programs.topside.shellAlias` names an alias, the module adds it to
+# `home.shellAliases` as a short name for `topside`.
 { ... }:
 {
   config,
@@ -34,6 +36,18 @@ in
         {file}`$XDG_CONFIG_HOME/topside/updaters`.
       '';
     };
+
+    shellAlias = lib.mkOption {
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      example = "cts";
+      description = ''
+        A shell alias for `topside` in interactive shells, added to
+        {option}`home.shellAliases`. Null adds no alias. The alias
+        `"ts"` shadows the `ts` command of moreutils in interactive
+        shells.
+      '';
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -47,5 +61,8 @@ in
     xdg.configFile."topside/updaters".text = builtins.toJSON (
       builtins.mapAttrs (_: lib.getExe) cfg.updaters
     );
+    home.shellAliases = lib.mkIf (cfg.shellAlias != null) {
+      ${cfg.shellAlias} = "topside";
+    };
   };
 }

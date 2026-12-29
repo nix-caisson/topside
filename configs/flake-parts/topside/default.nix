@@ -58,24 +58,34 @@ in
           { system, pkgs, ... }:
           let
             # A home-manager configuration with the home-manager module
-            # of topside and an updater installed under the name hydra.
+            # of topside enabled, and `settings` merged into
+            # `programs.topside`.
+            homeWith =
+              settings:
+              inputs.home-manager.lib.homeManagerConfiguration {
+                inherit pkgs;
+                modules = [
+                  (import ../../../modules/homeManager/topside { })
+                  {
+                    home.username = "alice";
+                    home.homeDirectory = "/home/alice";
+                    home.stateVersion = "25.05";
+                    programs.topside = {
+                      enable = true;
+                      package = self.packages.${system}.topside;
+                    }
+                    // settings;
+                  }
+                ];
+              };
+            # One with an updater installed under the name hydra and the
+            # shell alias cts, and one with the defaults.
             updater = pkgs.writeShellScriptBin "hydra-updater" "exit 1";
-            home = inputs.home-manager.lib.homeManagerConfiguration {
-              inherit pkgs;
-              modules = [
-                (import ../../../modules/homeManager/topside { })
-                {
-                  home.username = "alice";
-                  home.homeDirectory = "/home/alice";
-                  home.stateVersion = "25.05";
-                  programs.topside = {
-                    enable = true;
-                    package = self.packages.${system}.topside;
-                    updaters.hydra = updater;
-                  };
-                }
-              ];
+            home = homeWith {
+              updaters.hydra = updater;
+              shellAlias = "cts";
             };
+            defaults = homeWith { };
             written = home.config.xdg.configFile."topside/updaters".text;
             expected = builtins.toJSON { hydra = "${updater}/bin/hydra-updater"; };
           in
@@ -88,10 +98,13 @@ in
               # phase.
               package = self.packages.${system}.topside;
               # The home-manager module writes the updaters file topside
-              # reads, and installs the package.
+              # reads, installs the package, and adds the shell alias
+              # that `shellAlias` names, and no alias by default.
               home-manager-module =
                 assert written == expected;
                 assert builtins.elem self.packages.${system}.topside home.config.home.packages;
+                assert home.config.home.shellAliases.cts == "topside";
+                assert defaults.config.home.shellAliases == { };
                 pkgs.writeText "home-manager-module" written;
             };
           };
