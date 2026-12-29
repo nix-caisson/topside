@@ -60,7 +60,7 @@ turned on for each call. `upgrade` runs
 its nixpkgs to the `PATH`, so the versions on the caller's `PATH` come
 first.
 
-## Running it
+## Running topside
 
 From the directory of a caisson top, or any directory inside it, with
 flakes enabled:
@@ -676,7 +676,9 @@ npins/sources.json  beta  main  rev d88b…  set to  main  rev b40c…
 npins update beta
 ```
 
-#### The updaters topside ships
+#### Shipped updaters
+
+topside ships two updaters, `tag` and `release`.
 
 `tag` picks the greatest tag of the dependency's git remote whose name
 matches the argument `pattern`. The pattern is a regular expression as
