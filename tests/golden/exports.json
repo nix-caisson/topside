@@ -32,7 +32,8 @@
         "named alice@laptop from its name and the name of the NixOS configuration it is under"
       ],
       "path": [
-        "homeConfigurations",
+        "configurations",
+        "home-manager",
         "alice@laptop"
       ]
     },
@@ -57,6 +58,61 @@
         ]
       },
       "notes": [],
+      "path": [
+        "configurations",
+        "nixos",
+        "laptop"
+      ]
+    },
+    {
+      "derivedFrom": [
+        "configurations",
+        "home-manager",
+        "alice@laptop"
+      ],
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "laptop",
+            "type": "nixos"
+          },
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "alice",
+            "type": "home-manager"
+          }
+        ]
+      },
+      "path": [
+        "homeConfigurations",
+        "alice@laptop"
+      ]
+    },
+    {
+      "derivedFrom": [
+        "configurations",
+        "nixos",
+        "laptop"
+      ],
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "laptop",
+            "type": "nixos"
+          }
+        ]
+      },
       "path": [
         "nixosConfigurations",
         "laptop"

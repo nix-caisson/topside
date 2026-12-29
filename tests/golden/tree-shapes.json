@@ -1,6 +1,99 @@
 {
   "exportRecord": [
     {
+      "derivedFrom": null,
+      "from": {
+        "namePath": [
+          {
+            "name": "default",
+            "type": "caisson-colmena"
+          }
+        ]
+      },
+      "path": [
+        "configurations",
+        "caisson-colmena",
+        "default"
+      ]
+    },
+    {
+      "derivedFrom": null,
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "tool",
+            "type": "flake-parts"
+          }
+        ]
+      },
+      "path": [
+        "configurations",
+        "flake-parts",
+        "tool"
+      ]
+    },
+    {
+      "derivedFrom": null,
+      "from": {
+        "namePath": [
+          {
+            "name": "editor",
+            "type": "nemacs"
+          }
+        ]
+      },
+      "path": [
+        "configurations",
+        "nemacs",
+        "editor"
+      ]
+    },
+    {
+      "derivedFrom": null,
+      "from": {
+        "namePath": [
+          {
+            "name": "laptop",
+            "type": "nixos"
+          }
+        ]
+      },
+      "path": [
+        "configurations",
+        "nixos",
+        "laptop"
+      ]
+    },
+    {
+      "derivedFrom": null,
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "default",
+            "type": "nixpkgs"
+          }
+        ]
+      },
+      "path": [
+        "configurations",
+        "nixpkgs",
+        "default"
+      ]
+    },
+    {
+      "derivedFrom": [
+        "configurations",
+        "caisson-colmena",
+        "default"
+      ],
       "from": {
         "namePath": [
           {
@@ -14,6 +107,11 @@
       ]
     },
     {
+      "derivedFrom": [
+        "configurations",
+        "nixpkgs",
+        "default"
+      ],
       "from": {
         "namePath": [
           {
@@ -32,6 +130,11 @@
       ]
     },
     {
+      "derivedFrom": [
+        "configurations",
+        "nixos",
+        "laptop"
+      ],
       "from": {
         "namePath": [
           {
@@ -46,6 +149,11 @@
       ]
     },
     {
+      "derivedFrom": [
+        "configurations",
+        "flake-parts",
+        "tool"
+      ],
       "from": {
         "namePath": [
           {

@@ -1,4 +1,4 @@
 deferred (structural)   --file tests/deferred.nix
-└── deployment (composite)   deployment       (deferred: no args)
-    ├── db (resource)        deployment.db    (blocked on system)
-    └── web (resource)       deployment.web   (blocked on outputs.web.address)
+└── deployment (composite)   configurations.composite.deployment, deployment   (deferred: no args)
+    ├── db (resource)        configurations.composite.deployment.db            (blocked on system)
+    └── web (resource)       configurations.composite.deployment.web           (blocked on outputs.web.address)

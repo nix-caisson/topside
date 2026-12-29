@@ -32,7 +32,7 @@ nixos laptop (x86_64-linux)
   checkCategories            build  eval  format  qemu  unit  vm
   checkStages                { }
   history                    7 events here after 177 inherited, 192 in the list   (history show)
-  namespaces                 lib.caisson: 68 names  lib.caisson-core: 46 names   (namespace show)
+  namespaces                 lib.caisson: 68 names  lib.caisson-core: 47 names   (namespace show)
   activation                 identity  marker  standsAlone
   childrenCode               home-manager
   class                      "nixos"
@@ -44,7 +44,7 @@ nixos laptop (x86_64-linux)
   evalDataDirProjects        { }
   evalDataDirs               { }
   evaluatorArgs              { }
-  exportsTo                  attrset  value
+  exportsTo                  upstream  value
   exportsToPosition          file  line  project
   forChildren                defaultPkgs  extraDefaultModuleImports  systems  unsafeCrossChildReferences
   forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences

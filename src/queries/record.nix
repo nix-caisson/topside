@@ -30,8 +30,13 @@ let
       childless = v.childless or null;
     };
     children = builtins.mapAttrs (_: builtins.mapAttrs (_: manifestPathOf));
-    exports = v: map (published: published.path) (publishedOf isManifest v);
-    exportRecord = v: map (entry: { inherit (entry) path from; }) (exportEntriesOf v);
+    exports = v: map (published: published.path) (configurationsFirst (publishedOf isManifest v));
+    exportRecord =
+      v:
+      map (entry: {
+        inherit (entry) path from;
+        derivedFrom = entry.derivedFrom or null;
+      }) (exportEntriesOf v);
     # The checks by system, counted: `check list` lists them.
     checkRecord = builtins.mapAttrs (_: namesOf);
     root =

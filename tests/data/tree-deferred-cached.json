@@ -1,6 +1,27 @@
 {
   "exportRecord": [
     {
+      "derivedFrom": null,
+      "from": {
+        "namePath": [
+          {
+            "name": "deployment",
+            "type": "composite"
+          }
+        ]
+      },
+      "path": [
+        "configurations",
+        "composite",
+        "deployment"
+      ]
+    },
+    {
+      "derivedFrom": [
+        "configurations",
+        "composite",
+        "deployment"
+      ],
       "from": {
         "namePath": [
           {
@@ -112,7 +133,7 @@
         ],
         "system": null,
         "type": "composite",
-        "status": "deferred: args cached 2026-12-29 11:13 UTC"
+        "status": "deferred: args cached 2026-12-29 22:41 UTC"
       }
     ],
     "name": "deferred",

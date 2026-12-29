@@ -1,10 +1,14 @@
 # SPDX-License-Identifier: MIT
 #
 # The manifest of a caisson top, written by hand, for the shapes an export record takes.
-# An output holds a single value (`colmenaHive`), values by name
+# Every configuration is published in
+# `configurations.<integration>.<name>`. An output derived from
+# `configurations` holds a single value (`colmenaHive`), values by name
 # (`nixosConfigurations.<name>`), values by system and name
 # (`packages.<system>.<name>`), or a single value by system
-# (`legacyPackages.<system>`). It also holds an option tree with
+# (`legacyPackages.<system>`), and each of its entries names the path
+# in `configurations` it is derived from. The nemacs configuration
+# `editor` is published in `configurations` alone. It also holds an option tree with
 # declarations that throw, and the names of `lib.caisson` and
 # `lib.caisson-core`. tests/golden.sh reads it with `--file`, so it
 # needs no inputs.
@@ -14,6 +18,10 @@ let
     from = { inherit namePath; };
     notes = [ "named from the configuration it came from" ];
     code = [ ];
+  };
+  derived = namePath: derivedFrom: {
+    from = { inherit namePath; };
+    inherit derivedFrom;
   };
   leaf = type: name: {
     _type = "caisson-manifest";
@@ -55,18 +63,48 @@ in
       "lists"
     ];
   };
-  exportRecord = {
-    colmenaHive = entry [ (segment "caisson-colmena" "default") ];
-    nixosConfigurations.laptop = entry [ (segment "nixos" "laptop") ];
-    packages.x86_64-linux.tool = entry [
-      (segment "system" "x86_64-linux")
-      (segment "flake-parts" "tool")
-    ];
-    legacyPackages.x86_64-linux = entry [
-      (segment "system" "x86_64-linux")
-      (segment "nixpkgs" "default")
-    ];
-  };
+  exportRecord =
+    let
+      hive = [ (segment "caisson-colmena" "default") ];
+      laptop = [ (segment "nixos" "laptop") ];
+      tool = [
+        (segment "system" "x86_64-linux")
+        (segment "flake-parts" "tool")
+      ];
+      packageSet = [
+        (segment "system" "x86_64-linux")
+        (segment "nixpkgs" "default")
+      ];
+    in
+    {
+      configurations = {
+        caisson-colmena.default = entry hive;
+        nixos.laptop = entry laptop;
+        flake-parts.tool = entry tool;
+        nixpkgs.default = entry packageSet;
+        nemacs.editor = entry [ (segment "nemacs" "editor") ];
+      };
+      colmenaHive = derived hive [
+        "configurations"
+        "caisson-colmena"
+        "default"
+      ];
+      nixosConfigurations.laptop = derived laptop [
+        "configurations"
+        "nixos"
+        "laptop"
+      ];
+      packages.x86_64-linux.tool = derived tool [
+        "configurations"
+        "flake-parts"
+        "tool"
+      ];
+      legacyPackages.x86_64-linux = derived packageSet [
+        "configurations"
+        "nixpkgs"
+        "default"
+      ];
+    };
   # An option tree in which a module made a malformed declaration: the
   # names `_type` and `contents` throw when they are read, as they do
   # when a module declares `options` as an override. The options beside
@@ -90,6 +128,13 @@ in
     };
   };
   exports = {
+    configurations = {
+      caisson-colmena.default = leaf "caisson-colmena" "default";
+      nixos.laptop = leaf "nixos" "laptop";
+      flake-parts.tool = leaf "flake-parts" "tool";
+      nixpkgs.default = leaf "nixpkgs" "default";
+      nemacs.editor = leaf "nemacs" "editor";
+    };
     colmenaHive = leaf "caisson-colmena" "default";
     nixosConfigurations.laptop = leaf "nixos" "laptop";
     packages.x86_64-linux.tool = leaf "flake-parts" "tool";

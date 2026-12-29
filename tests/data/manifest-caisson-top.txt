@@ -26,13 +26,14 @@ caisson top (flake-parts)
   moduleImports              (default) modules.flake."caisson/default"   (selection show)
   inputs                     lib  caisson top (flake-parts), childless  system x86_64-linux
   children                   system x86_64-linux   (configuration tree)
-  exportRecord               homeConfigurations."alice@laptop" from children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  … (2 in all)   (export list)
+  exportRecord               configurations.home-manager."alice@laptop" from children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  … (4 in all)   (export list)
   checks                     x86_64-linux
   checkRecord                x86_64-linux 3   (check list)
   checkCategories            build  eval  format  qemu  unit  vm
+  checkCategoryRecord        build  eval  format  qemu  unit  vm
   checkStages                evaluation
   history                    6 events here after 171 inherited, 192 in the list   (history show)
-  namespaces                 lib.caisson: 68 names  lib.caisson-core: 46 names   (namespace show)
+  namespaces                 lib.caisson: 68 names  lib.caisson-core: 47 names   (namespace show)
   childrenCode               nixos
   class                      "flake"
   configGroup                "flake-parts"

@@ -45,11 +45,25 @@ args: rec {
   # configuration the value came from.
   isExportEntry = v: builtins.isAttrs v && builtins.isAttrs (v.from or null) && v.from ? namePath;
 
-  # The entries of an export record, each with its `path`.
+  # The `{ path; … }` items of `publishedOf` with those under
+  # `configurations` first. caisson publishes every configuration under
+  # `configurations.<integration>.<name>`, and derives the outputs that
+  # upstream tools read (`nixosConfigurations.<name>`) from it, so a
+  # configuration is found by its name there before any derived name.
+  configurationsFirst =
+    items:
+    let
+      inConfigurations = item: item.path != [ ] && builtins.head item.path == "configurations";
+    in
+    builtins.filter inConfigurations items ++ builtins.filter (item: !(inConfigurations item)) items;
+
+  # The entries of an export record, each with its `path`, those under
+  # `configurations` first. The entry of a derived output names its
+  # value in `configurations` as `derivedFrom`.
   exportEntriesOf =
     record:
-    map (published: published.value // { inherit (published) path; }) (
-      publishedOf isExportEntry record
+    configurationsFirst (
+      map (published: published.value // { inherit (published) path; }) (publishedOf isExportEntry record)
     );
 
   # The last phase manifest a lib filled in: `libManifest`, then

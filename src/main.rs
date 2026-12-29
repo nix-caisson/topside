@@ -48,8 +48,9 @@ data the command read, as JSON. --discover-deferred is described below.
 A <path> is the attribute path of a manifest under the manifest of the
 caisson top, such as children.system.x86_64-linux.children.nixos.laptop.
 A name the caisson top publishes, as configuration tree prints it, is a
-path too: nixosConfigurations.laptop names the configuration published
-under that name. The names after a published name are the names of its
+path too: configurations.nixos.laptop, and nixosConfigurations.laptop
+derived from it, name the configuration published under those names.
+The names after a published name are the names of its
 child configurations, a name per level of nesting: deployment.web is the
 child web of deployment. No path, or `.`, is the caisson top.
 
@@ -323,8 +324,13 @@ Each configuration is a line under its parent, joined to it by the
 connectors ├──, └──, and │. A line holds the name, then the integration
 and the system the configuration is evaluated for in parentheses. A
 configuration evaluated for no system shows its integration alone. The
-name the configuration is published under, read from the exportRecord
-of the caisson top, follows in a column aligned across the tree.
+names the configuration is published under, read from the exportRecord
+of the caisson top, follow in a column aligned across the tree: its
+name in configurations.<integration>.<name> first, then the names in
+the outputs derived from it, such as nixosConfigurations.<name>. A
+configuration that is not published shows the first name of the
+nearest configuration above it that is, followed by the names of the
+configurations between.
 
 --paths adds the attribute path of each manifest, which the other
 commands take, as a further aligned column.
@@ -388,7 +394,12 @@ pin, the note names the variable NPINS_OVERRIDE_<name>.
 usage: topside <caisson-top> [<global options>] export list [<path>]
 
 Prints the export record: each published name, the manifest it came
-from, the notes, and the positions of the code that named it.
+from, the notes, and the positions of the code that named it. caisson
+publishes each configuration in configurations.<integration>.<name>,
+and those names come first. The outputs that upstream tools read, such
+as nixosConfigurations.<name>, are derived from configurations, and
+each of their names follows with the name in configurations it is
+derived from.
 "
         }
         "history" => {

@@ -8,7 +8,8 @@
 # `argsNeeded` of that manifest.
 #
 # The caisson top holds the composite `deployment`, a deferred configuration
-# published under that name. It waits for the args `system`, which is
+# published as `configurations.composite.deployment` and in the output
+# `deployment` derived from it. It waits for the args `system`, which is
 # cacheable, `outputs.web.address`, which is not, and
 # `outputs.web.port`, which is. Its discovery program prints each of them,
 # the port from $FIXTURE_PORT when that is set. Finalized, it gives its
@@ -125,7 +126,17 @@ let
       name = "deployment";
       parent = childless top;
     } composite;
-    exportRecord.deployment = entry [ (segment "composite" "deployment") ];
+    exportRecord = {
+      configurations.composite.deployment = entry [ (segment "composite" "deployment") ];
+      deployment = {
+        from.namePath = [ (segment "composite" "deployment") ];
+        derivedFrom = [
+          "configurations"
+          "composite"
+          "deployment"
+        ];
+      };
+    };
   };
 
   composite = mkDeferredConfiguration {

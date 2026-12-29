@@ -32,7 +32,7 @@ home-manager alice (x86_64-linux) in nixos laptop
   checkCategories            build  eval  format  qemu  unit  vm
   checkStages                { }
   history                    8 events here after 184 inherited, 192 in the list   (history show)
-  namespaces                 lib.caisson: 68 names  lib.caisson-core: 46 names   (namespace show)
+  namespaces                 lib.caisson: 68 names  lib.caisson-core: 47 names   (namespace show)
   activation                 identity  marker  profileAdapter
   childrenCode               { }
   class                      "homeManager"
@@ -44,7 +44,7 @@ home-manager alice (x86_64-linux) in nixos laptop
   evalDataDirProjects        { }
   evalDataDirs               { }
   evaluatorArgs              { }
-  exportsTo                  attrset  name  value
+  exportsTo                  name  upstream  value
   exportsToPosition          file  line  project
   forChildren                defaultPkgs  extraDefaultModuleImports  systems  unsafeCrossChildReferences
   forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences
