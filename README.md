@@ -30,7 +30,7 @@ and writes the pin files.
 | `configuration tree [<path>]` | draws the nested configurations as a tree |
 | `manifest show [<path>]` | prints every field of a manifest, each cut short |
 | `ancestor list [<path>]` | prints the chain of manifests from the caisson top down |
-| `dependency list [<path>]` | prints the pinned dependencies and the source tree |
+| `dependency list [<path>]` | prints the dependencies, their pins, and the source tree |
 | `dependency upgrade [<dependency>...]` | moves pinned dependencies and writes the pin files |
 | `export list [<path>]` | prints the export record |
 | `history show [<path>]` | prints the events of a manifest's history |
@@ -161,12 +161,13 @@ whose pins `pins.flake-compat` reads from a flake.lock. The last lies
 in a subdirectory of its root, which holds the flake.lock, and the
 script runs it from another directory. The flake also holds a
 dependency without a pin, which a run of every dependency leaves out
-and a run that names it refuses. Their dependencies are local git repositories
-the script creates, with commits of fixed dates so their revisions are
-the same on every run, and moves on before running topside. It
-compares what each run prints with `tests/golden/upgrade-*.txt` and
-checks the pin files the run wrote, or left alone under `--dry-run`
-and a refusal. Each caisson top declares `upgrades`: alpha moves by
+and a run that names it refuses. Their pinned dependencies are local
+git repositories the script creates, with commits of fixed dates so
+their revisions are the same on every run, and moves on before running
+topside. It compares what each run prints with
+`tests/golden/upgrade-*.txt` and checks the pin files the run wrote, or
+left alone under `--dry-run` and a refusal. The flake and the npins
+caisson top declare `upgrades`: alpha moves by
 `tag` with a pattern under the flake and by `release` under npins, so
 the runs without `--updater` read the defaults, and a run with
 `--updater` marks the override. The cases cover native moves and `tag`

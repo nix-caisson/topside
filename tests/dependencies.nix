@@ -9,12 +9,12 @@
 #                      path, which no pin system moves. Its root
 #                      records the location of the tree, this
 #                      directory, apart from the store copy.
-#   npins-overridden   npins pins, one replaced by
+#   npins-overridden   npins pins, two of them replaced by
 #                      NPINS_OVERRIDE_<name>, which caisson records with
-#                      `overridden = true` and no `rev` or `narHash`,
-#                      and one whose name holds a byte npins writes as
-#                      `_` in the name of the variable. Its root records
-#                      no location.
+#                      `overridden = true` and no `rev` or `narHash`.
+#                      The name of one of the two holds a byte npins
+#                      writes as `_` in the name of the variable. Its
+#                      root records no location.
 let
   store = "/nix/store/00000000000000000000000000000000-source";
   root = path: {

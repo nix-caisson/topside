@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `dependency list`: the pinned dependencies and the root of the lib
+# `dependency list`: the dependencies and the root of the lib
 # manifest the manifest at the attribute path composes under. The lib
 # manifest is the first lib of the manifest's chain (`libOf`): for the
 # caisson top it is the head of its ancestors, which is also the first of its

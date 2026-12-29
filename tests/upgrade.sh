@@ -4,8 +4,8 @@
 # The tests of `dependency upgrade`: topside moves the pins of temporary copies of
 # the caisson tops in tests/upgrade, a flake, a flakeless caisson top
 # pinned by npins, and a flakeless caisson top pinned by a flake.lock
-# that pins.flake-compat reads, whose dependencies are local git repositories this
-# script creates as remotes and moves on. Each case compares what
+# that pins.flake-compat reads, whose pinned dependencies are local git
+# repositories this script creates as remotes and moves on. Each case compares what
 # topside printed with tests/golden/upgrade-<case>.txt and checks the
 # pin files it wrote.
 #

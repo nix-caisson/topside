@@ -117,7 +117,7 @@ const COMMANDS: &[Spec] = &[
         needed: 0,
         most: 1,
         args: "[<path>]",
-        summary: &["the pinned dependencies and the source tree"],
+        summary: &["the dependencies, their pins, and the source tree"],
     },
     Spec {
         noun: "dependency",
@@ -565,9 +565,8 @@ usage: topside <caisson-top> [<global options>] dependency upgrade
 Moves the named pinned dependencies of the caisson top, or every
 pinned dependency when none is named. A dependency without a pin, such
 as a path, is left out, and naming one is refused. It prints the pin
-system with the file
-that holds the refs and the file that holds the revisions, then the
-plan: for each dependency the updater, where its pin stands, where it
+system with the file that holds the refs and the file that holds the
+revisions, then the plan: for each dependency the updater, where its pin stands, where it
 goes, and the writer's route. Then it writes the pin files and prints
 each change and the command that made it. --dry-run stops after the
 plan and writes nothing.
@@ -613,10 +612,12 @@ git credential helper for that host alone, or SSH_AUTH_SOCK for an ssh
 remote.
 
 The pin files lie in the directory a pin records, or else under the
-root of the caisson top. For a caisson top read with --file whose flake
-inputs come from a flake.lock, such as through pins.flake-compat, the
-flake writer works on the directory that holds the lock, as a path:
-flake.
+root of the caisson top. For a caisson top read with --file, the root is
+the location the root records, or the directory of the file when the
+root records none or a location in the store. For such a caisson top
+whose flake inputs come from a flake.lock, such as through
+pins.flake-compat, the flake writer works on the directory that holds
+the lock, as a path: flake.
 
 The flake writer sets a new ref by replacing the url of the input in
 flake.nix, which must write it once as a string literal, and runs nix

@@ -451,8 +451,8 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
         }
         Source::File { path, .. } => {
             // The root of a flakeless caisson top is the location its
-            // root records, unless that lies in the store; then the
-            // directory of the file stands for it. A dependency whose
+            // root records, unless it records none or one in the store;
+            // then the directory of the file stands for it. A dependency whose
             // pin keeps `dir` reads its pin files there instead.
             let root = data.get("root").get("path").as_str().unwrap_or("");
             let dir = if !root.is_empty() && !root.starts_with("/nix/store/") {
@@ -476,7 +476,8 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
 }
 
 /// The directory a dependency's pin files are relative to: `pin.dir`,
-/// or else the root of the caisson top when it is on this machine.
+/// or else the directory `layout` takes for the root of the caisson
+/// top, when it has one on this machine.
 fn pin_dir(layout: &Layout, dependency: &Dependency) -> Option<PathBuf> {
     dependency.dir.clone().or_else(|| layout.dir.clone())
 }
@@ -1503,7 +1504,7 @@ pub fn run(top: &Top, data: &Json, label: &str, options: &Options) -> Result<Out
         if !all.iter().any(|d| d.name == *name) {
             let known: Vec<&str> = all.iter().map(|d| d.name.as_str()).collect();
             return Err(Failure(format!(
-                "topside: the caisson top has no dependency named {name}; its dependencies are {}",
+                "topside: the caisson top has no dependency named {name}; its pinned dependencies are {}",
                 if known.is_empty() {
                     "none".to_string()
                 } else {
