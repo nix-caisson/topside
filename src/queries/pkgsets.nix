@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `pkgsets`: the package configs visible at the manifest at the attribute
+# `pkgset list`: the package configs visible at the manifest at the attribute
 # path, with their systems and overlays, and the package config the
 # manifest runs on (`pkgSet`).
 p: with p; {

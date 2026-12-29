@@ -1,3 +1,4 @@
 package
+show
 pkgSets.default.children.nixpkgs.x86_64-linux
 hello

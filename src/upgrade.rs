@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 //
-// `upgrade`: move the pinned dependencies of the caisson top. The
+// `dependency upgrade`: move the pinned dependencies of the caisson top. The
 // record names each dependency, its pin system and its pin files. An
 // updater decides where a dependency goes next, and the writer of its
 // pin system puts that into the pin files. topside prints the pin

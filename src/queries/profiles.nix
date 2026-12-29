@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `profiles`: the Nix profiles of the configuration at the attribute
+# `profile list`: the Nix profiles of the configuration at the attribute
 # path, read from the profile adapter its integration records on the
 # manifest, `activation.profileAdapter`. The adapter is a function of
 # the manifest. It returns the program that activates the

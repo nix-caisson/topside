@@ -1,0 +1,3 @@
+topside: `option` has no verb `frobnicate`; its verbs are list, show
+Run `topside --help` for the usage.
+exit 1

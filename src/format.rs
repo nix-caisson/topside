@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 //
-// The text each verb prints, from the plain data its query returned.
+// The text each command prints, from the plain data its query returned.
 // Every function here is pure: it takes the data and the label of the
 // caisson top and returns the text, so the tests format captured data
 // without nix.
@@ -13,7 +13,7 @@ pub struct Ctx {
     pub top: String,
 }
 
-/// Options of `history`, and `paths` of `tree`.
+/// Options of `history show`, and `paths` of `configuration tree`.
 #[derive(Default)]
 pub struct HistoryOptions {
     pub ancestors: bool,
@@ -22,16 +22,17 @@ pub struct HistoryOptions {
     pub paths: bool,
 }
 
-/// The text of a verb other than `value`, from the data its query
-/// returned. `path` is the attribute path `package` was given.
+/// The text of a command other than `value show`, by the command's key,
+/// from the data its query returned. `path` is the attribute path
+/// `package show` was given.
 pub fn render(
     ctx: &Ctx,
-    verb: &str,
+    key: &str,
     data: &Json,
     history_options: &HistoryOptions,
     path: &[String],
 ) -> Result<String, String> {
-    Ok(match verb {
+    Ok(match key {
         "tree" => tree(ctx, data, history_options.paths),
         "record" => record(ctx, data),
         "ancestors" => ancestors(ctx, data),
@@ -115,7 +116,8 @@ fn short_segments(segments: &[(String, String)]) -> String {
     out
 }
 
-/// The attribute path of a manifest in short, as `tree` names a line:
+/// The attribute path of a manifest in short, as `manifest show` names
+/// a manifest:
 /// `lib`, `caisson top` and its integration, `system <system>`, a configuration
 /// by its integration and name with the system above it, or
 /// `pkgSets.<name>`. The full attribute path of a manifest is printed
@@ -203,7 +205,7 @@ pub fn table_with_gap(rows: &[Vec<String>], indent: usize, gap: usize) -> String
 /// Items joined on one line: at most `limit` of them, and no more than
 /// fit in `WIDTH` columns, with a count of all of them when some are
 /// left out. `WIDTH` leaves room on a line of about 100 columns for the
-/// field name before the items and the count and verb after them.
+/// field name before the items and the count and command after them.
 fn words(items: &[String], limit: usize) -> String {
     const WIDTH: usize = 52;
     if items.is_empty() {
@@ -400,50 +402,59 @@ fn tag_of(events: &Json, projects: &Json, file: &str) -> Option<String> {
 
 // ---------------------------------------------------------------- tree
 
-/// `tree`: the heading, the package configs, then a line per
-/// configuration, indented by depth, with its integration, name, system,
-/// and published name. A system gets no separate line: the
-/// configurations evaluated for it carry it in their system column.
-/// With `paths`, each line ends with the attribute path of the manifest,
-/// for the other verbs.
+/// `configuration tree`: the configurations as a tree, drawn the way
+/// coreutils `tree` draws directories. The first line is the root. Each
+/// configuration is a line under its parent, joined to it by `├──`,
+/// `└──`, and `│`, and holds its name, then its integration and system
+/// in parentheses. Its published name follows in a column aligned
+/// across the tree, then with `paths` the attribute path of its
+/// manifest, which the other commands take, then what stopped or
+/// deferred it. A system is not drawn: the configurations evaluated
+/// for it carry it in their parentheses.
+///
+/// The caisson top as the root is its name and integration, then the
+/// reference that names the caisson top, and stands outside the columns,
+/// so a long reference does not widen the lines under it. A
+/// configuration as the root is a line of the columns.
 pub fn tree(ctx: &Ctx, data: &Json, paths: bool) -> String {
     let root = data.get("root");
     let top_path = data.get("manifest");
     let exported = exported_names(data.get("exportRecord"));
-    let mut heading_line = vec![heading(ctx, top_path)];
-    if top_path.get("kind").as_str() == Some("path") {
-        heading_line.push(export_note(&exported, root.get("path")));
-    } else if let Some(name) = root.get("name").as_str() {
-        heading_line.push(name.to_string());
-    }
-    // The heading stands outside the tables, so a long reference to the
-    // caisson top does not widen the lines under it.
-    let mut out = table(&[heading_line], 0);
-
-    let mut configs: Vec<Vec<String>> = Vec::new();
-    for (name, config) in data.get("pkgSets").members() {
-        let mut row = vec![
-            format!("  {}", nix::escape_identifier(name)),
-            words(&strings(config.get("systems")), 8),
-        ];
-        if paths {
-            row.push(nix::attr_path(&["pkgSets", name.as_str()]));
-        }
-        configs.push(row);
-    }
-    if !configs.is_empty() {
-        out.push_str("\npackage configs\n");
-        out.push_str(&table(&configs, 0));
-    }
-
+    let mut out = String::new();
     let mut rows: Vec<Vec<String>> = Vec::new();
-    for child in root.get("children").as_array() {
-        tree_rows(&mut rows, child, 1, None, &exported, paths);
+    if top_path.get("kind").as_str() == Some("path") {
+        rows.push(tree_row(
+            String::new(),
+            root,
+            root.get("system").as_str(),
+            &exported,
+            paths,
+        ));
+    } else {
+        let name = match root.get("name").as_str() {
+            Some(name) => nix::escape_identifier(name),
+            None => "caisson top".to_string(),
+        };
+        out.push_str(&format!(
+            "{name} ({})   {}\n",
+            top_path.get("type").text(),
+            path_text(ctx, top_path)
+        ));
     }
-    if !rows.is_empty() {
-        out.push_str("\nconfigurations\n");
-        out.push_str(&table(&rows, 0));
+    let children = drawn_children(root, None);
+    let count = children.len();
+    for (i, (child, system)) in children.into_iter().enumerate() {
+        tree_rows(
+            &mut rows,
+            child,
+            system,
+            "",
+            i + 1 == count,
+            &exported,
+            paths,
+        );
     }
+    out.push_str(&table(&rows, 0));
     out
 }
 
@@ -511,39 +522,43 @@ fn continued_name(exported: &[(Vec<String>, String)], path: &Json) -> String {
     names.join(".")
 }
 
-fn export_note(exported: &[(Vec<String>, String)], path: &Json) -> String {
-    let names = published_names(exported, path);
-    if names.is_empty() {
-        "not exported".to_string()
-    } else {
-        format!("exported as {names}")
+/// The children of a node as the tree draws them, each with the system
+/// it is evaluated for: a system with no status is replaced by the
+/// configurations evaluated for it, which carry its name. A system with
+/// a status has no configurations listed and is drawn itself.
+/// `system` is the system the children of the node are evaluated for,
+/// when the node is a system.
+fn drawn_children<'a>(node: &'a Json, system: Option<&'a str>) -> Vec<(&'a Json, Option<&'a str>)> {
+    let mut out = Vec::new();
+    for child in node.get("children").as_array() {
+        if child.get("type").as_str() == Some("system") && child.get("status").is_null() {
+            out.extend(drawn_children(child, child.get("name").as_str()));
+        } else {
+            out.push((child, system));
+        }
     }
+    out
 }
 
-fn tree_rows(
-    rows: &mut Vec<Vec<String>>,
+/// The line of a configuration: `prefix`, the connectors that join it
+/// to its parent, then its name with its integration and system, its
+/// published name, with `paths` its attribute path, and its status.
+fn tree_row(
+    prefix: String,
     node: &Json,
-    depth: usize,
     system: Option<&str>,
     exported: &[(Vec<String>, String)],
     paths: bool,
-) {
+) -> Vec<String> {
+    let name = nix::escape_identifier(node.get("name").text().as_str());
     let ty = node.get("type").text();
-    if ty == "system" && node.get("status").is_null() {
-        // The configurations evaluated for a system carry it in their
-        // lines, at the depth of the system. A system with a status
-        // has no configurations listed and gets a separate line.
-        let name = node.get("name").as_str();
-        for child in node.get("children").as_array() {
-            tree_rows(rows, child, depth, name, exported, paths);
-        }
-        return;
-    }
+    let label = match system {
+        Some(system) => format!("{prefix}{name} ({ty}, {system})"),
+        None => format!("{prefix}{name} ({ty})"),
+    };
     let published = published_names(exported, node.get("path"));
     let mut row = vec![
-        format!("{}{ty}", "  ".repeat(depth)),
-        nix::escape_identifier(node.get("name").text().as_str()),
-        system.unwrap_or("").to_string(),
+        label,
         if published.is_empty() {
             continued_name(exported, node.get("path"))
         } else {
@@ -556,15 +571,40 @@ fn tree_rows(
     if let Some(status) = node.get("status").as_str() {
         row.push(format!("({status})"));
     }
-    rows.push(row);
-    for child in node.get("children").as_array() {
-        tree_rows(rows, child, depth + 1, None, exported, paths);
+    row
+}
+
+/// The lines of a configuration and of the configurations under it.
+/// `indent` is what the lines above draw in front of this one, and
+/// `last` says whether it is the last child of its parent.
+fn tree_rows(
+    rows: &mut Vec<Vec<String>>,
+    node: &Json,
+    system: Option<&str>,
+    indent: &str,
+    last: bool,
+    exported: &[(Vec<String>, String)],
+    paths: bool,
+) {
+    let connector = if last { "└── " } else { "├── " };
+    rows.push(tree_row(
+        format!("{indent}{connector}"),
+        node,
+        system,
+        exported,
+        paths,
+    ));
+    let inner = format!("{indent}{}", if last { "    " } else { "│   " });
+    let children = drawn_children(node, None);
+    let count = children.len();
+    for (i, (child, system)) in children.into_iter().enumerate() {
+        tree_rows(rows, child, system, &inner, i + 1 == count, exported, paths);
     }
 }
 
 // ---------------------------------------------------------------- record
 
-/// The fields `record` prints first, in this order; any other field
+/// The fields `manifest show` prints first, in this order; any other field
 /// follows in the order of its name.
 const RECORD_ORDER: &[&str] = &[
     "type",
@@ -622,27 +662,24 @@ pub fn record(ctx: &Ctx, data: &Json) -> String {
         .collect();
     rest.sort_unstable();
     names.extend(rest);
-    let mut rows = Vec::new();
+    // The manifest by its short name, then its full attribute path once,
+    // which the other commands take, aligned with the fields.
+    let a = data.get("manifest");
+    let mut rows = vec![vec!["path".to_string(), path_text(ctx, a)]];
     for name in names {
         let field = fields.get(name);
-        let (text, verb) = record_field(ctx, name, field.get("summary"), field.get("special"));
-        let text = match verb {
-            Some(verb) => format!("{text}   ({verb})"),
+        let (text, command) = record_field(ctx, name, field.get("summary"), field.get("special"));
+        let text = match command {
+            Some(command) => format!("{text}   ({command})"),
             None => text,
         };
         rows.push(vec![name.to_string(), text]);
     }
-    // The manifest by its short name, then its full attribute path once,
-    // which the other verbs take.
-    let a = data.get("manifest");
-    format!(
-        "{}\n  path                   {}\n{}",
-        short(a),
-        path_text(ctx, a),
-        table(&rows, 2)
-    )
+    format!("{}\n{}", short(a), table(&rows, 2))
 }
 
+/// The text of a field of a record, and the command that prints the
+/// field in full when the text cuts it short.
 fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Option<&'static str>) {
     if matches!(name, "type" | "name" | "system") {
         if let Some(text) = s.get("value").as_str() {
@@ -663,7 +700,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
         ),
         "ancestors" => (
             words(&s.as_array().iter().map(short).collect::<Vec<_>>(), 8),
-            Some("ancestors"),
+            Some("ancestor list"),
         ),
         "nearest" => (
             words(
@@ -673,7 +710,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                     .collect::<Vec<_>>(),
                 8,
             ),
-            Some("ancestors"),
+            Some("ancestor list"),
         ),
         "inputs" => (
             words(
@@ -699,7 +736,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                     items.push(short(a));
                 }
             }
-            (words(&items, 8), Some("tree"))
+            (words(&items, 8), Some("configuration tree"))
         }
         "exports" => {
             let items: Vec<String> = s
@@ -707,7 +744,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                 .iter()
                 .map(|path| nix::attr_path(&path.strings()))
                 .collect();
-            (words(&items, 8), Some("exports"))
+            (words(&items, 8), Some("export list"))
         }
         "exportRecord" => {
             let items: Vec<String> = s
@@ -721,12 +758,13 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                     )
                 })
                 .collect();
-            (words(&items, 4), Some("exports"))
+            (words(&items, 4), Some("export list"))
         }
         "root" => {
             let rev = s.get("rev");
             let dirty = s.get("dirtyRev");
-            // The revision in short; `dependencies` prints the root in full.
+            // The revision in short; `dependency list` prints the root in
+            // full.
             let revision = if let Some(rev) = rev.as_str() {
                 format!("rev {}", rev.chars().take(7).collect::<String>())
             } else if let Some(dirty) = dirty.as_str() {
@@ -734,7 +772,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
             } else {
                 "no revision".to_string()
             };
-            (revision, Some("dependencies"))
+            (revision, Some("dependency list"))
         }
         "dependencies" => (
             words(
@@ -750,7 +788,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                     .collect::<Vec<_>>(),
                 12,
             ),
-            Some("dependencies"),
+            Some("dependency list"),
         ),
         "ecosystems" => (
             words(
@@ -763,7 +801,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                     .collect::<Vec<_>>(),
                 8,
             ),
-            Some("ecosystems"),
+            Some("ecosystem list"),
         ),
         "libOverlays" | "entries" => {
             let items = strings(s);
@@ -795,19 +833,19 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                 .collect();
             (
                 words(&items, 6),
-                (name == "checkRecord").then_some("checks"),
+                (name == "checkRecord").then_some("check list"),
             )
         }
         "projects" | "pkgSets" | "outputs" => (
             words(&strings(s), 8),
             if name == "pkgSets" {
-                Some("pkgsets")
+                Some("pkgset list")
             } else {
                 None
             },
         ),
         "systems" => (words(&strings(s), 8), None),
-        "pkgSet" => (pkg_set_text(s), Some("pkgsets")),
+        "pkgSet" => (pkg_set_text(s), Some("pkgset list")),
         "defaultModuleImports" => (
             words(
                 &s.members()
@@ -816,7 +854,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                     .collect::<Vec<_>>(),
                 8,
             ),
-            Some("selections"),
+            Some("selection show"),
         ),
         "moduleImports" => (
             format!(
@@ -834,7 +872,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                     6
                 )
             ),
-            Some("selections"),
+            Some("selection show"),
         ),
         "history" => (
             format!(
@@ -843,7 +881,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                 s.get("inherited").text(),
                 s.get("total").text()
             ),
-            Some("history"),
+            Some("history show"),
         ),
         "namespaces" => (
             format!(
@@ -851,7 +889,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                 s.get("caisson").text(),
                 s.get("caisson-core").text()
             ),
-            Some("namespace"),
+            Some("namespace show"),
         ),
         "argsNeeded" => {
             let items: Vec<String> = s
@@ -893,7 +931,7 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                 None,
             )
         }
-        "value" => (summary(ctx, s), Some("value")),
+        "value" => (summary(ctx, s), Some("value show")),
         _ => (summary(ctx, s), None),
     }
 }
@@ -1915,7 +1953,8 @@ mod tests {
     }
 
     /// Each capture in tests/data, which `tests/golden.sh --update` writes
-    /// from the fixture: `<case>.args` holds the verb and its arguments,
+    /// from the fixture: `<case>.args` holds the noun, the verb, and the
+    /// arguments of the command,
     /// `<case>.json` what the query returned, and `<case>.txt` the text
     /// topside printed for it. `top` holds the reference the caisson top printed.
     #[test]
@@ -1937,23 +1976,30 @@ mod tests {
         for case in &cases {
             let args = std::fs::read_to_string(case).unwrap();
             let words: Vec<&str> = args.lines().collect();
-            let verb = words[0];
-            if verb == "value" {
+            let spec = crate::COMMANDS
+                .iter()
+                .find(|spec| spec.noun == words[0] && spec.verb == words[1])
+                .unwrap_or_else(|| {
+                    panic!("{}: no command {} {}", case.display(), words[0], words[1])
+                });
+            let key = spec.key;
+            if key == "value" {
                 continue;
             }
             let mut options = HistoryOptions::default();
             let mut positional = Vec::new();
-            let mut rest = words[1..].iter();
+            let mut rest = words[2..].iter();
             while let Some(word) = rest.next() {
                 match *word {
                     "--ancestors" => options.ancestors = true,
                     "--recursive" => options.recursive = true,
+                    "--paths" => options.paths = true,
                     "--operation" => options.operation = rest.next().map(|s| s.to_string()),
                     other => positional.push(other),
                 }
             }
             let path = match positional.get(1) {
-                Some(text) if verb == "package" => nix::parse_attr_path(text).unwrap(),
+                Some(text) if key == "package" => nix::parse_attr_path(text).unwrap(),
                 _ => Vec::new(),
             };
             let data =
@@ -1971,7 +2017,7 @@ mod tests {
                     top: ctx.top.clone(),
                 },
             };
-            let text = render(&case_ctx, verb, &data, &options, &path).unwrap();
+            let text = render(&case_ctx, key, &data, &options, &path).unwrap();
             assert_eq!(text, expected, "{}", case.display());
             formatted += 1;
         }

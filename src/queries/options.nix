@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `options`: the options of the evaluation result at the attribute path whose
+# `option list`: the options of the evaluation result at the attribute path whose
 # path holds `args.needle` (and with `args.describe`, whose description
 # does), each with its type and the positions that declare it. It walks the option
 # tree as the manual does, into submodules through their declarations,

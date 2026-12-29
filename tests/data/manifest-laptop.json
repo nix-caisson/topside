@@ -1,5 +1,16 @@
 {
   "fields": {
+    "activation": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "identity",
+          "marker",
+          "standsAlone"
+        ]
+      }
+    },
     "ancestors": {
       "special": true,
       "summary": [
@@ -7,6 +18,20 @@
           "kind": "lib",
           "path": [],
           "type": "lib"
+        },
+        {
+          "kind": "top",
+          "path": [],
+          "type": "flake-parts"
+        },
+        {
+          "kind": "path",
+          "path": [
+            "children",
+            "system",
+            "x86_64-linux"
+          ],
+          "type": "system"
         }
       ]
     },
@@ -24,23 +49,11 @@
         ]
       }
     },
-    "checkRecord": {
-      "special": true,
-      "summary": {
-        "x86_64-linux": [
-          "activation",
-          "registries",
-          "toplevel"
-        ]
-      }
-    },
     "checkStages": {
       "special": false,
       "summary": {
         "kind": "set",
-        "names": [
-          "evaluation"
-        ]
+        "names": []
       }
     },
     "checks": {
@@ -64,9 +77,16 @@
       "summary": {
         "childless": true,
         "manifest": {
-          "kind": "top",
-          "path": [],
-          "type": "flake-parts"
+          "kind": "path",
+          "path": [
+            "children",
+            "system",
+            "x86_64-linux",
+            "children",
+            "nixos",
+            "laptop"
+          ],
+          "type": "nixos"
         }
       }
     },
@@ -77,6 +97,12 @@
           "x86_64-linux": {
             "kind": "path",
             "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "laptop",
               "children",
               "system",
               "x86_64-linux"
@@ -91,7 +117,7 @@
       "summary": {
         "kind": "set",
         "names": [
-          "nixos"
+          "home-manager"
         ]
       }
     },
@@ -99,14 +125,14 @@
       "special": false,
       "summary": {
         "kind": "scalar",
-        "value": "flake"
+        "value": "nixos"
       }
     },
     "configGroup": {
       "special": false,
       "summary": {
         "kind": "scalar",
-        "value": "flake-parts"
+        "value": "nixos"
       }
     },
     "configs": {
@@ -162,7 +188,14 @@
     "defaultModuleImports": {
       "special": true,
       "summary": {
-        "flake": 0
+        "flake": 0,
+        "nixos": 0
+      }
+    },
+    "defaultPkgs": {
+      "special": false,
+      "summary": {
+        "kind": "lambda"
       }
     },
     "dependencies": {
@@ -194,9 +227,9 @@
     "ecosystems": {
       "special": true,
       "summary": {
-        "flake-parts": {
-          "from": "dependencies",
-          "source": "flake-parts"
+        "nixos": {
+          "from": "defaultEcosystemSrc",
+          "source": "nixpkgs"
         },
         "nixpkgs-lib": {
           "from": "dependencies",
@@ -225,54 +258,26 @@
         "names": []
       }
     },
-    "exportRecord": {
-      "special": true,
-      "summary": [
-        {
-          "from": {
-            "namePath": [
-              {
-                "name": "x86_64-linux",
-                "type": "system"
-              },
-              {
-                "name": "laptop",
-                "type": "nixos"
-              },
-              {
-                "name": "x86_64-linux",
-                "type": "system"
-              },
-              {
-                "name": "alice",
-                "type": "home-manager"
-              }
-            ]
-          },
-          "path": [
-            "homeConfigurations",
-            "alice@laptop"
-          ]
-        },
-        {
-          "from": {
-            "namePath": [
-              {
-                "name": "x86_64-linux",
-                "type": "system"
-              },
-              {
-                "name": "laptop",
-                "type": "nixos"
-              }
-            ]
-          },
-          "path": [
-            "nixosConfigurations",
-            "laptop"
-          ]
-        }
-      ]
+    "exportsTo": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "attrset",
+          "value"
+        ]
+      }
+    },
+    "exportsToPosition": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "file",
+          "line",
+          "project"
+        ]
+      }
     },
     "forChildren": {
       "special": false,
@@ -309,8 +314,8 @@
     "history": {
       "special": true,
       "summary": {
-        "inherited": 171,
-        "own": 6,
+        "inherited": 177,
+        "own": 7,
         "total": 192
       }
     },
@@ -328,9 +333,16 @@
         {
           "childless": true,
           "manifest": {
-            "kind": "top",
-            "path": [],
-            "type": "flake-parts"
+            "kind": "path",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "laptop"
+            ],
+            "type": "nixos"
           }
         },
         {
@@ -338,6 +350,12 @@
           "manifest": {
             "kind": "path",
             "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "laptop",
               "children",
               "system",
               "x86_64-linux"
@@ -455,7 +473,7 @@
       "summary": {
         "act": "default",
         "selected": [
-          "modules.flake.caisson/default"
+          "modules.nixos.caisson/default"
         ]
       }
     },
@@ -631,7 +649,7 @@
       "special": false,
       "summary": {
         "kind": "scalar",
-        "value": "topside-fixture"
+        "value": "laptop"
       }
     },
     "namespaces": {
@@ -643,7 +661,22 @@
     },
     "nearest": {
       "special": true,
-      "summary": {}
+      "summary": {
+        "flake-parts": {
+          "kind": "top",
+          "path": [],
+          "type": "flake-parts"
+        },
+        "system": {
+          "kind": "path",
+          "path": [
+            "children",
+            "system",
+            "x86_64-linux"
+          ],
+          "type": "system"
+        }
+      }
     },
     "nearestPending": {
       "special": false,
@@ -657,16 +690,22 @@
       "summary": [
         "checks",
         "exports",
-        "flake",
-        "packageNames"
+        "images",
+        "toplevel",
+        "vm",
+        "vmWithBootLoader"
       ]
     },
     "parent": {
       "special": true,
       "summary": {
-        "kind": "lib",
-        "path": [],
-        "type": "lib"
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux"
+        ],
+        "type": "system"
       }
     },
     "pkgOverlayProjects": {
@@ -687,8 +726,17 @@
     "pkgSet": {
       "special": true,
       "summary": {
-        "level": null,
-        "name": null
+        "level": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "laptop",
+            "type": "nixos"
+          }
+        ],
+        "name": "other"
       }
     },
     "pkgSets": {
@@ -709,10 +757,14 @@
       "summary": {
         "kind": "set",
         "names": [
-          "modules.flake.caisson/core",
-          "modules.flake.caisson/default",
-          "modules.flake.caisson/nixpkgs",
-          "modules.generic.caisson/caisson"
+          "modules.generic.caisson/activation-marker",
+          "modules.generic.caisson/caisson",
+          "modules.generic.caisson/hjem-activation",
+          "modules.generic.caisson/home-manager-activation",
+          "modules.generic.caisson/profile-activation",
+          "modules.generic.caisson/top-level-checks",
+          "modules.nixos.caisson/core",
+          "modules.nixos.caisson/default"
         ]
       }
     },
@@ -722,10 +774,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798507976,
-        "lastModifiedDate": "20261229013256",
-        "narHash": "sha256-VOPCbyMrXnVd0SvoH3y6mBR9c/ePzi5bVtGU1qbfq1Y=",
-        "path": "/nix/store/79fvfhvni2j3n33z4vxnlac6lj35dfvq-source",
+        "lastModified": 1798528938,
+        "lastModifiedDate": "20261229072218",
+        "narHash": "sha256-PuGVaO1cm3Nci3o6bx81yiPJKm9NDb/JL6hWWEVYkJQ=",
+        "path": "/nix/store/yp99j5ss9432l2y7c2rpqq7ck4s32pyj-source",
         "rev": null,
         "revCount": null,
         "shortRev": null,
@@ -746,6 +798,13 @@
         "names": []
       }
     },
+    "system": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "x86_64-linux"
+      }
+    },
     "systems": {
       "special": true,
       "summary": [
@@ -756,7 +815,7 @@
       "special": false,
       "summary": {
         "kind": "scalar",
-        "value": "flake-parts"
+        "value": "nixos"
       }
     },
     "value": {
@@ -770,15 +829,24 @@
           "config",
           "extendModules",
           "graph",
+          "lib",
           "options",
+          "pkgs",
           "type"
         ]
       }
     }
   },
   "manifest": {
-    "kind": "top",
-    "path": [],
-    "type": "flake-parts"
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop"
+    ],
+    "type": "nixos"
   }
 }

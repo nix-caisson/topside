@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 #
-# The tests of `topside check`: the verb run on the caisson top in
+# The tests of `topside check build`: the command run on the caisson top in
 # tests/checks, building into the local Nix store, with what it prints,
 # its exit status, and the validity of the outputs in the store checked
 # after each run.
@@ -29,7 +29,7 @@ out=
 err=
 status=0
 
-# run <probe> <argument>...: `topside check` with TOPSIDE_CHECKS_PROBE
+# run <probe> <argument>...: `topside check build` with TOPSIDE_CHECKS_PROBE
 # set to <probe>, keeping what it printed and its exit status.
 run() {
   local probe=$1
@@ -37,10 +37,10 @@ run() {
   local errfile
   errfile=$(mktemp)
   status=0
-  out=$(TOPSIDE_CHECKS_PROBE=$probe "$TOPSIDE" --file tests/checks check "$@" 2>"$errfile") || status=$?
+  out=$(TOPSIDE_CHECKS_PROBE=$probe "$TOPSIDE" --file tests/checks check build "$@" 2>"$errfile") || status=$?
   err=$(cat "$errfile")
   rm -f "$errfile"
-  echo "--- topside check $* (probe $probe): exit $status"
+  echo "--- topside check build $* (probe $probe): exit $status"
   printf '%s\n' "$out"
 }
 
@@ -73,11 +73,11 @@ invalid() {
   fi
 }
 
-# The output of a check, from the JSON of `check --no-run`, which exits
+# The output of a check, from the JSON of `check build --no-run`, which exits
 # nonzero for a check that needs a build.
 output_of() {
   local json
-  json=$(TOPSIDE_CHECKS_PROBE=pass "$TOPSIDE" --file tests/checks check "$1" --no-run --json 2>/dev/null) || true
+  json=$(TOPSIDE_CHECKS_PROBE=pass "$TOPSIDE" --file tests/checks check build "$1" --no-run --json 2>/dev/null) || true
   grep -oE '"/nix/store/[a-z0-9]{32}-[^"]*"' <<<"$json" | grep -v '\.drv"' | tr -d '"'
 }
 

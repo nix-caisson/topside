@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `tree`: the manifests nested in the manifest at the attribute path, by
+# `configuration tree`: the manifests nested in the manifest at the attribute path, by
 # integration and then name, each with its type, name, and system, the
 # package configs beside the caisson top, and the export record of the
 # caisson top, which gives the output name each configuration is

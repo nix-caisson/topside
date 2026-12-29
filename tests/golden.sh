@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 #
 # The golden tests: topside run against the fixture flake in
-# tests/fixture for every verb, as text and as JSON, compared with
+# tests/fixture for every command, as text and as JSON, compared with
 # tests/golden/<case>.txt and tests/golden/<case>.json.
 #
 #   tests/golden.sh [--update] [--override-input <input> <ref>]...
@@ -92,7 +92,8 @@ run() {
   fi
 }
 
-# check <name> <verb> [<argument>...]: the text and the JSON of a case.
+# check <name> <noun> <verb> [<argument>...]: the text and the JSON of a
+# case.
 check() {
   local name=$1
   shift
@@ -129,45 +130,51 @@ compare() {
   fi
 }
 
-check tree tree
-check record-laptop record "$laptop"
-check record-caisson-top record
-check ancestors-alice ancestors "$alice"
-check dependencies dependencies
-check exports exports
-check history-laptop history "$laptop"
-check history-alice-ancestors history "$alice" --ancestors
-check history-caisson-top-recursive history --recursive
-check history-layers history --ancestors --operation layer
-check selections-alice selections "$alice"
-check ecosystems-laptop ecosystems "$laptop"
-check ecosystems-default ecosystems pkgSets.default
-check pkgsets-alice pkgsets "$alice"
-check namespace-laptop namespace "$laptop"
-check value-hostname value "$laptop" config.networking.hostName
-check value-unfree value pkgSets.other config.allowUnfree
-check value-version value "$set_x86" hello.version
-check options-openssh options "$laptop" openssh
-check option-openssh option "$laptop" services.openssh.enable
-check option-home-directory option "$alice" home.homeDirectory
-check option-user-home option "$laptop" users.users.alice.home
-check package-hello package "$set_x86" hello
-check record-published record 'homeConfigurations."alice@laptop"'
-check checks checks
-check checks-other-system checks --system aarch64-linux
-check error-manifest-path tree children.nixos.laptop
-check error-published record nixosConfigurations.desktop
-check error-path value "$laptop" config.nope
-check error-package package pkgSets.default hello
+check tree configuration tree
+check tree-paths configuration tree --paths
+check tree-laptop configuration tree "$laptop" --paths
+check manifest-laptop manifest show "$laptop"
+check manifest-caisson-top manifest show
+check ancestors-alice ancestor list "$alice"
+check dependencies dependency list
+check exports export list
+check history-laptop history show "$laptop"
+check history-alice-ancestors history show "$alice" --ancestors
+check history-caisson-top-recursive history show --recursive
+check history-layers history show --ancestors --operation layer
+check selections-alice selection show "$alice"
+check ecosystems-laptop ecosystem list "$laptop"
+check ecosystems-default ecosystem list pkgSets.default
+check pkgsets-alice pkgset list "$alice"
+check namespace-laptop namespace show "$laptop"
+check value-hostname value show "$laptop" config.networking.hostName
+check value-unfree value show pkgSets.other config.allowUnfree
+check value-version value show "$set_x86" hello.version
+check options-openssh option list "$laptop" openssh
+check option-openssh option show "$laptop" services.openssh.enable
+check option-home-directory option show "$alice" home.homeDirectory
+check option-user-home option show "$laptop" users.users.alice.home
+check package-hello package show "$set_x86" hello
+check manifest-published manifest show 'homeConfigurations."alice@laptop"'
+check checks check list
+check checks-other-system check list --system aarch64-linux
+check error-manifest-path configuration tree children.nixos.laptop
+check error-published manifest show nixosConfigurations.desktop
+check error-path value show "$laptop" config.nope
+check error-package package show pkgSets.default hello
+# A noun alone prints its verbs and exits with status 1, and a verb the
+# noun lacks is refused.
+check error-noun-alone option
+check error-unknown-verb option frobnicate
 
 # Every shape of an export record: a single value, values by name,
 # values by system and name, and a single value by system.
 top=(--file tests/shapes.nix)
-check tree-shapes tree
-check exports-shapes exports
-check record-shapes record
+check tree-shapes configuration tree
+check exports-shapes export list
+check manifest-shapes manifest show
 # An option tree with declarations that throw beside a declaration that does not.
-check options-shapes options . enable
+check options-shapes option list . enable
 
 # The profile adapters of tests/profiles.nix: a home-manager
 # configuration whose packages a switch to the NixOS configuration
@@ -175,15 +182,15 @@ check options-shapes options . enable
 # NixOS configuration that records no profile adapter.
 top=(--file tests/profiles.nix)
 hm=children.nixos.laptop.children.system.x86_64-linux.children.home-manager
-check profiles-switch-sets profiles "$hm.alice"
-check profiles-activation-sets profiles "$hm.bob"
-check error-profiles profiles children.nixos.laptop
+check profiles-switch-sets profile list "$hm.alice"
+check profiles-activation-sets profile list "$hm.bob"
+check error-profiles profile list children.nixos.laptop
 
 # The checks of tests/checks, the caisson top tests/check.sh builds:
 # a volatile category, stages, and a check that requires a system
 # feature. Listing them builds nothing.
 top=(--file tests/checks)
-check checks-volatile checks
+check checks-volatile check list
 
 # A deferred configuration, tests/deferred.nix: listed with its members
 # blocked before anything is found, finalized with the args its
@@ -200,19 +207,21 @@ cached() {
   cat "$XDG_CACHE_HOME"/topside/deferred/*.json | sed -E 's/"found": [0-9]+/"found": 0/'
 }
 top=(--file tests/deferred.nix)
-check tree-deferred tree
-check tree-deferred-discovered tree --discover-deferred
+check tree-deferred configuration tree
+check tree-deferred-discovered configuration tree --discover-deferred
 compare cache-deferred-discovered.json "$(cached)"
-check tree-deferred-cached tree
-FIXTURE_PORT=8080 check tree-deferred-merged tree --discover-deferred
+check tree-deferred-cached configuration tree
+FIXTURE_PORT=8080 check tree-deferred-merged configuration tree --discover-deferred
 compare cache-deferred-merged.json "$(cached)"
-check record-deferred record deployment
-check record-deferred-member record deployment.db.db
-check error-deferred-blocked record deployment.web
+check manifest-deferred manifest show deployment
+check manifest-deferred-member manifest show deployment.db.db
+check error-deferred-blocked manifest show deployment.web
 top=(--flake path:./tests/fixture)
 
+# The first line of `configuration tree` is the name and integration of
+# the caisson top, then the reference it prints as.
 if $update; then
-  run tree | head -n 1 | sed -e "s|$repo|/repo|g" -e 's/  (.*//' >"$data/top"
+  run configuration tree | head -n 1 | sed -E -e "s|$repo|/repo|g" -e 's/^[^ ]+ \([^)]*\)   //' >"$data/top"
   echo "golden.sh: updated $golden and $data"
 elif ((failures)); then
   echo "golden.sh: $failures golden files differ" >&2

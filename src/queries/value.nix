@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `value`: a path under the `value` of the manifest at the attribute
+# `value show`: a path under the `value` of the manifest at the attribute
 # path, returned as it is, for `nix eval --json` to print.
 p:
 with p;

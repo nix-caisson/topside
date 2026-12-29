@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# `checks` and `check`: the check record of the caisson top for the
+# `check list` and `check build`: the check record of the caisson top for the
 # system `args.checkSystem`, each entry with the stages that select it,
 # and the categories and stages the caisson top declares. A stage
 # selects a check when its `select` returns true for the entry of the
@@ -8,11 +8,11 @@
 #
 # `args.checkRead` says how much of each entry is read:
 #
-# - `record`: every field `checks` prints;
+# - `record`: every field `check list` prints;
 # - `selection`: the name, the category, `volatile`, and the stages,
-#   which is what `check` selects by, so no derivation is evaluated;
+#   which is what `check build` selects by, so no derivation is evaluated;
 # - `derivations`: for the checks named in `args.checkNames`, every
-#   field, and what `check` builds: the store path of the derivation of
+#   field, and what `check build` builds: the store path of the derivation of
 #   the check, `caisson.manifest.outputs.checks.<system>.<name>`, the
 #   store paths of its outputs, and, for a check whose category is
 #   volatile, `inputs`, the installables of its inputs, read from the
@@ -99,7 +99,7 @@ let
       );
 in
 if (args.manifestPath or [ ]) != [ ] then
-  throw "topside: checks are recorded at the caisson top; run the verb without an attribute path"
+  throw "topside: checks are recorded at the caisson top; run the command without an attribute path"
 else
   {
     manifest = manifestPathOf manifest;
