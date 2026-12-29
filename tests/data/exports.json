@@ -4,7 +4,7 @@
       "code": [
         {
           "file": "lib-overlays/home-manager/default.nix",
-          "line": 842,
+          "line": 844,
           "project": "caisson"
         }
       ],
@@ -71,11 +71,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/fn5010xayk8008ajr7sa91dnqb94bfzb-source"
+      "prefix": "/nix/store/79fvfhvni2j3n33z4vxnlac6lj35dfvq-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/bdz3b400bkm10r57jdjy1bldibqrs434-source"
+      "prefix": "/nix/store/lb5n5y587ri4rv6j4201cdbjwhrjvka2-source"
     },
     {
       "name": "flake-parts",
@@ -95,7 +95,7 @@
     },
     {
       "name": "caisson-core",
-      "prefix": "/nix/store/mfbi538yynnng956fq2wsx9xp9lkfv7p-source"
+      "prefix": "/nix/store/fbzx8c873374h44nnvp1psl3bms4dkp1-source"
     },
     {
       "name": "flake-parts",

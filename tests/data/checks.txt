@@ -1,4 +1,4 @@
-path:/repo/tests/fixture?lastModified=1798503048&narHash=sha256-FhDKswCOFJEOq9ZoFJRawjmwSVW4YKvHQMS2UNX/Pv0%3D   3 checks for x86_64-linux
+path:/repo/tests/fixture?lastModified=1798507976&narHash=sha256-VOPCbyMrXnVd0SvoH3y6mBR9c/ePzi5bVtGU1qbfq1Y%3D   3 checks for x86_64-linux
 
 name         category   needs   stages       description
 activation   build                           the activation package of the home-manager configuration builds
@@ -6,7 +6,7 @@ registries   eval               evaluation   every registry entry can be read, a
 toplevel     build                           the system closure of the NixOS configuration builds
 
 declared
-  activation   nixos laptop / home-manager alice   caisson: lib-overlays/home-manager/default.nix:860, topside-fixture: configs/nixos/laptop/default.nix:18
+  activation   nixos laptop / home-manager alice   caisson: lib-overlays/home-manager/default.nix:862, topside-fixture: configs/nixos/laptop/default.nix:18
   registries   the caisson top                     caisson: lib-overlays/integrations/default.nix:4824
   toplevel     nixos laptop                        caisson: lib-overlays/nixos/default.nix:219, topside-fixture: configs/flake-parts/topside-fixture/default.nix:10
 

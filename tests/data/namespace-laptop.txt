@@ -36,7 +36,7 @@ children.system.x86_64-linux.children.nixos.laptop  (nixos)
   lib.caisson.nvf                         class  configurationsModule  mkConfiguration  mkConfigurationWithEcosystemArgs  mkConfigurations  mkModule  mkTopConfiguration  types
   lib.caisson.pins                        flake  flake-compat  npins
   lib.caisson.pkgOverlays                 default
-  lib.caisson.root                        dirty  dirtyRev  dirtyShortRev  lastModified  lastModifiedDate  narHash  outPath  path  rev  shortRev
+  lib.caisson.root                        dirty  dirtyRev  dirtyShortRev  lastModified  lastModifiedDate  narHash  outPath  path  rev  revCount  shortRev  submodules
   lib.caisson.roots                       flake  git  mkRoot
   lib.caisson.sourceDirs                  (none)
   lib.caisson.structural                  class  configurationsModule  mkConfiguration  mkConfigurationWithEcosystemArgs  mkConfigurations  mkModule  mkTopConfiguration  types

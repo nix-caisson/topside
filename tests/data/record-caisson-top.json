@@ -736,12 +736,14 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798503048,
-        "lastModifiedDate": "20261229001048",
-        "narHash": "sha256-FhDKswCOFJEOq9ZoFJRawjmwSVW4YKvHQMS2UNX/Pv0=",
-        "path": "/nix/store/fn5010xayk8008ajr7sa91dnqb94bfzb-source",
+        "lastModified": 1798507976,
+        "lastModifiedDate": "20261229013256",
+        "narHash": "sha256-VOPCbyMrXnVd0SvoH3y6mBR9c/ePzi5bVtGU1qbfq1Y=",
+        "path": "/nix/store/79fvfhvni2j3n33z4vxnlac6lj35dfvq-source",
         "rev": null,
-        "shortRev": null
+        "revCount": null,
+        "shortRev": null,
+        "submodules": null
       }
     },
     "sourceDirProjects": {

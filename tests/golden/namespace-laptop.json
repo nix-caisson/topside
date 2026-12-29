@@ -613,7 +613,9 @@
         "outPath",
         "path",
         "rev",
-        "shortRev"
+        "revCount",
+        "shortRev",
+        "submodules"
       ],
       "roots": [
         "flake",

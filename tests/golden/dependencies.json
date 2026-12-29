@@ -122,6 +122,8 @@
     "narHash": "sha256-<hash>",
     "path": "/nix/store/<hash>-source",
     "rev": null,
-    "shortRev": null
+    "revCount": null,
+    "shortRev": null,
+    "submodules": null
   }
 }
