@@ -7,7 +7,7 @@
 { ... }:
 { lib, ... }:
 {
-  caisson.nixos.configurations.laptop = lib.caisson.nixos.mkConfiguration {
+  caisson.children.nixos.laptop = lib.caisson.nixos.mkConfiguration {
     defaultPkgs = pkgSets: pkgSets.other;
   };
 
