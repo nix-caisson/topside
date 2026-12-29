@@ -1,6 +1,6 @@
 deferred (structural)   --file tests/deferred.nix
-└── deployment (composite)                deployment   (deferred: args discovered by discover)
-    ├── db (resource)                     deployment.db
-    │   └── db (nixos, x86_64-linux)      deployment.db.db
-    └── web (resource)                    deployment.web
-        └── "web-10.0.0.5-8080" (nixos)   deployment.web."web-10.0.0.5-8080"
+└── deployment (composite)                configurations.composite.deployment, deployment   (deferred: args discovered by discover)
+    ├── db (resource)                     configurations.composite.deployment.db
+    │   └── db (nixos, x86_64-linux)      configurations.composite.deployment.db.db
+    └── web (resource)                    configurations.composite.deployment.web
+        └── "web-10.0.0.5-8080" (nixos)   configurations.composite.deployment.web."web-10.0.0.5-8080"

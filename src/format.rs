@@ -406,10 +406,11 @@ fn tag_of(events: &Json, projects: &Json, file: &str) -> Option<String> {
 /// coreutils `tree` draws directories. The first line is the root. Each
 /// configuration is a line under its parent, joined to it by `├──`,
 /// `└──`, and `│`, and holds its name, then its integration and system
-/// in parentheses. Its published name follows in a column aligned
-/// across the tree, then with `paths` the attribute path of its
-/// manifest, which the other commands take, then what stopped or
-/// deferred it. A system is not drawn: the configurations evaluated
+/// in parentheses. The names it is published under follow in a column
+/// aligned across the tree, `configurations.<integration>.<name>`
+/// first, then the names derived from it. With `paths` the attribute
+/// path of its manifest follows, which the other commands take, then
+/// what stopped or deferred it. A system is not drawn: the configurations evaluated
 /// for it carry it in their parentheses.
 ///
 /// The caisson top as the root is its name and integration, then the
@@ -460,11 +461,23 @@ pub fn tree(ctx: &Ctx, data: &Json, paths: bool) -> String {
 
 /// The output attribute path an entry of an export record is published
 /// under. An entry carries it as `path`, whatever the depth of the
-/// output: `colmenaHive`, `nixosConfigurations.<name>` or
-/// `packages.<system>.<name>`.
+/// output: `configurations.<integration>.<name>`, `colmenaHive`,
+/// `nixosConfigurations.<name>` or `packages.<system>.<name>`.
 fn published_path(entry: &Json) -> String {
     let segments: Vec<&str> = entry.get("path").strings();
     nix::attr_path(&segments)
+}
+
+/// The path in `configurations` that the output of an entry is derived
+/// from, as `configurations.nixos.laptop`, or None for an entry of
+/// `configurations` itself.
+fn derived_from(entry: &Json) -> Option<String> {
+    let segments: Vec<&str> = entry.get("derivedFrom").strings();
+    if segments.is_empty() {
+        None
+    } else {
+        Some(nix::attr_path(&segments))
+    }
 }
 
 fn exported_names(record: &Json) -> Vec<(Vec<String>, String)> {
@@ -496,13 +509,23 @@ fn published_names(exported: &[(Vec<String>, String)], path: &Json) -> String {
 /// nearest manifest above it that is: the published name followed by
 /// the names of the configurations between, a level each, as
 /// `deployment.web`. A system between them counts as no level.
-/// Empty when nothing above it is published.
+/// Empty when nothing above it is published. Of the names of that
+/// manifest, the first is continued: the export record lists the
+/// names in `configurations` first, so the name continued is
+/// `configurations.<integration>.<name>` rather than a name derived
+/// from it.
 fn continued_name(exported: &[(Vec<String>, String)], path: &Json) -> String {
     let path = strings(path);
     let best = exported
         .iter()
         .filter(|(p, _)| !p.is_empty() && p.len() < path.len() && path.starts_with(p))
-        .max_by_key(|(p, _)| p.len());
+        .fold(
+            None,
+            |best: Option<&(Vec<String>, String)>, candidate| match best {
+                Some(kept) if kept.0.len() >= candidate.0.len() => Some(kept),
+                _ => Some(candidate),
+            },
+        );
     let Some((prefix, name)) = best else {
         return String::new();
     };
@@ -751,12 +774,13 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
             let items: Vec<String> = s
                 .as_array()
                 .iter()
-                .map(|entry| {
-                    format!(
+                .map(|entry| match derived_from(entry) {
+                    Some(source) => format!("{} derived from {source}", published_path(entry)),
+                    None => format!(
                         "{} from {}",
                         published_path(entry),
                         name_path_text(ctx, entry.at(&["from", "namePath"]))
-                    )
+                    ),
                 })
                 .collect();
             (words(&items, 4), Some("export list"))
@@ -1198,6 +1222,11 @@ pub fn dependencies(data: &Json) -> String {
 
 // ---------------------------------------------------------------- exports
 
+/// `export list`: each name of the export record, in the order the
+/// query gives, the names in `configurations` first. A name is followed
+/// by the manifest it came from, then its notes and code, and, for a
+/// name in an output derived from `configurations`, the path there it
+/// is derived from.
 pub fn exports(ctx: &Ctx, data: &Json) -> String {
     let record = data.get("exportRecord");
     if record.is_null() {
@@ -1230,6 +1259,9 @@ pub fn exports(ctx: &Ctx, data: &Json) -> String {
         }
         for code in entry.get("code").as_array() {
             out.push_str(&format!("  code: {}\n", position(projects, code)));
+        }
+        if let Some(source) = derived_from(entry) {
+            out.push_str(&format!("  derived from {source}\n"));
         }
     }
     if out.is_empty() {

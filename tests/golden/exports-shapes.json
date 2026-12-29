@@ -14,7 +14,70 @@
         "named from the configuration it came from"
       ],
       "path": [
-        "colmenaHive"
+        "configurations",
+        "caisson-colmena",
+        "default"
+      ]
+    },
+    {
+      "code": [],
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "tool",
+            "type": "flake-parts"
+          }
+        ]
+      },
+      "notes": [
+        "named from the configuration it came from"
+      ],
+      "path": [
+        "configurations",
+        "flake-parts",
+        "tool"
+      ]
+    },
+    {
+      "code": [],
+      "from": {
+        "namePath": [
+          {
+            "name": "editor",
+            "type": "nemacs"
+          }
+        ]
+      },
+      "notes": [
+        "named from the configuration it came from"
+      ],
+      "path": [
+        "configurations",
+        "nemacs",
+        "editor"
+      ]
+    },
+    {
+      "code": [],
+      "from": {
+        "namePath": [
+          {
+            "name": "laptop",
+            "type": "nixos"
+          }
+        ]
+      },
+      "notes": [
+        "named from the configuration it came from"
+      ],
+      "path": [
+        "configurations",
+        "nixos",
+        "laptop"
       ]
     },
     {
@@ -35,12 +98,58 @@
         "named from the configuration it came from"
       ],
       "path": [
+        "configurations",
+        "nixpkgs",
+        "default"
+      ]
+    },
+    {
+      "derivedFrom": [
+        "configurations",
+        "caisson-colmena",
+        "default"
+      ],
+      "from": {
+        "namePath": [
+          {
+            "name": "default",
+            "type": "caisson-colmena"
+          }
+        ]
+      },
+      "path": [
+        "colmenaHive"
+      ]
+    },
+    {
+      "derivedFrom": [
+        "configurations",
+        "nixpkgs",
+        "default"
+      ],
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "default",
+            "type": "nixpkgs"
+          }
+        ]
+      },
+      "path": [
         "legacyPackages",
         "x86_64-linux"
       ]
     },
     {
-      "code": [],
+      "derivedFrom": [
+        "configurations",
+        "nixos",
+        "laptop"
+      ],
       "from": {
         "namePath": [
           {
@@ -49,16 +158,17 @@
           }
         ]
       },
-      "notes": [
-        "named from the configuration it came from"
-      ],
       "path": [
         "nixosConfigurations",
         "laptop"
       ]
     },
     {
-      "code": [],
+      "derivedFrom": [
+        "configurations",
+        "flake-parts",
+        "tool"
+      ],
       "from": {
         "namePath": [
           {
@@ -71,9 +181,6 @@
           }
         ]
       },
-      "notes": [
-        "named from the configuration it came from"
-      ],
       "path": [
         "packages",
         "x86_64-linux",

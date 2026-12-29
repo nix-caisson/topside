@@ -91,5 +91,6 @@ in
       { };
   exportRecord = map (entry: {
     inherit (entry) path from;
+    derivedFrom = entry.derivedFrom or null;
   }) (exportEntriesOf (top.exportRecord or { }));
 }

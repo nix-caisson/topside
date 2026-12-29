@@ -220,7 +220,9 @@ check dependencies-overridden dependency list
 keep_overrides=false
 overrides=("${given_overrides[@]}")
 
-# Every shape of an export record: a single value, values by name,
+# Every shape of an export record: the configurations under
+# `configurations`, one of them in no other output, and the outputs
+# derived from `configurations`, holding a single value, values by name,
 # values by system and name, and a single value by system.
 top=(--file tests/shapes.nix)
 check tree-shapes configuration tree

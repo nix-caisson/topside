@@ -1,8 +1,18 @@
-colmenaHive                   from children.caisson-colmena.default
+configurations.caisson-colmena.default   from children.caisson-colmena.default
   named from the configuration it came from
-legacyPackages.x86_64-linux   from children.system.x86_64-linux.children.nixpkgs.default
+configurations.flake-parts.tool          from children.system.x86_64-linux.children.flake-parts.tool
   named from the configuration it came from
-nixosConfigurations.laptop    from children.nixos.laptop
+configurations.nemacs.editor             from children.nemacs.editor
   named from the configuration it came from
-packages.x86_64-linux.tool    from children.system.x86_64-linux.children.flake-parts.tool
+configurations.nixos.laptop              from children.nixos.laptop
   named from the configuration it came from
+configurations.nixpkgs.default           from children.system.x86_64-linux.children.nixpkgs.default
+  named from the configuration it came from
+colmenaHive                              from children.caisson-colmena.default
+  derived from configurations.caisson-colmena.default
+legacyPackages.x86_64-linux              from children.system.x86_64-linux.children.nixpkgs.default
+  derived from configurations.nixpkgs.default
+nixosConfigurations.laptop               from children.nixos.laptop
+  derived from configurations.nixos.laptop
+packages.x86_64-linux.tool               from children.system.x86_64-linux.children.flake-parts.tool
+  derived from configurations.flake-parts.tool

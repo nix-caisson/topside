@@ -1,6 +1,27 @@
 {
   "exportRecord": [
     {
+      "derivedFrom": null,
+      "from": {
+        "namePath": [
+          {
+            "name": "deployment",
+            "type": "composite"
+          }
+        ]
+      },
+      "path": [
+        "configurations",
+        "composite",
+        "deployment"
+      ]
+    },
+    {
+      "derivedFrom": [
+        "configurations",
+        "composite",
+        "deployment"
+      ],
       "from": {
         "namePath": [
           {
