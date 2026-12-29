@@ -19,11 +19,11 @@
   };
 
   outputs =
-    inputs@{ self, caisson, ... }:
+    inputs@{ caisson, ... }:
     let
       lib = caisson.lib.caisson.mkLib {
         dependencies = caisson.lib.caisson.pins.flake inputs;
-        root = caisson.lib.caisson.roots.flake self ./.;
+        root = caisson.lib.caisson.roots.flake inputs ./.;
         name = "topside-fixture";
         # home-manager moves to its newest release branch by default;
         # the other dependencies move natively.

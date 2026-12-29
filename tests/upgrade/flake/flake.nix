@@ -25,11 +25,11 @@
   # The url of gamma, written again: "git+file://@BASE@/gamma?ref=v1.0.0"
 
   outputs =
-    inputs@{ self, caisson, ... }:
+    inputs@{ caisson, ... }:
     let
       lib = caisson.lib.caisson.mkLib {
         dependencies = caisson.lib.caisson.pins.flake inputs;
-        root = caisson.lib.caisson.roots.flake self ./.;
+        root = caisson.lib.caisson.roots.flake inputs ./.;
         name = "upgrade-flake";
         # alpha moves by the tag updater by default; the other
         # dependencies move natively.

@@ -263,7 +263,7 @@ $ topside --flake . ancestors $alice
 `dependencies [<path>]` prints the pin system and its files, the root,
 and each pinned dependency with its default updater, url, revision,
 and narHash. The root is the source tree of the project, as a root
-reader of caisson gives it, such as `roots.flake self ./.` in a
+reader of caisson gives it, such as `roots.flake inputs ./.` in a
 flake. The call to `mkLib` declares the dependencies and
 the root, and its argument `upgrades.<name>` can name a default
 updater for a dependency. Such a default is followed by its arguments
