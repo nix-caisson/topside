@@ -32,7 +32,7 @@ nixos laptop (x86_64-linux)
   checkCategories            build  eval  format  qemu  unit  vm
   checkStages                { }
   history                    7 events here after 177 inherited, 192 in the list   (history show)
-  namespaces                 lib.caisson: 72 names  lib.caisson-core: 49 names   (namespace show)
+  namespaces                 lib.caisson: <n> names  lib.caisson-core: <n> names   (namespace show)
   activation                 identity  marker  standsAlone
   childrenCode               home-manager
   class                      "nixos"

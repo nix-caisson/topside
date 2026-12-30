@@ -154,7 +154,8 @@ The golden files match on the caisson revision the fixture's lock pins
 and on caisson's main branch alike. Before comparing, the script replaces what
 differs between caisson revisions and is not what a case checks: the
 file and line of a position in the sources of caisson and caisson-core,
-and whether a dependency is overridden. The fixture's case of
+the number of names in `lib.caisson` and `lib.caisson-core` that a
+manifest summary counts, and whether a dependency is overridden. The fixture's case of
 `namespace show` compares the namespaces the fixture determines. The
 case `dependencies-overridden` keeps the override marks: it reads the
 fixture with its `spare` input replaced by the flake in

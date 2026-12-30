@@ -252,8 +252,8 @@
     "namespaces": {
       "special": true,
       "summary": {
-        "caisson": 5,
-        "caisson-core": 3
+        "caisson": "<n>",
+        "caisson-core": "<n>"
       }
     },
     "nearest": {
