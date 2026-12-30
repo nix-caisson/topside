@@ -663,8 +663,8 @@
     "namespaces": {
       "special": true,
       "summary": {
-        "caisson": 68,
-        "caisson-core": 47
+        "caisson": 72,
+        "caisson-core": 49
       }
     },
     "nearest": {

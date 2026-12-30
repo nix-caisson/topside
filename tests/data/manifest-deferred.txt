@@ -9,5 +9,5 @@ composite deployment
   inputs         (none)
   children       resource db in composite deployment  resource web in composite deployment   (configuration tree)
   argsNeeded     outputs.web.address  outputs.web.port (cacheable)  system (cacheable)
-  argsSource     outputs.web.address: not given by topside; outputs.web.port, system: cached 2026-12-29 11:13 UTC
+  argsSource     outputs.web.address: not given by topside; outputs.web.port, system: cached 2026-12-30 07:45 UTC
   discoverArgs   «lambda»

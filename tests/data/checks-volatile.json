@@ -118,8 +118,8 @@
       "category": "eval",
       "code": [
         {
-          "file": "lib-overlays/integrations/default.nix",
-          "line": 4850,
+          "file": "lib-overlays/integrations/registries-check.nix",
+          "line": 725,
           "project": "caisson"
         }
       ],
