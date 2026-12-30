@@ -254,6 +254,11 @@ check profiles-switch-sets profile list "$hm.alice"
 check profiles-activation-sets profile list "$hm.bob"
 check error-profiles profile list children.nixos.laptop
 
+# The selection records of tests/selections.nix: files recorded with
+# their project, with a null project, and without a project.
+top=(--file tests/selections.nix)
+check selections-projects selection show children.nixos.laptop
+
 # The checks of tests/checks, the caisson top tests/check.sh builds:
 # a volatile category, stages, and a check that requires a system
 # feature. Listing them builds nothing.
