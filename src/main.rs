@@ -447,12 +447,12 @@ pinned revision of the source and how the source was chosen.
             "\
 usage: topside <caisson-top> [<global options>] tag list [<path>]
 
-Lists the child configurations that the configuration at the attribute
-path declares, by integration and name, with the tags of each. With no
-path, it lists the children of the caisson top. The tags are read from
-the declaration of each child, the inputs of its evaluation, which the
-manifest of the configuration records as childDeclarations, so no child
-is evaluated. A child evaluated per system has a line for each system.
+Lists the child configurations that the configuration named by the
+attribute path declares, by integration and name, with the tags of each.
+With no path, it lists the children of the caisson top. The tags are
+read from the declaration of each child, the inputs of its evaluation,
+which the configuration's manifest records as childDeclarations, so no
+child is evaluated. A child evaluated per system has a line for each system.
 A child whose manifest records no declaration, such as a deferred child,
 shows as (no declaration).
 "

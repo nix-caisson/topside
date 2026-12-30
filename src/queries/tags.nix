@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 #
-# `tag list`: the tags of each child configuration of the manifest at the
-# attribute path, by integration and then name, read from the
+# `tag list`: the tags of each child configuration of the manifest that
+# the attribute path names, by integration and then name, read from the
 # declarations the manifest records as `childDeclarations`. Reading a
 # declaration evaluates no child. A child evaluated per system has its
 # tags by system. A child whose manifest records no declaration, such
