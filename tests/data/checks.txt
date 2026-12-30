@@ -1,4 +1,4 @@
-path:/repo/tests/fixture?lastModified=1798640688&narHash=sha256-Yr4REy/XLXTAQQs9uutQeW9Wz8AEQ4tJaKS1JLKlr/g%3D   3 checks for x86_64-linux
+path:/repo/tests/fixture?lastModified=1798647632&narHash=sha256-03th446uuV2QFS36au62Ses7ys0Ug7Z3/JW72I2UDWc%3D   3 checks for x86_64-linux
 
 name         category   needs   stages       description
 activation   build                           the activation package of the home-manager configuration builds

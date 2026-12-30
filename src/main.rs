@@ -166,6 +166,15 @@ const COMMANDS: &[Spec] = &[
         summary: &["the source of each ecosystem, such as nixpkgs"],
     },
     Spec {
+        noun: "tag",
+        verb: "list",
+        key: "tags",
+        needed: 0,
+        most: 1,
+        args: "[<path>]",
+        summary: &["the tags of each child configuration, read from its declaration"],
+    },
+    Spec {
         noun: "pkgset",
         verb: "list",
         key: "pkgsets",
@@ -432,6 +441,19 @@ usage: topside <caisson-top> [<global options>] ecosystem list [<path>]
 Lists the source of each ecosystem the configuration is built from, such
 as nixpkgs, NixOS, home-manager, and the nixpkgs library, with the
 pinned revision of the source and how the source was chosen.
+"
+        }
+        "tags" => {
+            "\
+usage: topside <caisson-top> [<global options>] tag list [<path>]
+
+Lists the child configurations that the configuration at the attribute
+path declares, by integration and name, with the tags of each. With no
+path, it lists the children of the caisson top. The tags are read from
+the declaration of each child, the inputs of its evaluation, which the
+manifest of the configuration records as childDeclarations, so no child
+is evaluated. A child evaluated per system has a line for each system.
+A deferred child shows as deferred.
 "
         }
         "pkgsets" => {
@@ -807,6 +829,7 @@ fn query_body(key: &str) -> &'static str {
         "history" => include_str!("queries/history.nix"),
         "selections" => include_str!("queries/selections.nix"),
         "ecosystems" => include_str!("queries/ecosystems.nix"),
+        "tags" => include_str!("queries/tags.nix"),
         "pkgsets" => include_str!("queries/pkgsets.nix"),
         "namespace" => include_str!("queries/namespace.nix"),
         "value" => include_str!("queries/value.nix"),

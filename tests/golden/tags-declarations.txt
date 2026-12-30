@@ -1,0 +1,6 @@
+--file tests/tags.nix  (structural)
+  nixos installer                (deferred)
+  nixos laptop (aarch64-linux)   portable
+  nixos laptop (x86_64-linux)    office  portable
+  structural spare               (no tags)
+  structural web                 public  web

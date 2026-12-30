@@ -41,6 +41,7 @@ pub fn render(
         "history" => history(ctx, data, history_options),
         "selections" => selections(ctx, data),
         "ecosystems" => ecosystems(ctx, data),
+        "tags" => tags(ctx, data),
         "pkgsets" => pkgsets(ctx, data),
         "namespace" => namespace(ctx, data),
         "options" => options(data),
@@ -1522,6 +1523,47 @@ pub fn ecosystems(ctx: &Ctx, data: &Json) -> String {
             "  the package-set libraries of {name}: {}\n",
             list.join(" ")
         ));
+    }
+    out
+}
+
+// ------------------------------------------------------------------- tags
+
+/// The tags of a child, joined by two spaces, or a mark that it has none.
+fn tag_words(tags: &Json) -> String {
+    let tags = strings(tags);
+    if tags.is_empty() {
+        "(no tags)".to_string()
+    } else {
+        tags.join("  ")
+    }
+}
+
+pub fn tags(ctx: &Ctx, data: &Json) -> String {
+    let mut out = format!("{}\n", heading(ctx, data.get("manifest")));
+    let mut rows = Vec::new();
+    for (integration, children) in data.get("children").members() {
+        for (name, entry) in children.members() {
+            let child = format!(
+                "{} {}",
+                nix::escape_identifier(integration),
+                nix::escape_identifier(name)
+            );
+            if entry.get("deferred").as_bool() == Some(true) {
+                rows.push(vec![child, "(deferred)".to_string()]);
+            } else if entry.has("systems") {
+                for (system, tags) in entry.get("systems").members() {
+                    rows.push(vec![format!("{child} ({system})"), tag_words(tags)]);
+                }
+            } else {
+                rows.push(vec![child, tag_words(entry.get("tags"))]);
+            }
+        }
+    }
+    if rows.is_empty() {
+        out.push_str("  (no child configurations)\n");
+    } else {
+        out.push_str(&table(&rows, 2));
     }
     out
 }

@@ -1,55 +1,61 @@
 caisson top (flake-parts)
-  path                       path:/repo/tests/fixture?lastModified=1798640688&narHash=sha256-Yr4REy/XLXTAQQs9uutQeW9Wz8AEQ4tJaKS1JLKlr/g%3D
-  type                       flake-parts
-  name                       topside-fixture
-  parent                     lib
-  childless                  false
-  childlessManifest          caisson top (flake-parts), childless
-  value                      _module  _type  class  config  extendModules  graph  options  type   (value show)
-  outputs                    checks  exports  flake  packageNames
-  ancestors                  lib   (ancestor list)
-  nearest                    (none)   (ancestor list)
-  root                       no revision   (dependency list)
-  dependencies               caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib  spare   (dependency list)
-  projects                   caisson
-  moduleProjects             caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
-  systems                    x86_64-linux
-  ecosystems                 flake-parts: flake-parts, dependencies  … (2 in all)   (ecosystem list)
-  defaultEcosystemSrc        nixos
-  libOverlays                44 entries
-  pkgOverlays                default
-  modules                    caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
-  configs                    flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
-  pkgSets                    default  other   (pkgset list)
-  pkgSet                     no single set: evaluated once for every system   (pkgset list)
-  defaultModuleImports       flake: 0 added   (selection show)
-  moduleImports              (default) modules.flake."caisson/default"   (selection show)
-  inputs                     lib  caisson top (flake-parts), childless  system x86_64-linux
-  children                   system x86_64-linux   (configuration tree)
-  exportRecord               configurations.home-manager."alice@laptop" from children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  … (4 in all)   (export list)
-  checks                     x86_64-linux
-  checkRecord                x86_64-linux 3   (check list)
-  checkCategories            build  eval  format  qemu  unit  vm
-  checkCategoryRecord        build  eval  format  qemu  unit  vm
-  checkStages                evaluation
-  history                    6 events here after 170 inherited, 191 in the list   (history show)
-  namespaces                 lib.caisson: 68 names  lib.caisson-core: 47 names   (namespace show)
-  childrenCode               nixos
-  class                      "flake"
-  configGroup                "flake-parts"
-  crossChildLevel            null
-  crossChildLevelPath        null
-  defaultEcosystemSrcNames   nixos
-  discoverArgs               «lambda»
-  evalDataDirProjects        { }
-  evalDataDirs               { }
-  evaluatorArgs              { }
-  forChildren                defaultPkgs  extraDefaultModuleImports  systems  unsafeCrossChildReferences
-  forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences
-  forNearestChildren         extraDefaultModuleImports  unsafeCrossChildReferences
-  libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
-  nearestPending             { }
-  pkgOverlayProjects         default
-  registryEntries            "modules.flake.caisson/core"  … (4 in all)
-  sourceDirProjects          { }
-  sourceDirs                 { }
+  path                           path:/repo/tests/fixture?lastModified=1798647632&narHash=sha256-03th446uuV2QFS36au62Ses7ys0Ug7Z3/JW72I2UDWc%3D
+  type                           flake-parts
+  name                           topside-fixture
+  parent                         lib
+  childless                      false
+  childlessManifest              caisson top (flake-parts), childless
+  value                          _module  _type  class  config  extendModules  graph  options  type   (value show)
+  outputs                        checks  exports  flake  packageNames
+  ancestors                      lib   (ancestor list)
+  nearest                        (none)   (ancestor list)
+  root                           no revision   (dependency list)
+  dependencies                   caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib  spare   (dependency list)
+  projects                       caisson
+  moduleProjects                 caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
+  systems                        x86_64-linux
+  ecosystems                     flake-parts: flake-parts, dependencies  … (2 in all)   (ecosystem list)
+  defaultEcosystemSrc            nixos
+  libOverlays                    44 entries
+  pkgOverlays                    default
+  modules                        caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
+  configs                        flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
+  pkgSets                        default  other   (pkgset list)
+  pkgSet                         no single set: evaluated once for every system   (pkgset list)
+  defaultModuleImports           flake: 0 added   (selection show)
+  moduleImports                  (default) modules.flake."caisson/default"   (selection show)
+  inputs                         lib  caisson top (flake-parts), childless  system x86_64-linux
+  children                       system x86_64-linux   (configuration tree)
+  exportRecord                   configurations.home-manager."alice@laptop" from children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  … (4 in all)   (export list)
+  checks                         x86_64-linux
+  checkRecord                    x86_64-linux 3   (check list)
+  checkCategories                build  eval  format  qemu  unit  vm
+  checkCategoryRecord            build  eval  format  qemu  unit  vm
+  checkStages                    evaluation
+  history                        6 events here after 170 inherited, 191 in the list   (history show)
+  namespaces                     lib.caisson: 68 names  lib.caisson-core: 47 names   (namespace show)
+  childDeclarations              nixos
+  childrenCode                   nixos
+  class                          "flake"
+  configGroup                    "flake-parts"
+  crossChildLevel                null
+  crossChildLevelPath            null
+  declaration                    args  ecosystems  moduleImports  name  pkgSet  system  tags  type
+  defaultEcosystemSrcNames       nixos
+  defaultTags                    flake
+  discoverArgs                   «lambda»
+  evalDataDirProjects            { }
+  evalDataDirs                   { }
+  evaluatorArgs                  { }
+  excludedDefaultModuleImports   flake
+  excludedDefaultTags            flake
+  forChildren                    defaultPkgs  excludedDefaultModuleImports  … (7 in all)
+  forDirectChildren              excludedDefaultModuleImports  excludedDefaultTags  … (5 in all)
+  forNearestChildren             excludedDefaultModuleImports  excludedDefaultTags  … (5 in all)
+  libOverlayProjects             "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
+  nearestPending                 excludedDefaultModuleImports  excludedDefaultTags  … (4 in all)
+  pkgOverlayProjects             default
+  registryEntries                "modules.flake.caisson/core"  … (4 in all)
+  sourceDirProjects              { }
+  sourceDirs                     { }
+  structural                     false
