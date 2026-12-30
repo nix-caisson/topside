@@ -1529,8 +1529,12 @@ pub fn ecosystems(ctx: &Ctx, data: &Json) -> String {
 
 // ------------------------------------------------------------------- tags
 
-/// The tags of a child, joined by two spaces, or a mark that it has none.
+/// The tags of a child, joined by two spaces, or a mark that it has none
+/// or that its manifest records no declaration (null).
 fn tag_words(tags: &Json) -> String {
+    if tags.is_null() {
+        return "(no declaration)".to_string();
+    }
     let tags = strings(tags);
     if tags.is_empty() {
         "(no tags)".to_string()
@@ -1549,8 +1553,8 @@ pub fn tags(ctx: &Ctx, data: &Json) -> String {
                 nix::escape_identifier(integration),
                 nix::escape_identifier(name)
             );
-            if entry.get("deferred").as_bool() == Some(true) {
-                rows.push(vec![child, "(deferred)".to_string()]);
+            if entry.get("declared").as_bool() == Some(false) {
+                rows.push(vec![child, "(no declaration)".to_string()]);
             } else if entry.has("systems") {
                 for (system, tags) in entry.get("systems").members() {
                     rows.push(vec![format!("{child} ({system})"), tag_words(tags)]);

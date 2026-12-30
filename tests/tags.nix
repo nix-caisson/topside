@@ -4,8 +4,9 @@
 # configurations throw when they are evaluated. Its record holds the
 # declarations of its children (`childDeclarations`): a structural
 # configuration with tags, a structural configuration with none, a
-# NixOS configuration evaluated per system with its tags by system,
-# and a deferred configuration, which has no declaration.
+# NixOS configuration evaluated per system with its tags by system, a
+# deferred configuration, which has no declaration, and a configuration
+# evaluated per system whose manifest records no declaration.
 # tests/golden.sh reads it with `--file` for `tag list`, which reads
 # the declarations alone, so no child is evaluated.
 let
@@ -42,6 +43,7 @@ in
         ];
       };
       installer = null;
+      builder.x86_64-linux = null;
     };
   };
 }

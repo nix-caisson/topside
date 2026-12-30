@@ -1,8 +1,13 @@
 {
   "children": {
     "nixos": {
+      "builder": {
+        "systems": {
+          "x86_64-linux": null
+        }
+      },
       "installer": {
-        "deferred": true
+        "declared": false
       },
       "laptop": {
         "systems": {

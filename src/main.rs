@@ -453,7 +453,8 @@ path, it lists the children of the caisson top. The tags are read from
 the declaration of each child, the inputs of its evaluation, which the
 manifest of the configuration records as childDeclarations, so no child
 is evaluated. A child evaluated per system has a line for each system.
-A deferred child shows as deferred.
+A child whose manifest records no declaration, such as a deferred child,
+shows as (no declaration).
 "
         }
         "pkgsets" => {

@@ -4,21 +4,22 @@
 # attribute path, by integration and then name, read from the
 # declarations the manifest records as `childDeclarations`. Reading a
 # declaration evaluates no child. A child evaluated per system has its
-# tags by system. A deferred child, which has no declaration, is
-# `deferred`.
+# tags by system. A child whose manifest records no declaration, such
+# as a deferred child, has `declared = false`, and a system with no
+# declaration has null tags.
 p:
 with p;
 let
   entryOf =
     declaration:
     if declaration == null then
-      { deferred = true; }
+      { declared = false; }
     else if declaration ? tags then
       { inherit (declaration) tags; }
     else
       {
         systems = builtins.mapAttrs (
-          _: evaluation: if evaluation == null then [ ] else evaluation.tags
+          _: evaluation: if evaluation == null then null else evaluation.tags
         ) declaration;
       };
 in
