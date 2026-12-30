@@ -1,3 +1,3 @@
-topside-fixture (flake-parts)   path:/repo/tests/fixture?lastModified=1798629107&narHash=sha256-/1PbCaaf7G45cTbjyp5slRDPWim77Rt1ftR0nYqHM%2Bk%3D
+topside-fixture (flake-parts)   path:/repo/tests/fixture?lastModified=1798634580&narHash=sha256-hQFxMcB7OCSHKrc%2By/RtII6DWNdI7KyqlmuJDMbLiMY%3D
 └── laptop (nixos, x86_64-linux)             configurations.nixos.laptop, nixosConfigurations.laptop                         children.system.x86_64-linux.children.nixos.laptop
     └── alice (home-manager, x86_64-linux)   configurations.home-manager."alice@laptop", homeConfigurations."alice@laptop"   children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice

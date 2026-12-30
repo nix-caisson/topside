@@ -12,7 +12,7 @@
   },
   "definitions": [
     {
-      "file": "/nix/store/3iggf9fsz1ivvjcxcyfgky3dkrr6g973-source/configs/nixos/laptop",
+      "file": "/nix/store/a3mqx0kc79721cdjy7d03d370iyizwv8-source/configs/nixos/laptop",
       "value": true
     }
   ],
@@ -213,11 +213,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/3iggf9fsz1ivvjcxcyfgky3dkrr6g973-source"
+      "prefix": "/nix/store/a3mqx0kc79721cdjy7d03d370iyizwv8-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/wmqysqgbjxyc5lr3xksajz43whgdz5s7-source"
+      "prefix": "/nix/store/kcajyx040shcm97rmvhjz9yx1y9sil9y-source"
     },
     {
       "name": "flake-parts",
