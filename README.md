@@ -115,8 +115,8 @@ updaters file it writes, the package it installs, and the alias.
 
 The flake check `self-out-path` runs `tests/self-out-path.sh`, which
 fails when a Nix file reads the source tree through `self`, as
-`self.outPath` or `self + "/..."`. Code reads the tree as
-`lib.caisson.root.path`.
+`self.outPath` or `self + "/..."`. Code reads the tree through path
+values relative to the file, such as `../../../tests/dependencies`.
 
 `tests/golden.sh` runs the built package against the fixture flake in
 `tests/fixture` for every command, as text and as JSON, and compares
