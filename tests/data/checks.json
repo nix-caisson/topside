@@ -31,7 +31,7 @@
       "code": [
         {
           "file": "lib-overlays/home-manager/default.nix",
-          "line": 862,
+          "line": 865,
           "project": "caisson"
         },
         {
@@ -71,8 +71,8 @@
       "category": "eval",
       "code": [
         {
-          "file": "lib-overlays/integrations/default.nix",
-          "line": 4850,
+          "file": "lib-overlays/integrations/registries-check.nix",
+          "line": 760,
           "project": "caisson"
         }
       ],

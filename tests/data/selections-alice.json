@@ -14,7 +14,8 @@
             "name": "laptop",
             "type": "nixos"
           }
-        ]
+        ],
+        "project": "caisson"
       }
     ],
     "homeManager": [
@@ -29,7 +30,8 @@
             "name": "laptop",
             "type": "nixos"
           }
-        ]
+        ],
+        "project": "caisson"
       }
     ],
     "nixos": []
@@ -59,7 +61,8 @@
       {
         "file": null,
         "key": "modules.homeManager.caisson/default",
-        "level": null
+        "level": null,
+        "project": null
       },
       {
         "file": "modules/nixos/default/caisson",
@@ -73,7 +76,8 @@
             "name": "laptop",
             "type": "nixos"
           }
-        ]
+        ],
+        "project": "caisson"
       }
     ],
     "position": null,

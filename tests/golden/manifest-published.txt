@@ -17,7 +17,7 @@ home-manager alice (x86_64-linux) in nixos laptop
   systems                    x86_64-linux
   ecosystems                 home-manager: home-manager, dependencies  … (2 in all)   (ecosystem list)
   defaultEcosystemSrc        nixos
-  libOverlays                45 entries
+  libOverlays                44 entries
   pkgOverlays                default
   modules                    caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
   configs                    flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
@@ -31,7 +31,7 @@ home-manager alice (x86_64-linux) in nixos laptop
   checks                     x86_64-linux
   checkCategories            build  eval  format  qemu  unit  vm
   checkStages                { }
-  history                    8 events here after 184 inherited, 192 in the list   (history show)
+  history                    8 events here after 183 inherited, 191 in the list   (history show)
   namespaces                 lib.caisson: 68 names  lib.caisson-core: 47 names   (namespace show)
   activation                 identity  marker  profileAdapter
   childrenCode               { }
@@ -49,7 +49,7 @@ home-manager alice (x86_64-linux) in nixos laptop
   forChildren                defaultPkgs  extraDefaultModuleImports  systems  unsafeCrossChildReferences
   forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences
   forNearestChildren         extraDefaultModuleImports  unsafeCrossChildReferences
-  libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (45 in all)
+  libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
   nearestPending             { }
   pkgOverlayProjects         default
   registryEntries            "modules.generic.caisson/caisson"  … (8 in all)
