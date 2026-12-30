@@ -1,0 +1,73 @@
+{
+  "addedForChildren": {
+    "homeManager": [
+      {
+        "file": "modules/nixos/default/caisson",
+        "project": "caisson"
+      },
+      {
+        "file": "/etc/extra.nix",
+        "project": null
+      },
+      {
+        "file": "configs/users.nix"
+      }
+    ]
+  },
+  "defaultModuleImports": {
+    "nixos": [
+      {
+        "file": "configs/base.nix",
+        "level": [],
+        "project": "homelab"
+      },
+      {
+        "file": "/etc/extra.nix",
+        "level": [],
+        "project": null
+      },
+      {
+        "file": "modules/nixos/default/caisson",
+        "level": []
+      }
+    ]
+  },
+  "libOverlayImports": null,
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "nixos",
+      "laptop"
+    ],
+    "type": "nixos"
+  },
+  "moduleImports": {
+    "act": "default",
+    "default": [
+      {
+        "file": null,
+        "key": "modules.nixos.caisson/default",
+        "level": null
+      },
+      {
+        "file": "configs/base.nix",
+        "key": "modules.nixos.homelab/base",
+        "level": [],
+        "project": "homelab"
+      },
+      {
+        "file": "/etc/extra.nix",
+        "key": "modules.nixos.extra",
+        "level": [],
+        "project": null
+      }
+    ],
+    "position": null,
+    "selected": [
+      "modules.nixos.caisson/default",
+      "modules.nixos.homelab/base",
+      "modules.nixos.extra"
+    ]
+  }
+}

@@ -1197,13 +1197,12 @@ pub fn dependencies(data: &Json) -> String {
         if !args.is_empty() {
             notes.push(args.join("  "));
         }
-        let position = upgrade.get("position");
-        if position.get("file").as_str().is_some() {
-            let file = position_file(&Json::Null, position);
-            notes.push(match position.get("line").as_i64() {
-                Some(line) => format!("default declared in {file} line {line}"),
-                None => format!("default declared in {file}"),
-            });
+        let declared = upgrade.get("position");
+        if declared.get("file").as_str().is_some() {
+            notes.push(format!(
+                "default declared in {}",
+                position(&Json::Null, declared)
+            ));
         }
         if pin.get("overridden").as_bool() == Some(true) {
             notes.push(overridden_note(name, pin));
@@ -1433,7 +1432,7 @@ pub fn selections(ctx: &Ctx, data: &Json) -> String {
                     vec![
                         key,
                         format!("from {}", name_path_text(ctx, entry.get("level"))),
-                        entry.get("file").text(),
+                        position_file(&Json::Null, entry),
                     ]
                 }
             })
@@ -1451,7 +1450,7 @@ pub fn selections(ctx: &Ctx, data: &Json) -> String {
             rows.push(vec![
                 class.clone(),
                 format!("from {}", name_path_text(ctx, entry.get("level"))),
-                entry.get("file").text(),
+                position_file(&Json::Null, entry),
             ]);
         }
     }
@@ -1464,7 +1463,7 @@ pub fn selections(ctx: &Ctx, data: &Json) -> String {
     let mut rows = Vec::new();
     for (class, entries) in data.get("addedForChildren").members() {
         for entry in entries.as_array() {
-            rows.push(vec![class.clone(), entry.get("file").text()]);
+            rows.push(vec![class.clone(), position_file(&Json::Null, entry)]);
         }
     }
     if rows.is_empty() {

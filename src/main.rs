@@ -869,9 +869,8 @@ impl From<String> for Printed {
     }
 }
 
-/// Refuse the flags of `check list` and `check build` on another
-/// command, and `--no-run` beside `--rerun-volatile`. `key` is the
-/// command's key.
+/// Refuse a flag of one command on another command, and `--no-run`
+/// beside `--rerun-volatile`. `key` is the command's key.
 fn check_flags(key: &str, command: &Command) -> Result<(), Failure> {
     let check_only = [
         ("--stage", !command.stages.is_empty()),
@@ -900,6 +899,17 @@ fn check_flags(key: &str, command: &Command) -> Result<(), Failure> {
             return Err(usage_error(format!(
                 "{flag} is a flag of dependency upgrade"
             )));
+        }
+    }
+    let command_only = [
+        ("--paths", command.paths, "tree", "configuration tree"),
+        ("--ancestors", command.ancestors, "history", "history show"),
+        ("--recursive", command.recursive, "history", "history show"),
+        ("--describe", command.describe, "options", "option list"),
+    ];
+    for (flag, given, owner, name) in command_only {
+        if given && key != owner {
+            return Err(usage_error(format!("{flag} is a flag of {name}")));
         }
     }
     if key == "upgrade" && !command.overrides.is_empty() {
@@ -1914,6 +1924,39 @@ mod tests {
             .contains("--stage takes a value"));
         assert!(refused(&["--flake", ".", "export", "list", "--dry-run"])
             .contains("--dry-run is a flag of dependency upgrade"));
+    }
+
+    /// Each of these flags belongs to one command and is refused on
+    /// every other, before anything is evaluated.
+    #[test]
+    fn command_flags_are_refused_on_other_commands() {
+        let cases = [
+            (
+                ["manifest", "show", "--paths"],
+                "--paths is a flag of configuration tree",
+            ),
+            (
+                ["history", "show", "--paths"],
+                "--paths is a flag of configuration tree",
+            ),
+            (
+                ["manifest", "show", "--ancestors"],
+                "--ancestors is a flag of history show",
+            ),
+            (
+                ["ancestor", "list", "--recursive"],
+                "--recursive is a flag of history show",
+            ),
+            (
+                ["option", "show", "--describe"],
+                "--describe is a flag of option list",
+            ),
+        ];
+        for (args, message) in cases {
+            let mut given = vec!["--flake", "."];
+            given.extend(args);
+            assert!(refused(&given).contains(message), "{given:?}");
+        }
     }
 
     #[test]
