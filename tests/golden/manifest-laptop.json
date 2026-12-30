@@ -317,9 +317,9 @@
     "history": {
       "special": true,
       "summary": {
-        "inherited": 177,
+        "inherited": 176,
         "own": 7,
-        "total": 192
+        "total": 191
       }
     },
     "inputs": {
@@ -390,7 +390,6 @@
           "caisson/colmena",
           "caisson/core",
           "caisson/default",
-          "caisson/denish",
           "caisson/disko",
           "caisson/flake-parts",
           "caisson/framework",
@@ -441,7 +440,6 @@
         "caisson/colmena",
         "caisson/core",
         "caisson/default",
-        "caisson/denish",
         "caisson/disko",
         "caisson/flake-parts",
         "caisson/framework",

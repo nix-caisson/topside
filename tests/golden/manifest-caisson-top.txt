@@ -16,7 +16,7 @@ caisson top (flake-parts)
   systems                    x86_64-linux
   ecosystems                 flake-parts: flake-parts, dependencies  … (2 in all)   (ecosystem list)
   defaultEcosystemSrc        nixos
-  libOverlays                45 entries
+  libOverlays                44 entries
   pkgOverlays                default
   modules                    caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
   configs                    flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
@@ -32,7 +32,7 @@ caisson top (flake-parts)
   checkCategories            build  eval  format  qemu  unit  vm
   checkCategoryRecord        build  eval  format  qemu  unit  vm
   checkStages                evaluation
-  history                    6 events here after 171 inherited, 192 in the list   (history show)
+  history                    6 events here after 170 inherited, 191 in the list   (history show)
   namespaces                 lib.caisson: 68 names  lib.caisson-core: 47 names   (namespace show)
   childrenCode               nixos
   class                      "flake"
@@ -47,7 +47,7 @@ caisson top (flake-parts)
   forChildren                defaultPkgs  extraDefaultModuleImports  systems  unsafeCrossChildReferences
   forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences
   forNearestChildren         extraDefaultModuleImports  unsafeCrossChildReferences
-  libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (45 in all)
+  libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
   nearestPending             { }
   pkgOverlayProjects         default
   registryEntries            "modules.flake.caisson/core"  … (4 in all)
