@@ -62,7 +62,6 @@ lib
     libOverlays."caisson/colmena"                             caisson: lib-overlays/colmena
     libOverlays."caisson/core"                                caisson: lib-overlays/core
     libOverlays."caisson/default"                             caisson: lib-overlays/default
-    libOverlays."caisson/denish"                              caisson: lib-overlays/denish
     libOverlays."caisson/disko"                               caisson: lib-overlays/disko
     libOverlays."caisson/flake-parts"                         caisson: lib-overlays/flake-parts
     libOverlays."caisson/framework"                           caisson: lib-overlays/framework

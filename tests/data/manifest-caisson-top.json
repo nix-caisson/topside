@@ -384,9 +384,9 @@
     "history": {
       "special": true,
       "summary": {
-        "inherited": 171,
+        "inherited": 170,
         "own": 6,
-        "total": 192
+        "total": 191
       }
     },
     "inputs": {
@@ -444,7 +444,6 @@
           "caisson/colmena",
           "caisson/core",
           "caisson/default",
-          "caisson/denish",
           "caisson/disko",
           "caisson/flake-parts",
           "caisson/framework",
@@ -495,7 +494,6 @@
         "caisson/colmena",
         "caisson/core",
         "caisson/default",
-        "caisson/denish",
         "caisson/disko",
         "caisson/flake-parts",
         "caisson/framework",
@@ -797,10 +795,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798542694,
-        "lastModifiedDate": "20261229111134",
-        "narHash": "sha256-hDnMQNBK0HRsC1hbfesI3D2AxdazfYeMkmG8JEi6pjQ=",
-        "path": "/nix/store/iiqmn29mq8w7d9ymklq2f9imf78iqjwy-source",
+        "lastModified": 1798640688,
+        "lastModifiedDate": "20261230142448",
+        "narHash": "sha256-Yr4REy/XLXTAQQs9uutQeW9Wz8AEQ4tJaKS1JLKlr/g=",
+        "path": "/nix/store/xkkf09wf1wf0a1h7wvqv4j9xkadqqilr-source",
         "rev": null,
         "revCount": null,
         "shortRev": null,
