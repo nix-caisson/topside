@@ -65,20 +65,29 @@ $ nix run github:nix-caisson/topside -- configuration tree
 ```
 
 The flake publishes the program as `packages.<system>.topside` and
-`packages.<system>.default`, and as `pkgs.topside` through its overlay
-`overlays.default`.
+`packages.<system>.default`.
 
-Without flakes, `callPackage` builds the package from
-`pkg-overlays/default/packages/topside/default.nix`. With topside
-pinned by npins:
+A caisson project that lists topside in `projects` applies topside's
+package overlay `default` by default, so its package sets hold the
+program as `pkgs.topside.topside`:
 
 ```nix
-let
-  sources = import ./npins;
-  pkgs = import sources.nixpkgs { };
-in
-pkgs.callPackage "${sources.topside}/pkg-overlays/default/packages/topside" { }
+projects = dependencies: {
+  inherit (dependencies) caisson topside;
+};
 ```
+
+Another package set gets it from the overlay that the flake publishes
+as `overlays.default`, where `topside` is the flake:
+
+```nix
+pkgs = import nixpkgs {
+  inherit system;
+  overlays = [ topside.overlays.default ];
+};
+```
+
+The program is then `pkgs.topside.topside`.
 
 The home-manager module of this flake, the file
 `modules/homeManager/topside`, installs topside. The `mkLib` of this

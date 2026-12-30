@@ -20,8 +20,11 @@
         dependencies = caisson.lib.caisson.pins.flake inputs;
         # The root of the flake. mkLib reads the registrations from the
         # directories under it: modules/ holds the home-manager module,
-        # modules/homeManager/topside.
+        # modules/homeManager/topside, and packages/ the package.
         root = caisson.lib.caisson.roots.flake inputs ./.;
+        # The crate at the root of the repository, which
+        # packages/topside/package.nix builds.
+        sourceDirs = lib: { rust-crates.topside = lib.caisson.mkSourceDir ./.; };
         name = "topside";
         systems = [
           "x86_64-linux"
