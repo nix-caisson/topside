@@ -1,0 +1,23 @@
+{
+  "children": {
+    "home-manager": {
+      "alice": {
+        "systems": {
+          "x86_64-linux": []
+        }
+      }
+    }
+  },
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop"
+    ],
+    "type": "nixos"
+  }
+}

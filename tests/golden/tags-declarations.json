@@ -1,0 +1,41 @@
+{
+  "children": {
+    "nixos": {
+      "builder": {
+        "systems": {
+          "x86_64-linux": null
+        }
+      },
+      "installer": {
+        "declared": false
+      },
+      "laptop": {
+        "systems": {
+          "aarch64-linux": [
+            "portable"
+          ],
+          "x86_64-linux": [
+            "office",
+            "portable"
+          ]
+        }
+      }
+    },
+    "structural": {
+      "spare": {
+        "tags": []
+      },
+      "web": {
+        "tags": [
+          "public",
+          "web"
+        ]
+      }
+    }
+  },
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  }
+}

@@ -36,6 +36,7 @@ and writes the pin files.
 | `history show [<path>]` | prints the events of a manifest's history |
 | `selection show [<path>]` | prints the applied module selection and its default |
 | `ecosystem list [<path>]` | prints the source of each ecosystem, such as nixpkgs |
+| `tag list [<path>]` | prints the tags of each child configuration, read from its declaration without evaluating it |
 | `pkgset list [<path>]` | prints the package configs and the one selected |
 | `namespace show [<path>]` | prints the names of `lib.caisson` and `lib.caisson-core` |
 | `value show <path> <value path>` | prints a path under a manifest's value as JSON |

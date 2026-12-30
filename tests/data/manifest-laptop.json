@@ -65,6 +65,15 @@
         ]
       }
     },
+    "childDeclarations": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "home-manager"
+        ]
+      }
+    },
     "childless": {
       "special": false,
       "summary": {
@@ -167,6 +176,22 @@
         "value": null
       }
     },
+    "declaration": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "args",
+          "ecosystems",
+          "moduleImports",
+          "name",
+          "pkgSet",
+          "system",
+          "tags",
+          "type"
+        ]
+      }
+    },
     "defaultEcosystemSrc": {
       "special": false,
       "summary": {
@@ -196,6 +221,16 @@
       "special": false,
       "summary": {
         "kind": "lambda"
+      }
+    },
+    "defaultTags": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "flake",
+          "nixos"
+        ]
       }
     },
     "dependencies": {
@@ -261,6 +296,26 @@
         "names": []
       }
     },
+    "excludedDefaultModuleImports": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "flake",
+          "nixos"
+        ]
+      }
+    },
+    "excludedDefaultTags": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "flake",
+          "nixos"
+        ]
+      }
+    },
     "exportsTo": {
       "special": false,
       "summary": {
@@ -288,7 +343,10 @@
         "kind": "set",
         "names": [
           "defaultPkgs",
+          "excludedDefaultModuleImports",
+          "excludedDefaultTags",
           "extraDefaultModuleImports",
+          "extraDefaultTags",
           "systems",
           "unsafeCrossChildReferences"
         ]
@@ -299,7 +357,10 @@
       "summary": {
         "kind": "set",
         "names": [
+          "excludedDefaultModuleImports",
+          "excludedDefaultTags",
           "extraDefaultModuleImports",
+          "extraDefaultTags",
           "unsafeCrossChildReferences"
         ]
       }
@@ -309,7 +370,10 @@
       "summary": {
         "kind": "set",
         "names": [
+          "excludedDefaultModuleImports",
+          "excludedDefaultTags",
           "extraDefaultModuleImports",
+          "extraDefaultTags",
           "unsafeCrossChildReferences"
         ]
       }
@@ -683,7 +747,12 @@
       "special": false,
       "summary": {
         "kind": "set",
-        "names": []
+        "names": [
+          "excludedDefaultModuleImports",
+          "excludedDefaultTags",
+          "extraDefaultModuleImports",
+          "extraDefaultTags"
+        ]
       }
     },
     "outputs": {
@@ -775,10 +844,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798640688,
-        "lastModifiedDate": "20261230142448",
-        "narHash": "sha256-Yr4REy/XLXTAQQs9uutQeW9Wz8AEQ4tJaKS1JLKlr/g=",
-        "path": "/nix/store/xkkf09wf1wf0a1h7wvqv4j9xkadqqilr-source",
+        "lastModified": 1798655253,
+        "lastModifiedDate": "20261230182733",
+        "narHash": "sha256-uzoJ7ojrYmHO2+zAXUroYpg3fot8L3tI+JEwcLR3NeY=",
+        "path": "/nix/store/hj1gch8mxf8hwhlk5h37s72ngl0w9rci-source",
         "rev": null,
         "revCount": null,
         "shortRev": null,
@@ -797,6 +866,13 @@
       "summary": {
         "kind": "set",
         "names": []
+      }
+    },
+    "structural": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": false
       }
     },
     "system": {

@@ -1,0 +1,16 @@
+{
+  "children": {
+    "nixos": {
+      "laptop": {
+        "systems": {
+          "x86_64-linux": []
+        }
+      }
+    }
+  },
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "flake-parts"
+  }
+}

@@ -65,7 +65,7 @@
   "pins": {
     "caisson": {
       "overridden": false,
-      "rev": "6cc5be96a5cf90dc18b0310d79a7da823ca62440",
+      "rev": "68ac2543b880874a1adf5a7e4ccd21f90c122486",
       "url": "github:nix-caisson/caisson"
     },
     "flake-parts": {

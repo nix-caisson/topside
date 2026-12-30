@@ -188,6 +188,8 @@ check history-layers history show --ancestors --operation layer
 check selections-alice selection show "$alice"
 check ecosystems-laptop ecosystem list "$laptop"
 check ecosystems-default ecosystem list pkgSets.default
+check tags tag list
+check tags-laptop tag list "$laptop"
 check pkgsets-alice pkgset list "$alice"
 check_namespaces namespace-laptop "$laptop"
 check value-hostname value show "$laptop" config.networking.hostName
@@ -232,6 +234,11 @@ check manifest-shapes manifest show
 check options-shapes option list . enable
 # The namespaces of `lib.caisson` and `lib.caisson-core`, written by hand.
 check namespace-shapes namespace show
+
+# The tags of the child configurations of tests/tags.nix, read from
+# their declarations, while every child throws when it is evaluated.
+top=(--file tests/tags.nix)
+check tags-declarations tag list
 
 # The dependencies of tests/dependencies.nix. pinless holds
 # dependencies without a pin beside a flake input, under a root that
