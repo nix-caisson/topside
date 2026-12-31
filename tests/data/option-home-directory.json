@@ -12,7 +12,7 @@
   },
   "definitions": [
     {
-      "file": "/nix/store/sb4szps0agf1iwsp1b3bzhnxs295kqzy-source/modules/homeManager/nixos-parent",
+      "file": "/nix/store/vxpn31idznm8i66blrnl54fzs0w00x25-source/modules/homeManager/nixos-parent",
       "value": "/home/alice"
     }
   ],
@@ -303,11 +303,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/hj1gch8mxf8hwhlk5h37s72ngl0w9rci-source"
+      "prefix": "/nix/store/fccqnmwm3sdp3j1nji3mfyfrk3421h4m-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/sb4szps0agf1iwsp1b3bzhnxs295kqzy-source"
+      "prefix": "/nix/store/vxpn31idznm8i66blrnl54fzs0w00x25-source"
     },
     {
       "name": "flake-parts",
@@ -331,7 +331,7 @@
     },
     {
       "name": "caisson-core",
-      "prefix": "/nix/store/x1jvgd7yx86l3hfd6wg7gvlr45hjmljd-source"
+      "prefix": "/nix/store/g7qys4yxax3bjrymsyahq9mdxwzldgqm-source"
     },
     {
       "name": "flake-parts",

@@ -720,8 +720,8 @@
     "namespaces": {
       "special": true,
       "summary": {
-        "caisson": 68,
-        "caisson-core": 47
+        "caisson": "<n>",
+        "caisson-core": "<n>"
       }
     },
     "nearest": {
