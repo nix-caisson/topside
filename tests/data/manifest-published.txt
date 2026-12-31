@@ -57,7 +57,7 @@ home-manager alice (x86_64-linux) in nixos laptop
   libOverlayProjects             "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
   nearestPending                 excludedDefaultModuleImports  excludedDefaultTags  … (4 in all)
   pkgOverlayProjects             default
-  registryEntries                "modules.generic.caisson/caisson"  … (8 in all)
+  registryEntries                "modules.generic.caisson/caisson"  … (9 in all)
   sourceDirProjects              { }
   sourceDirs                     { }
   structural                     false

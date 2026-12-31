@@ -857,6 +857,7 @@
         "kind": "set",
         "names": [
           "modules.generic.caisson/caisson",
+          "modules.generic.caisson/drift-warning",
           "modules.generic.caisson/top-level-checks",
           "modules.homeManager.caisson/activation-drift",
           "modules.homeManager.caisson/activation-marker",
