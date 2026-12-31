@@ -633,15 +633,15 @@ plan and writes nothing.
 An updater decides where a dependency goes next. --updater names the
 updater for every dependency the command moves, and --arg, which needs
 --updater, passes it an argument, repeated for more. The updater
-native moves a dependency the way its pin system's tool does: nix
-flake update <name> for a flake
-input, npins update <name> for an npins pin, along whatever the pin
-tracks. Without --updater, a dependency moves by the default updater
-and arguments that upgrades.<name> names in the project's call to
-mkLib, as the record holds them at dependencies.<name>.upgrade, and
-natively where upgrades names none. A row whose updater or arguments
-the command line chose over a different default says so, with the
-default's updater and arguments.
+native moves a dependency the way its pin system's tool does:
+nix flake update <name> for a flake input, npins update <name> for an
+npins pin, along whatever the pin tracks. Without --updater, a
+dependency moves by the default updater and arguments that
+upgrades.<name> names in the project's call to mkLib, as the record
+holds them at dependencies.<name>.upgrade, and natively where upgrades
+names none. A row whose updater or arguments the command line chose
+over a different default says so, with the default's updater and
+arguments.
 
 topside ships the updaters tag and release:
 
@@ -2011,9 +2011,10 @@ mod tests {
         }
     }
 
-    /// --operation is refused on another command as a flag of history
-    /// show, and a value that is not an operation is refused as such,
-    /// before anything is evaluated.
+    /// --operation on a command other than history show is refused as a
+    /// flag of history show, and a value that names no operation is
+    /// refused with the operations that --operation takes, before
+    /// anything is evaluated.
     #[test]
     fn an_operation_is_refused_on_other_commands_and_when_unknown() {
         assert!(
