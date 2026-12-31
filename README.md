@@ -41,7 +41,7 @@ and writes the pin files.
 | `namespace show [<path>]` | prints the names of `lib.caisson`, and of `lib.caisson-core`, which `lib.caisson` mirrors |
 | `value show <path> <value path>` | prints a path under a manifest's value as JSON |
 | `option list <path> [<substring>]` | lists the options whose path holds the substring |
-| `option show <path> <option>` | prints an option in full |
+| `option show <path> <option path>` | prints an option in full |
 | `package show <set path> <package>` | prints how a package of a package set was made |
 | `profile list [<path>]` | prints the Nix profiles of a configuration |
 | `check list` | lists the checks of the caisson top for a system |

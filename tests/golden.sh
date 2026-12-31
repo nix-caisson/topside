@@ -214,6 +214,9 @@ check error-package package show pkgSets.default hello
 # noun lacks is refused.
 check error-noun-alone option
 check error-unknown-verb option frobnicate
+# --arg without --updater is refused, since only --updater names the
+# updater it passes the argument to.
+check error-arg-without-updater dependency upgrade --arg pattern x
 
 # An overridden dependency: the fixture read with its `spare` input
 # replaced by tests/override-spare, and with none of the overrides

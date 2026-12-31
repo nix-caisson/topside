@@ -216,7 +216,7 @@ const COMMANDS: &[Spec] = &[
         key: "option",
         needed: 2,
         most: 2,
-        args: "<path> <option>",
+        args: "<path> <option path>",
         summary: &["an option: documentation, value, declarations, definitions"],
     },
     Spec {
@@ -618,7 +618,7 @@ warning. --require-features counts such a check as failed instead.
         "upgrade" => {
             "\
 usage: topside <caisson-top> [<global options>] dependency upgrade
-               [<dependency>...] [--updater <name>] [--arg <key> <value>]... [--dry-run]
+               [<dependency>...] [--updater <name> [--arg <key> <value>]...] [--dry-run]
 
 Moves the named pinned dependencies of the caisson top, or every
 pinned dependency when none is named. It leaves out a dependency
@@ -631,15 +631,17 @@ each change and the command that made it. --dry-run stops after the
 plan and writes nothing.
 
 An updater decides where a dependency goes next. --updater names the
-updater for every dependency the command moves, and --arg passes it an
-argument, repeated for more. The updater native moves a dependency the
-way its pin system's tool does: nix flake update <name> for a flake
-input, npins update <name> for an npins pin, along whatever the pin
-tracks. Without --updater, a dependency moves by the default updater
-and arguments that upgrades.<name> names in the project's call to
-mkLib, as the record holds them at dependencies.<name>.upgrade, and
-natively where upgrades names none. A row whose updater the
-command line chose over another default says so, with the default.
+updater for every dependency the command moves, and --arg, which needs
+--updater, passes it an argument, repeated for more. The updater
+native moves a dependency the way its pin system's tool does:
+nix flake update <name> for a flake input, npins update <name> for an
+npins pin, along whatever the pin tracks. Without --updater, a
+dependency moves by the default updater and arguments that
+upgrades.<name> names in the project's call to mkLib, as the record
+holds them at dependencies.<name>.upgrade, and natively where upgrades
+names none. A row whose updater or arguments the command line chose
+over a different default says so, with the default's updater and
+arguments.
 
 topside ships the updaters tag and release:
 
@@ -928,6 +930,12 @@ fn check_flags(key: &str, command: &Command) -> Result<(), Failure> {
             )));
         }
     }
+    if key == "upgrade" && command.updater.is_none() && !command.upgrade_args.is_empty() {
+        return Err(usage_error(
+            "--arg passes an argument to the updater that --updater names; add --updater <name>"
+                .to_string(),
+        ));
+    }
     let command_only = [
         ("--paths", command.paths, "tree", "configuration tree"),
         ("--ancestors", command.ancestors, "history", "history show"),
@@ -1008,9 +1016,14 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
         )));
     }
     if let Some(operation) = &command.operation {
-        if verb != "history" || !OPERATIONS.contains(&operation.as_str()) {
+        if verb != "history" {
+            return Err(usage_error(
+                "--operation is a flag of history show".to_string(),
+            ));
+        }
+        if !OPERATIONS.contains(&operation.as_str()) {
             return Err(usage_error(format!(
-                "--operation is a flag of history show, one of {}",
+                "`{operation}` is not an operation; --operation takes one of {}",
                 OPERATIONS.join(", ")
             )));
         }
@@ -1849,7 +1862,7 @@ mod tests {
             message.starts_with("usage: topside <caisson-top> [<global options>] option <verb>")
         );
         assert!(message.contains("\n  list <path> [<substring>]   the options whose path holds"));
-        assert!(message.contains("\n  show <path> <option>        an option:"));
+        assert!(message.contains("\n  show <path> <option path>   an option:"));
         let help = run(&["check".into(), "--help".into()]).unwrap().text;
         assert!(help.contains("verbs of check:"));
         assert!(help.contains("\n  build [<name>...]"));
@@ -1951,6 +1964,18 @@ mod tests {
             .contains("--stage takes a value"));
         assert!(refused(&["--flake", ".", "export", "list", "--dry-run"])
             .contains("--dry-run is a flag of dependency upgrade"));
+        assert!(refused(&[
+            "--flake",
+            ".",
+            "dependency",
+            "upgrade",
+            "--arg",
+            "pattern",
+            "x"
+        ])
+        .contains(
+            "--arg passes an argument to the updater that --updater names; add --updater <name>"
+        ));
     }
 
     /// Each of these flags belongs to one command and is refused on
@@ -1984,6 +2009,21 @@ mod tests {
             given.extend(args);
             assert!(refused(&given).contains(message), "{given:?}");
         }
+    }
+
+    /// --operation on a command other than history show is refused as a
+    /// flag of history show, and a value that names no operation is
+    /// refused with the operations that --operation takes, before
+    /// anything is evaluated.
+    #[test]
+    fn an_operation_is_refused_on_other_commands_and_when_unknown() {
+        assert!(
+            refused(&["--flake", ".", "history", "show", "--operation", "layers"])
+                .contains("`layers` is not an operation; --operation takes one of registry, layer, declaration")
+        );
+        let elsewhere = refused(&["--flake", ".", "check", "list", "--operation", "layer"]);
+        assert!(elsewhere.contains("--operation is a flag of history show"));
+        assert!(!elsewhere.contains("one of"));
     }
 
     #[test]
