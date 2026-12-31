@@ -1,5 +1,5 @@
 caisson top (flake-parts)
-  path                           path:/repo/tests/fixture?lastModified=1798673344&narHash=sha256-8ud0jMlUD5D/eKJtC9qJazMPrpwYO34%2BiE7sg4CyMwI%3D
+  path                           path:/repo/tests/fixture?lastModified=1798678171&narHash=sha256-8YSL1kiOkzyFixjKlfhUr7ezq/Km2/SaLPvhwLUVL0A%3D
   type                           flake-parts
   name                           topside-fixture
   parent                         lib
