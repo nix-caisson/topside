@@ -32,11 +32,10 @@
 # reads the fixture with its `spare` input replaced by the flake
 # in tests/override-spare, a source that differs from the lock on
 # every run, and with no other override. The namespaces of
-# `lib.caisson` hold the names caisson defines, so the case of the
-# fixture compares the namespaces the fixture determines, the number
-# of names in each namespace that a manifest summary counts is
-# replaced, and the case of tests/shapes.nix compares a record written
-# by hand.
+# `lib.caisson` hold the names caisson defines, so the fixture's case
+# compares the namespaces the fixture determines. A manifest summary
+# counts the names in each namespace, and that count is replaced. The
+# case of tests/shapes.nix compares a record written by hand.
 
 set -euo pipefail
 
