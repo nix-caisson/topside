@@ -31,7 +31,7 @@
         dependencies = caisson.lib.caisson.pins.flake inputs;
         root = caisson.lib.caisson.roots.flake inputs ./.;
         name = "topside-fixture";
-        # home-manager moves to its newest release branch by default;
+        # home-manager has a default updater, tag, which no test runs;
         # the other dependencies move natively.
         upgrades.home-manager = {
           updater = "tag";
