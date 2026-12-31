@@ -46,8 +46,8 @@ args: rec {
   isExportEntry = v: builtins.isAttrs v && builtins.isAttrs (v.from or null) && v.from ? namePath;
 
   # The `{ path; … }` items of `publishedOf` with those under
-  # `configurations` first. caisson publishes every configuration under
-  # `configurations.<integration>.<name>`, and derives the outputs that
+  # `configurations` first. caisson publishes each configuration it
+  # exports under `configurations.<integration>.<name>`, and derives the outputs that
   # upstream tools read (`nixosConfigurations.<name>`) from it, so a
   # configuration is found by its name there before any derived name.
   configurationsFirst =

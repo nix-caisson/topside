@@ -146,8 +146,10 @@ let
       );
 
   # The categories of the checks the caisson top gathers. A category
-  # declared by the caisson top or by any configuration nested in it is
-  # declared for every check the caisson top gathers. The manifest of
+  # declared by the caisson top or by any configuration nested in it
+  # other than a package config, a deferred configuration, or a
+  # configuration nested in a deferred configuration is declared for
+  # every check the caisson top gathers. The manifest of
   # the caisson top holds that union in `checkCategoryRecord`. A
   # manifest without that field, from an older caisson, is read for
   # `checkCategories`, the categories the caisson top declares.
