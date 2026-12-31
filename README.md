@@ -13,7 +13,7 @@ also builds the checks the caisson top lists, with `nix build`, and
 moves the pinned dependencies with the tools of their pin systems,
 `nix flake` and npins.
 
-The [topside reference](https://nix-caisson.github.io/docs/reference/topside.html)
+The [topside reference](https://nix-caisson.org/docs/reference/topside.html)
 on the caisson site describes every command, with output from the
 site's example projects, and how topside finds a project.
 
