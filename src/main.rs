@@ -632,8 +632,9 @@ plan and writes nothing.
 
 An updater decides where a dependency goes next. --updater names the
 updater for every dependency the command moves, and --arg, which needs
---updater, passes it an argument, repeated for more. The updater native moves a dependency the
-way its pin system's tool does: nix flake update <name> for a flake
+--updater, passes it an argument, repeated for more. The updater
+native moves a dependency the way its pin system's tool does: nix
+flake update <name> for a flake
 input, npins update <name> for an npins pin, along whatever the pin
 tracks. Without --updater, a dependency moves by the default updater
 and arguments that upgrades.<name> names in the project's call to
