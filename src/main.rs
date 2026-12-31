@@ -546,8 +546,10 @@ that declare it, the categories, with the volatile ones marked, and the
 stages of the caisson top, with the number of checks each selects. The
 categories are those declared for the checks the caisson top gathers: a
 category declared by the caisson top or by any configuration nested in
-it. A caisson whose manifest does not record that union lists the
-categories the caisson top declares.
+it other than a package config, a deferred configuration, or a
+configuration nested in a deferred configuration. A caisson whose
+manifest does not record that union lists the categories the caisson
+top declares.
 
 caisson refuses some fields of a misdeclared check when they are read,
 such as whether a check of a volatile category is volatile when its
