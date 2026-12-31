@@ -66,15 +66,19 @@ args: rec {
       map (published: published.value // { inherit (published) path; }) (publishedOf isExportEntry record)
     );
 
-  # The last phase manifest a lib filled in: `libManifest`, then
-  # `pkgsManifest`, then `evalManifest`.
+  # Whether a value is a lib that caisson composed: it holds the phase
+  # manifests under `lib.caisson`.
+  isLib = v: builtins.isAttrs v && builtins.isAttrs (v.caisson or null) && v.caisson ? libManifest;
+
+  # The last phase manifest a lib filled in, read from `lib.caisson`:
+  # `libManifest`, then `pkgsManifest`, then `evalManifest`.
   phaseManifest =
-    core:
+    namespace:
     let
       filled = builtins.filter (m: m != null) [
-        (core.libManifest or null)
-        (core.pkgsManifest or null)
-        (core.evalManifest or null)
+        (namespace.libManifest or null)
+        (namespace.pkgsManifest or null)
+        (namespace.evalManifest or null)
       ];
     in
     if filled == [ ] then
@@ -93,10 +97,10 @@ args: rec {
       v.caisson.manifest
     else if builtins.isAttrs v && isManifest (((v.config or { }).caisson or { }).manifest or null) then
       v.config.caisson.manifest
-    else if builtins.isAttrs v && v ? caisson-core then
-      phaseManifest v.caisson-core
-    else if builtins.isAttrs v && builtins.isAttrs (v.lib or null) && v.lib ? caisson-core then
-      phaseManifest v.lib.caisson-core
+    else if isLib v then
+      phaseManifest v.caisson
+    else if builtins.isAttrs v && isLib (v.lib or null) then
+      phaseManifest v.lib.caisson
     else
       throw "topside: the value holds no caisson manifest (a manifest, `caisson.manifest`, `config.caisson.manifest`, or a lib with phase manifests)";
 

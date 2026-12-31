@@ -32,7 +32,7 @@ home-manager alice (x86_64-linux) in nixos laptop
   checkCategories                build  eval  format  qemu  unit  vm
   checkStages                    { }
   history                        8 events here after 183 inherited, 191 in the list   (history show)
-  namespaces                     lib.caisson: 68 names  lib.caisson-core: 47 names   (namespace show)
+  namespaces                     lib.caisson: <n> names  lib.caisson-core: <n> names   (namespace show)
   activation                     identity  marker  profileAdapter
   childDeclarations              { }
   childrenCode                   { }

@@ -32,9 +32,10 @@
 # reads the fixture with its `spare` input replaced by the flake
 # in tests/override-spare, a source that differs from the lock on
 # every run, and with no other override. The namespaces of
-# `lib.caisson` hold the names caisson defines, so the case of the
-# fixture compares the namespaces the fixture determines, and the case
-# of tests/shapes.nix compares the whole of a record written by hand.
+# `lib.caisson` hold the names caisson defines, so the fixture's case
+# compares the namespaces the fixture determines. A manifest summary
+# counts the names in each namespace, and that count is replaced. The
+# case of tests/shapes.nix compares a record written by hand.
 
 set -euo pipefail
 
@@ -76,6 +77,8 @@ normalize() {
     -e 's|narHash=sha256-[A-Za-z0-9%+/]+|narHash=sha256-<hash>|g' \
     -e 's/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} UTC/<time> UTC/g' \
     -e 's#lib-overlays/[A-Za-z0-9_./-]+\.nix:[0-9]+(:[0-9]+)?#lib-overlays/<file>:<line>#g' \
+    -e 's/lib\.caisson(-core)?: [0-9]+ names/lib.caisson\1: <n> names/g' \
+    -e 's/"caisson(-core)?": [0-9]+/"caisson\1": "<n>"/g' \
     -e '/"file": "[^"]*lib-overlays\/[^"]*"/{s#"file": "([^"]*)lib-overlays/[^"]*\.nix"#"file": "\1lib-overlays/<file>"#;n;s/"line": [0-9]+/"line": "<line>"/;}'
 }
 

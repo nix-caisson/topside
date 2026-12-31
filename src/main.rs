@@ -190,7 +190,7 @@ const COMMANDS: &[Spec] = &[
         needed: 0,
         most: 1,
         args: "[<path>]",
-        summary: &["the names of lib.caisson and lib.caisson-core"],
+        summary: &["the names of lib.caisson, and of lib.caisson-core, which it mirrors"],
     },
     Spec {
         noun: "value",
@@ -470,8 +470,9 @@ that selected it.
             "\
 usage: topside <caisson-top> [<global options>] namespace show [<path>]
 
-Prints the names of lib.caisson and lib.caisson-core in the lib the
-manifest runs on, names only.
+Prints the names of lib.caisson in the lib the manifest runs on, names
+only. It also prints the names of lib.caisson-core, which lib.caisson
+mirrors under the same names.
 "
         }
         "value" => {

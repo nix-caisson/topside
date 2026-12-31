@@ -1,5 +1,5 @@
 caisson top (flake-parts)
-  path                           path:/repo/tests/fixture?lastModified=1798655253&narHash=sha256-uzoJ7ojrYmHO2%2BzAXUroYpg3fot8L3tI%2BJEwcLR3NeY%3D
+  path                           path:/repo/tests/fixture?lastModified=1798682992&narHash=sha256-WcsWn64R8z7ZA8mz%2BCDscKNvN4tbMNZ8LTHspxMcumI%3D
   type                           flake-parts
   name                           topside-fixture
   parent                         lib
@@ -33,7 +33,7 @@ caisson top (flake-parts)
   checkCategoryRecord            build  eval  format  qemu  unit  vm
   checkStages                    evaluation
   history                        6 events here after 170 inherited, 191 in the list   (history show)
-  namespaces                     lib.caisson: 68 names  lib.caisson-core: 47 names   (namespace show)
+  namespaces                     lib.caisson: 95 names  lib.caisson-core: 46 names   (namespace show)
   childDeclarations              nixos
   childrenCode                   nixos
   class                          "flake"

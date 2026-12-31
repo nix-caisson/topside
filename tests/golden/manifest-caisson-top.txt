@@ -33,7 +33,7 @@ caisson top (flake-parts)
   checkCategoryRecord            build  eval  format  qemu  unit  vm
   checkStages                    evaluation
   history                        6 events here after 170 inherited, 191 in the list   (history show)
-  namespaces                     lib.caisson: 68 names  lib.caisson-core: 47 names   (namespace show)
+  namespaces                     lib.caisson: <n> names  lib.caisson-core: <n> names   (namespace show)
   childDeclarations              nixos
   childrenCode                   nixos
   class                          "flake"

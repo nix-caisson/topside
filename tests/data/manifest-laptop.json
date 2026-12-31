@@ -720,8 +720,8 @@
     "namespaces": {
       "special": true,
       "summary": {
-        "caisson": 68,
-        "caisson-core": 47
+        "caisson": 95,
+        "caisson-core": 46
       }
     },
     "nearest": {
@@ -844,10 +844,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798655253,
-        "lastModifiedDate": "20261230182733",
-        "narHash": "sha256-uzoJ7ojrYmHO2+zAXUroYpg3fot8L3tI+JEwcLR3NeY=",
-        "path": "/nix/store/hj1gch8mxf8hwhlk5h37s72ngl0w9rci-source",
+        "lastModified": 1798682992,
+        "lastModifiedDate": "20261231020952",
+        "narHash": "sha256-WcsWn64R8z7ZA8mz+CDscKNvN4tbMNZ8LTHspxMcumI=",
+        "path": "/nix/store/qa5payb31vafaq4084mq1g6ng17xaj3x-source",
         "rev": null,
         "revCount": null,
         "shortRev": null,

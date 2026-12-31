@@ -38,7 +38,7 @@ and writes the pin files.
 | `ecosystem list [<path>]` | prints the source of each ecosystem, such as nixpkgs |
 | `tag list [<path>]` | prints the tags of each child configuration, read from its declaration without evaluating it |
 | `pkgset list [<path>]` | prints the package configs and the one selected |
-| `namespace show [<path>]` | prints the names of `lib.caisson` and `lib.caisson-core` |
+| `namespace show [<path>]` | prints the names of `lib.caisson`, and of `lib.caisson-core`, which `lib.caisson` mirrors |
 | `value show <path> <value path>` | prints a path under a manifest's value as JSON |
 | `option list <path> [<substring>]` | lists the options whose path holds the substring |
 | `option show <path> <option>` | prints an option in full |
