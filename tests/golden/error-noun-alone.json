@@ -2,6 +2,6 @@ usage: topside <caisson-top> [<global options>] option <verb> [<argument>...]
 
 verbs of option:
   list <path> [<substring>]   the options whose path holds the substring
-  show <path> <option>        an option: documentation, value, declarations, definitions
+  show <path> <option path>   an option: documentation, value, declarations, definitions
 
 `topside option <verb> --help` describes a command.

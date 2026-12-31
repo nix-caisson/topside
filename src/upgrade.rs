@@ -177,15 +177,18 @@ pub fn choose(dependency: &Dependency, options: &Options) -> Option<Choice> {
     }
 }
 
-/// The note of a row whose updater the command line chose over another
-/// default named in `mkLib`.
+/// The note of a row whose updater or arguments the command line chose
+/// over a different default named in `mkLib`: it names the default's
+/// updater and arguments.
 pub fn override_note(dependency: &Dependency, choice: &Choice) -> Option<String> {
     let default = dependency.default.as_ref()?;
     let same = default.updater == choice.updater && default.args == choice.args;
     (choice.from_command_line && !same).then(|| {
+        let mut parts = vec![default.updater.clone()];
+        parts.extend(default.args.iter().map(|(key, value)| arg_text(key, value)));
         format!(
             "(command line; the default in mkLib is {})",
-            default.updater
+            parts.join(", ")
         )
     })
 }
@@ -1638,6 +1641,15 @@ mod tests {
         )
         .unwrap();
         nixpkgs.default = default_of(&declared);
+        let other_pattern = Options {
+            updater: Some("tag".to_string()),
+            args: vec![("pattern".to_string(), "^release-.*$".to_string())],
+            ..Options::default()
+        };
+        assert_eq!(
+            override_note(&nixpkgs, &choose(&nixpkgs, &other_pattern).unwrap()).as_deref(),
+            Some("(command line; the default in mkLib is tag, pattern \"^v.*$\")")
+        );
         let default = choose(&nixpkgs, &none).unwrap();
         assert_eq!(default.args.len(), 1);
         assert!(!default.from_command_line);
