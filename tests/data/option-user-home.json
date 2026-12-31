@@ -215,11 +215,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/iamhzk0d5p0bh5iy1pyaczycavhq545i-source"
+      "prefix": "/nix/store/qa5payb31vafaq4084mq1g6ng17xaj3x-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/p2iz80n6wjddn8gbxd0bamrf4askkm80-source"
+      "prefix": "/nix/store/nryci27p23wal9r647zklqcbdhylxa0h-source"
     },
     {
       "name": "flake-parts",
