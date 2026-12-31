@@ -24,9 +24,6 @@ let
     root = caisson.lib.caisson.roots.git ./.;
     name = "topside-checks";
     systems = [ builtins.currentSystem ];
-    projects = dependencies: {
-      inherit (dependencies) caisson;
-    };
   };
 in
 # The configuration registered under the name the composition declares,
