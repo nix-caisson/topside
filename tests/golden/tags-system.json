@@ -1,0 +1,18 @@
+{
+  "children": {
+    "nixos": {
+      "laptop": {
+        "tags": []
+      }
+    }
+  },
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux"
+    ],
+    "type": "system"
+  }
+}

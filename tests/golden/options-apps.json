@@ -1,0 +1,181 @@
+{
+  "events": [
+    {
+      "index": 0,
+      "key": "flake-parts",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": null,
+        "project": "flake-parts"
+      },
+      "type": "flake-parts"
+    },
+    {
+      "index": 1,
+      "key": "caisson.flake",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/flake/core",
+        "project": "caisson"
+      },
+      "type": "flake-parts"
+    },
+    {
+      "index": 2,
+      "key": "modules.flake.caisson/core",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/flake/core",
+        "project": "caisson"
+      },
+      "type": "flake-parts"
+    },
+    {
+      "index": 3,
+      "key": "caisson.flake.pkgSet",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-flake-parts:pkgSet",
+        "project": "caisson"
+      },
+      "type": "flake-parts"
+    },
+    {
+      "index": 4,
+      "key": "modules.flake.caisson/default",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/flake/default",
+        "project": "caisson"
+      },
+      "type": "flake-parts"
+    },
+    {
+      "index": 5,
+      "key": "configs.flake-parts.topside-fixture",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": "configs/flake-parts/topside-fixture",
+        "project": "topside-fixture"
+      },
+      "type": "flake-parts"
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "flake-parts"
+  },
+  "options": [
+    {
+      "declarations": [
+        {
+          "column": 11,
+          "file": "/nix/store/<hash>-source/lib.nix",
+          "line": 249
+        }
+      ],
+      "loc": [
+        "perSystem",
+        "apps"
+      ],
+      "type": "lazy attribute set of (submodule)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/modules/apps.nix",
+          "line": 32
+        }
+      ],
+      "loc": [
+        "perSystem",
+        "apps",
+        "<name>",
+        "meta"
+      ],
+      "type": "lazy attribute set of raw value"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/modules/apps.nix",
+          "line": 26
+        }
+      ],
+      "loc": [
+        "perSystem",
+        "apps",
+        "<name>",
+        "program"
+      ],
+      "type": "string or package convertible to it"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/modules/apps.nix",
+          "line": 19
+        }
+      ],
+      "loc": [
+        "perSystem",
+        "apps",
+        "<name>",
+        "type"
+      ],
+      "type": "value \"app\" (singular enum)"
+    }
+  ],
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "spare",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    }
+  ]
+}
