@@ -227,10 +227,21 @@ fn known_categories(data: &Json, entries: &[Entry]) -> Vec<String> {
 /// nor named by a check, or a stage the caisson top does not declare.
 pub fn check_selectors(options: &Options, data: &Json, entries: &[Entry]) -> Result<(), String> {
     let system = data.get("system").text();
+    let systems = data.get("systems").strings();
+    if !systems.contains(&system.as_str()) {
+        return Err(format!(
+            "the check record holds no checks for `{system}`; it records {}",
+            if systems.is_empty() {
+                "no system".to_string()
+            } else {
+                systems.join(", ")
+            }
+        ));
+    }
     for name in &options.names {
         if !entries.iter().any(|entry| &entry.name == name) {
             return Err(format!(
-                "the check record lists no check `{name}` for {system}; `topside check list` lists them"
+                "the check record lists no check `{name}` for {system}; `topside check list --system {system}` lists them"
             ));
         }
     }
@@ -1078,9 +1089,21 @@ mod tests {
 
     fn data() -> Json {
         crate::json::parse(
-            r#"{"system":"x86_64-linux","categories":{"build":{},"online":{}},"stages":{"merge":{}}}"#,
+            r#"{"system":"x86_64-linux","systems":["x86_64-linux"],"categories":{"build":{},"online":{}},"stages":{"merge":{}}}"#,
         )
         .unwrap()
+    }
+
+    #[test]
+    fn a_system_the_record_does_not_hold_is_refused() {
+        let entries = sample();
+        let data = crate::json::parse(
+            r#"{"system":"x86-64-linux","systems":["x86_64-linux"],"categories":{},"stages":{}}"#,
+        )
+        .unwrap();
+        assert!(check_selectors(&Options::default(), &data, &entries)
+            .unwrap_err()
+            .contains("no checks for `x86-64-linux`; it records x86_64-linux"));
     }
 
     #[test]
@@ -1092,7 +1115,7 @@ mod tests {
             ..Options::default()
         })
         .unwrap_err()
-        .contains("no check `nope` for x86_64-linux"));
+        .contains("no check `nope` for x86_64-linux; `topside check list --system x86_64-linux`"));
         // A category a check names counts, declared at the caisson top
         // or not.
         assert!(refused(Options {
