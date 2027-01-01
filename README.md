@@ -53,10 +53,12 @@ of a noun, and `topside <noun> <verb> --help` describes a command.
 
 ## Installing
 
-topside is a Rust program with no dependencies. It runs `nix` for
-every evaluation, with the `nix-command` and `flakes` experimental features
-turned on for each call, and `dependency upgrade` runs `npins` for
-npins pins. The package appends the `nix` and `npins` of its nixpkgs to
+topside is a Rust program with no dependencies. topside aligns columns
+by counting characters, so a name with characters that a terminal draws
+two columns wide, such as `"日本語"`, shifts the rest of its row.
+topside runs `nix` for every evaluation, with the `nix-command` and
+`flakes` experimental features turned on for each call, and
+`dependency upgrade` runs `npins` for npins pins. The package appends the `nix` and `npins` of its nixpkgs to
 the `PATH`, so the versions on the caller's `PATH` come first.
 
 With flakes enabled, from the directory of a top configuration or any

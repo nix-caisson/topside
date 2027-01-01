@@ -937,9 +937,13 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
         ),
         "history" => (
             format!(
-                "{} events here after {} inherited, {} in the list",
+                "{} events here after {} inherited{}, {} in the list",
                 s.get("own").text(),
                 s.get("inherited").text(),
+                match s.get("nested").as_i64() {
+                    Some(0) | None => String::new(),
+                    Some(nested) => format!(" and before {nested} of nested configurations"),
+                },
                 s.get("total").text()
             ),
             Some("history show"),
