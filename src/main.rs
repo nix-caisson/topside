@@ -466,9 +466,13 @@ attribute path declares, by integration and name, with the tags of each.
 With no path, it lists the children of the top configuration. The tags are
 taken from the declaration of each child, the inputs of its evaluation,
 which the configuration's manifest records as childDeclarations, so no
-child is evaluated. A child evaluated per system has a line for each system.
-A child whose manifest records no declaration, such as a deferred child,
-shows as (no declaration).
+child is evaluated. A path that names a system lists the children
+evaluated for that system, with their declarations from the
+configuration the system stands under. A child evaluated per system has
+a line for each system. A child that its parent declares as a deferred
+configuration, such as a NixOps4 composite or a member of one, shows as
+(no declaration): the parent records no declaration for it. So does a
+child whose manifest records none.
 "
         }
         "pkgsets" => {
@@ -562,8 +566,8 @@ that declare it, the categories, with the volatile ones marked, and the
 stages of the top configuration, with the number of checks each selects. The
 categories are those declared for the checks the top configuration gathers: a
 category declared by the top configuration or by any configuration nested in
-it other than a package config, a deferred configuration, or a
-configuration nested in a deferred configuration. A caisson whose
+it other than a deferred configuration or a configuration nested in a
+deferred configuration. A caisson whose
 manifest does not record that union lists the categories the top
 configuration declares.
 

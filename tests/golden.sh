@@ -189,18 +189,24 @@ check history-laptop history show "$laptop"
 check history-alice-ancestors history show "$alice" --ancestors
 check history-top-configuration-recursive history show --recursive
 check history-layers history show --ancestors --operation layer
+# A package config, whose ancestor is the library.
+check history-default-ancestors history show pkgSets.default --ancestors
 check selections-alice selection show "$alice"
 check selections-laptop selection show "$laptop"
 check ecosystems-laptop ecosystem list "$laptop"
 check ecosystems-default ecosystem list pkgSets.default
 check tags tag list
 check tags-laptop tag list "$laptop"
+# A system, whose children the configuration above it declares.
+check tags-system tag list children.system.x86_64-linux
 check pkgsets-alice pkgset list "$alice"
 check_namespaces namespace-laptop "$laptop"
 check value-hostname value show "$laptop" config.networking.hostName
 check value-unfree value show pkgSets.other config.allowUnfree
 check value-version value show "$set_x86" hello.version
 check options-openssh option list "$laptop" openssh
+# Options that flake-parts declares in a module recorded with no file.
+check options-apps option list . perSystem.apps
 check option-openssh option show "$laptop" services.openssh.enable
 check option-home-directory option show "$alice" home.homeDirectory
 check option-user-home option show "$laptop" users.users.alice.home

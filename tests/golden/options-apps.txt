@@ -1,0 +1,4 @@
+perSystem.apps                  lazy attribute set of (submodule)     flake-parts: lib.nix:249           flake-parts   (one unit)
+perSystem.apps.<name>.meta      lazy attribute set of raw value       flake-parts: modules/apps.nix:32   flake-parts   (one unit)
+perSystem.apps.<name>.program   string or package convertible to it   flake-parts: modules/apps.nix:26   flake-parts   (one unit)
+perSystem.apps.<name>.type      value "app" (singular enum)           flake-parts: modules/apps.nix:19   flake-parts   (one unit)

@@ -367,7 +367,8 @@ fn origin(o: &Json) -> String {
 
 /// The declaration event whose module holds `file`: the event of the
 /// same project whose file, or directory for a file ending in `.nix`,
-/// is the longest that contains it.
+/// is the longest that contains it. An event with no file holds every
+/// file of its project.
 fn tag_of(events: &Json, projects: &Json, file: &str) -> Option<String> {
     let located = located(projects, file);
     let (project, rel) = located.split_once(": ")?;
@@ -377,9 +378,7 @@ fn tag_of(events: &Json, projects: &Json, file: &str) -> Option<String> {
         if o.get("project").as_str() != Some(project) {
             continue;
         }
-        let Some(event_file) = o.get("file").as_str() else {
-            continue;
-        };
+        let event_file = o.get("file").as_str().unwrap_or("");
         let prefix = if event_file.ends_with(".nix") {
             event_file.rsplit_once('/').map(|(d, _)| d).unwrap_or("")
         } else {
@@ -1903,8 +1902,13 @@ pub fn option(ctx: &Ctx, data: &Json) -> String {
     let crossed = data.get("crossed").as_array();
     if let Some(through) = crossed.last() {
         let option = nix::option_path(&through.strings());
+        let manifest = data.get("manifest");
+        let at = match manifest.get("kind").as_str() {
+            Some("path") => nix::attr_path(&manifest.get("path").strings()),
+            _ => ".".to_string(),
+        };
         out.push_str(&format!(
-            "  defined in the submodules of {option}, whose definitions this declaration does not hold; `option {option}` prints them\n"
+            "  defined in the submodules of {option}, whose definitions this declaration does not hold; `option show {at} {option}` prints them\n"
         ));
         return out;
     }
