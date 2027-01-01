@@ -179,6 +179,7 @@ check tree configuration tree
 check tree-paths configuration tree --paths
 check tree-laptop configuration tree "$laptop" --paths
 check tree-published configuration tree nixosConfigurations.laptop --paths
+check tree-system configuration tree children.system.x86_64-linux
 check manifest-laptop manifest show "$laptop"
 check manifest-caisson-top manifest show
 check ancestors-alice ancestor list "$alice"

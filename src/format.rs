@@ -412,7 +412,9 @@ fn tag_of(events: &Json, projects: &Json, file: &str) -> Option<String> {
 /// first, then the names derived from it. With `paths` the attribute
 /// path of its manifest follows, which the other commands take, then
 /// what stopped or deferred it. A system is not drawn: the configurations evaluated
-/// for it carry it in their parentheses.
+/// for it carry it in their parentheses. A path that names a system
+/// draws that system as the root, and the configurations evaluated for
+/// it carry it in their parentheses.
 ///
 /// The caisson top as the root is its name and integration, then the
 /// reference that names the caisson top, and stands outside the columns,
@@ -424,7 +426,14 @@ pub fn tree(ctx: &Ctx, data: &Json, paths: bool) -> String {
     let exported = exported_names(data.get("exportRecord"));
     let mut out = String::new();
     let mut rows: Vec<Vec<String>> = Vec::new();
-    if top_path.get("kind").as_str() == Some("path") {
+    // A system with no status as the root: its line holds its name and
+    // `system`, and the configurations under it carry its name.
+    let system_root = top_path.get("kind").as_str() == Some("path")
+        && root.get("type").as_str() == Some("system")
+        && root.get("status").is_null();
+    if system_root {
+        rows.push(tree_row(String::new(), root, None, &exported, paths));
+    } else if top_path.get("kind").as_str() == Some("path") {
         rows.push(tree_row(
             String::new(),
             root,
@@ -443,7 +452,14 @@ pub fn tree(ctx: &Ctx, data: &Json, paths: bool) -> String {
             path_text(ctx, top_path)
         ));
     }
-    let children = drawn_children(root, None);
+    let children = drawn_children(
+        root,
+        if system_root {
+            root.get("name").as_str()
+        } else {
+            None
+        },
+    );
     let count = children.len();
     for (i, (child, system)) in children.into_iter().enumerate() {
         tree_rows(

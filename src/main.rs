@@ -327,7 +327,9 @@ at the attribute path as a tree. With no path, it draws the
 configurations nested in the caisson top. The first line is the root:
 the caisson top's name, its integration in parentheses, and the flake
 reference or the --file path that names it. With a path, the root is
-the configuration at the path.
+the configuration at the path. A path that names a system draws that
+system as the root, and the configurations evaluated for it carry it
+in their parentheses.
 
 Each configuration is a line under its parent, joined to it by the
 connectors ├──, └──, and │. A line holds the name, then the integration
