@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# Composed libraries that tests/golden.sh reads as caisson tops with
+# Composed libraries that tests/golden.sh reads as top configurations with
 # `--file` and `--attr`. Each is built from the caisson the fixture
 # flake in tests/fixture locks.
 #

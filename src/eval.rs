@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: MIT
 //
-// Running nix: the caisson top a command names (`--flake` or `--file`),
+// Running nix: the top configuration a command names (`--flake` or `--file`),
 // the queries topside evaluates against its manifest, and the reference
-// the caisson top prints as.
+// the top configuration prints as.
 
 use crate::json::{self, Json};
 use crate::nix;
 use std::process::Command;
 
-/// Where the caisson top comes from, as the command line named it.
+/// Where the top configuration comes from, as the command line named it.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Source {
     Flake(String),
@@ -50,7 +50,7 @@ pub fn args_expr(args: &[(&str, Arg)]) -> String {
 }
 
 /// The function `nix eval --apply` receives: the prelude applied to the
-/// arguments, the caisson top located in what nix evaluated, the manifest at
+/// arguments, the top configuration located in what nix evaluated, the manifest at
 /// the attribute path, and the body of the query applied to all of it.
 pub fn apply_expr(args: &str, body: &str) -> String {
     format!(
@@ -73,7 +73,7 @@ impl Top {
         }
     }
 
-    /// Evaluate `apply` against what the caisson top evaluates to, returning the
+    /// Evaluate `apply` against what the top configuration evaluates to, returning the
     /// JSON nix printed.
     pub fn eval_raw(&self, apply: &str) -> Result<String, Failure> {
         let mut command = nix_command();
@@ -279,10 +279,10 @@ mod tests {
 
     #[test]
     fn refusals_print_alone() {
-        let stderr = "warning: x\nerror:\n       … while calling\n       error: topside: no manifest at the attribute path `a`: the manifest of the caisson top has no attribute `a`\n";
+        let stderr = "warning: x\nerror:\n       … while calling\n       error: topside: no manifest at the attribute path `a`: the manifest of the top configuration has no attribute `a`\n";
         assert_eq!(
             failure_message(stderr),
-            "topside: no manifest at the attribute path `a`: the manifest of the caisson top has no attribute `a`"
+            "topside: no manifest at the attribute path `a`: the manifest of the top configuration has no attribute `a`"
         );
     }
 

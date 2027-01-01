@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The manifest of a caisson top, written by hand, for `profiles`: the NixOS
+# The manifest of a top configuration, written by hand, for `profiles`: the NixOS
 # configuration `laptop` with the home-manager configurations `alice`
 # and `bob` nested in `laptop`, each with a profile adapter in the shape the
 # home-manager integration of caisson records. A switch to `laptop`

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The manifest of a caisson top, written by hand, for `selection show`:
+# The manifest of a top configuration, written by hand, for `selection show`:
 # the NixOS configuration `laptop`, whose selection records name the
 # file that added each default. A file is recorded with the project
 # that holds it, with a null project for a file in no project caisson
@@ -18,7 +18,7 @@ let
     children.nixos.laptop = laptop;
   };
 
-  # The level of a default the caisson top added: the empty name path.
+  # The level of a default the top configuration added: the empty name path.
   level = [ ];
 
   laptop = manifest {

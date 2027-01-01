@@ -2,8 +2,8 @@
 #
 # `configuration tree`: the manifests nested in the manifest at the attribute path, by
 # integration and then name, each with its type, name, and system, the
-# package configs beside the caisson top, and the export record of the
-# caisson top, which gives the output name each configuration is
+# package configs beside the top configuration, and the export record of the
+# top configuration, which gives the output name each configuration is
 # published under. Only names and the plain fields of each child are forced.
 #
 # A deferred configuration is a node with `deferred` set, what topside

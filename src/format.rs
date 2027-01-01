@@ -2,13 +2,13 @@
 //
 // The text each command prints, from the plain data its query returned.
 // Every function here is pure: it takes the data and the label of the
-// caisson top and returns the text, so the tests format captured data
+// top configuration and returns the text, so the tests format captured data
 // without nix.
 
 use crate::json::Json;
 use crate::nix;
 
-/// What every formatter needs beside the data: the caisson top as it prints.
+/// What every formatter needs beside the data: the top configuration as it prints.
 pub struct Ctx {
     pub top: String,
 }
@@ -56,8 +56,8 @@ pub fn render(
 // ---------------------------------------------------------------- helpers
 
 /// The attribute path of a manifest as `manifestPathOf` returns it,
-/// printed: the caisson top as its reference, a manifest under the
-/// caisson top as its attribute path.
+/// printed: the top configuration as its reference, a manifest under the
+/// top configuration as its attribute path.
 pub fn path_text(ctx: &Ctx, a: &Json) -> String {
     match a.get("kind").as_str() {
         Some("path") => nix::attr_path(&a.get("path").strings()),
@@ -77,7 +77,7 @@ fn heading(ctx: &Ctx, a: &Json) -> String {
 
 /// A name path (`[ { type; name; } … ]`) in short, as `short` prints
 /// the attribute path of its manifest. `ty` is the type of the manifest, which
-/// names the caisson top when the path is empty.
+/// names the top configuration when the path is empty.
 fn short_name_path(path: &Json, ty: &str) -> String {
     let segments: Vec<(String, String)> = path
         .as_array()
@@ -85,7 +85,7 @@ fn short_name_path(path: &Json, ty: &str) -> String {
         .map(|s| (s.get("type").text(), s.get("name").text()))
         .collect();
     if segments.is_empty() {
-        format!("caisson top ({ty})")
+        format!("top configuration ({ty})")
     } else {
         short_segments(&segments)
     }
@@ -93,7 +93,7 @@ fn short_name_path(path: &Json, ty: &str) -> String {
 
 /// `type name`, with the system it is evaluated for and the
 /// configuration it sits inside, from the `(type, name)` segments
-/// from the caisson top down: `home-manager alice (x86_64-linux) in nixos laptop`.
+/// from the top configuration down: `home-manager alice (x86_64-linux) in nixos laptop`.
 fn short_segments(segments: &[(String, String)]) -> String {
     let n = segments.len();
     let (ty, name) = &segments[n - 1];
@@ -119,7 +119,7 @@ fn short_segments(segments: &[(String, String)]) -> String {
 
 /// The attribute path of a manifest in short, as `manifest show` names
 /// a manifest:
-/// `lib`, `caisson top` and its integration, `system <system>`, a configuration
+/// `lib`, `top configuration` and its integration, `system <system>`, a configuration
 /// by its integration and name with the system above it, or
 /// `pkgSets.<name>`. The full attribute path of a manifest is printed
 /// once, where the record of that manifest starts.
@@ -138,12 +138,12 @@ pub fn short(a: &Json) -> String {
             short_segments(&segments)
         }
         Some("path") => nix::attr_path(&path),
-        _ => format!("caisson top ({})", a.get("type").text()),
+        _ => format!("top configuration ({})", a.get("type").text()),
     }
 }
 
 /// A name path (`[ { type; name; } … ]`) as the attribute path of its
-/// manifest under the caisson top.
+/// manifest under the top configuration.
 pub fn name_path_manifest_path(path: &Json) -> Vec<String> {
     let mut out = Vec::new();
     for segment in path.as_array() {
@@ -416,8 +416,8 @@ fn tag_of(events: &Json, projects: &Json, file: &str) -> Option<String> {
 /// draws that system as the root, and the configurations evaluated for
 /// it carry it in their parentheses.
 ///
-/// The caisson top as the root is its name and integration, then the
-/// reference that names the caisson top, and stands outside the columns,
+/// The top configuration as the root is its name and integration, then the
+/// reference that names the top configuration, and stands outside the columns,
 /// so a long reference does not widen the lines under it. A
 /// configuration as the root is a line of the columns.
 pub fn tree(ctx: &Ctx, data: &Json, paths: bool) -> String {
@@ -444,7 +444,7 @@ pub fn tree(ctx: &Ctx, data: &Json, paths: bool) -> String {
     } else {
         let name = match root.get("name").as_str() {
             Some(name) => nix::escape_identifier(name),
-            None => "caisson top".to_string(),
+            None => "top configuration".to_string(),
         };
         out.push_str(&format!(
             "{name} ({})   {}\n",
@@ -1027,10 +1027,10 @@ fn summary(ctx: &Ctx, s: &Json) -> String {
 }
 
 /// The configuration that made a package set selection, by the name
-/// path of its `level`, in short: the caisson top or a configuration.
+/// path of its `level`, in short: the top configuration or a configuration.
 fn level_text(level: &Json) -> String {
     if level.as_array().is_empty() {
-        "the caisson top".to_string()
+        "the top configuration".to_string()
     } else {
         short_name_path(level, "")
     }
@@ -1061,10 +1061,10 @@ fn pkg_set_text(s: &Json) -> String {
 
 pub fn ancestors(ctx: &Ctx, data: &Json) -> String {
     let mut out = format!(
-        "{}\n  ancestors, from the caisson top\n",
+        "{}\n  ancestors, from the top configuration\n",
         heading(ctx, data.get("manifest"))
     );
-    // The type comes first, so the reference to the caisson top, which may be
+    // The type comes first, so the reference to the top configuration, which may be
     // long, stands last on its line.
     let rows: Vec<Vec<String>> = data
         .get("ancestors")
@@ -2130,7 +2130,7 @@ mod tests {
     /// from the fixture: `<case>.args` holds the noun, the verb, and the
     /// arguments of the command,
     /// `<case>.json` what the query returned, and `<case>.txt` the text
-    /// topside printed for it. `top` holds the reference the caisson top printed.
+    /// topside printed for it. `top` holds the reference the top configuration printed.
     #[test]
     fn captured_data_formats_as_captured() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data");
@@ -2180,8 +2180,8 @@ mod tests {
                 crate::json::parse(&std::fs::read_to_string(case.with_extension("json")).unwrap())
                     .unwrap();
             let expected = std::fs::read_to_string(case.with_extension("txt")).unwrap();
-            // A case read from another caisson top, such as tests/shapes.nix,
-            // records how that caisson top prints beside its capture.
+            // A case read from another top configuration, such as tests/shapes.nix,
+            // records how that top configuration prints beside its capture.
             let own_top = std::fs::read_to_string(case.with_extension("top")).ok();
             let case_ctx = match own_top {
                 Some(text) => Ctx {

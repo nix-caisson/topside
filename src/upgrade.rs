@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 //
-// `dependency upgrade`: move the pinned dependencies of the caisson top. The
+// `dependency upgrade`: move the pinned dependencies of the top configuration. The
 // record names each dependency, its pin system and its pin files. An
 // updater decides where a dependency goes next, and the writer of its
 // pin system puts that into the pin files. topside prints the pin
@@ -52,7 +52,7 @@ impl PinSystem {
 }
 
 /// A pinned dependency as the record holds it: its pin system, its pin
-/// files relative to `dir` or else to the root of the caisson top, the
+/// files relative to `dir` or else to the root of the top configuration, the
 /// url its pin files write, and the input path it follows, for a flake
 /// input declared as a `follows`.
 #[derive(Clone, Debug, PartialEq)]
@@ -60,7 +60,7 @@ pub struct Dependency {
     pub name: String,
     pub system: PinSystem,
     /// The directory of the pin files, `pin.dir`. mkLib keeps it when
-    /// the caisson top has no root or when the directory lies outside
+    /// the top configuration has no root or when the directory lies outside
     /// the root.
     pub dir: Option<PathBuf>,
     pub refs: String,
@@ -231,7 +231,7 @@ impl Row {
     }
 }
 
-/// The first line: the caisson top, its pin systems, and the files that
+/// The first line: the top configuration, its pin systems, and the files that
 /// hold the refs and the revisions.
 pub fn header(label: &str, dependencies: &[Dependency]) -> String {
     let mut systems: Vec<&str> = Vec::new();
@@ -453,7 +453,7 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
             })
         }
         Source::File { path, .. } => {
-            // The root of a flakeless caisson top is the location that
+            // The root of a flakeless top configuration is the location that
             // its root records. When the root records no location, or a
             // location in the store, the directory of the file stands
             // for the root. A dependency whose pin keeps `dir` reads its
@@ -463,7 +463,7 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
                 PathBuf::from(root)
             } else {
                 let file = std::fs::canonicalize(path)
-                    .map_err(|e| Failure(format!("topside: the caisson top {path}: {e}")))?;
+                    .map_err(|e| Failure(format!("topside: the top configuration {path}: {e}")))?;
                 if file.is_dir() {
                     file
                 } else {
@@ -486,8 +486,8 @@ fn pin_dir(layout: &Layout, dependency: &Dependency) -> Option<PathBuf> {
     dependency.dir.clone().or_else(|| layout.dir.clone())
 }
 
-/// The flake whose lock pins a flake input. For a flake caisson top,
-/// that flake is the caisson top. For a top configuration evaluated
+/// The flake whose lock pins a flake input. For a flake top configuration,
+/// that flake is the top configuration. For a top configuration evaluated
 /// from a file, such as one whose pins `pins.flake-compat` reads from a flake.lock,
 /// it is the directory that holds the lock, as a `path:` flake.
 fn flake_of(layout: &Layout, dependency: &Dependency) -> Result<String, Failure> {
@@ -1496,8 +1496,8 @@ pub struct Outcome {
     pub ok: bool,
 }
 
-/// `upgrade` on the caisson top, given the data of the `dependencies`
-/// query and the caisson top as it prints.
+/// `upgrade` on the top configuration, given the data of the `dependencies`
+/// query and the top configuration as it prints.
 pub fn run(top: &Top, data: &Json, label: &str, options: &Options) -> Result<Outcome, Failure> {
     let (all, pinless) = dependencies_of(data).map_err(Failure)?;
     for name in &options.names {
@@ -1509,7 +1509,7 @@ pub fn run(top: &Top, data: &Json, label: &str, options: &Options) -> Result<Out
         if !all.iter().any(|d| d.name == *name) {
             let known: Vec<&str> = all.iter().map(|d| d.name.as_str()).collect();
             return Err(Failure(format!(
-                "topside: the caisson top has no dependency named {name}; its pinned dependencies are {}",
+                "topside: the top configuration has no dependency named {name}; its pinned dependencies are {}",
                 if known.is_empty() {
                     "none".to_string()
                 } else {
