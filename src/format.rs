@@ -1508,9 +1508,19 @@ pub fn selections(ctx: &Ctx, data: &Json) -> String {
     }
     out.push_str("  added to the defaults of its descendants\n");
     let mut rows = Vec::new();
-    for (class, entries) in data.get("addedForChildren").members() {
-        for entry in entries.as_array() {
-            rows.push(vec![class.clone(), position_file(&Json::Null, entry)]);
+    for (field, option) in [
+        ("addedForChildren", "caisson.forChildren"),
+        ("addedForNearestChildren", "caisson.forNearestChildren"),
+        ("addedForDirectChildren", "caisson.forDirectChildren"),
+    ] {
+        for (class, entries) in data.get(field).members() {
+            for entry in entries.as_array() {
+                rows.push(vec![
+                    class.clone(),
+                    position_file(&Json::Null, entry),
+                    format!("through {option}"),
+                ]);
+            }
         }
     }
     if rows.is_empty() {

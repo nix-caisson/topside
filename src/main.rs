@@ -440,7 +440,9 @@ names the lib overlays mkLib applies, when the manifest records one.
 Then it prints the applied moduleImports and how it came to be (the
 default, the default appended to, or a reset), the default selection the
 configuration gets with the level and file that added each entry, and
-what the configuration adds to the defaults of its descendants.
+what the configuration adds to the defaults of its descendants, each
+addition with the option that adds it: caisson.forChildren,
+caisson.forNearestChildren, or caisson.forDirectChildren.
 "
         }
         "ecosystems" => {

@@ -190,6 +190,7 @@ check history-alice-ancestors history show "$alice" --ancestors
 check history-caisson-top-recursive history show --recursive
 check history-layers history show --ancestors --operation layer
 check selections-alice selection show "$alice"
+check selections-laptop selection show "$laptop"
 check ecosystems-laptop ecosystem list "$laptop"
 check ecosystems-default ecosystem list pkgSets.default
 check tags tag list
