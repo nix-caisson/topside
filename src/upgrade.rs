@@ -59,9 +59,8 @@ impl PinSystem {
 pub struct Dependency {
     pub name: String,
     pub system: PinSystem,
-    /// The directory of the pin files, `pin.dir`. mkLib keeps it when
-    /// the top configuration has no root or when the directory lies outside
-    /// the root.
+    /// The directory of the pin files, `pin.dir`, which a reader given
+    /// a directory, `pins.flake-compat` or `pins.npins`, records.
     pub dir: Option<PathBuf>,
     pub refs: String,
     pub revisions: String,
@@ -412,7 +411,8 @@ fn read_json(path: &Path) -> Result<Json, Failure> {
 
 /// The directory a local flake lives in, from what `nix flake metadata`
 /// resolved it to: a `path` flake or a `git` flake with a `file://`
-/// url, with its `dir`. None for a flake fetched from elsewhere.
+/// url, with its `dir`. None for a flake fetched from elsewhere, and
+/// for a flake in the Nix store, which is read-only.
 pub fn local_flake_dir(resolved: &Json) -> Option<PathBuf> {
     let base = match resolved.get("type").as_str()? {
         "path" => PathBuf::from(resolved.get("path").as_str()?),
@@ -423,6 +423,9 @@ pub fn local_flake_dir(resolved: &Json) -> Option<PathBuf> {
         }
         _ => return None,
     };
+    if base.starts_with("/nix/store") {
+        return None;
+    }
     Some(match resolved.get("dir").as_str() {
         Some(dir) if !dir.is_empty() => base.join(dir),
         _ => base,
@@ -442,12 +445,28 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
     match &top.source {
         Source::Flake(reference) => {
             let mut command = nix_command();
-            command.args(["flake", "metadata", "--json", reference]);
+            command.args([
+                "flake",
+                "metadata",
+                "--json",
+                "--no-write-lock-file",
+                reference,
+            ]);
             let text = run_tool(command, &format!("nix flake metadata {reference}"))?;
             let metadata = json::parse(&text)
                 .map_err(|e| Failure(format!("topside: nix flake metadata printed {e}")))?;
+            let dir = local_flake_dir(metadata.get("resolved"));
+            // A local flake with no lock file pins no input, so no pin
+            // has a place to move from.
+            if let Some(dir) = &dir {
+                if !dir.join("flake.lock").exists() {
+                    return Err(Failure(format!(
+                        "topside: the flake {reference} has no flake.lock; lock it with `nix flake lock` first"
+                    )));
+                }
+            }
             Ok(Layout {
-                dir: local_flake_dir(metadata.get("resolved")),
+                dir,
                 flake: Some(reference.clone()),
                 lock: metadata.get("locks").clone(),
             })
@@ -501,6 +520,26 @@ fn flake_of(layout: &Layout, dependency: &Dependency) -> Result<String, Failure>
             "topside: no directory on this machine is known to hold {}, the lock of the flake input {}, so upgrade cannot move the input",
             dependency.revisions, dependency.name
         ))),
+    }
+}
+
+/// Refuse a flake input of a top configuration evaluated from a file
+/// whose pin records no directory, when the directory that `layout`
+/// takes for its root holds no lock file. `pins.flake` makes such a
+/// pin: it gets the inputs of a flake, whose `self` is a store path,
+/// and not the flake's directory.
+fn check_pin_dir(layout: &Layout, dependency: &Dependency) -> Result<(), Failure> {
+    if layout.flake.is_some() || dependency.dir.is_some() {
+        return Ok(());
+    }
+    match &layout.dir {
+        Some(dir) if !dir.join(&dependency.revisions).exists() => Err(Failure(format!(
+            "topside: the pin of {} records no directory, and {}, the directory of the top configuration, holds no {}; move a pins.flake pin through its flake with --flake",
+            dependency.name,
+            dir.display(),
+            dependency.revisions
+        ))),
+        _ => Ok(()),
     }
 }
 
@@ -740,7 +779,7 @@ fn plan_flake_native(
         let to = pins::lock_input(&updated, &row.name)
             .map(|input| pins::flake_point(&input))
             .unwrap_or_default();
-        if to.rev == row.from.rev {
+        if to.rev == row.from.rev && to.nar_hash == row.from.nar_hash {
             row.by = "(unchanged)".to_string();
         } else {
             row.by = format!("nix flake update {}", row.name);
@@ -909,9 +948,11 @@ fn plan_program_move(
     let to = Point {
         reference: Some(answer.reference.clone()),
         rev: Some(answer.rev.clone()),
+        nar_hash: None,
     };
     row.to = Some(to.clone());
-    if to == row.from {
+    // An updater answers a ref and a revision, so those two decide.
+    if to.reference == row.from.reference && to.rev == row.from.rev {
         row.by = "(unchanged)".to_string();
         return;
     }
@@ -1081,6 +1122,7 @@ fn plan(
         let mut lock = Json::Null;
         match dependency.system {
             PinSystem::Flake => {
+                check_pin_dir(layout, dependency)?;
                 flake = flake_of(layout, dependency)?;
                 lock = lock_of(layout, dependency)?;
                 if let Some(input) = pins::lock_input(&lock, &dependency.name) {
@@ -1106,6 +1148,7 @@ fn plan(
             row.from = Point {
                 reference: Some(format!("follows {}", path.join("/"))),
                 rev: None,
+                nar_hash: None,
             };
             row.by = "no lock entry; it moves with the input it follows".to_string();
             rows.push(row);
@@ -1266,7 +1309,7 @@ fn write(
     for dependency in dependencies {
         let Some(dir) = pin_dir(layout, dependency) else {
             return Err(Failure(format!(
-                "topside: the flake {} is not a directory on this machine, so upgrade cannot write its pin files; --dry-run prints the plan alone",
+                "topside: the flake {} is not a directory on this machine outside the Nix store, so upgrade cannot write its pin files; --dry-run prints the plan alone",
                 layout.flake.clone().unwrap_or_default()
             )));
         };
@@ -1301,10 +1344,12 @@ fn write(
                 &Point {
                     reference: None,
                     rev: row.from.rev.clone(),
+                    nar_hash: row.from.nar_hash.clone(),
                 },
                 &Point {
                     reference: None,
                     rev: now.rev,
+                    nar_hash: now.nar_hash,
                 },
             ));
         }
@@ -1521,10 +1566,13 @@ pub fn run(top: &Top, data: &Json, label: &str, options: &Options) -> Result<Out
     let selected: Vec<Dependency> = if options.names.is_empty() {
         all.clone()
     } else {
+        // A name given twice selects its dependency once.
         options
             .names
             .iter()
-            .filter_map(|name| all.iter().find(|d| d.name == *name).cloned())
+            .enumerate()
+            .filter(|(i, name)| !options.names[..*i].contains(name))
+            .filter_map(|(_, name)| all.iter().find(|d| d.name == **name).cloned())
             .collect()
     };
     let layout = layout(top, data)?;
@@ -1662,6 +1710,7 @@ mod tests {
         Point {
             reference: reference.map(str::to_string),
             rev: Some(rev.to_string()),
+            nar_hash: None,
         }
     }
 

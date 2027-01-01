@@ -1,0 +1,2 @@
+topside: the flake path:/base/unlocked has no flake.lock; lock it with `nix flake lock` first
+exit 1

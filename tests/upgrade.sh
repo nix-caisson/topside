@@ -3,8 +3,9 @@
 #
 # The tests of `dependency upgrade`. topside moves the pins of
 # temporary copies of the top configurations in tests/upgrade: a flake, a
-# flakeless top configuration pinned by npins, and a flakeless top configuration
-# pinned by a flake.lock that pins.flake-compat reads. Their pinned
+# flakeless top configuration pinned by npins, a flakeless top configuration
+# pinned by a flake.lock that pins.flake-compat reads, a flake with a
+# path input, and a flakeless top configuration pinned by pins.flake. Their pinned
 # dependencies are local git repositories that this script creates as
 # remotes and moves on. Each case compares what topside printed with
 # tests/golden/upgrade-<case>.txt and checks the pin files it wrote.
@@ -345,6 +346,57 @@ case_ npins-release-preview-pattern beta --updater release --arg previewPattern 
 cp "$sources" "$base/sources.json.before"
 case_ npins-moved-tag alpha --updater stale
 same_file "$sources" "$base/sources.json.before" "a moved tag left sources.json changed"
+
+# ------------------------------------------------------------------- path
+
+# The flake top configuration whose one pinned dependency is a path
+# input, which Nix locks with a narHash and no revision. Its copy in
+# the Nix store is taken before the files of the input change.
+mkdir -p "$base/local" "$base/path"
+echo one >"$base/local/file"
+sed -e "s|@BASE@|$base|g" -e "s|@CAISSON@|$caisson|g" \
+  tests/upgrade/path/flake.nix >"$base/path/flake.nix"
+nix flake lock "path:$base/path" 2>/dev/null
+store=$(nix flake metadata --json "path:$base/path" | jq -r .path)
+echo two >"$base/local/file"
+
+top=(--flake "path:$base/path")
+lock=$base/path/flake.lock
+cp "$lock" "$base/path.lock.before"
+case_ path-dry-run --dry-run
+same_file "$lock" "$base/path.lock.before" "--dry-run wrote the flake.lock of path"
+
+# A dependency named twice moves once, with one row and one line for
+# each write.
+case_ path-named-twice local local
+[[ $(jq -r .nodes.local.locked.narHash "$lock") != "$(jq -r .nodes.local.locked.narHash "$base/path.lock.before")" ]] ||
+  fail "native did not move the narHash of local"
+
+# The copy of the flake in the Nix store is read-only, so topside
+# refuses to write its pin files, and writes nothing.
+top=(--flake "path:$store")
+case_ path-in-store local
+
+# A flakeless top configuration with no root, whose pins pins.flake takes
+# from the inputs of the flake in $base/path. Its directory holds no
+# flake.lock, so topside refuses to move its pins.
+mkdir -p "$base/pins-flake"
+sed -e "s|@BASE@|$base|g" tests/upgrade/pins-flake/default.nix >"$base/pins-flake/default.nix"
+top=(--file "$base/pins-flake/default.nix")
+case_ pins-flake-dry-run --dry-run
+
+# Two copies of a flake with no flake.lock. `dependency list` and
+# `dependency upgrade --dry-run` write no flake.lock, and upgrade
+# refuses, since the flake pins no input.
+mkdir -p "$base/unlocked" "$base/unlocked-list"
+cp "$base/path/flake.nix" "$base/unlocked/flake.nix"
+cp "$base/path/flake.nix" "$base/unlocked-list/flake.nix"
+"$TOPSIDE" --flake "path:$base/unlocked-list" dependency list >/dev/null 2>&1 ||
+  fail "dependency list failed on a flake with no flake.lock"
+[[ -e $base/unlocked-list/flake.lock ]] && fail "dependency list wrote a flake.lock"
+top=(--flake "path:$base/unlocked")
+case_ unlocked-dry-run --dry-run
+[[ -e $base/unlocked/flake.lock ]] && fail "dependency upgrade --dry-run wrote a flake.lock"
 
 if $update; then
   echo "upgrade.sh: updated $golden"

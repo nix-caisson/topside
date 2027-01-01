@@ -9,12 +9,12 @@
         "follows": {
           "__topside": "error"
         },
-        "lastModified": 1798825562,
-        "narHash": "sha256-OgAdu8hlXoOZfEtVXMNA9JUxtU2iXXVj/5CD0Sev6i4=",
+        "lastModified": 1798829870,
+        "narHash": "sha256-UOJoczyTMKIniXXAgyuOsmO9Jz8R4sh6TsKSr3HWySY=",
         "overridden": {
           "__topside": "error"
         },
-        "rev": "bb2709e6043204ad7bbcab37d57908d67ccc04c0",
+        "rev": "0468679026a2565924ad049e131a796633272d5e",
         "system": "flake",
         "url": {
           "__topside": "error"

@@ -8,12 +8,15 @@
 
 use crate::json::Json;
 
-/// Where a pin stands: the ref it follows, where it names one, and the
-/// revision it is locked to.
+/// Where a pin stands: the ref it follows, where it names one, the
+/// revision it is locked to, and the hash of the tree it is locked to.
+/// A `path` or `tarball` flake input can lock a tree with no revision,
+/// so its hash alone tells where it stands.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Point {
     pub reference: Option<String>,
     pub rev: Option<String>,
+    pub nar_hash: Option<String>,
 }
 
 /// A revision in short, as the plan prints it.
@@ -26,10 +29,20 @@ pub fn short_rev(rev: &str) -> String {
     }
 }
 
+/// A hash in short, as the plan prints it: the algorithm, and the
+/// digest shortened as `short_rev` shortens a revision.
+pub fn short_hash(hash: &str) -> String {
+    match hash.split_once('-') {
+        Some((algorithm, digest)) => format!("{algorithm}-{}", short_rev(digest)),
+        None => short_rev(hash),
+    }
+}
+
 impl Point {
     /// The ref and the revision in short, two spaces apart:
     /// `nixos-unstable  rev 8a1c…`, `rev 71ab…` for a pin without a
-    /// ref, `v0.5.0` for a pin without a revision.
+    /// ref, `v0.5.0` for a pin without a revision. A pin with no
+    /// revision and a hash shows the hash: `narHash sha256-yRFA…`.
     pub fn text(&self) -> String {
         let mut parts = Vec::new();
         if let Some(reference) = &self.reference {
@@ -37,6 +50,8 @@ impl Point {
         }
         if let Some(rev) = &self.rev {
             parts.push(format!("rev {}", short_rev(rev)));
+        } else if let Some(hash) = &self.nar_hash {
+            parts.push(format!("narHash {}", short_hash(hash)));
         }
         if parts.is_empty() {
             "(none)".to_string()
@@ -53,6 +68,7 @@ impl Point {
         Json::Object(vec![
             ("ref".to_string(), text(&self.reference)),
             ("rev".to_string(), text(&self.rev)),
+            ("narHash".to_string(), text(&self.nar_hash)),
         ])
     }
 }
@@ -104,13 +120,14 @@ pub fn lock_input(lock: &Json, name: &str) -> Option<LockInput> {
         .map(|(_, input)| input)
 }
 
-/// Where a locked flake input stands: the ref its `original` names and
-/// the revision its `locked` holds.
+/// Where a locked flake input stands: the ref its `original` names, and
+/// the revision and the `narHash` its `locked` holds.
 pub fn flake_point(input: &LockInput) -> Point {
     match input {
         LockInput::Node { original, locked } => Point {
             reference: original.get("ref").as_str().map(str::to_string),
             rev: locked.get("rev").as_str().map(str::to_string),
+            nar_hash: locked.get("narHash").as_str().map(str::to_string),
         },
         LockInput::Follows(_) => Point::default(),
     }
@@ -132,7 +149,7 @@ pub fn npins_pin<'a>(sources: &'a Json, name: &str) -> Option<&'a Json> {
 }
 
 /// Where an npins pin stands: the release version, branch or channel
-/// it follows, and its revision.
+/// it follows, its revision, and its hash, which npins names `hash`.
 pub fn npins_point(pin: &Json) -> Point {
     let reference = ["version", "branch", "name"]
         .iter()
@@ -141,6 +158,7 @@ pub fn npins_point(pin: &Json) -> Point {
     Point {
         reference,
         rev: pin.get("revision").as_str().map(str::to_string),
+        nar_hash: pin.get("hash").as_str().map(str::to_string),
     }
 }
 
@@ -210,6 +228,31 @@ mod tests {
         assert_eq!(
             npins_point(npins_pin(&sources, "channel").unwrap()).text(),
             "nixos-25.05"
+        );
+    }
+
+    #[test]
+    fn a_path_input_stands_at_its_nar_hash() {
+        let lock = json::parse(
+            r#"{
+              "nodes": {
+                "local": {
+                  "locked": { "lastModified": 1, "narHash": "sha256-yRFAScH0000000000000000000000000000000000=", "path": "/w/local", "type": "path" },
+                  "original": { "path": "/w/local", "type": "path" }
+                },
+                "root": { "inputs": { "local": "local" } }
+              },
+              "root": "root",
+              "version": 7
+            }"#,
+        )
+        .unwrap();
+        let point = flake_point(&lock_input(&lock, "local").unwrap());
+        assert_eq!(point.rev, None);
+        assert_eq!(point.text(), "narHash sha256-yRFA…");
+        assert_eq!(
+            point.json().get("narHash").as_str(),
+            Some("sha256-yRFAScH0000000000000000000000000000000000=")
         );
     }
 

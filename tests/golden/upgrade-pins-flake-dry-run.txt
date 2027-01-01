@@ -1,0 +1,2 @@
+topside: the pin of caisson records no directory, and /base/pins-flake, the directory of the top configuration, holds no flake.lock; move a pins.flake pin through its flake with --flake
+exit 1

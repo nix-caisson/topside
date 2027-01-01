@@ -80,6 +80,7 @@ impl Top {
         command.args(["eval", "--json"]);
         match &self.source {
             Source::Flake(reference) => {
+                command.arg("--no-write-lock-file");
                 command.arg(format!("{reference}#caisson.manifest"));
             }
             Source::File { path, attr } => {
@@ -110,7 +111,13 @@ impl Top {
         match &self.source {
             Source::Flake(reference) => {
                 let mut command = nix_command();
-                command.args(["flake", "metadata", "--json", reference]);
+                command.args([
+                    "flake",
+                    "metadata",
+                    "--json",
+                    "--no-write-lock-file",
+                    reference,
+                ]);
                 self.add_overrides(&mut command);
                 let text = run(command)?;
                 let metadata = json::parse(&text)
