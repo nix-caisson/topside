@@ -81,14 +81,6 @@
     {
       "name": "caisson-core",
       "prefix": "/nix/store/<hash>-source"
-    },
-    {
-      "name": "flake-parts",
-      "prefix": "/nix/store/<hash>-source"
-    },
-    {
-      "name": "nixpkgs-lib",
-      "prefix": "/nix/store/<hash>-source"
     }
   ],
   "tracedDrvPath": "/nix/store/<hash>-hello-2.12.3.drv"
