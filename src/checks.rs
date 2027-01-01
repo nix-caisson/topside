@@ -222,9 +222,10 @@ fn known_categories(data: &Json, entries: &[Entry]) -> Vec<String> {
     known
 }
 
-/// Refuse a selector that names nothing the caisson top has: a check
-/// the record does not list for the system, a category neither declared
-/// nor named by a check, or a stage the caisson top does not declare.
+/// Refuse a selector that names nothing the caisson top has: a system
+/// the record holds no checks for, a check the record does not list for
+/// the system, a category neither declared nor named by a check, or a
+/// stage the caisson top does not declare.
 pub fn check_selectors(options: &Options, data: &Json, entries: &[Entry]) -> Result<(), String> {
     let system = data.get("system").text();
     let systems = data.get("systems").strings();
