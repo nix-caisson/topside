@@ -429,9 +429,9 @@ pub fn local_flake_dir(resolved: &Json) -> Option<PathBuf> {
     })
 }
 
-/// What `upgrade` has of the top configuration beside its record: the
-/// directory its pin files are relative to, when it is on this
-/// machine, and for a flake its reference and its lock.
+/// The facts about the top configuration that `upgrade` uses beside
+/// its record: the directory its pin files are relative to, when it is
+/// on this machine, and for a flake its reference and its lock.
 struct Layout {
     dir: Option<PathBuf>,
     flake: Option<String>,
