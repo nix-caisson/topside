@@ -400,9 +400,10 @@ replaced it. For a flake input, the note names a source that differs
 from the lock, such as one that --override-input names. For an npins
 pin, the note names the variable NPINS_OVERRIDE_<name>.
 
-A field of a pin that throws when it is read prints as «error». Under
-the table, topside prints the error of each such pin, once per message,
-with the names of the dependencies whose pins throw it.
+The url, follows, or overridden of a pin that throws when it is read
+prints as «error». Under the table, topside prints the error of each
+such pin, once per message, with the names of the dependencies whose
+pins throw it.
 "
         }
         "exports" => {
