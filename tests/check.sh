@@ -201,6 +201,15 @@ expect_status 1
 expect 'replaces an input of a flake, and the top configuration is the file .*default\.nix'
 rm -rf "$implicit"
 
+# A file whose value holds no manifest is refused with the values
+# topside takes.
+empty=$(mktemp -d)
+printf '{ }\n' >"$empty/default.nix"
+run_in "$empty" configuration tree
+expect_status 1
+expect 'topside: the value holds no caisson manifest: it is not a manifest, `caisson\.manifest`, `config\.caisson\.manifest`, a library that caisson composed, or a package set whose `lib` is one'
+rm -rf "$empty"
+
 if ((failures)); then
   echo "check.sh: $failures expectations failed" >&2
   exit 1

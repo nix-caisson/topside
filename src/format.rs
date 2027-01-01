@@ -93,7 +93,7 @@ fn short_name_path(path: &Json, ty: &str) -> String {
 
 /// `type name`, with the system it is evaluated for and the
 /// configuration it sits inside, from the `(type, name)` segments
-/// from the top configuration down: `home-manager alice (x86_64-linux) in nixos laptop`.
+/// from the outermost manifest down: `home-manager alice (x86_64-linux) in nixos laptop`.
 fn short_segments(segments: &[(String, String)]) -> String {
     let n = segments.len();
     let (ty, name) = &segments[n - 1];
@@ -1061,7 +1061,7 @@ fn pkg_set_text(s: &Json) -> String {
 
 pub fn ancestors(ctx: &Ctx, data: &Json) -> String {
     let mut out = format!(
-        "{}\n  ancestors, from the top configuration\n",
+        "{}\n  ancestors, outermost first\n",
         heading(ctx, data.get("manifest"))
     );
     // The type comes first, so the reference to the top configuration, which may be
@@ -1153,27 +1153,29 @@ pub fn dependencies(data: &Json) -> String {
         ));
     }
     let root = data.get("root");
-    let revision = if let Some(rev) = root.get("rev").as_str() {
-        format!("rev {rev}")
-    } else if let Some(dirty) = root.get("dirtyRev").as_str() {
-        format!("dirtyRev {dirty}")
+    let name = data.get("name").as_str().unwrap_or("(unnamed)").to_string();
+    // A library built without a root, such as one composed inside a
+    // test, records `root` as null.
+    let mut rows = if root.is_null() {
+        vec![vec!["root".to_string(), name, "(no root)".to_string()]]
     } else {
-        "no revision".to_string()
+        let revision = if let Some(rev) = root.get("rev").as_str() {
+            format!("rev {rev}")
+        } else if let Some(dirty) = root.get("dirtyRev").as_str() {
+            format!("dirtyRev {dirty}")
+        } else {
+            "no revision".to_string()
+        };
+        // The location of the tree, or the store path when the root
+        // records no location.
+        let location = root
+            .get("path")
+            .as_str()
+            .or_else(|| root.get("storePath").as_str())
+            .unwrap_or("(no path)")
+            .to_string();
+        vec![vec!["root".to_string(), name, location, revision]]
     };
-    // The location of the tree, or the store path when the root records
-    // no location.
-    let location = root
-        .get("path")
-        .as_str()
-        .or_else(|| root.get("storePath").as_str())
-        .unwrap_or("(no path)")
-        .to_string();
-    let mut rows = vec![vec![
-        "root".to_string(),
-        data.get("name").as_str().unwrap_or("(unnamed)").to_string(),
-        location,
-        revision,
-    ]];
     out.push_str(&table(&rows, 0));
     rows.clear();
     for (name, dependency) in dependencies.members() {
@@ -2207,6 +2209,19 @@ mod tests {
         assert_eq!(
             nix::attr_path(&name_path_manifest_path(&path)),
             "children.system.x86_64-linux.children.home-manager.\"a@b\""
+        );
+    }
+
+    #[test]
+    fn a_library_without_a_root_prints_no_root() {
+        let data =
+            crate::json::parse(r#"{"name":"probe","root":null,"dependencies":{},"errors":[]}"#)
+                .unwrap();
+        let text = dependencies(&data);
+        assert_eq!(
+            text.lines().nth(1),
+            Some("root   probe   (no root)"),
+            "{text}"
         );
     }
 }

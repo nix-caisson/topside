@@ -168,9 +168,10 @@ pub fn check_override(locks: &Json, input: &str, reference: &str) -> Result<(), 
         return Ok(());
     }
     let root = locks.get("root").as_str().unwrap_or("root").to_string();
-    let root_inputs = || {
+    // The names of the inputs of `node`, sorted and joined.
+    let inputs_of = |node: &str| {
         let mut names: Vec<&str> = nodes
-            .get(&root)
+            .get(node)
             .get("inputs")
             .members()
             .iter()
@@ -202,7 +203,7 @@ pub fn check_override(locks: &Json, input: &str, reference: &str) -> Result<(), 
             None if segments.len() == 1 => {
                 return Err(Failure(format!(
                     "topside: --override-input {input} names no input of the flake {reference}; its inputs are {}",
-                    root_inputs()
+                    inputs_of(&root)
                 )))
             }
             None => {
@@ -214,7 +215,7 @@ pub fn check_override(locks: &Json, input: &str, reference: &str) -> Result<(), 
                 };
                 return Err(Failure(format!(
                     "topside: --override-input {input} names no input of the flake {reference}: {what}; its inputs are {}",
-                    root_inputs()
+                    inputs_of(&node)
                 )));
             }
         }
@@ -329,7 +330,14 @@ mod tests {
         };
         assert_eq!(
             message,
-            "topside: --override-input caisson/nixpkgz names no input of the flake path:.: the input `caisson` has no input `nixpkgz`; its inputs are caisson, hm, nixpkgs"
+            "topside: --override-input caisson/nixpkgz names no input of the flake path:.: the input `caisson` has no input `nixpkgz`; its inputs are nixpkgs"
+        );
+        let Err(Failure(message)) = check_override(&locks, "nixpkgz/x", "path:.") else {
+            panic!("nixpkgz/x was not refused");
+        };
+        assert_eq!(
+            message,
+            "topside: --override-input nixpkgz/x names no input of the flake path:.: the flake path:. has no input `nixpkgz`; its inputs are caisson, hm, nixpkgs"
         );
         assert!(check_override(&locks, "hm/nixpkgs/x", "path:.").is_err());
     }
