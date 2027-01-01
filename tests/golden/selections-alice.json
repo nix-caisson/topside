@@ -1,23 +1,9 @@
 {
   "addedForChildren": {},
+  "addedForDirectChildren": {},
+  "addedForNearestChildren": {},
   "defaultModuleImports": {
     "flake": [],
-    "hjem": [
-      {
-        "file": "modules/nixos/default/caisson",
-        "level": [
-          {
-            "name": "x86_64-linux",
-            "type": "system"
-          },
-          {
-            "name": "laptop",
-            "type": "nixos"
-          }
-        ],
-        "project": "caisson"
-      }
-    ],
     "homeManager": [
       {
         "file": "modules/nixos/default/caisson",
@@ -65,6 +51,7 @@
         "project": null
       },
       {
+        "direct": true,
         "file": "modules/nixos/default/caisson",
         "key": "modules.homeManager.caisson/nixos-parent",
         "level": [

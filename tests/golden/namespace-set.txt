@@ -1,1 +1,6 @@
-topside: the manifest at `pkgSets.default.children.nixpkgs.x86_64-linux` (nixpkgs) records no namespaces; module configurations, package sets, and the lib record them
+pkgSets.default.children.nixpkgs.x86_64-linux  (nixpkgs)
+  lib.caisson.configs   flake-parts  home-manager  nixos  nixpkgs
+  lib.caisson.dependencies   caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib  spare
+  lib.caisson.evalDataDirs   (none)
+  lib.caisson.pkgOverlays   default
+  lib.caisson.sourceDirs   (none)

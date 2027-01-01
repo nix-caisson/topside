@@ -24,7 +24,7 @@ home-manager alice (x86_64-linux) in nixos laptop
   pkgSets                        default  other   (pkgset list)
   pkgSet                         pkgSets.other, selected by nixos laptop (x86_64-linux)   (pkgset list)
   defaultPkgs                    «lambda»
-  defaultModuleImports           flake: 0 added  hjem: 1 added  homeManager: 1 added  nixos: 0 added   (selection show)
+  defaultModuleImports           flake: 0 added  homeManager: 1 added  nixos: 0 added   (selection show)
   moduleImports                  (default) modules.homeManager."caisson/default"  … (2 in all)   (selection show)
   inputs                         lib  home-manager alice (x86_64-linux) in nixos laptop, childless
   children                       (none)   (configuration tree)
