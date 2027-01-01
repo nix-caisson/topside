@@ -215,9 +215,16 @@ args: rec {
         stopped = false;
       }
     else
-      throw "topside: ${what}: ${
-        if here.path == [ ] then start else "`" + builtins.concatStringsSep "." here.path + "`"
-      } has no attribute `${segment}`";
+      let
+        shown = if here.path == [ ] then start else "`" + attrPathText here.path + "`";
+        type = builtins.typeOf here.value;
+      in
+      if builtins.isAttrs here.value then
+        throw "topside: ${what}: ${shown} has no attribute `${escapeName segment}`"
+      else
+        throw "topside: ${what}: ${shown} is ${
+          if type == "null" then "null" else (if type == "int" then "an " else "a ") + type
+        }, not an attribute set, so it has no attribute `${escapeName segment}`";
 
   # The walk from a state along attribute path segments.
   walkFrom =
@@ -380,7 +387,7 @@ args: rec {
       sharing =
         if shared == 0 then [ ] else builtins.filter (entry: commonLength entry == shared) allEntries;
       shownCount = 5;
-      sharingNames = map (entry: builtins.concatStringsSep "." entry.path) sharing;
+      sharingNames = map (entry: attrPathText entry.path) sharing;
       shownNames =
         builtins.concatStringsSep ", " (
           builtins.genList (i: builtins.elemAt sharingNames i) (
@@ -416,12 +423,12 @@ args: rec {
         if here.stopped then
           here
         else if !(isManifest here.value) then
-          throw "topside: ${what}: `${builtins.concatStringsSep "." here.path}` is no manifest"
+          throw "topside: ${what}: `${attrPathText here.path}` is no manifest"
         else if found == [ ] then
-          throw "topside: ${what}: `${builtins.concatStringsSep "." here.path}` holds no configuration named `${name}`"
+          throw "topside: ${what}: `${attrPathText here.path}` holds no configuration named `${escapeName name}`"
         else if builtins.length found > 1 then
-          throw "topside: ${what}: more than one configuration nested in `${builtins.concatStringsSep "." here.path}` is named `${name}`; give the attribute path of the configuration you mean: ${
-            builtins.concatStringsSep ", " (map (s: builtins.concatStringsSep "." (here.path ++ s)) found)
+          throw "topside: ${what}: more than one configuration nested in `${attrPathText here.path}` is named `${escapeName name}`; give the attribute path of the configuration you mean: ${
+            builtins.concatStringsSep ", " (map (s: attrPathText (here.path ++ s)) found)
           }"
         else
           walkFrom stop what "the manifest of the top configuration" here (builtins.head found)
@@ -435,9 +442,9 @@ args: rec {
     else if longest != null then
       throughChildren
     else if sharing == [ ] then
-      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the top configuration has no attribute `${builtins.head segments}`, and the top configuration publishes nothing under that name"
+      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the top configuration has no attribute `${escapeName (builtins.head segments)}`, and the top configuration publishes nothing under that name"
     else
-      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the top configuration has no attribute `${builtins.head segments}`, and no name the top configuration publishes starts the path. The names it publishes under `${builtins.concatStringsSep "." (prefixOf shared)}` are ${shownNames}.";
+      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the top configuration has no attribute `${escapeName (builtins.head segments)}`, and no name the top configuration publishes starts the path. The names it publishes under `${attrPathText (prefixOf shared)}` are ${shownNames}.";
 
   manifestAt =
     m:
@@ -586,6 +593,34 @@ args: rec {
           [ ];
     in
     builtins.filter (e: e.prefix != null) (rootEntry ++ dependencyEntries ++ projectInputs);
+
+  # A name as an attribute path segment, as `nix::escape_identifier`
+  # writes it: bare when it is an identifier, and otherwise a string
+  # literal with `$` escaped.
+  escapeName =
+    name:
+    if
+      builtins.match "[a-zA-Z_][a-zA-Z0-9_'-]*" name != null
+      && !builtins.elem name [
+        "assert"
+        "else"
+        "if"
+        "in"
+        "inherit"
+        "let"
+        "or"
+        "rec"
+        "then"
+        "with"
+      ]
+    then
+      name
+    else
+      builtins.replaceStrings [ "$" ] [ "\\$" ] (builtins.toJSON name);
+
+  # Segments as an attribute path, each quoted where it needs to be,
+  # as `nix::attr_path` writes them.
+  attrPathText = segments: builtins.concatStringsSep "." (map escapeName segments);
 
   # A value as plain data, `depth` levels deep and at most `width` names
   # or elements wide, with what JSON cannot hold marked for the printer.

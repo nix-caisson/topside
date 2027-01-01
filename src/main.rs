@@ -454,7 +454,11 @@ usage: topside <top-configuration> [<global options>] ecosystem list [<path>]
 
 Lists the source of each ecosystem the configuration is built from, such
 as nixpkgs, NixOS, home-manager, and the nixpkgs library, with the
-pinned revision of the source and how the source was chosen.
+pinned revision of the source and how the source was chosen. For
+nixpkgs, it also prints the names of the package set's libraries that
+come from the nixpkgs source, as many as fit on the line, with their
+count. A pin field that does not evaluate prints as «error», as in
+dependency list.
 "
         }
         "tags" => {

@@ -222,6 +222,8 @@ check error-manifest-path configuration tree children.nixos.laptop
 check error-published manifest show nixosConfigurations.desktop
 check error-published-prefix manifest show configurations.nixos.nope
 check error-path value show "$laptop" config.nope
+check error-path-quoted value show "$laptop" 'config.environment.etc."nix/nix.conf".nope'
+check error-path-type value show "$laptop" config.networking.hostName.x
 check error-package package show pkgSets.default hello
 # A noun alone prints its verbs and exits with status 1, and a verb the
 # noun lacks is refused.
@@ -271,12 +273,16 @@ check dependencies-npins-overridden dependency list
 keep_overrides=false
 
 # The composed libraries of tests/libs.nix, built from the caisson the
-# fixture locks: the namespaces a lib records, and the dependencies of
-# a lib whose pins throw, with the error of each pin under the table.
+# fixture locks: the namespaces a lib records, and the dependencies,
+# the manifest, and the ecosystems of a lib whose pins throw. The
+# dependencies print the error of each pin under the table, and a pin
+# field that throws prints as `«error»` in all three.
 top=(--file tests/libs.nix --attr plain)
 check_namespaces namespace-lib .
 top=(--file tests/libs.nix --attr pin-error)
 check dependencies-pin-error dependency list
+check manifest-pin-error manifest show
+check ecosystems-pin-error ecosystem list pkgSets.default
 
 # The profile adapters of tests/profiles.nix: a home-manager
 # configuration whose packages a switch to the NixOS configuration

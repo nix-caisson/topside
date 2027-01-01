@@ -43,9 +43,13 @@
         "overrideDerivation",
         "platforms",
         "renameCrossIndexFrom",
-        {
-          "__topside": "cut"
-        }
+        "renameCrossIndexTo",
+        "setName",
+        "setPrio",
+        "splitVersion",
+        "unsafeDiscardOutputDependency",
+        "updateName",
+        "warnOnInstantiate"
       ],
       "source": "nixpkgs"
     },
@@ -65,7 +69,7 @@
   "pins": {
     "caisson": {
       "overridden": false,
-      "rev": "242aa2395952dc150405746fd22e223d2ff16353",
+      "rev": "738e5d5c5b4677f547e9f52a163d65fbc0122871",
       "url": "github:nix-caisson/caisson"
     },
     "flake-parts": {

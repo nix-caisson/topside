@@ -43,9 +43,13 @@
         "overrideDerivation",
         "platforms",
         "renameCrossIndexFrom",
-        {
-          "__topside": "cut"
-        }
+        "renameCrossIndexTo",
+        "setName",
+        "setPrio",
+        "splitVersion",
+        "unsafeDiscardOutputDependency",
+        "updateName",
+        "warnOnInstantiate"
       ],
       "source": "nixpkgs"
     },

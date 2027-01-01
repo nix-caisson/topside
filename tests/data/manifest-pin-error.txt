@@ -1,0 +1,32 @@
+lib
+  path                       --file tests/libs.nix --attr pin-error
+  type                       lib
+  name                       pin-error
+  parent                     (none)
+  childless                  false
+  ancestors                  (none)   (ancestor list)
+  nearest                    (none)   (ancestor list)
+  root                       no revision   (dependency list)
+  dependencies               caisson (overridden «error»)  … (6 in all)   (dependency list)
+  projects                   caisson
+  moduleProjects             caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
+  systems                    x86_64-linux
+  defaultEcosystemSrc        { }
+  entries                    (none registered)
+  libOverlays                44 entries
+  pkgOverlays                (none registered)
+  modules                    caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
+  configs                    (none)
+  pkgSets                    default   (pkgset list)
+  libOverlayImports          act  core  default  selected
+  inputs                     (none)
+  children                   (none)   (configuration tree)
+  history                    163 events here after 0 inherited, 163 in the list   (history show)
+  namespaces                 lib.caisson: 95 names  lib.caisson-core: 46 names   (namespace show)
+  defaultEcosystemSrcNames   { }
+  evalDataDirProjects        { }
+  evalDataDirs               { }
+  libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
+  pkgOverlayProjects         { }
+  sourceDirProjects          { }
+  sourceDirs                 { }
