@@ -31,7 +31,7 @@ nixos laptop (x86_64-linux)
   checks                         x86_64-linux
   checkCategories                build  eval  format  qemu  unit  vm
   checkStages                    { }
-  history                        7 events here after 176 inherited, 191 in the list   (history show)
+  history                        7 events here after 176 inherited and before 8 of nested configurations, 191 in the list   (history show)
   namespaces                     lib.caisson: <n> names  lib.caisson-core: <n> names   (namespace show)
   activation                     identity  marker  standsAlone
   childDeclarations              home-manager

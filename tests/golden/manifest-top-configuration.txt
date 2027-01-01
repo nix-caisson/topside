@@ -32,7 +32,7 @@ top configuration (flake-parts)
   checkCategories                build  eval  format  qemu  unit  vm
   checkCategoryRecord            build  eval  format  qemu  unit  vm
   checkStages                    evaluation
-  history                        6 events here after 170 inherited, 191 in the list   (history show)
+  history                        6 events here after 170 inherited and before 15 of nested configurations, 191 in the list   (history show)
   namespaces                     lib.caisson: <n> names  lib.caisson-core: <n> names   (namespace show)
   childDeclarations              nixos
   childrenCode                   nixos

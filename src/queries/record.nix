@@ -70,21 +70,29 @@ let
     };
     entries = v: v;
     systems = v: v;
-    history = events: {
-      total = builtins.length events;
-      own = builtins.length (
-        builtins.filter (e: (e.manifest or [ ]) == ownPath && (e.type or null) == ownType) events
-      );
-      inherited = builtins.length (
-        builtins.filter (
-          e:
-          builtins.elem {
-            type = e.type or null;
-            path = e.manifest or [ ];
-          } ancestorKeys
-        ) events
-      );
-    };
+    # The events of the configuration, those it inherits, and those the
+    # configurations nested in it add, which end the history.
+    history =
+      events:
+      let
+        total = builtins.length events;
+        own = builtins.length (
+          builtins.filter (e: (e.manifest or [ ]) == ownPath && (e.type or null) == ownType) events
+        );
+        inherited = builtins.length (
+          builtins.filter (
+            e:
+            builtins.elem {
+              type = e.type or null;
+              path = e.manifest or [ ];
+            } ancestorKeys
+          ) events
+        );
+      in
+      {
+        inherit total own inherited;
+        nested = total - own - inherited;
+      };
     value = summaryOf;
     outputs = namesOf;
     # The args the configuration takes, by name path, each with whether a

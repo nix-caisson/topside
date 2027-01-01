@@ -326,7 +326,7 @@
         {
           "column": 7,
           "file": "/nix/store/<hash>-source/modules/generic/caisson/types.nix",
-          "line": 274
+          "line": 285
         }
       ],
       "loc": [
@@ -342,7 +342,7 @@
         {
           "column": 7,
           "file": "/nix/store/<hash>-source/modules/generic/caisson/types.nix",
-          "line": 279
+          "line": 290
         }
       ],
       "loc": [

@@ -267,6 +267,7 @@
       "special": true,
       "summary": {
         "inherited": 0,
+        "nested": 0,
         "own": 163,
         "total": 163
       }

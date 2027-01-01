@@ -398,6 +398,7 @@
       "special": true,
       "summary": {
         "inherited": 183,
+        "nested": 0,
         "own": 8,
         "total": 191
       }
@@ -880,10 +881,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798835787,
-        "lastModifiedDate": "20270101203627",
-        "narHash": "sha256-qTSeh6iMoy8Q5b37tMOArT1uiKUJyu0pDERS+wm63jc=",
-        "path": "/nix/store/wdkc7g5y8wbbmgai5nan8hl9fqwfi0d6-source",
+        "lastModified": 1798841011,
+        "lastModifiedDate": "20270101220331",
+        "narHash": "sha256-aYbyUaToZQjYEgvup6GY18e5rRvwJqodKYGVf+1ogb0=",
+        "path": "/nix/store/6f7xq6x5xiicxfi61a2fwm7i6rvma7fb-source",
         "rev": null,
         "revCount": null,
         "shortRev": null,

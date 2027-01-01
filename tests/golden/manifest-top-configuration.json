@@ -446,6 +446,7 @@
       "special": true,
       "summary": {
         "inherited": 170,
+        "nested": 15,
         "own": 6,
         "total": 191
       }

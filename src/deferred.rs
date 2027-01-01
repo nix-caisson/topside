@@ -379,12 +379,14 @@ pub fn discover(
         .map_err(|e| format!("its discovery program printed {e}"))
 }
 
-/// The first line of an error output that says something, for a note.
+/// The first line of an error output that says something, for a note,
+/// without its `error: ` prefix.
 pub fn first_error_line(text: &str) -> String {
     text.lines()
         .map(str::trim)
         .find(|line| line.starts_with("error:") && line.len() > "error:".len())
         .or_else(|| text.lines().map(str::trim).find(|line| !line.is_empty()))
+        .map(|line| line.strip_prefix("error: ").unwrap_or(line))
         .unwrap_or("no message")
         .to_string()
 }
@@ -400,7 +402,12 @@ pub enum Outcome {
 pub fn outcome(failure: &Failure) -> Outcome {
     match blocked_on(&failure.0) {
         Some(arg) => Outcome::Blocked(arg),
-        None => Outcome::Failed(first_error_line(&failure.0)),
+        None => Outcome::Failed(
+            crate::checks::refusal_message(&failure.0)
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" "),
+        ),
     }
 }
 
@@ -415,6 +422,28 @@ mod tests {
         assert_eq!(blocked_on("error: attribute 'x' missing"), None);
         let quoted = "error:\n       … while calling the 'throw' builtin\n         at /nix/store/x-source/lib.nix:12:15:\n           12|               or (builtins.throw \"caisson-deferred: needs ${builtins.concatStringsSep \".\" path}\")\n             |               ^\n\n       error: caisson-deferred: needs outputs.web.address\n";
         assert_eq!(blocked_on(quoted).as_deref(), Some("outputs.web.address"));
+    }
+
+    /// A failure is the whole last `error:` block, on one line and
+    /// without the prefix, so a refusal keeps its remedy.
+    #[test]
+    fn a_failure_keeps_every_line_of_its_last_error() {
+        let stderr = "error:\n       … while evaluating the attribute 'tree'\n\n       error: caisson.nixos: the configuration `box` has no source.\n       Select such a source with `ecosystemSrc`.\n";
+        assert_eq!(
+            outcome(&Failure(stderr.to_string())),
+            Outcome::Failed(
+                "caisson.nixos: the configuration `box` has no source. Select such a source with `ecosystemSrc`."
+                    .to_string()
+            )
+        );
+    }
+
+    #[test]
+    fn the_first_error_line_loses_its_prefix() {
+        assert_eq!(
+            first_error_line("warning: x\nerror: attribute 'x' missing\n"),
+            "attribute 'x' missing"
+        );
     }
 
     #[test]

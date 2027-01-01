@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# A structural top configuration that tests/golden.sh reads with
+# A structural top configuration that tests/golden.sh evaluates with
 # `--file`, built from the caisson the fixture flake in tests/fixture
 # locks. It holds the structural configuration `rack` and the NixOS
 # configuration `box`, which has no `nixos` ecosystem source, so caisson
