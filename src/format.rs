@@ -822,6 +822,8 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                     .map(|(k, v)| {
                         if v.get("overridden").as_bool() == Some(true) {
                             format!("{k} (overridden)")
+                        } else if is_error(v.get("overridden")) {
+                            format!("{k} (overridden «error»)")
                         } else {
                             k.clone()
                         }
@@ -1558,16 +1560,22 @@ pub fn ecosystems(ctx: &Ctx, data: &Json) -> String {
                 .unwrap_or("(built by the selection)".into()),
             match pin.get("rev").as_str() {
                 Some(rev) => format!("rev {rev}"),
+                None if is_error(pin.get("rev")) => "«error»".to_string(),
                 None => "(no pin)".to_string(),
             },
             from,
         ];
         if pin.get("overridden").as_bool() == Some(true) {
             row.push("(overridden)".to_string());
+        } else if is_error(pin.get("overridden")) {
+            row.push("(overridden «error»)".to_string());
         }
         rows.push(row);
         if e.has("libraries") {
-            libraries.push((name.clone(), strings(e.get("libraries"))));
+            libraries.push((
+                name.clone(),
+                words(&strings(e.get("libraries")), usize::MAX),
+            ));
         }
     }
     if rows.is_empty() {
@@ -1576,10 +1584,7 @@ pub fn ecosystems(ctx: &Ctx, data: &Json) -> String {
         out.push_str(&table(&rows, 2));
     }
     for (name, list) in libraries {
-        out.push_str(&format!(
-            "  the package-set libraries of {name}: {}\n",
-            list.join(" ")
-        ));
+        out.push_str(&format!("  the package-set libraries of {name}: {list}\n"));
     }
     out
 }

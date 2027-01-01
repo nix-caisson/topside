@@ -51,7 +51,7 @@ let
         plainOf 1 v;
     dependencies = builtins.mapAttrs (
       _: source: {
-        overridden = (source.pin or { }).overridden or false;
+        overridden = plainOf 0 ((source.pin or { }).overridden or false);
       }
     );
     projects = namesOf;
