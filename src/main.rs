@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //
 // topside: inspect a flake that uses caisson from the terminal. A
-// command is a noun and a verb. Every command that reads reads the
+// command is a noun and a verb. Every command evaluates the
 // published manifest with one `nix eval --json` and prints what the
 // record already says; `check build` also builds the checks the record
 // lists, and `dependency upgrade` moves the pinned dependencies.
@@ -65,11 +65,11 @@ $XDG_CACHE_HOME/topside.
 
 A command is a noun and a verb. list prints a collection, show prints
 one thing in full, and tree prints nested configurations as a tree;
-these only read. build builds derivations with nix build, and upgrade
+these change nothing. build builds derivations with nix build, and upgrade
 moves pins and writes the pin files.
 ";
 
-/// A command: its noun and verb, the query that reads its data and
+/// A command: its noun and verb, the query that computes its data and
 /// names it inside topside, the fewest positional arguments it needs
 /// and the most it takes, its arguments as its usage writes them, and
 /// what it prints, a line each, as `topside --help` lists it.
@@ -173,7 +173,7 @@ const COMMANDS: &[Spec] = &[
         needed: 0,
         most: 1,
         args: "[<path>]",
-        summary: &["the tags of each child configuration, read from its declaration"],
+        summary: &["the tags of each child configuration, taken from its declaration"],
     },
     Spec {
         noun: "pkgset",
@@ -336,7 +336,7 @@ Each configuration is a line under its parent, joined to it by the
 connectors ├──, └──, and │. A line holds the name, then the integration
 and the system the configuration is evaluated for in parentheses. A
 configuration evaluated for no system shows its integration alone. The
-names the configuration is published under, read from the exportRecord
+names the configuration is published under, taken from the exportRecord
 of the caisson top, follow in a column aligned across the tree: its
 name in configurations.<integration>.<name> first, then the names in
 the outputs derived from it, such as nixosConfigurations.<name>. A
@@ -400,8 +400,8 @@ replaced it. For a flake input, the note names a source that differs
 from the lock, such as one that --override-input names. For an npins
 pin, the note names the variable NPINS_OVERRIDE_<name>.
 
-The url, follows, or overridden of a pin that throws when it is read
-prints as «error». Under the table, topside prints the error of each
+The url, follows, or overridden of a pin that throws when it is
+evaluated prints as «error». Under the table, topside prints the error of each
 such pin, once per message, with the names of the dependencies whose
 pins throw it.
 "
@@ -413,7 +413,7 @@ usage: topside <caisson-top> [<global options>] export list [<path>]
 Prints the export record: each published name, the manifest it came
 from, the notes, and the positions of the code that named it. caisson
 publishes each configuration in configurations.<integration>.<name>,
-and those names come first. The outputs that upstream tools read, such
+and those names come first. The outputs that upstream tools use, such
 as nixosConfigurations.<name>, are derived from configurations, and
 each of their names follows with the name in configurations it is
 derived from.
@@ -462,7 +462,7 @@ usage: topside <caisson-top> [<global options>] tag list [<path>]
 Lists the child configurations that the configuration named by the
 attribute path declares, by integration and name, with the tags of each.
 With no path, it lists the children of the caisson top. The tags are
-read from the declaration of each child, the inputs of its evaluation,
+taken from the declaration of each child, the inputs of its evaluation,
 which the configuration's manifest records as childDeclarations, so no
 child is evaluated. A child evaluated per system has a line for each system.
 A child whose manifest records no declaration, such as a deferred child,
@@ -528,8 +528,8 @@ with the names it touched and its position, and at the bottom the
 function's file, the package set it was called in, and the arguments it
 took from the call's scope: the package set, or a scope in it such
 as python3Packages. The package config keeps a traced copy of the set, which
-records the callPackage and override steps, and the chain is read from
-that copy. topside refuses the chain when the package's drvPath in the
+records the callPackage and override steps, and topside takes the chain
+from that copy. topside refuses the chain when the package's drvPath in the
 set differs from its drvPath in the traced copy.
 "
         }
@@ -565,8 +565,8 @@ configuration nested in a deferred configuration. A caisson whose
 manifest does not record that union lists the categories the caisson
 top declares.
 
-caisson refuses some fields of a misdeclared check when they are read,
-such as whether a check of a volatile category is volatile when its
+caisson refuses some fields of a misdeclared check when they are
+evaluated, such as whether a check of a volatile category is volatile when its
 derivation is not a fixed-output derivation. The line of such a check
 shows the refusal in place of its description, and the other checks
 are listed as usual.
@@ -661,7 +661,7 @@ topside ships the updaters tag and release:
 
   tag      the greatest tag of the dependency's git remote whose name
            matches the argument pattern, a regular expression as
-           builtins.match reads it, greatest in builtins.compareVersions
+           builtins.match interprets it, greatest in builtins.compareVersions
            order; it runs git ls-remote --tags
   release  the newest release of a github:, gitlab:, or sourcehut:
            repository that is not a preview: flagged as a prerelease by
@@ -687,8 +687,8 @@ git credential helper for that host alone, or SSH_AUTH_SOCK for an ssh
 remote.
 
 The pin files lie in the directory a pin records, or else under the
-root of the caisson top. For a caisson top read with --file, topside
-takes the root to be the location that the root records. When the root
+root of the caisson top. For a top configuration evaluated with --file,
+topside takes the root to be the location that the root records. When the root
 records no location, or a location in the store, topside takes the
 directory of the file. When the flake inputs of such a caisson top come
 from a flake.lock, such as through pins.flake-compat, the flake writer
@@ -701,7 +701,7 @@ flake lock. The npins writer adds the pin again at the chosen tag with
 for a pin that tracks releases, and the pin added again as
 release-tracked otherwise. A writer puts the pin files back and fails
 when the lock resolves the ref to another revision than the updater
-saw.
+chose.
 
 A dependency is refused, and nothing is written, when its updater is
 not installed, fails, or answers a move its writer cannot make. A flake
@@ -893,7 +893,7 @@ fn check_package_path(segments: &[String]) -> Result<(), Failure> {
         Ok(())
     } else {
         Err(usage_error(format!(
-            "package show reads a package of a package set; the attribute path of a set is pkgSets.<config>.children.nixpkgs.<system>, and `{}` is not one",
+            "package show takes a package of a package set; the attribute path of a set is pkgSets.<config>.children.nixpkgs.<system>, and `{}` is not one",
             nix::attr_path(segments)
         )))
     }
@@ -1099,7 +1099,7 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
     };
 
     // The arguments of `check build` are names of checks, and the
-    // checks are read at the caisson top.
+    // checks are those of the top configuration.
     let is_check = verb == "check" || verb == "checks";
     let manifest_path_text = if is_check || verb == "upgrade" {
         String::new()
@@ -1145,14 +1145,14 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
         dependency: (String::new(), String::new()),
     };
 
-    // Reading the label of a flake checks that each --override-input
-    // names an input of the flake, so with overrides it is read before
-    // the first evaluation.
+    // Finding the label of a flake checks that each --override-input
+    // names an input of the flake, so with overrides topside finds it
+    // before the first evaluation.
     if !top.overrides.is_empty() {
         session.names()?;
     }
 
-    // The command reads one evaluation, which finalizes each deferred
+    // The command runs one evaluation, which finalizes each deferred
     // configuration on the way to the manifest with the args topside
     // has for it. Without --discover-deferred those are the cached
     // args, read from the cache alone. With it, topside first finds the
@@ -1252,19 +1252,19 @@ struct Session<'a> {
     describe: bool,
     discover: bool,
     system: String,
-    /// What the `deferred` query reads of an entry: `entry`,
+    /// What the `deferred` query evaluates of an entry: `entry`,
     /// `discovery` or `cacheable` (`entryInfo` in the prelude).
     read: &'static str,
     /// The args of each deferred configuration, merged, with their
     /// sources (`deferredArgs` in the prelude).
     args: Vec<(String, Json)>,
     label: Option<(String, String)>,
-    /// The system whose checks `check list` and `check build` read.
+    /// The system whose checks `check list` and `check build` use.
     check_system: String,
-    /// What the `checks` query reads of each check: `record`,
+    /// What the `checks` query evaluates of each check: `record`,
     /// `selection` or `derivations`.
     check_read: &'static str,
-    /// The checks whose derivations the `checks` query reads.
+    /// The checks whose derivations the `checks` query evaluates.
     check_names: Vec<String>,
     /// The dependency and the field of its pin that the
     /// `dependency-force` query forces.
@@ -1318,8 +1318,8 @@ impl Session<'_> {
 
     /// `check list` and `check build`, by their keys `checks` and
     /// `check`. `check list` prints the check record for the system.
-    /// `check build` reads the record without evaluating any
-    /// derivation, selects from it, reads the derivations of the
+    /// `check build` evaluates the record and no derivation, selects
+    /// from it, evaluates the derivations of the
     /// selected checks in a second evaluation, and runs them.
     fn checks(&mut self, verb: &str, command: &Command) -> Result<Printed, Failure> {
         let record = self.eval_checks(if verb == "checks" {
@@ -1405,7 +1405,7 @@ impl Session<'_> {
     }
 
     /// The message of the refusal of each check of `names`, whose
-    /// entry throws when it is read: an evaluation for each that reads
+    /// entry throws when it is forced: an evaluation for each that forces
     /// the entry in full and fails with the refusal.
     fn refusals(&mut self, names: &[String]) -> Result<Vec<(String, String)>, Failure> {
         let mut messages = Vec::new();
@@ -1420,8 +1420,8 @@ impl Session<'_> {
         Ok(messages)
     }
 
-    /// The `checks` query at the caisson top, reading what `read` names
-    /// of each check.
+    /// The `checks` query on the top configuration, evaluating what
+    /// `read` names of each check.
     fn eval_checks(&mut self, read: &'static str) -> Result<Json, Failure> {
         self.check_read = read;
         self.eval("checks", &[])
@@ -1437,8 +1437,8 @@ impl Session<'_> {
         self.top.eval(&apply)
     }
 
-    /// The caisson top as it prints, and the name the cache knows it by, read
-    /// once.
+    /// The top configuration as it prints, and the name the cache keeps
+    /// it under, found once.
     fn names(&mut self) -> Result<(String, String), Failure> {
         if self.label.is_none() {
             self.label = Some(self.top.label_and_identity()?);
@@ -1454,8 +1454,8 @@ impl Session<'_> {
         Ok(self.names()?.1)
     }
 
-    /// The `deferred` query at `manifest_path`, reading what `read`
-    /// names of the entry it finds.
+    /// The `deferred` query on the manifest `manifest_path` names,
+    /// evaluating what `read` names of the entry it finds.
     fn entry_info(
         &mut self,
         manifest_path: &[String],
@@ -1485,7 +1485,7 @@ impl Session<'_> {
     /// Find the args of the deferred configuration that `info`
     /// describes and keep them for the evaluations that follow: the
     /// args cached for it, then the args its discovery program prints
-    /// when `--discover-deferred` asks for them. Discovery keeps the
+    /// when `--discover-deferred` is given. Discovery keeps the
     /// cacheable args it found in the cache, with those cached before.
     fn gather(&mut self, info: &Json) -> Result<Gathered, Failure> {
         let path_json = info.get("pathJson").text();
@@ -1503,8 +1503,8 @@ impl Session<'_> {
         let mut problem = None;
         let mut discovered = None;
         if self.discover {
-            // The discovery program may depend on the args known, so
-            // it is read from the configuration finalized with them.
+            // The discovery program may depend on the args topside has,
+            // so it is taken from the configuration finalized with them.
             let known: Vec<Layer> = cached.iter().cloned().collect();
             self.remember(&path_json, &known);
             match self.discovery(&path) {
@@ -1544,7 +1544,7 @@ impl Session<'_> {
                         format!("its discovery program waits for the arg {arg}")
                     }
                     deferred::Outcome::Failed(message) => {
-                        format!("reading its discovery program failed: {message}")
+                        format!("evaluating its discovery program failed: {message}")
                     }
                 }
             })?;
@@ -1571,7 +1571,7 @@ impl Session<'_> {
 
     /// Keep the args of `layers` that the deferred configuration at
     /// `path` marks cacheable, given the args topside has, in the cache.
-    /// The reason when topside could not read which args are cacheable.
+    /// The reason when topside could not find which args are cacheable.
     fn keep(
         &mut self,
         identity: &str,
@@ -1593,8 +1593,9 @@ impl Session<'_> {
     /// top, for the evaluations that follow. This reads files alone: an
     /// evaluation finalizes a deferred configuration with the args kept
     /// for its attribute path, so topside does not have to find which
-    /// configuration lies on the way first. The name the cache knows
-    /// the caisson top by is read only when the cache holds any args.
+    /// configuration lies on the way first. The name the cache keeps
+    /// the top configuration under is found only when the cache holds
+    /// any args.
     fn load_cache(&mut self) -> Result<(), Failure> {
         if !deferred::cache_holds_any() {
             return Ok(());
@@ -1612,7 +1613,7 @@ impl Session<'_> {
 
     /// Find the args of the deferred configuration on the way to
     /// `manifest_path`, if there is one. A discovery that
-    /// `--discover-deferred` asked for and that failed is an error.
+    /// `--discover-deferred` runs and that fails is an error.
     fn find_args_on(&mut self, manifest_path: &[String]) -> Result<(), Failure> {
         let info = self.entry_info(manifest_path, "entry")?;
         if info.is_null() {
@@ -1647,9 +1648,9 @@ impl Session<'_> {
 
     /// Add `errors` to the data of `dependency list`: for each message,
     /// the dependencies whose pin throws it and the fields of those
-    /// pins the query marked as errors. The pin of each such
-    /// dependency is read again in an evaluation that forces its first
-    /// marked field, whose failure gives the message.
+    /// pins the query marked as errors. For the pin of each such
+    /// dependency, a further evaluation forces its first marked field,
+    /// and the failure of that evaluation gives the message.
     fn pin_errors(&mut self, manifest_path: &[String], data: &mut Json) {
         const FIELDS: [&str; 3] = ["url", "follows", "overridden"];
         let mut errors: Vec<(String, Vec<String>, Vec<String>)> = Vec::new();
@@ -1666,7 +1667,7 @@ impl Session<'_> {
             self.dependency = (name.clone(), first.clone());
             let message = match self.eval_raw("dependency-force", manifest_path) {
                 Err(Failure(text)) => checks::refusal_message(&text),
-                Ok(_) => format!("`{first}` evaluates when it is read alone"),
+                Ok(_) => format!("`{first}` evaluates when it is forced alone"),
             };
             match errors.iter_mut().find(|(known, _, _)| *known == message) {
                 Some((_, names, known_fields)) => {

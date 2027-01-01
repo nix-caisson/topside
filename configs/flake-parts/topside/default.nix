@@ -106,7 +106,7 @@ in
                 assert home.config.home.shellAliases.cts == "topside";
                 assert defaults.config.home.shellAliases == { };
                 pkgs.writeText "home-manager-module" written;
-              # No Nix file reads the source tree through `self`, as
+              # No Nix file refers to the source tree through `self`, as
               # `self.outPath` or `self + "/..."`.
               self-out-path =
                 pkgs.runCommand "self-out-path"

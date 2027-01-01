@@ -9,8 +9,8 @@
 #
 # `root` is what `nix eval` evaluated: the `caisson.manifest` output of a
 # flake, or the value of a file. Everything here is builtins only, since
-# the only libraries are those of the flake or file topside reads, and
-# every binding forces only what the query's body asks of it.
+# the only libraries are those of the flake or file topside evaluates,
+# and every binding forces only what the query's body uses of it.
 args: rec {
 
   isManifest = v: builtins.isAttrs v && (v._type or null) == "caisson-manifest";
@@ -48,7 +48,7 @@ args: rec {
   # The `{ path; … }` items of `publishedOf` with those under
   # `configurations` first. caisson publishes each configuration it
   # exports under `configurations.<integration>.<name>`, and derives
-  # the outputs that upstream tools read (`nixosConfigurations.<name>`)
+  # the outputs that upstream tools use (`nixosConfigurations.<name>`)
   # from it, so a configuration is found by its name there before any
   # derived name.
   configurationsFirst =
@@ -71,7 +71,7 @@ args: rec {
   # manifests under `lib.caisson`.
   isLib = v: builtins.isAttrs v && builtins.isAttrs (v.caisson or null) && v.caisson ? libManifest;
 
-  # The last phase manifest a lib filled in, read from `lib.caisson`:
+  # The last phase manifest a lib filled in, taken from `lib.caisson`:
   # `libManifest`, then `pkgsManifest`, then `evalManifest`.
   phaseManifest =
     namespace:
@@ -185,7 +185,7 @@ args: rec {
   # A deferred entry is finalized when the walk goes through it or ends
   # at it, with the args topside has for it, so the walk always stands
   # on a manifest. A walk with `stop` set stops at the entry instead, so
-  # topside learns which entry it has to find args for before it
+  # topside gets the entry it needs args for before it
   # finalizes anything.
   resolve =
     stop: state:
@@ -271,7 +271,7 @@ args: rec {
     in
     direct ++ bySystem;
 
-  # A path is read under the manifest of the caisson top. A path whose
+  # A path is resolved under the manifest of the top configuration. A path whose
   # first name is no field of that manifest is a name the caisson top
   # publishes, such as the `nixosConfigurations.laptop` that
   # `configuration tree` prints. Its entry in the export record of the caisson top names the configuration it came from by a name
@@ -283,7 +283,7 @@ args: rec {
   at = top: segments: (resolve false (walkTo false top segments)).value;
 
   # The deferred entry the walk to an attribute path stops at, with
-  # what topside needs to know of it; null when the walk passes none.
+  # what topside needs of it; null when the walk passes none.
   deferredOnPath =
     top: segments:
     let
@@ -291,14 +291,14 @@ args: rec {
     in
     if state.stopped then entryInfo state.path state.value else null;
 
-  # What topside needs to know of the deferred entry at `path`: where it
-  # is, and what `args.deferredRead` asks for. `discovery` finalizes the
-  # entry with the args topside has and reads the program that the
+  # What topside needs of the deferred entry at `path`: where it
+  # is, and what `args.deferredRead` names. `discovery` finalizes the
+  # entry with the args topside has and evaluates the program that the
   # `discoverArgs` of its manifest gives for the system topside runs on,
   # or null. `cacheable` finalizes the entry and lists the args that the
-  # `argsNeeded` of its manifest marks cacheable. Reading the program's
+  # `argsNeeded` of its manifest marks cacheable. Evaluating the program's
   # store path instantiates the program and what it is built from, so
-  # only `discovery` reads it.
+  # only `discovery` evaluates it.
   entryInfo =
     path: entry:
     let
@@ -334,7 +334,7 @@ args: rec {
         { }
     );
 
-  # What `configuration tree` reads of a manifest for the line that lists it: its
+  # What `configuration tree` uses of a manifest for the line that lists it: its
   # type, name, and system, and the names of its children by integration.
   listingOf = m: {
     type = m.type or null;
@@ -343,7 +343,7 @@ args: rec {
     children = builtins.mapAttrs (_: builtins.attrNames) (m.children or { });
   };
 
-  # The walk to an attribute path, as `at` reads it.
+  # The walk to an attribute path that `at` resolves.
   walkTo =
     stop: top: segments:
     let
@@ -420,7 +420,7 @@ args: rec {
         else if found == [ ] then
           throw "topside: ${what}: `${builtins.concatStringsSep "." here.path}` holds no configuration named `${name}`"
         else if builtins.length found > 1 then
-          throw "topside: ${what}: more than one configuration nested in `${builtins.concatStringsSep "." here.path}` is named `${name}`; give the attribute path of the configuration to read: ${
+          throw "topside: ${what}: more than one configuration nested in `${builtins.concatStringsSep "." here.path}` is named `${name}`; give the attribute path of the configuration you mean: ${
             builtins.concatStringsSep ", " (map (s: builtins.concatStringsSep "." (here.path ++ s)) found)
           }"
         else

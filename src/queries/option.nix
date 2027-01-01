@@ -4,9 +4,9 @@
 # documentation, its merged value, where it is declared and where it is
 # defined, and the lib's names for the priorities. A path through a
 # submodule option of a set of submodules (`users.users.alice.home`)
-# reaches the option its submodule declares. The definitions of that
+# leads to the option its submodule declares. The definitions of that
 # instance of the submodule are not on the declaration, so they are
-# left out and the value is read from `config` at the path.
+# left out and the value is taken from `config` by the path.
 p:
 with p;
 let

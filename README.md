@@ -4,10 +4,11 @@ topside is the command-line tool for projects that use
 [caisson](https://github.com/nix-caisson/caisson). A project that uses
 caisson evaluates its outermost configuration with
 `mkTopConfiguration` in its `flake.nix` or `default.nix`, and caisson
-calls that configuration the caisson top. The caisson top publishes a
-manifest for each library, package set, and configuration it builds:
-an attribute set that records where the thing came from, what it
-selected, what it registered, and what it published. topside reads
+calls that configuration the caisson top. It publishes a manifest for
+each library, package set, and configuration it builds. A manifest is
+an attribute set that records the project and file a library, package
+set, or configuration came from, the modules and overlays it selected,
+its registries, and the outputs it published. topside reads
 those manifests with `nix eval --json` and prints what they say. It
 also builds the checks the caisson top lists, with `nix build`, and
 moves the pinned dependencies with the tools of their pin systems,
@@ -22,7 +23,7 @@ site's example projects, and how topside finds a project.
 A command is a noun and a verb: `topside configuration tree`,
 `topside option show`. `list` prints a collection, `show` prints one
 thing in full, and `tree` prints nested configurations as a tree;
-these only read. `build` builds derivations, and `upgrade` moves pins
+these change nothing. `build` builds derivations, and `upgrade` moves pins
 and writes the pin files.
 
 | Command | What it does |
@@ -36,7 +37,7 @@ and writes the pin files.
 | `history show [<path>]` | prints the events of a manifest's history |
 | `selection show [<path>]` | prints the applied module selection and its default |
 | `ecosystem list [<path>]` | prints the source of each ecosystem, such as nixpkgs |
-| `tag list [<path>]` | prints the tags of each child configuration, read from its declaration without evaluating it |
+| `tag list [<path>]` | prints the tags of each child configuration, taken from its declaration without evaluating it |
 | `pkgset list [<path>]` | prints the package configs and the one selected |
 | `namespace show [<path>]` | prints the names of `lib.caisson`, and of `lib.caisson-core`, which `lib.caisson` mirrors |
 | `value show <path> <value path>` | prints a path under a manifest's value as JSON |
@@ -53,7 +54,7 @@ of a noun, and `topside <noun> <verb> --help` describes a command.
 ## Installing
 
 topside is a Rust program with no dependencies. It runs `nix` for
-every read, with the `nix-command` and `flakes` experimental features
+every evaluation, with the `nix-command` and `flakes` experimental features
 turned on for each call, and `dependency upgrade` runs `npins` for
 npins pins. The package appends the `nix` and `npins` of its nixpkgs to
 the `PATH`, so the versions on the caller's `PATH` come first.
@@ -84,7 +85,7 @@ pkgs.callPackage "${sources.topside}/pkg-overlays/default/packages/topside" { }
 The home-manager module of this flake, the file
 `modules/homeManager/topside`, installs topside. The `mkLib` of this
 flake registers it as `modules.homeManager.topside`, and a project
-that lists topside in `projects` reads it as
+that lists topside in `projects` refers to it as
 `modules.homeManager."topside/topside"`. `programs.topside.updaters` installs updater
 programs for `dependency upgrade` under names, and
 `programs.topside.shellAlias` adds a shell alias for `topside`:
@@ -115,15 +116,15 @@ installed under a name, and the shell alias `cts`, and checks the
 updaters file it writes, the package it installs, and the alias.
 
 The flake check `self-out-path` runs `tests/self-out-path.sh`, which
-fails when a Nix file reads the source tree through `self`, as
-`self.outPath` or `self + "/..."`. Code reads the tree through path
+fails when a Nix file refers to the source tree through `self`, as
+`self.outPath` or `self + "/..."`. Code refers to the tree through path
 values relative to the file, such as `../../../tests/dependencies`.
 
 `tests/golden.sh` runs the built package against the fixture flake in
 `tests/fixture` for every command, as text and as JSON, and compares
 the output with `tests/golden`. The fixture is a flake-parts caisson
 top holding the NixOS configuration `laptop`, with the home-manager
-configuration `alice` nested in `laptop`. The script also reads these
+configuration `alice` nested in `laptop`. The script also evaluates these
 files:
 
 - `tests/shapes.nix`, the shapes of an export record and a namespace
@@ -142,9 +143,9 @@ files:
 
 `tests/golden.sh --update` rewrites the golden files and the captures
 in `tests/data` from the runs. Arguments `--override-input <input>
-<ref>` are passed to every run that reads the fixture flake, so the
-fixture can be read on another caisson. The runs that read a file
-with `--file` get no override:
+<ref>` are passed to every run that evaluates the fixture flake, so
+the fixture can be evaluated against another caisson. The runs that
+evaluate a file with `--file` get no override:
 
 ```console
 $ tests/golden.sh --override-input caisson github:nix-caisson/caisson
@@ -156,10 +157,10 @@ differs between caisson revisions and is not what a case checks: the
 file and line of a position in the sources of caisson and caisson-core,
 and whether a dependency is overridden. The fixture's case of
 `namespace show` compares the namespaces the fixture determines. The
-case `dependencies-overridden` keeps the override marks: it reads the
+case `dependencies-overridden` keeps the override marks: it evaluates the
 fixture with its `spare` input replaced by the flake in
 `tests/override-spare`, and with no other override. The case
-`dependencies-npins-overridden`, read from `tests/dependencies.nix`,
+`dependencies-npins-overridden`, evaluated from `tests/dependencies.nix`,
 keeps them too.
 
 `tests/check.sh` runs `check build` on `tests/checks` and builds into
@@ -186,7 +187,7 @@ compares what each run prints with `tests/golden/upgrade-*.txt` and
 checks the pin files the run wrote, or left alone under `--dry-run`
 and a refusal. The flake and the npins caisson top declare `upgrades`:
 alpha moves by `tag` with a pattern under the flake and by `release`
-under npins, so the runs without `--updater` read the defaults, and a
+under npins, so the runs without `--updater` use the defaults, and a
 run with `--updater` marks the override. The cases cover native moves and `tag`
 under each pin system, `release` under npins and, on a forge whose
 answers are files the script writes, under a flake, a url that
@@ -199,8 +200,8 @@ host of its dependency and no token of another host, and to give `git
 credential fill` a password for that host alone. The environment case
 also runs topside behind a proxy, and checks that the updater receives
 the proxy variable and the git proxy setting of the caller and no
-other git setting. The release updater reads the forge from
-`$TOPSIDE_TEST_FORGE_API`, which replaces the API base for a test;
+other git setting. The release updater takes the forge API base from
+`$TOPSIDE_TEST_FORGE_API`, which replaces the default base for a test;
 topside passes it on and then passes no credential. It needs git, jq,
 and npins on the `PATH`:
 

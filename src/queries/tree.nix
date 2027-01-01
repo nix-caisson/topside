@@ -4,13 +4,13 @@
 # integration and then name, each with its type, name, and system, the
 # package configs beside the caisson top, and the export record of the
 # caisson top, which gives the output name each configuration is
-# published under. Only names and the plain fields of each child are read.
+# published under. Only names and the plain fields of each child are forced.
 #
 # A deferred configuration is a node with `deferred` set, what topside
-# needs to know of it (`entryInfo`), and no children: topside finalizes
+# needs of it (`entryInfo`), and no children: topside finalizes
 # it in a separate evaluation. A manifest whose listing throws, as a
 # manifest that needs an arg topside lacks does, is a node with `stopped` set and
-# no children, so only that branch stops. Its type and name are read
+# no children, so only that branch stops. Its type and name are taken
 # from its attribute path.
 p:
 with p;
@@ -74,7 +74,7 @@ in
   # The manifest at the attribute path is no branch: when its listing
   # throws, the error is the error of the evaluation. Its nodes carry
   # manifest paths, also when the attribute path starts with a
-  # published name, so the published names and `--paths` read them.
+  # published name, so the published names and `--paths` use them.
   # A root that is a deferred configuration, whose walk has finalized
   # it, carries `deferred` as a deferred child does.
   root =

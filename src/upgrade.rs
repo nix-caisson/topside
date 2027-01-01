@@ -10,7 +10,7 @@
 //
 // `native` moves a dependency the way the pin system's updater does:
 // the flake writer runs `nix flake update <name>`, the npins writer
-// `npins update <name>`. The plan reads where a native move goes from
+// `npins update <name>`. The plan takes where a native move goes from
 // the same tools run against a copy of the lock: `nix flake update
 // --output-lock-file`, and npins in lockfile mode on a copy of
 // sources.json.
@@ -429,7 +429,7 @@ pub fn local_flake_dir(resolved: &Json) -> Option<PathBuf> {
     })
 }
 
-/// What `upgrade` knows of the caisson top beside its record: the
+/// What `upgrade` has of the top configuration beside its record: the
 /// directory its pin files are relative to, when it is on this
 /// machine, and for a flake its reference and its lock.
 struct Layout {
@@ -487,8 +487,8 @@ fn pin_dir(layout: &Layout, dependency: &Dependency) -> Option<PathBuf> {
 }
 
 /// The flake whose lock pins a flake input. For a flake caisson top,
-/// that flake is the caisson top. For a caisson top read from a file,
-/// such as one whose pins `pins.flake-compat` reads from a flake.lock,
+/// that flake is the caisson top. For a top configuration evaluated
+/// from a file, such as one whose pins `pins.flake-compat` reads from a flake.lock,
 /// it is the directory that holds the lock, as a `path:` flake.
 fn flake_of(layout: &Layout, dependency: &Dependency) -> Result<String, Failure> {
     if let Some(reference) = &layout.flake {
@@ -505,8 +505,8 @@ fn flake_of(layout: &Layout, dependency: &Dependency) -> Result<String, Failure>
 }
 
 /// The flake lock that pins a flake input before a write: what `nix
-/// flake metadata` read for a flake caisson top, and the lock file for
-/// a caisson top read from a file.
+/// flake metadata` read for a flake top configuration, and the lock
+/// file for a top configuration evaluated from a file.
 fn lock_of(layout: &Layout, dependency: &Dependency) -> Result<Json, Failure> {
     if layout.flake.is_some() {
         return Ok(layout.lock.clone());
@@ -657,7 +657,7 @@ fn npins_repository_words(pin: &Json) -> Result<Vec<String>, String> {
         Some("GitLab") => {
             if repository.get("private_token").as_str().is_some() {
                 return Err(
-                    "the pin reads its repository with a private token, which the npins writer does not pass on"
+                    "the pin fetches its repository with a private token, which the npins writer does not pass on"
                         .to_string(),
                 );
             }
@@ -811,7 +811,7 @@ fn plan_npins_native(
 }
 
 /// Plan `release` under npins: npins' release tracking. A pin that
-/// tracks releases with the bound and prefix asked for is updated; any
+/// tracks releases with the bound and prefix given is updated; any
 /// other pin is added again as release-tracked. npins runs on a copy of
 /// the pin file, and the row reads the copy.
 fn plan_npins_release(

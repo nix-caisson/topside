@@ -5,7 +5,7 @@
 # check phase runs `cargo test`: the unit tests, which also format the
 # captures in tests/data.
 #
-# topside runs `nix` for every read, and `upgrade` runs `npins` for
+# topside runs `nix` for every evaluation, and `upgrade` runs `npins` for
 # npins pins. The `nix` and `npins` on the caller's PATH come first, so
 # the tool talks to the daemon in the version it runs. Those appended
 # here are used when PATH holds none.
