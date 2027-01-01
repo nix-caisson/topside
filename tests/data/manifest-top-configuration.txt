@@ -1,5 +1,5 @@
 top configuration (flake-parts)
-  path                           path:/repo/tests/fixture?lastModified=1798829897&narHash=sha256-u6yHNqBpOTtISfBZbERSAxRf%2BCSR4EPwqnlOrHMbWoI%3D
+  path                           path:/repo/tests/fixture?lastModified=1798835787&narHash=sha256-qTSeh6iMoy8Q5b37tMOArT1uiKUJyu0pDERS%2Bwm63jc%3D
   type                           flake-parts
   name                           topside-fixture
   parent                         lib
@@ -55,6 +55,7 @@ top configuration (flake-parts)
   libOverlayProjects             "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
   nearestPending                 excludedDefaultModuleImports  excludedDefaultTags  … (4 in all)
   pkgOverlayProjects             default
+  refusal                        null
   registryEntries                "modules.flake.caisson/core"  … (4 in all)
   sourceDirProjects              { }
   sourceDirs                     { }

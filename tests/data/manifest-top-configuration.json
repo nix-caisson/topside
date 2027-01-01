@@ -843,6 +843,13 @@
         "caisson"
       ]
     },
+    "refusal": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": null
+      }
+    },
     "registryEntries": {
       "special": false,
       "summary": {
@@ -861,10 +868,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798829897,
-        "lastModifiedDate": "20270101185817",
-        "narHash": "sha256-u6yHNqBpOTtISfBZbERSAxRf+CSR4EPwqnlOrHMbWoI=",
-        "path": "/nix/store/m7cmh1zcyi1s7g3sj2kbrw2cdlmdz1z3-source",
+        "lastModified": 1798835787,
+        "lastModifiedDate": "20270101203627",
+        "narHash": "sha256-qTSeh6iMoy8Q5b37tMOArT1uiKUJyu0pDERS+wm63jc=",
+        "path": "/nix/store/wdkc7g5y8wbbmgai5nan8hl9fqwfi0d6-source",
         "rev": null,
         "revCount": null,
         "shortRev": null,

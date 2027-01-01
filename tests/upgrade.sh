@@ -7,7 +7,8 @@
 # pinned by a flake.lock that pins.flake-compat reads, a flake with a
 # path input, and a flakeless top configuration pinned by pins.flake. Their pinned
 # dependencies are local git repositories that this script creates as
-# remotes and moves on. Each case compares what topside printed with
+# remotes and moves on, except the path input, a local directory whose
+# files this script changes. Each case compares what topside printed with
 # tests/golden/upgrade-<case>.txt and checks the pin files it wrote.
 #
 #   tests/upgrade.sh [--update] [--caisson <flake ref>]

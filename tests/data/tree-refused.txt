@@ -1,0 +1,3 @@
+refused (structural)   --file tests/refused.nix
+├── rack (structural)
+└── box (nixos, x86_64-linux)   configurations.nixos.box, nixosConfigurations.box   (failed: error: caisson.nixos: the nixos configuration `box` for x86_64-linux has no `nixos` ecosystem source.)

@@ -73,5 +73,6 @@ in
   manifest = manifestPathOf manifest;
   options = walkSet (builtins.removeAttrs options [ "_module" ]);
   events = declarationEventsOf manifest;
+  holders = holdersOf manifest;
   projects = projectsOf manifest;
 }

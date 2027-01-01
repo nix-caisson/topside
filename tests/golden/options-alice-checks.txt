@@ -1,0 +1,3 @@
+caisson.checkStages                      attribute set of (submodule)              caisson: modules/generic/caisson/checkStages.nix:11   caisson.homeManager
+caisson.checkStages.<name>.description   string                                    caisson: modules/generic/caisson/types.nix:274
+caisson.checkStages.<name>.select        function that evaluates to a(n) boolean   caisson: modules/generic/caisson/types.nix:279

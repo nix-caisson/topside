@@ -1,0 +1,2 @@
+topside: caisson refuses the configuration at `children.system.x86_64-linux.children.nixos.box`: caisson.nixos: the nixos configuration `box` for x86_64-linux has no `nixos` ecosystem source.
+exit 1

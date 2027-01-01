@@ -5,7 +5,8 @@
 # file that added each, and what the configuration adds to the defaults
 # of its descendants, through `caisson.forChildren`,
 # `caisson.forNearestChildren`, and `caisson.forDirectChildren`. A file keeps the `project` caisson records beside
-# it, and has no `project` where caisson records none.
+# it, and has no `project` where caisson records none. For a refused
+# configuration it fails with the refusal (`unlessRefused`).
 p:
 with p;
 let
@@ -21,7 +22,7 @@ let
     option:
     builtins.mapAttrs (_: map fileOf) ((manifest.${option} or { }).extraDefaultModuleImports or { });
 in
-{
+unlessRefused manifest {
   manifest = manifestPathOf manifest;
   moduleImports = manifest.moduleImports or null;
   libOverlayImports = plainOf 4 (manifest.libOverlayImports or null);

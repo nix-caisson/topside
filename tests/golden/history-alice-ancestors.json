@@ -2257,7 +2257,7 @@
     },
     {
       "index": 3,
-      "key": "modules.homeManager.nixos-parent",
+      "key": "modules.homeManager.caisson/nixos-parent",
       "manifest": [
         {
           "name": "x86_64-linux",

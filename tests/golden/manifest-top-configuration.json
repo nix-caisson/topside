@@ -843,6 +843,13 @@
         "caisson"
       ]
     },
+    "refusal": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": null
+      }
+    },
     "registryEntries": {
       "special": false,
       "summary": {
