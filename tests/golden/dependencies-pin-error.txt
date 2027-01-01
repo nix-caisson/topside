@@ -1,0 +1,11 @@
+pins from flake   (refs in flake.nix, revisions in flake.lock)
+root   pin-error   (no path)   no revision
+  caisson        native   «error»   rev <rev>   narHash sha256-<hash>   (overridden «error»; follows «error»)
+  flake-parts    native   «error»   rev <rev>   narHash sha256-<hash>   (overridden «error»; follows «error»)
+  home-manager   native   «error»   rev <rev>   narHash sha256-<hash>   (overridden «error»; follows «error»)
+  nixpkgs        native   «error»   rev <rev>   narHash sha256-<hash>   (overridden «error»; follows «error»)
+  nixpkgs-lib    native   «error»   rev <rev>   narHash sha256-<hash>   (overridden «error»; follows «error»)
+  spare          native   «error»   rev <rev>   narHash sha256-<hash>   (overridden «error»; follows «error»)
+topside: the pins of `caisson`, `flake-parts`, `home-manager`, `nixpkgs`, `nixpkgs-lib`, and `spare` do not evaluate: lib.caisson.pins.flake takes the inputs a flake's `outputs` receives,
+`self` included; it reads the lock from `self`. For a flake.nix and
+flake.lock pair Nix does not evaluate, use pins.flake-compat.

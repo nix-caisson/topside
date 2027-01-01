@@ -1,0 +1,6 @@
+python3Packages.six  in pkgSets.default.children.nixpkgs.x86_64-linux
+  drvPath   /nix/store/<hash>-python3.14-six-1.17.0.drv
+  made by
+    callPackage   nixpkgs: pkgs/development/python-modules/six   in pkgSets.default.children.nixpkgs.x86_64-linux
+      from its scope   buildPythonPackage fetchFromGitHub isPyPy lib pytestCheckHook setuptools
+      passed           (none)

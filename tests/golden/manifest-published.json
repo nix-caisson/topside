@@ -225,7 +225,6 @@
       "special": true,
       "summary": {
         "flake": 0,
-        "hjem": 1,
         "homeManager": 1,
         "nixos": 0
       }

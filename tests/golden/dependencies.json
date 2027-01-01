@@ -127,6 +127,7 @@
       }
     }
   },
+  "errors": [],
   "manifest": {
     "kind": "top",
     "path": [],

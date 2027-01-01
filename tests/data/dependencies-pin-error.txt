@@ -1,0 +1,11 @@
+pins from flake   (refs in flake.nix, revisions in flake.lock)
+root   pin-error   (no path)   no revision
+  caisson        native   «error»   rev c65165daee2e65bcc247c348c10dd6b92f2b21ad   narHash sha256-mz+YwgxFjHT/6EkCPWDGhbTBrZM1Gn4lGowPXQth21c=   (overridden «error»; follows «error»)
+  flake-parts    native   «error»   rev 31729ca8cbdb4fa927b34e5f4353e6a83f39e993   narHash sha256-glZLQlzIn1fXH6PazR2iUmTo7kzzyYSshrWhLS9TqCU=   (overridden «error»; follows «error»)
+  home-manager   native   «error»   rev a26f7158fbc4aa740fcc7fa79a01e1ed29910bc2   narHash sha256-p/e37FfVifxJQJM7OiiVbUXdpj6eXmOJk34TKLKyYe4=   (overridden «error»; follows «error»)
+  nixpkgs        native   «error»   rev 20b1ddd1aa5ace70c9468305030aa4f9ef79671b   narHash sha256-B44WL6h0XoLjJ41bUPJk0X5SDinLCII//6EcBLXKiJ0=   (overridden «error»; follows «error»)
+  nixpkgs-lib    native   «error»   rev b91d4f1bc958e0bdfd6cb3db4a280486006f5002   narHash sha256-XtTdVeJX6X/gU+vGIUEJHirotv/lYP5+Q9irMH6HWPY=   (overridden «error»; follows «error»)
+  spare          native   «error»   rev d36eeed142f88b5a636f2e3856a53c61654cf29b   narHash sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=   (overridden «error»; follows «error»)
+topside: the pins of `caisson`, `flake-parts`, `home-manager`, `nixpkgs`, `nixpkgs-lib`, and `spare` do not evaluate: lib.caisson.pins.flake takes the inputs a flake's `outputs` receives,
+`self` included; it reads the lock from `self`. For a flake.nix and
+flake.lock pair Nix does not evaluate, use pins.flake-compat.

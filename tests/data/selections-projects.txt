@@ -9,6 +9,6 @@ children.nixos.laptop  (nixos)
     nixos   from --file tests/selections.nix   /etc/extra.nix
     nixos   from --file tests/selections.nix   modules/nixos/default/caisson
   added to the defaults of its descendants
-    homeManager   caisson: modules/nixos/default/caisson
-    homeManager   /etc/extra.nix
-    homeManager   configs/users.nix
+    homeManager   caisson: modules/nixos/default/caisson   through caisson.forChildren
+    homeManager   /etc/extra.nix                           through caisson.forChildren
+    homeManager   configs/users.nix                        through caisson.forChildren

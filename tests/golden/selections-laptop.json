@@ -1,0 +1,51 @@
+{
+  "addedForChildren": {},
+  "addedForDirectChildren": {
+    "hjem": [
+      {
+        "file": "modules/nixos/default/caisson",
+        "project": "caisson"
+      }
+    ],
+    "homeManager": [
+      {
+        "file": "modules/nixos/default/caisson",
+        "project": "caisson"
+      }
+    ]
+  },
+  "addedForNearestChildren": {},
+  "defaultModuleImports": {
+    "flake": [],
+    "nixos": []
+  },
+  "libOverlayImports": null,
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop"
+    ],
+    "type": "nixos"
+  },
+  "moduleImports": {
+    "act": "default",
+    "default": [
+      {
+        "file": null,
+        "key": "modules.nixos.caisson/default",
+        "level": null,
+        "project": null
+      }
+    ],
+    "excluded": [],
+    "position": null,
+    "selected": [
+      "modules.nixos.caisson/default"
+    ]
+  }
+}

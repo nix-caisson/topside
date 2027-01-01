@@ -136,12 +136,15 @@ files:
   beside a check it does not, and categories that nested
   configurations declare;
 - `tests/deferred.nix`, a deferred configuration whose discovery
-  program is built from the nixpkgs the fixture pins.
+  program is built from the nixpkgs the fixture pins;
+- `tests/libs.nix`, composed libraries built from the caisson the
+  fixture locks, one of them with pins that throw.
 
 `tests/golden.sh --update` rewrites the golden files and the captures
 in `tests/data` from the runs. Arguments `--override-input <input>
-<ref>` are passed to every run that reads the fixture, so the fixture
-can be read on another caisson:
+<ref>` are passed to every run that reads the fixture flake, so the
+fixture can be read on another caisson. The runs that read a file
+with `--file` get no override:
 
 ```console
 $ tests/golden.sh --override-input caisson github:nix-caisson/caisson

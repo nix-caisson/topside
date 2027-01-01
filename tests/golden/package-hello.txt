@@ -3,5 +3,5 @@ hello  in pkgSets.default.children.nixpkgs.x86_64-linux
   made by
     overrideAttrs   topside-fixture: pkg-overlays/default/default.nix:10   doCheck
     callPackage     nixpkgs: pkgs/by-name/he/hello/package.nix             in pkgSets.default.children.nixpkgs.x86_64-linux
-      from the set   callPackage fetchurl gettext gnulib hello lib stdenv testers versionCheckHook
-      passed         (none)
+      from its scope   callPackage fetchurl gettext gnulib hello lib stdenv testers versionCheckHook
+      passed           (none)

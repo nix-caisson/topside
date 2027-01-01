@@ -1,0 +1,6 @@
+--file tests/libs.nix --attr plain  (lib)
+  lib.caisson.configs   (none)
+  lib.caisson.dependencies   caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib  spare
+  lib.caisson.evalDataDirs   (none)
+  lib.caisson.pkgOverlays   (none)
+  lib.caisson.sourceDirs   (none)

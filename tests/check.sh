@@ -173,6 +173,34 @@ run pass --system x86-64-linux --no-run
 expect_status 1
 expect_err 'the check record holds no checks for `x86-64-linux`; it records x86_64-linux'
 
+# run_in <dir> <argument>...: topside run in <dir>, keeping what it
+# printed on either output and its exit status.
+run_in() {
+  local dir=$1
+  shift
+  status=0
+  out=$(cd "$dir" && "$TOPSIDE" "$@" 2>&1) || status=$?
+  echo "--- topside $* (in $dir): exit $status"
+  printf '%s\n' "$out"
+}
+
+# --override-input refuses a name that is no input of the flake.
+run_in "$repo" --flake path:./tests/fixture --override-input nixpkgz path:./tests/override-spare dependency list
+expect_status 1
+expect 'names no input of the flake path:\./tests/fixture; its inputs are '
+
+# --override-input is refused with a file, and with the default.nix
+# that topside finds where no flake.nix is.
+run_in "$repo" --file tests/libs.nix --attr plain --override-input a b configuration tree
+expect_status 1
+expect 'replaces an input of a flake, and the caisson top is the file tests/libs\.nix'
+implicit=$(mktemp -d)
+printf '(import %s/tests/libs.nix).plain\n' "$repo" >"$implicit/default.nix"
+run_in "$implicit" --override-input a b configuration tree
+expect_status 1
+expect 'replaces an input of a flake, and the caisson top is the file .*default\.nix'
+rm -rf "$implicit"
+
 if ((failures)); then
   echo "check.sh: $failures expectations failed" >&2
   exit 1
