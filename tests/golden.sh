@@ -209,6 +209,7 @@ check checks check list
 check checks-other-system check list --system aarch64-linux
 check error-manifest-path configuration tree children.nixos.laptop
 check error-published manifest show nixosConfigurations.desktop
+check error-published-prefix manifest show configurations.nixos.nope
 check error-path value show "$laptop" config.nope
 check error-package package show pkgSets.default hello
 # A noun alone prints its verbs and exits with status 1, and a verb the

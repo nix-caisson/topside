@@ -349,13 +349,45 @@ args: rec {
     let
       count = builtins.length segments;
       prefixOf = n: builtins.genList (i: builtins.elemAt segments i) n;
+      allEntries = exportEntriesOf (top.exportRecord or { });
       entries = builtins.filter (
         entry:
         let
           n = builtins.length entry.path;
         in
         n <= count && prefixOf n == entry.path
-      ) (exportEntriesOf (top.exportRecord or { }));
+      ) allEntries;
+      # For a path that no published name starts: the number of leading
+      # segments a published name has in common with the path, the
+      # entries whose names share the longest such prefix, and their
+      # names as the message lists them, at most `shownCount`.
+      commonLength =
+        entry:
+        let
+          bound = if builtins.length entry.path < count then builtins.length entry.path else count;
+          go =
+            i:
+            if i < bound && builtins.elemAt entry.path i == builtins.elemAt segments i then go (i + 1) else i;
+        in
+        go 0;
+      shared = builtins.foldl' (
+        best: entry:
+        let
+          n = commonLength entry;
+        in
+        if n > best then n else best
+      ) 0 allEntries;
+      sharing =
+        if shared == 0 then [ ] else builtins.filter (entry: commonLength entry == shared) allEntries;
+      shownCount = 5;
+      sharingNames = map (entry: builtins.concatStringsSep "." entry.path) sharing;
+      shownNames =
+        builtins.concatStringsSep ", " (
+          builtins.genList (i: builtins.elemAt sharingNames i) (
+            if builtins.length sharingNames < shownCount then builtins.length sharingNames else shownCount
+          )
+        )
+        + (if builtins.length sharingNames > shownCount then ", …" else "");
       # The entry with the longest published name the path starts with.
       longest = builtins.foldl' (
         best: entry:
@@ -402,8 +434,10 @@ args: rec {
         segments
     else if longest != null then
       throughChildren
+    else if sharing == [ ] then
+      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the caisson top has no attribute `${builtins.head segments}`, and the caisson top publishes nothing under that name"
     else
-      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the caisson top has no attribute `${builtins.head segments}`, and the caisson top publishes nothing under that name";
+      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the caisson top has no attribute `${builtins.head segments}`, and no name the caisson top publishes starts the path. The names it publishes under `${builtins.concatStringsSep "." (prefixOf shared)}` are ${shownNames}.";
 
   manifestAt =
     m:
