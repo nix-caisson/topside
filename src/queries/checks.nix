@@ -6,7 +6,7 @@
 # declares. A stage selects a check when its `select` returns true for
 # the entry of the check record.
 #
-# `args.checkRead` says how much of each entry is read:
+# `args.checkRead` says how much of each entry is evaluated:
 #
 # - `record`: every field `check list` prints;
 # - `selection`: the name, the category, `volatile`, and the stages,
@@ -15,9 +15,9 @@
 #   field, and what `check build` builds: the store path of the derivation of
 #   the check, `caisson.manifest.outputs.checks.<system>.<name>`, the
 #   store paths of its outputs, and, for a check whose category is
-#   volatile, `inputs`, the installables of its inputs, read from the
+#   volatile, `inputs`, the installables of its inputs, taken from the
 #   string context of the attributes the derivation was made from;
-# - `refusal`: the entry of the check named in `args.checkNames`, read
+# - `refusal`: the entry of the check named in `args.checkNames`, forced
 #   in full and unguarded, so that the evaluation fails with the message
 #   of the refusal that `guarded` caught.
 p:
@@ -91,7 +91,7 @@ let
           };
     };
 
-  # The value of `x` read in full, or null when reading it throws.
+  # The value of `x` forced in full, or null when forcing it throws.
   orNull =
     x:
     let
@@ -99,12 +99,12 @@ let
     in
     if tried.success then tried.value else null;
 
-  # An entry read with `read` (`recordOf` or `selectionOf`), guarded
-  # so that a check whose entry throws when a field is read leaves the
-  # other checks readable. caisson refuses some fields of a misdeclared
-  # check when they are read, such as `volatile` for a check of a
-  # volatile category whose derivation is not a fixed-output
-  # derivation. An entry that reads in full has `refused = null` and
+  # An entry evaluated with `readEntry` (`recordOf` or `selectionOf`),
+  # guarded so that a check whose entry throws when a field is forced
+  # leaves the other checks usable. caisson refuses some fields of a
+  # misdeclared check when they are forced, such as `volatile` for a
+  # check of a volatile category whose derivation is not a fixed-output
+  # derivation. An entry that evaluates in full has `refused = null` and
   # `undecidedStages = [ ]`. Otherwise `refused` is true, each field
   # that throws is null, `stages` holds the stages whose `select`
   # returns true for the entry, and `undecidedStages` the stages whose
@@ -151,22 +151,24 @@ let
   # configuration nested in a deferred configuration is declared for
   # every check the caisson top gathers. The manifest of
   # the caisson top holds that union in `checkCategoryRecord`. A
-  # manifest without that field, from an older caisson, is read for
-  # `checkCategories`, the categories the caisson top declares.
+  # manifest without that field, from an older caisson, gives
+  # `checkCategories` in its place, the categories the caisson top declares.
   declaredCategories =
     if manifest ? checkCategoryRecord then
       manifest.checkCategoryRecord
     else
       manifest.checkCategories or { };
 
-  # The first refusal of the entry of `name` when it is read in full,
+  # The first refusal of the entry of `name` when it is forced in full,
   # unguarded, which fails the evaluation with the message of the
   # refusal.
   refusal =
     let
       name = builtins.head args.checkNames;
     in
-    builtins.deepSeq (recordOf name entries.${name}) "topside: the entry of `${name}` reads in full";
+    builtins.deepSeq (recordOf name
+      entries.${name}
+    ) "topside: the entry of `${name}` evaluates in full";
 in
 if (args.manifestPath or [ ]) != [ ] then
   throw "topside: checks are recorded at the caisson top; run the command without an attribute path"

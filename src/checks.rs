@@ -37,8 +37,8 @@ pub struct Entry {
     pub drv_path: Option<String>,
     pub outputs: Vec<String>,
     pub inputs: Vec<String>,
-    /// Whether reading the entry throws: caisson refuses a field of a
-    /// misdeclared check when it is read. The message of the refusal,
+    /// Whether forcing the entry throws: caisson refuses a field of a
+    /// misdeclared check when it is forced. The message of the refusal,
     /// empty until topside reads it (`with_refusals`).
     pub refused: Option<String>,
     /// The stages whose `select` throws for the entry.
@@ -49,7 +49,7 @@ fn strings(json: &Json) -> Vec<String> {
     json.strings().into_iter().map(str::to_string).collect()
 }
 
-/// The `refused` field of an entry: null for an entry that reads in
+/// The `refused` field of an entry: null for an entry that evaluates in
 /// full, true from the query for one that does not, and the message of
 /// the refusal once topside has read it.
 fn refused_of(json: &Json) -> Option<String> {
@@ -136,7 +136,7 @@ pub fn with_refusals(data: Json, messages: &[(String, String)]) -> Json {
 }
 
 /// The message of a refusal, from the failure of the evaluation that
-/// reads the entry in full: the last error nix printed, with the
+/// forces the entry in full: the last error nix printed, with the
 /// indentation nix put before its lines taken off.
 pub fn refusal_message(failure: &str) -> String {
     let lines: Vec<&str> = failure.lines().collect();

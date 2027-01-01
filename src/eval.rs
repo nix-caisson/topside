@@ -99,12 +99,13 @@ impl Top {
         json::parse(&text).map_err(|e| Failure(format!("topside: nix printed {e}")))
     }
 
-    /// The caisson top as it is printed, and the name the cache of deferred args
-    /// knows it by. A flake prints as the reference Nix locks it to, and
-    /// the cache knows it by the reference Nix resolves it to, without
-    /// the revision, so the args outlive a commit. A file prints as the
-    /// flags that named it, and the cache knows it by its absolute path,
-    /// so the same file is the same caisson top from any directory.
+    /// The top configuration as it is printed, and the name the cache of
+    /// deferred args keeps it under. A flake prints as the reference Nix
+    /// locks it to, and the cache keeps it under the reference Nix
+    /// resolves it to, without the revision, so the args outlive a
+    /// commit. A file prints as the flags that named it, and the cache
+    /// keeps it under its absolute path, so the same file is the same
+    /// top configuration from any directory.
     pub fn label_and_identity(&self) -> Result<(String, String), Failure> {
         match &self.source {
             Source::Flake(reference) => {

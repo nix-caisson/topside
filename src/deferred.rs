@@ -5,7 +5,7 @@
 // topside finalizes a deferred configuration by calling the `finalize` of its entry with the
 // args it has, merged from the args it cached earlier and
 // the args the discovery program of the configuration prints when
-// `--discover-deferred` asks for them, which win. caisson-core, the
+// `--discover-deferred` is given, which win. caisson-core, the
 // library that caisson builds configurations and their manifests with,
 // fills each arg the configuration needs and topside lacks with an
 // error that
@@ -64,8 +64,8 @@ pub struct Layer {
 /// The args of `layers` merged, the first lowest: an object merges with
 /// an object name by name, and any other value replaces the value of the
 /// lower layers. Beside them, the same structure with the sentence of the
-/// source a value came from in place of each value, which the
-/// `argsSource` topside finalizes with reads.
+/// source a value came from in place of each value, which topside
+/// passes as `argsSource` when it finalizes.
 pub fn merge(layers: &[Layer]) -> (Json, Json) {
     fn sourced(args: &Json, source: &str) -> Json {
         match args {

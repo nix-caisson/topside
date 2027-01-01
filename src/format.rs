@@ -260,7 +260,7 @@ pub fn located(projects: &Json, file: &str) -> String {
 /// The file of a position as the project it lies in and the file within
 /// it, `<project>: <file>`. caisson writes the project whose source holds
 /// the file in `project`, and a null `project` for a file in no source it
-/// knows, which prints as it is. A position from a caisson that writes no
+/// records, which prints as it is. A position from a caisson that writes no
 /// `project` is placed by the store path of its file (`located`).
 pub fn position_file(projects: &Json, p: &Json) -> String {
     let file = p.get("file").text();
@@ -1261,7 +1261,7 @@ pub fn dependencies(data: &Json) -> String {
 }
 
 /// Whether a value is the mark of a value that threw when the query
-/// read it, which `plainOf` writes.
+/// forced it, which `plainOf` writes.
 pub fn is_error(json: &Json) -> bool {
     json.get("__topside").as_str() == Some("error")
 }

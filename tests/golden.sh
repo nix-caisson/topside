@@ -9,9 +9,9 @@
 #
 # --update rewrites the golden files, and the captures in tests/data
 # that the unit tests format. --override-input is passed to every
-# topside run that reads the fixture, except the case of an overridden
-# dependency, so the fixture can be read on another caisson than its
-# lock pins:
+# topside run that evaluates the fixture, except the case of an
+# overridden dependency, so the fixture can be evaluated against another
+# caisson than its lock pins:
 #
 #   tests/golden.sh --override-input caisson github:nix-caisson/caisson
 #
