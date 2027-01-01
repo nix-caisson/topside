@@ -1,5 +1,5 @@
 top configuration (flake-parts)
-  path                           path:/repo/tests/fixture?lastModified=1798816171&narHash=sha256-osUWNX0XqVjlTH2uc8gsdo4fQYkysrQgXewH2JuNKqA%3D
+  path                           path:/repo/tests/fixture?lastModified=1798820991&narHash=sha256-l44ZQQphaYkG/OxDGY5Bw2ZO/vQHaluSWEvCKbaAAR0%3D
   type                           flake-parts
   name                           topside-fixture
   parent                         lib
