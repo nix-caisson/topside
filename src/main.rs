@@ -1626,7 +1626,14 @@ impl Session<'_> {
     fn settle_tree(&mut self, data: &mut Json) -> Result<(), Failure> {
         if let Json::Object(members) = data {
             if let Some((_, root)) = members.iter_mut().find(|(key, _)| key == "root") {
-                self.settle_children(root)?;
+                // A deferred configuration as the root is settled as a
+                // deferred child is: its status says where its args
+                // came from.
+                if root.get("deferred").is_null() {
+                    self.settle_children(root)?;
+                } else {
+                    self.settle(root)?;
+                }
             }
         }
         Ok(())

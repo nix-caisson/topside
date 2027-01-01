@@ -308,7 +308,9 @@ check check-build-declared-categories check build --category idle "${x86[@]}" --
 # program prints wins over the cache: with $FIXTURE_PORT set the program
 # prints another port, which replaces the cached port. The cases share a
 # separate cache directory, so each sees what the cases before it
-# cached and nothing else.
+# cached and nothing else. The tree at `deployment` has the deferred
+# configuration as its root, whose line ends with where its args came
+# from, before anything is found and from the cache.
 XDG_CACHE_HOME=$(mktemp -d)
 export XDG_CACHE_HOME
 trap 'rm -rf "$XDG_CACHE_HOME"' EXIT
@@ -317,9 +319,11 @@ cached() {
 }
 top=(--file tests/deferred.nix)
 check tree-deferred configuration tree
+check tree-deferred-root-none configuration tree deployment
 check tree-deferred-discovered configuration tree --discover-deferred
 compare cache-deferred-discovered.json "$(cached)"
 check tree-deferred-cached configuration tree
+check tree-deferred-root configuration tree deployment
 FIXTURE_PORT=8080 check tree-deferred-merged configuration tree --discover-deferred
 compare cache-deferred-merged.json "$(cached)"
 check manifest-deferred manifest show deployment

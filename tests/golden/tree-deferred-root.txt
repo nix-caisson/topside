@@ -1,0 +1,4 @@
+deployment (composite)             configurations.composite.deployment, deployment   (deferred: args cached <time> UTC)
+├── db (resource)                  configurations.composite.deployment.db
+│   └── db (nixos, x86_64-linux)   configurations.composite.deployment.db.db
+└── web (resource)                 configurations.composite.deployment.web           (blocked on outputs.web.address)

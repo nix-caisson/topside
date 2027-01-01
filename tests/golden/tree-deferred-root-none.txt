@@ -1,0 +1,3 @@
+deployment (composite)   configurations.composite.deployment, deployment   (deferred: no args)
+├── db (resource)        configurations.composite.deployment.db            (blocked on system)
+└── web (resource)       configurations.composite.deployment.web           (blocked on outputs.web.address)
