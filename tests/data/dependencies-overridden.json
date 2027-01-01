@@ -7,10 +7,10 @@
           "revisions": "flake.lock"
         },
         "follows": null,
-        "lastModified": 1798682959,
-        "narHash": "sha256-lj/6qtNITO3Wm05/tRs8edSn5Jq5sYRYJCkdtrA3ikc=",
+        "lastModified": 1798800031,
+        "narHash": "sha256-YvMgSVWnImonLdBxHqwWxLTkAJrIE+rZgZ/M4Ri0XFA=",
         "overridden": false,
-        "rev": "23caad283c8f5643b5e17c4775cd51a37b96e521",
+        "rev": "de3b45fb77888f76c36eb8ac51e84b99d75cea0d",
         "system": "flake",
         "url": "github:nix-caisson/caisson"
       },
@@ -113,7 +113,7 @@
           "revisions": "flake.lock"
         },
         "follows": null,
-        "lastModified": 1798671963,
+        "lastModified": 1798796683,
         "narHash": "sha256-eMF5angCSdxNLwyXFAWs3JWjVmk6cwHj8JEludfnNzQ=",
         "overridden": true,
         "system": "flake",
@@ -126,6 +126,7 @@
       }
     }
   },
+  "errors": [],
   "manifest": {
     "kind": "top",
     "path": [],
@@ -136,14 +137,14 @@
     "dirty": false,
     "dirtyRev": null,
     "dirtyShortRev": null,
-    "lastModified": 1798682992,
-    "lastModifiedDate": "20261231020952",
-    "narHash": "sha256-WcsWn64R8z7ZA8mz+CDscKNvN4tbMNZ8LTHspxMcumI=",
-    "path": "/nix/store/qa5payb31vafaq4084mq1g6ng17xaj3x-source",
+    "lastModified": 1798800624,
+    "lastModifiedDate": "20270101105024",
+    "narHash": "sha256-8Y7AWtOddDPlIA0ngqMRWe7R+gyZUa0LnqAFZ/2hTOk=",
+    "path": "/nix/store/djygs32j0mb4gssxfxylkada3an98206-source",
     "rev": null,
     "revCount": null,
     "shortRev": null,
-    "storePath": "/nix/store/qa5payb31vafaq4084mq1g6ng17xaj3x-source",
+    "storePath": "/nix/store/djygs32j0mb4gssxfxylkada3an98206-source",
     "submodules": null
   }
 }

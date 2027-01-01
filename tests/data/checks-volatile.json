@@ -119,11 +119,11 @@
       "code": [
         {
           "file": "lib-overlays/integrations/registries-check.nix",
-          "line": 760,
+          "line": 759,
           "project": "caisson"
         }
       ],
-      "description": "every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it",
+      "description": "every registry entry can be evaluated, and every registry entry that defines an option under `caisson` imports a module that declares it",
       "name": "registries",
       "namePath": [],
       "refused": null,
