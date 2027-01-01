@@ -4,7 +4,7 @@
       "drvPath": "/nix/store/yzbfddgi91bqmnm3kfjpjxy0nn2q059f-hello-2.12.3.drv",
       "from": "/nix/store/gdxx5ilpli16l40mg2z9vs4b0w6wa1gf-hello-2.12.3.drv",
       "position": {
-        "file": "/nix/store/qa5payb31vafaq4084mq1g6ng17xaj3x-source/pkg-overlays/default/default.nix",
+        "file": "/nix/store/djygs32j0mb4gssxfxylkada3an98206-source/pkg-overlays/default/default.nix",
         "line": 10
       },
       "step": "overrideAttrs",
@@ -52,11 +52,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/qa5payb31vafaq4084mq1g6ng17xaj3x-source"
+      "prefix": "/nix/store/djygs32j0mb4gssxfxylkada3an98206-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/nryci27p23wal9r647zklqcbdhylxa0h-source"
+      "prefix": "/nix/store/g1qr307adga9b7049f9rqp1db7qhswlf-source"
     },
     {
       "name": "flake-parts",
@@ -80,7 +80,7 @@
     },
     {
       "name": "caisson-core",
-      "prefix": "/nix/store/g7qys4yxax3bjrymsyahq9mdxwzldgqm-source"
+      "prefix": "/nix/store/06v4q1mmwg4vy0pg9k32z1nrpz4hsmvh-source"
     },
     {
       "name": "flake-parts",
