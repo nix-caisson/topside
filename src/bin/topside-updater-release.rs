@@ -16,7 +16,7 @@
 //                   `v`, must be lower than it in compareVersions order
 //                   (npins --upper-bound)
 //   previewPattern  replaces the default preview pattern, a regular
-//                   expression as `builtins.match` reads it
+//                   expression as `builtins.match` interprets it
 //
 // The host comes from the dependency's url, and the credential from
 // $TOPSIDE_PASSWORD, which topside sets to the token Nix would use for
@@ -227,7 +227,7 @@ fn choose(request: &Request) -> Result<(String, String), String> {
         .unwrap_or_else(|| PREVIEW_PATTERN.to_string());
     let forge = remote::forge_of(&request.url).ok_or_else(|| {
         format!(
-            "release reads the releases of a github:, gitlab:, or sourcehut: repository, and the dependency {} is fetched from {}",
+            "release fetches the releases of a github:, gitlab:, or sourcehut: repository, and the dependency {} is fetched from {}",
             request.name, request.url
         )
     })?;
