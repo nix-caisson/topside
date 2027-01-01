@@ -179,6 +179,7 @@ check tree configuration tree
 check tree-paths configuration tree --paths
 check tree-laptop configuration tree "$laptop" --paths
 check tree-published configuration tree nixosConfigurations.laptop --paths
+check tree-system configuration tree children.system.x86_64-linux
 check manifest-laptop manifest show "$laptop"
 check manifest-caisson-top manifest show
 check ancestors-alice ancestor list "$alice"
@@ -208,6 +209,7 @@ check checks check list
 check checks-other-system check list --system aarch64-linux
 check error-manifest-path configuration tree children.nixos.laptop
 check error-published manifest show nixosConfigurations.desktop
+check error-published-prefix manifest show configurations.nixos.nope
 check error-path value show "$laptop" config.nope
 check error-package package show pkgSets.default hello
 # A noun alone prints its verbs and exits with status 1, and a verb the
@@ -307,7 +309,9 @@ check check-build-declared-categories check build --category idle "${x86[@]}" --
 # program prints wins over the cache: with $FIXTURE_PORT set the program
 # prints another port, which replaces the cached port. The cases share a
 # separate cache directory, so each sees what the cases before it
-# cached and nothing else.
+# cached and nothing else. The tree at `deployment` draws the deferred
+# configuration as its root. The root's line ends with where its args
+# came from, once before anything is found and once from the cache.
 XDG_CACHE_HOME=$(mktemp -d)
 export XDG_CACHE_HOME
 trap 'rm -rf "$XDG_CACHE_HOME"' EXIT
@@ -316,9 +320,11 @@ cached() {
 }
 top=(--file tests/deferred.nix)
 check tree-deferred configuration tree
+check tree-deferred-root-none configuration tree deployment
 check tree-deferred-discovered configuration tree --discover-deferred
 compare cache-deferred-discovered.json "$(cached)"
 check tree-deferred-cached configuration tree
+check tree-deferred-root configuration tree deployment
 FIXTURE_PORT=8080 check tree-deferred-merged configuration tree --discover-deferred
 compare cache-deferred-merged.json "$(cached)"
 check manifest-deferred manifest show deployment

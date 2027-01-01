@@ -1,0 +1,2 @@
+topside: no manifest at the attribute path `configurations.nixos.nope`: the manifest of the caisson top has no attribute `configurations`, and no name the caisson top publishes starts the path. The names it publishes under `configurations.nixos` are configurations.nixos.laptop.
+exit 1

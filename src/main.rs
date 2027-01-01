@@ -327,7 +327,9 @@ at the attribute path as a tree. With no path, it draws the
 configurations nested in the caisson top. The first line is the root:
 the caisson top's name, its integration in parentheses, and the flake
 reference or the --file path that names it. With a path, the root is
-the configuration at the path.
+the configuration at the path. A path that names a system draws that
+system as the root, and the configurations evaluated for it carry it
+in their parentheses.
 
 Each configuration is a line under its parent, joined to it by the
 connectors ├──, └──, and │. A line holds the name, then the integration
@@ -1624,7 +1626,14 @@ impl Session<'_> {
     fn settle_tree(&mut self, data: &mut Json) -> Result<(), Failure> {
         if let Json::Object(members) = data {
             if let Some((_, root)) = members.iter_mut().find(|(key, _)| key == "root") {
-                self.settle_children(root)?;
+                // A deferred configuration as the root is settled as a
+                // deferred child is: its status says where its args
+                // came from.
+                if root.get("deferred").is_null() {
+                    self.settle_children(root)?;
+                } else {
+                    self.settle(root)?;
+                }
             }
         }
         Ok(())

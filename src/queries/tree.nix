@@ -75,12 +75,17 @@ in
   # throws, the error is the error of the evaluation. Its nodes carry
   # manifest paths, also when the attribute path starts with a
   # published name, so the published names and `--paths` read them.
+  # A root that is a deferred configuration, whose walk has finalized
+  # it, carries `deferred` as a deferred child does.
   root =
     let
       at = manifestPathOf manifest;
       node = nodeOf (if at.kind == "path" then at.path else args.manifestPath) manifest;
+      deferred = if args.manifestPath == [ ] then null else deferredOnPath top args.manifestPath;
+      endsAtDeferred = at.kind == "path" && deferred != null && deferred.path == at.path;
+      settled = if node.stopped or false then builtins.deepSeq (listingOf manifest) node else node;
     in
-    if node.stopped or false then builtins.deepSeq (listingOf manifest) node else node;
+    if endsAtDeferred then settled // { inherit deferred; } else settled;
   pkgSets =
     if args.manifestPath == [ ] then
       builtins.mapAttrs (name: config: {
