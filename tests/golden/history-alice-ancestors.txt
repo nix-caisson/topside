@@ -171,7 +171,7 @@ lib
     pkgOverlays.default                                       topside-fixture: pkg-overlays/default
     pkgSets.default                                           topside-fixture
     pkgSets.other                                             topside-fixture
-caisson top (flake-parts)
+top configuration (flake-parts)
   declaration
     flake-parts                           flake-parts                      (one unit)
     caisson.flake                         caisson: modules/flake/core

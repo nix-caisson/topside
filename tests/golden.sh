@@ -109,7 +109,7 @@ mkdir -p "$golden" "$data"
 # The fixture is read as a path rather than through git, so the output
 # is the same in a clean checkout, in a dirty one, and while --update
 # rewrites the golden files. The cases after `top=(--file …)` below read
-# tests/shapes.nix, the manifest of a caisson top written by hand,
+# tests/shapes.nix, the manifest of a top configuration written by hand,
 # instead.
 top=(--flake path:./tests/fixture)
 run() {
@@ -141,7 +141,7 @@ exit $status"
     printf '%s\n' "$json" | sed -e "s|$repo|/repo|g" >"$data/$name.json"
     printf '%s\n' "$text" | sed -e "s|$repo|/repo|g" >"$data/$name.txt"
     printf '%s\n' "$@" >"$data/$name.args"
-    # A case read with --file records how its caisson top prints, which the
+    # A case read with --file records how its top configuration prints, which the
     # unit tests use in place of the fixture's reference.
     if [[ ${top[0]} == --file ]]; then
       printf '%s\n' "${top[*]}" >"$data/$name.top"
@@ -181,13 +181,13 @@ check tree-laptop configuration tree "$laptop" --paths
 check tree-published configuration tree nixosConfigurations.laptop --paths
 check tree-system configuration tree children.system.x86_64-linux
 check manifest-laptop manifest show "$laptop"
-check manifest-caisson-top manifest show
+check manifest-top-configuration manifest show
 check ancestors-alice ancestor list "$alice"
 check dependencies dependency list
 check exports export list
 check history-laptop history show "$laptop"
 check history-alice-ancestors history show "$alice" --ancestors
-check history-caisson-top-recursive history show --recursive
+check history-top-configuration-recursive history show --recursive
 check history-layers history show --ancestors --operation layer
 check selections-alice selection show "$alice"
 check selections-laptop selection show "$laptop"
@@ -287,7 +287,7 @@ check error-profiles profile list children.nixos.laptop
 top=(--file tests/selections.nix)
 check selections-projects selection show children.nixos.laptop
 
-# The checks of tests/checks, the caisson top tests/check.sh builds:
+# The checks of tests/checks, the top configuration tests/check.sh builds:
 # a volatile category, stages, and a check that requires a system
 # feature. Listing them builds nothing.
 top=(--file tests/checks)
@@ -346,7 +346,7 @@ check error-deferred-blocked manifest show deployment.web
 top=(--flake path:./tests/fixture)
 
 # The first line of `configuration tree` is the name and integration of
-# the caisson top, then the reference it prints as.
+# the top configuration, then the reference it prints as.
 if $update; then
   run configuration tree | head -n 1 | sed -E -e "s|$repo|/repo|g" -e 's/^[^ ]+ \([^)]*\)   //' >"$data/top"
   echo "golden.sh: updated $golden and $data"

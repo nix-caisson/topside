@@ -1,13 +1,13 @@
 # SPDX-License-Identifier: MIT
 #
-# The manifest of a caisson top, written by hand, holding a deferred configuration, for
+# The manifest of a top configuration, written by hand, holding a deferred configuration, for
 # the walk through deferred configurations and for `tree`. The deferred
 # configurations follow the protocol of caisson-core: `deferChild` makes
 # the entry a parent holds, whose `finalize { args, argsSource }`
 # returns the manifest, and `fillArgs` fills the args against the
 # `argsNeeded` of that manifest.
 #
-# The caisson top holds the composite `deployment`, a deferred configuration
+# The top configuration holds the composite `deployment`, a deferred configuration
 # published as `configurations.composite.deployment` and in the output
 # `deployment` derived from it. It waits for the args `system`, which is
 # cacheable, `outputs.web.address`, which is not, and
@@ -30,7 +30,7 @@ let
     code = [ ];
   };
   # A child manifest of the last of `above`, the manifests from
-  # the caisson top down to its parent.
+  # the top configuration down to its parent.
   manifest =
     above: fields:
     {

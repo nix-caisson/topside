@@ -9,7 +9,7 @@
 # fixture's lock pins, so the run says whether topside reads the records
 # caisson writes today. Then come the tests of `check`, which build the
 # checks of tests/checks into the store of the runner. Then come the tests of
-# `upgrade`, which move the pins of copies of the caisson tops in
+# `upgrade`, which move the pins of copies of the top configurations in
 # tests/upgrade against local git repositories, evaluated with caisson
 # main.
 #

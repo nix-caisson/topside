@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The manifest of a caisson top, written by hand, whose child
+# The manifest of a top configuration, written by hand, whose child
 # configurations throw when they are evaluated. Its record holds the
 # declarations of its children (`childDeclarations`): a structural
 # configuration with tags, a structural configuration with none, a

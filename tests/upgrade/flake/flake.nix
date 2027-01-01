@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The flake caisson top that tests/upgrade.sh moves the pins of, in a
+# The flake top configuration that tests/upgrade.sh moves the pins of, in a
 # temporary copy. The script replaces @BASE@ with the directory that
 # holds the local git repositories it creates as remotes, and @CAISSON@
 # with the reference of caisson the copy is evaluated with.
@@ -12,7 +12,7 @@
 #   extra   a path, a dependency without a pin, which no pin system
 #           moves; the script creates the directory
 {
-  description = "A flake caisson top whose pins topside upgrade moves";
+  description = "A flake top configuration whose pins topside upgrade moves";
 
   inputs = {
     caisson.url = "@CAISSON@";

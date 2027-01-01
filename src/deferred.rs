@@ -147,7 +147,7 @@ fn cache_dir() -> Option<PathBuf> {
     Some(base.join("topside").join("deferred"))
 }
 
-/// FNV-1a, 64 bits: the name of a cache file, from the caisson top and the
+/// FNV-1a, 64 bits: the name of a cache file, from the top configuration and the
 /// attribute path of the configuration.
 fn fnv1a(text: &str) -> u64 {
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
@@ -177,7 +177,7 @@ pub fn read_cache(top: &str, path_json: &str) -> Option<(Json, u64)> {
     Some((data.get("args").clone(), found))
 }
 
-/// The cache files there are, of any caisson top.
+/// The cache files there are, of any top configuration.
 fn cache_files() -> Vec<PathBuf> {
     let Some(dir) = cache_dir() else {
         return Vec::new();
@@ -191,7 +191,7 @@ fn cache_files() -> Vec<PathBuf> {
         .collect()
 }
 
-/// Whether the cache holds args of any caisson top.
+/// Whether the cache holds args of any top configuration.
 pub fn cache_holds_any() -> bool {
     !cache_files().is_empty()
 }
@@ -208,7 +208,7 @@ pub fn read_cache_of(top: &str) -> Vec<(String, Json, u64)> {
             }
             let path_json = data.get("path").as_str()?.to_string();
             // A file is read as `read_cache` reads it, under the name the
-            // caisson top and the path give it.
+            // top configuration and the path give it.
             if cache_file(top, &path_json).as_ref() != Some(file) {
                 return None;
             }
@@ -309,7 +309,7 @@ pub fn name_paths(json: &Json) -> Vec<Vec<String>> {
 
 /// The directory a discovery program runs in. A deployment tool may
 /// find its flake from the working directory, so a program runs in the
-/// directory of the caisson top, which has to be a local directory.
+/// directory of the top configuration, which has to be a local directory.
 pub fn working_directory(source: &Source) -> Result<PathBuf, String> {
     match source {
         Source::Flake(reference) => {
@@ -325,7 +325,7 @@ pub fn working_directory(source: &Source) -> Result<PathBuf, String> {
             match local.map(|l| Path::new(l.split(['?', '#']).next().unwrap_or(l))) {
                 Some(path) if path.is_dir() => Ok(path.to_path_buf()),
                 _ => Err(format!(
-                    "a discovery program runs in the directory of the caisson top, and the caisson top `{reference}` is not a local directory"
+                    "a discovery program runs in the directory of the top configuration, and the top configuration `{reference}` is not a local directory"
                 )),
             }
         }
@@ -511,8 +511,8 @@ mod tests {
         assert_eq!(cached.compact(), r#"{"system":"x86_64-linux"}"#);
         assert_eq!(found, 42);
         assert!(read_cache("other", "[\"a\"]").is_none());
-        // Every configuration of a caisson top is read at once, and only
-        // those of that caisson top.
+        // Every configuration of a top configuration is read at once, and only
+        // those of that top configuration.
         write_cache("top", "[\"b\"]", &args, &[], 43).unwrap();
         write_cache("other", "[\"a\"]", &args, &[], 44).unwrap();
         let all: Vec<(String, String, u64)> = read_cache_of("top")
@@ -543,7 +543,7 @@ mod tests {
     }
 
     #[test]
-    fn a_remote_caisson_top_has_no_working_directory() {
+    fn a_remote_top_configuration_has_no_working_directory() {
         assert!(working_directory(&Source::Flake("github:a/b".to_string())).is_err());
         assert!(working_directory(&Source::Flake(".".to_string())).is_ok());
     }

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# Three caisson tops written by hand, for the check records `check
+# Three top configurations written by hand, for the check records `check
 # list` and `check build` read that tests/checks does not hold.
 # tests/golden.sh reads each with `--file` and `--attr`, so they need
 # no inputs. Their checks are for x86_64-linux.
@@ -13,13 +13,13 @@
 #                         selects by `volatile`, and the stage `quick` by
 #                         the category `build`.
 #   category-record       categories in `checkCategoryRecord`, the
-#                         categories declared for the checks the caisson
-#                         top gathers: `build`, which the caisson top
-#                         declares, and `lab` and `idle`, which a
+#                         categories declared for the checks the top
+#                         configuration gathers: `build`, which the top
+#                         configuration declares, and `lab` and `idle`, which a
 #                         nested configuration declares. The check
 #                         `lab-check` names `lab`, and no check names
 #                         `idle`.
-#   declared-categories   the caisson top of `category-record` without
+#   declared-categories   the top configuration of `category-record` without
 #                         `checkCategoryRecord`, as an older caisson
 #                         writes it: its categories are those of
 #                         `checkCategories`.
@@ -119,7 +119,7 @@ in
         category = "online";
         description = "a volatile check that is not a fixed-output derivation";
         volatile = throw ''
-          caisson: the check `misdeclared` of the configuration at the caisson top,
+          caisson: the check `misdeclared` of the top configuration,
           declared at checks: /repo/tests/check-records.nix:1, is of the volatile category
           `online`, and its derivation is not a fixed-output derivation.
         '';

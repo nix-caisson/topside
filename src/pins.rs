@@ -2,7 +2,7 @@
 //
 // The pin files, read as data for `dependency upgrade`: a flake's lock, as
 // `nix flake metadata --json` reports it under `locks` and as flake.lock
-// holds it, and npins' sources.json. The record of the caisson top
+// holds it, and npins' sources.json. The record of the top configuration
 // names each dependency and its pin files; these functions read where
 // each pin stands in those files. Everything here is pure.
 

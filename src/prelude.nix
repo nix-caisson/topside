@@ -15,7 +15,7 @@ args: rec {
 
   isManifest = v: builtins.isAttrs v && (v._type or null) == "caisson-manifest";
 
-  # What a caisson top publishes, as a list of `{ path; value; }`, where `path`
+  # What a top configuration publishes, as a list of `{ path; value; }`, where `path`
   # is the flake output attribute path a value is published under. An
   # output holds a single value (`colmenaHive`), values by name
   # (`nixosConfigurations.<name>`), values by system and name
@@ -272,9 +272,9 @@ args: rec {
     direct ++ bySystem;
 
   # A path is resolved under the manifest of the top configuration. A path whose
-  # first name is no field of that manifest is a name the caisson top
+  # first name is no field of that manifest is a name the top configuration
   # publishes, such as the `nixosConfigurations.laptop` that
-  # `configuration tree` prints. Its entry in the export record of the caisson top names the configuration it came from by a name
+  # `configuration tree` prints. Its entry in the export record of the top configuration names the configuration it came from by a name
   # path, and each `{ type; name; }` of that name path is
   # `children.<type>.<name>` in the manifest. The names after a
   # published name are the names of its child configurations, a name per
@@ -401,7 +401,7 @@ args: rec {
           step.name
         ]) entry.from.namePath;
       what = "the configuration published as `${args.manifestPathText}`";
-      published = walkFrom stop what "the manifest of the caisson top" (topState top) (
+      published = walkFrom stop what "the manifest of the top configuration" (topState top) (
         manifestPathOfEntry longest
       );
       rest = builtins.genList (i: builtins.elemAt segments (builtins.length longest.path + i)) (
@@ -424,31 +424,31 @@ args: rec {
             builtins.concatStringsSep ", " (map (s: builtins.concatStringsSep "." (here.path ++ s)) found)
           }"
         else
-          walkFrom stop what "the manifest of the caisson top" here (builtins.head found)
+          walkFrom stop what "the manifest of the top configuration" here (builtins.head found)
       ) published rest;
     in
     if segments == [ ] || top ? ${builtins.head segments} then
       walkFrom stop "no manifest at the attribute path `${args.manifestPathText}`"
-        "the manifest of the caisson top"
+        "the manifest of the top configuration"
         (topState top)
         segments
     else if longest != null then
       throughChildren
     else if sharing == [ ] then
-      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the caisson top has no attribute `${builtins.head segments}`, and the caisson top publishes nothing under that name"
+      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the top configuration has no attribute `${builtins.head segments}`, and the top configuration publishes nothing under that name"
     else
-      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the caisson top has no attribute `${builtins.head segments}`, and no name the caisson top publishes starts the path. The names it publishes under `${builtins.concatStringsSep "." (prefixOf shared)}` are ${shownNames}.";
+      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the top configuration has no attribute `${builtins.head segments}`, and no name the top configuration publishes starts the path. The names it publishes under `${builtins.concatStringsSep "." (prefixOf shared)}` are ${shownNames}.";
 
   manifestAt =
     m:
     if isManifest m then
       m
     else
-      throw "topside: `${args.manifestPathText}` is not a manifest; the attribute path must reach a manifest under the manifest of the caisson top";
+      throw "topside: `${args.manifestPathText}` is not a manifest; the attribute path must reach a manifest under the manifest of the top configuration";
 
   # As `namePathOf` of caisson-core: the `{ type; name; }` of every
-  # manifest from under the caisson top down to `manifest`. The caisson
-  # top is the first manifest of the chain that is neither a lib nor a system.
+  # manifest from under the top configuration down to `manifest`. The top
+  # configuration is the first manifest of the chain that is neither a lib nor a system.
   namePathOf =
     manifest:
     let
@@ -483,10 +483,10 @@ args: rec {
     ).segments;
 
   # Where a manifest stands, as topside prints it: `kind` is `lib` for a
-  # lib above the caisson top, `system` for a system above a caisson top
-  # evaluated per system, `top` for the caisson top, and `path` for a
-  # manifest under the caisson top, whose `path` is its attribute path
-  # under the manifest of the caisson top. A package
+  # lib above the top configuration, `system` for a system above a top configuration
+  # evaluated per system, `top` for the top configuration, and `path` for a
+  # manifest under the top configuration, whose `path` is its attribute path
+  # under the manifest of the top configuration. A package
   # config whose parent is a lib sits under `pkgSets`.
   manifestPathOf =
     m:
@@ -556,7 +556,7 @@ args: rec {
     if matched == null then null else builtins.head matched;
 
   # The store paths of the projects a file may lie in, by name: the
-  # root of the caisson top, its pinned dependencies, and the inputs of the projects it
+  # root of the top configuration, its pinned dependencies, and the inputs of the projects it
   # lists. A file under one of them prints as `<name>: <file>`.
   projectsOf =
     m:
@@ -581,7 +581,7 @@ args: rec {
       );
       rootEntry =
         if (l.root or null) != null && (l.root.outPath or null) != null then
-          [ (entry (l.name or "caisson top") l.root.outPath) ]
+          [ (entry (l.name or "top configuration") l.root.outPath) ]
         else
           [ ];
     in

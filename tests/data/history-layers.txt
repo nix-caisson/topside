@@ -44,5 +44,5 @@ lib
     "caisson/core"                        caisson: lib-overlays/core
     "caisson/tooling"                     caisson: lib-overlays/tooling
     "caisson/default"                     caisson: lib-overlays/default
-caisson top (flake-parts)
+top configuration (flake-parts)
   (no events)

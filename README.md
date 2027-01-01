@@ -4,13 +4,13 @@ topside is the command-line tool for projects that use
 [caisson](https://github.com/nix-caisson/caisson). A project that uses
 caisson evaluates its outermost configuration with
 `mkTopConfiguration` in its `flake.nix` or `default.nix`, and caisson
-calls that configuration the caisson top. It publishes a manifest for
+calls that configuration the top configuration. It publishes a manifest for
 each library, package set, and configuration it builds. A manifest is
 an attribute set that records the project and file a library, package
 set, or configuration came from, the modules and overlays it selected,
 its registries, and the outputs it published. topside reads
 those manifests with `nix eval --json` and prints what they say. It
-also builds the checks the caisson top lists, with `nix build`, and
+also builds the checks the top configuration lists, with `nix build`, and
 moves the pinned dependencies with the tools of their pin systems,
 `nix flake` and npins.
 
@@ -30,7 +30,7 @@ and writes the pin files.
 |---|---|
 | `configuration tree [<path>]` | draws the nested configurations as a tree, with the names each is published under |
 | `manifest show [<path>]` | prints every field of a manifest, each cut short |
-| `ancestor list [<path>]` | prints the chain of manifests from the caisson top down |
+| `ancestor list [<path>]` | prints the chain of manifests from the top configuration down |
 | `dependency list [<path>]` | prints the dependencies, their pins, and the source tree |
 | `dependency upgrade [<dependency>...]` | moves pinned dependencies and writes the pin files |
 | `export list [<path>]` | prints the export record: each configuration's name in `configurations.<integration>.<name>`, and the names derived from it, such as `nixosConfigurations.<name>` |
@@ -45,7 +45,7 @@ and writes the pin files.
 | `option show <path> <option path>` | prints an option in full |
 | `package show <set path> <package>` | prints how a package of a package set was made |
 | `profile list [<path>]` | prints the Nix profiles of a configuration |
-| `check list` | lists the checks of the caisson top for a system |
+| `check list` | lists the checks of the top configuration for a system |
 | `check build [<name>...]` | builds the selected checks |
 
 `topside --help` lists the commands, `topside <noun>` lists the verbs
@@ -59,7 +59,7 @@ turned on for each call, and `dependency upgrade` runs `npins` for
 npins pins. The package appends the `nix` and `npins` of its nixpkgs to
 the `PATH`, so the versions on the caller's `PATH` come first.
 
-With flakes enabled, from the directory of a caisson top or any
+With flakes enabled, from the directory of a top configuration or any
 directory inside it:
 
 ```console
@@ -122,8 +122,8 @@ values relative to the file, such as `../../../tests/dependencies`.
 
 `tests/golden.sh` runs the built package against the fixture flake in
 `tests/fixture` for every command, as text and as JSON, and compares
-the output with `tests/golden`. The fixture is a flake-parts caisson
-top holding the NixOS configuration `laptop`, with the home-manager
+the output with `tests/golden`. The fixture is a flake-parts top
+configuration holding the NixOS configuration `laptop`, with the home-manager
 configuration `alice` nested in `laptop`. The script also evaluates these
 files:
 
@@ -173,19 +173,19 @@ check that fails with no marker, passes, counts as passed while its
 marker is there, fails again while the marker stays, and passes again.
 
 `tests/upgrade.sh` runs `dependency upgrade` on temporary copies of the
-caisson tops in `tests/upgrade`. One is a flake, one is a flakeless
-caisson top whose pins npins keeps, and one is a flakeless caisson top
+top configurations in `tests/upgrade`. One is a flake, one is a flakeless
+top configuration whose pins npins keeps, and one is a flakeless top configuration
 whose pins `pins.flake-compat` reads from a flake.lock. The last lies
 in a subdirectory of its root, which holds the flake.lock. The script
 runs topside on it from another directory. The flake also holds a
 dependency without a pin. A run of every dependency leaves that
 dependency out, and topside refuses a run that names it. The pinned
-dependencies of the caisson tops are local git repositories that the
+dependencies of the top configurations are local git repositories that the
 script creates and moves on before running topside. Their commits have
 fixed dates, so their revisions are the same on every run. The script
 compares what each run prints with `tests/golden/upgrade-*.txt` and
 checks the pin files the run wrote, or left alone under `--dry-run`
-and a refusal. The flake and the npins caisson top declare `upgrades`:
+and a refusal. The flake and the npins top configuration declare `upgrades`:
 alpha moves by `tag` with a pattern under the flake and by `release`
 under npins, so the runs without `--updater` use the defaults, and a
 run with `--updater` marks the override. The cases cover native moves and `tag`

@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 #
-# `check list` and `check build`: the check record of the caisson top for the
+# `check list` and `check build`: the check record of the top configuration for the
 # system `args.checkSystem`, each entry with the stages that select it,
-# the categories declared for its checks, and the stages the caisson top
+# the categories declared for its checks, and the stages the top configuration
 # declares. A stage selects a check when its `select` returns true for
 # the entry of the check record.
 #
@@ -60,7 +60,7 @@ let
     let
       derivation =
         derivations.${name}
-          or (throw "topside: the check record lists `${name}` for ${system}, and `outputs.checks.${system}` of the manifest of the caisson top has no derivation of that name");
+          or (throw "topside: the check record lists `${name}` for ${system}, and `outputs.checks.${system}` of the manifest of the top configuration has no derivation of that name");
     in
     {
       drvPath = builtins.unsafeDiscardStringContext derivation.drvPath;
@@ -145,14 +145,14 @@ let
         builtins.mapAttrs (guarded (if read == "record" then recordOf else selectionOf)) entries
       );
 
-  # The categories of the checks the caisson top gathers. A category
-  # declared by the caisson top or by any configuration nested in it
+  # The categories of the checks the top configuration gathers. A category
+  # declared by the top configuration or by any configuration nested in it
   # other than a package config, a deferred configuration, or a
   # configuration nested in a deferred configuration is declared for
-  # every check the caisson top gathers. The manifest of
-  # the caisson top holds that union in `checkCategoryRecord`. A
+  # every check the top configuration gathers. The manifest of
+  # the top configuration holds that union in `checkCategoryRecord`. A
   # manifest without that field, from an older caisson, gives
-  # `checkCategories` in its place, the categories the caisson top declares.
+  # `checkCategories` in its place, the categories the top configuration declares.
   declaredCategories =
     if manifest ? checkCategoryRecord then
       manifest.checkCategoryRecord
@@ -171,14 +171,14 @@ let
     ) "topside: the entry of `${name}` evaluates in full";
 in
 if (args.manifestPath or [ ]) != [ ] then
-  throw "topside: checks are recorded at the caisson top; run the command without an attribute path"
+  throw "topside: checks are recorded at the top configuration; run the command without an attribute path"
 else if read == "refusal" then
   refusal
 else
   {
     manifest = manifestPathOf manifest;
     inherit system;
-    # Whether the caisson top records checks, in `checkRecord`.
+    # Whether the top configuration records checks, in `checkRecord`.
     recorded = record != null;
     systems = if record == null then [ ] else builtins.attrNames record;
     checks = shown;

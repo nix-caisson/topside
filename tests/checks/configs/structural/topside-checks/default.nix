@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The caisson top of tests/checks, which tests/checks/default.nix
+# The top configuration of tests/checks, which tests/checks/default.nix
 # evaluates. It declares the volatile category `online`, the stages
 # `quick` and `online`, and these checks, each for the system the test runs on:
 #

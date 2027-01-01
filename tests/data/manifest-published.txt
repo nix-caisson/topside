@@ -8,8 +8,8 @@ home-manager alice (x86_64-linux) in nixos laptop
   childlessManifest              home-manager alice (x86_64-linux) in nixos laptop, childless
   value                          _module  _type  activation-script  activationPackage  … (13 in all)   (value show)
   outputs                        activationPackage  checks  exports  standaloneActivationPackage  username
-  ancestors                      lib  caisson top (flake-parts)  system x86_64-linux  … (5 in all)   (ancestor list)
-  nearest                        caisson top (flake-parts)  nixos laptop (x86_64-linux)  system x86_64-linux   (ancestor list)
+  ancestors                      lib  top configuration (flake-parts)  … (5 in all)   (ancestor list)
+  nearest                        top configuration (flake-parts)  … (3 in all)   (ancestor list)
   root                           no revision   (dependency list)
   dependencies                   caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib  spare   (dependency list)
   projects                       caisson

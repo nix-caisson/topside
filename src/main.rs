@@ -28,17 +28,17 @@ use std::process::ExitCode;
 const USAGE_HEAD: &str = "\
 topside: inspect a flake that uses caisson from the terminal
 
-usage: topside <caisson-top> [<global options>] <noun> <verb> [<argument>...]
+usage: topside <top-configuration> [<global options>] <noun> <verb> [<argument>...]
 
-<caisson-top>      [--flake <ref> | --file <path>] [--attr <path>]
-<global options>   [--json] [--override-input <input> <ref>]...
-                   [--discover-deferred]
+<top-configuration>   [--flake <ref> | --file <path>] [--attr <path>]
+<global options>      [--json] [--override-input <input> <ref>]...
+                      [--discover-deferred]
 
-<caisson-top> stands for the options that choose the caisson top.
+<top-configuration> stands for the options that choose the top configuration.
 --flake evaluates the flake's caisson.manifest output; --file evaluates
-the file and finds the manifest it carries. With neither, the caisson top is
-the flake in the nearest directory upward that holds a flake.nix, and where
-none does, the default.nix of the current directory. --attr selects an
+the file and finds the manifest it carries. With neither, the top
+configuration is the flake in the nearest directory upward that holds a
+flake.nix, and where none does, the default.nix of the current directory. --attr selects an
 attribute of the file first.
 
 <global options> stands for the options every command takes.
@@ -47,13 +47,13 @@ repeated. topside refuses it with --file, and refuses a name that is not
 an input of the flake. --json prints the data the command read, as JSON. --discover-deferred is described below.
 
 A <path> is the attribute path of a manifest under the manifest of the
-caisson top, such as children.system.x86_64-linux.children.nixos.laptop.
-A name the caisson top publishes, as configuration tree prints it, is a
+top configuration, such as children.system.x86_64-linux.children.nixos.laptop.
+A name the top configuration publishes, as configuration tree prints it, is a
 path too: configurations.nixos.laptop, and nixosConfigurations.laptop
 derived from it, name the configuration published under those names.
 The names after a published name are the names of its
 child configurations, a name per level of nesting: deployment.web is the
-child web of deployment. No path, or `.`, is the caisson top.
+child web of deployment. No path, or `.`, is the top configuration.
 
 A deferred configuration waits for args a deployment tool supplies after
 the flake is evaluated. topside finalizes it with the args it cached
@@ -110,7 +110,7 @@ const COMMANDS: &[Spec] = &[
         needed: 0,
         most: 1,
         args: "[<path>]",
-        summary: &["the chain from the caisson top and the nearest of each integration"],
+        summary: &["the chain from the top configuration and the nearest of each integration"],
     },
     Spec {
         noun: "dependency",
@@ -245,7 +245,7 @@ const COMMANDS: &[Spec] = &[
         needed: 0,
         most: 0,
         args: "[--system <system>]",
-        summary: &["the checks of the caisson top for a system"],
+        summary: &["the checks of the top configuration for a system"],
     },
     Spec {
         noun: "check",
@@ -311,7 +311,7 @@ fn noun_usage(noun: &str) -> String {
         .map(|spec| (format!("{} {}", spec.verb, spec.args), spec.summary))
         .collect();
     format!(
-        "usage: topside <caisson-top> [<global options>] {noun} <verb> [<argument>...]\n\nverbs of {noun}:\n{}\n`topside {noun} <verb> --help` describes a command.\n",
+        "usage: topside <top-configuration> [<global options>] {noun} <verb> [<argument>...]\n\nverbs of {noun}:\n{}\n`topside {noun} <verb> --help` describes a command.\n",
         command_lines(&rows)
     )
 }
@@ -321,12 +321,12 @@ fn command_help(key: &str) -> Option<&'static str> {
     Some(match key {
         "tree" => {
             "\
-usage: topside <caisson-top> [<global options>] configuration tree [<path>] [--paths]
+usage: topside <top-configuration> [<global options>] configuration tree [<path>] [--paths]
 
 Draws the configurations nested in the configuration whose manifest is
 at the attribute path as a tree. With no path, it draws the
-configurations nested in the caisson top. The first line is the root:
-the caisson top's name, its integration in parentheses, and the flake
+configurations nested in the top configuration. The first line is the root:
+the top configuration's name, its integration in parentheses, and the flake
 reference or the --file path that names it. With a path, the root is
 the configuration at the path. A path that names a system draws that
 system as the root, and the configurations evaluated for it carry it
@@ -337,7 +337,7 @@ connectors ├──, └──, and │. A line holds the name, then the integr
 and the system the configuration is evaluated for in parentheses. A
 configuration evaluated for no system shows its integration alone. The
 names the configuration is published under, taken from the exportRecord
-of the caisson top, follow in a column aligned across the tree: its
+of the top configuration, follow in a column aligned across the tree: its
 name in configurations.<integration>.<name> first, then the names in
 the outputs derived from it, such as nixosConfigurations.<name>. A
 configuration that is not published shows the first name of the
@@ -355,13 +355,13 @@ that arg, and a configuration that fails with another error as failed.
 
 The package configs are not drawn; pkgset list prints them. --json
 prints the data the command read: the tree, the export record of the
-caisson top, and, when the tree starts at the caisson top, its package
-configs.
+top configuration, and, when the tree starts at the top configuration,
+its package configs.
 "
         }
         "record" => {
             "\
-usage: topside <caisson-top> [<global options>] manifest show [<path>]
+usage: topside <top-configuration> [<global options>] manifest show [<path>]
 
 Prints every field of the manifest's record on a separate line. A
 field holding manifests prints each by its short name, such as lib,
@@ -373,15 +373,15 @@ with that command.
         }
         "ancestors" => {
             "\
-usage: topside <caisson-top> [<global options>] ancestor list [<path>]
+usage: topside <top-configuration> [<global options>] ancestor list [<path>]
 
-Prints the manifest's ancestors from the caisson top down, and the nearest
-ancestor of each integration, as the record holds them.
+Prints the manifest's ancestors from the top configuration down, and the
+nearest ancestor of each integration, as the record holds them.
 "
         }
         "dependencies" => {
             "\
-usage: topside <caisson-top> [<global options>] dependency list [<path>]
+usage: topside <top-configuration> [<global options>] dependency list [<path>]
 
 Prints the pin system and its files, the root, and each pinned
 dependency with its default updater, url, revision, and narHash. The
@@ -408,7 +408,7 @@ pins throw it.
         }
         "exports" => {
             "\
-usage: topside <caisson-top> [<global options>] export list [<path>]
+usage: topside <top-configuration> [<global options>] export list [<path>]
 
 Prints the export record: each published name, the manifest it came
 from, the notes, and the positions of the code that named it. caisson
@@ -421,20 +421,20 @@ derived from.
         }
         "history" => {
             "\
-usage: topside <caisson-top> [<global options>] history show [<path>]
+usage: topside <top-configuration> [<global options>] history show [<path>]
                [--ancestors] [--recursive]
                [--operation <registry|layer|declaration>]
 
 Prints the events whose manifest is the manifest at the attribute path,
 each with its operation, key, and origin. --ancestors prints the blocks of its ancestors
-first, from the caisson top down. --recursive adds the blocks of the manifests
+first, from the top configuration down. --recursive adds the blocks of the manifests
 of the configurations nested in the configuration, at any depth.
 --operation keeps the events of the operation given.
 "
         }
         "selections" => {
             "\
-usage: topside <caisson-top> [<global options>] selection show [<path>]
+usage: topside <top-configuration> [<global options>] selection show [<path>]
 
 Prints the libOverlayImports selection that the manifest records, which
 names the lib overlays mkLib applies, when the manifest records one.
@@ -448,7 +448,7 @@ caisson.forNearestChildren, or caisson.forDirectChildren.
         }
         "ecosystems" => {
             "\
-usage: topside <caisson-top> [<global options>] ecosystem list [<path>]
+usage: topside <top-configuration> [<global options>] ecosystem list [<path>]
 
 Lists the source of each ecosystem the configuration is built from, such
 as nixpkgs, NixOS, home-manager, and the nixpkgs library, with the
@@ -457,11 +457,11 @@ pinned revision of the source and how the source was chosen.
         }
         "tags" => {
             "\
-usage: topside <caisson-top> [<global options>] tag list [<path>]
+usage: topside <top-configuration> [<global options>] tag list [<path>]
 
 Lists the child configurations that the configuration named by the
 attribute path declares, by integration and name, with the tags of each.
-With no path, it lists the children of the caisson top. The tags are
+With no path, it lists the children of the top configuration. The tags are
 taken from the declaration of each child, the inputs of its evaluation,
 which the configuration's manifest records as childDeclarations, so no
 child is evaluated. A child evaluated per system has a line for each system.
@@ -471,7 +471,7 @@ shows as (no declaration).
         }
         "pkgsets" => {
             "\
-usage: topside <caisson-top> [<global options>] pkgset list [<path>]
+usage: topside <top-configuration> [<global options>] pkgset list [<path>]
 
 Prints the package configs visible at the manifest, their systems and
 overlays, and the package config the manifest runs on with the level
@@ -480,7 +480,7 @@ that selected it.
         }
         "namespace" => {
             "\
-usage: topside <caisson-top> [<global options>] namespace show [<path>]
+usage: topside <top-configuration> [<global options>] namespace show [<path>]
 
 Prints the names of lib.caisson in the lib the manifest runs on, names
 only. It also prints the names of lib.caisson-core, which lib.caisson
@@ -490,16 +490,16 @@ the lib record the names; topside refuses a manifest that records none.
         }
         "value" => {
             "\
-usage: topside <caisson-top> [<global options>] value show <path> <value path>
+usage: topside <top-configuration> [<global options>] value show <path> <value path>
 
 Prints <value path> under the manifest's value as nix eval --json prints
-it. The attribute path `.` is the caisson top. The value of a module system evaluation result holds
+it. The attribute path `.` is the top configuration. The value of a module system evaluation result holds
 config and options; the value of a package set is the set.
 "
         }
         "options" => {
             "\
-usage: topside <caisson-top> [<global options>] option list <path> [<substring>]
+usage: topside <top-configuration> [<global options>] option list <path> [<substring>]
                [--describe]
 
 Lists the options of the evaluation result whose path holds the substring, each
@@ -510,7 +510,7 @@ declaration event whose module, with its imports, holds that file.
         }
         "option" => {
             "\
-usage: topside <caisson-top> [<global options>] option show <path> <option path>
+usage: topside <top-configuration> [<global options>] option show <path> <option path>
 
 Prints an option: its type, default, example, and description, its merged
 value, where it is declared and where it is defined, with the highest
@@ -519,7 +519,7 @@ priority named as the lib of the evaluation result names it.
         }
         "package" => {
             "\
-usage: topside <caisson-top> [<global options>] package show
+usage: topside <top-configuration> [<global options>] package show
                pkgSets.<config>.children.nixpkgs.<system> <package>
 
 Prints how the package at the attribute path <package> of the set was
@@ -535,7 +535,7 @@ set differs from its drvPath in the traced copy.
         }
         "profiles" => {
             "\
-usage: topside <caisson-top> [<global options>] profile list [<path>]
+usage: topside <top-configuration> [<global options>] profile list [<path>]
 
 Prints the program that activates the configuration and its Nix
 profiles, as the profile adapter of its integration records them: for
@@ -549,21 +549,21 @@ which the activation expands.
         }
         "checks" => {
             "\
-usage: topside <caisson-top> [<global options>] check list [--system <system>]
+usage: topside <top-configuration> [<global options>] check list [--system <system>]
 
-Lists the checks the check record of the caisson top holds for the
+Lists the checks the check record of the top configuration holds for the
 system, the system topside runs on when --system is not given: each
 check's name, its category, the system features its derivation
 requires, the stages that select it, and its description, then the
 configuration that declares each check and the positions of the code
 that declare it, the categories, with the volatile ones marked, and the
-stages of the caisson top, with the number of checks each selects. The
-categories are those declared for the checks the caisson top gathers: a
-category declared by the caisson top or by any configuration nested in
+stages of the top configuration, with the number of checks each selects. The
+categories are those declared for the checks the top configuration gathers: a
+category declared by the top configuration or by any configuration nested in
 it other than a package config, a deferred configuration, or a
 configuration nested in a deferred configuration. A caisson whose
-manifest does not record that union lists the categories the caisson
-top declares.
+manifest does not record that union lists the categories the top
+configuration declares.
 
 caisson refuses some fields of a misdeclared check when they are
 evaluated, such as whether a check of a volatile category is volatile when its
@@ -574,7 +574,7 @@ are listed as usual.
         }
         "check" => {
             "\
-usage: topside <caisson-top> [<global options>] check build [<name>...]
+usage: topside <top-configuration> [<global options>] check build [<name>...]
                [--stage <stage>]... [--category <category>]...
                [--system <system>] [--rerun-volatile | --no-run]
                [--require-features]
@@ -592,7 +592,7 @@ category given, or the `select` of a stage given returns true for its
 entry of the check record. With
 none given, every check the record holds for the system is selected,
 the system topside runs on unless --system names another. --category
-takes a category declared for the checks the caisson top gathers, as
+takes a category declared for the checks the top configuration gathers, as
 check list lists them, or a category a check names.
 
 A check whose entry caisson refuses, as check list shows, cannot be
@@ -631,10 +631,10 @@ warning. --require-features counts such a check as failed instead.
         }
         "upgrade" => {
             "\
-usage: topside <caisson-top> [<global options>] dependency upgrade
+usage: topside <top-configuration> [<global options>] dependency upgrade
                [<dependency>...] [--updater <name> [--arg <key> <value>]...] [--dry-run]
 
-Moves the named pinned dependencies of the caisson top, or every
+Moves the named pinned dependencies of the top configuration, or every
 pinned dependency when none is named. It leaves out a dependency
 without a pin, such as a path, and refuses a run that names one. It
 prints the pin system with the file that holds the refs and the file
@@ -687,10 +687,10 @@ git credential helper for that host alone, or SSH_AUTH_SOCK for an ssh
 remote.
 
 The pin files lie in the directory a pin records, or else under the
-root of the caisson top. For a top configuration evaluated with --file,
+root of the top configuration. For a top configuration evaluated with --file,
 topside takes the root to be the location that the root records. When the root
 records no location, or a location in the store, topside takes the
-directory of the file. When the flake inputs of such a caisson top come
+directory of the file. When the flake inputs of such a top configuration come
 from a flake.lock, such as through pins.flake-compat, the flake writer
 works on the directory that holds the lock, as a path: flake.
 
@@ -1063,7 +1063,7 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
                 }
                 Some(Source::Flake(reference)) => {
                     return Err(usage_error(format!(
-                        "--attr goes with --file, and the caisson top found is the flake {reference}"
+                        "--attr goes with --file, and the top configuration found is the flake {reference}"
                     )))
                 }
                 Some(Source::File { path, .. }) => Source::File {
@@ -1073,7 +1073,7 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
                 None => {
                     return Err(Failure(format!(
                         "topside: no flake.nix in {} or a directory above it, and no \
-                         default.nix in it; name the caisson top with --flake <ref> or --file <path>",
+                         default.nix in it; name the top configuration with --flake <ref> or --file <path>",
                         start.display()
                     )))
                 }
@@ -1081,7 +1081,7 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
         }
         _ => {
             return Err(usage_error(
-                "name the caisson top with one of --flake <ref> and --file <path>, not both"
+                "name the top configuration with one of --flake <ref> and --file <path>, not both"
                     .to_string(),
             ))
         }
@@ -1090,7 +1090,7 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
     // to none of them, so an override given with a file is refused.
     if let (Source::File { path, .. }, false) = (&source, command.overrides.is_empty()) {
         return Err(usage_error(format!(
-            "--override-input replaces an input of a flake, and the caisson top is the file {path}; drop --override-input, or name a flake with --flake"
+            "--override-input replaces an input of a flake, and the top configuration is the file {path}; drop --override-input, or name a flake with --flake"
         )));
     }
     let top = Top {
@@ -1242,7 +1242,7 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
         .map_err(Failure)
 }
 
-/// The evaluations of a command: the caisson top, the arguments every query
+/// The evaluations of a command: the top configuration, the arguments every query
 /// takes, and the args topside has for the deferred configurations it
 /// finalizes, by the JSON of their attribute path.
 struct Session<'a> {
@@ -1341,7 +1341,7 @@ impl Session<'_> {
         }
         if record.get("recorded").as_bool() != Some(true) {
             return Err(Failure(
-                "topside: the caisson top has no check record: its manifest has no `checkRecord` field"
+                "topside: the top configuration has no check record: its manifest has no `checkRecord` field"
                     .to_string(),
             ));
         }
@@ -1589,8 +1589,8 @@ impl Session<'_> {
         Ok(None)
     }
 
-    /// Keep the args cached for each deferred configuration of the caisson
-    /// top, for the evaluations that follow. This reads files alone: an
+    /// Keep the args cached for each deferred configuration of the top
+    /// configuration, for the evaluations that follow. This reads files alone: an
     /// evaluation finalizes a deferred configuration with the args kept
     /// for its attribute path, so topside does not have to find which
     /// configuration lies on the way first. The name the cache keeps
@@ -1825,7 +1825,7 @@ fn main() -> ExitCode {
     }
 }
 
-/// The caisson top when neither `--flake` nor `--file` names it: the nearest
+/// The top configuration when neither `--flake` nor `--file` names it: the nearest
 /// directory from `start` upward that holds a `flake.nix`, as a flake,
 /// and when no directory up to the root does, the `default.nix` of
 /// `start` itself, as a file.
@@ -1855,7 +1855,7 @@ mod tests {
     /// a default.nix counts only in the directory itself, and a directory
     /// with neither finds nothing.
     #[test]
-    fn the_caisson_top_is_found_from_the_current_directory() {
+    fn the_top_configuration_is_found_from_the_current_directory() {
         let root = std::env::temp_dir().join(format!("topside-find-{}", std::process::id()));
         let flake = root.join("flake");
         let inner = flake.join("configs/nixos");
@@ -1984,9 +1984,8 @@ mod tests {
     #[test]
     fn a_noun_alone_prints_its_verbs() {
         let message = refused(&["--flake", ".", "option"]);
-        assert!(
-            message.starts_with("usage: topside <caisson-top> [<global options>] option <verb>")
-        );
+        assert!(message
+            .starts_with("usage: topside <top-configuration> [<global options>] option <verb>"));
         assert!(message.contains("\n  list <path> [<substring>]   the options whose path holds"));
         assert!(message.contains("\n  show <path> <option path>   an option:"));
         let help = run(&["check".into(), "--help".into()]).unwrap().text;
@@ -1995,7 +1994,7 @@ mod tests {
     }
 
     #[test]
-    fn help_needs_no_caisson_top() {
+    fn help_needs_no_top_configuration() {
         let usage = run(&["--help".into()]).unwrap().text;
         assert!(usage.starts_with("topside:"));
         assert!(usage.contains("\n  configuration tree [<path>]"));
@@ -2008,7 +2007,7 @@ mod tests {
             let help = command_help(spec.key).unwrap_or_else(|| panic!("{name} has no help"));
             assert!(
                 help.starts_with(&format!(
-                    "usage: topside <caisson-top> [<global options>] {name}"
+                    "usage: topside <top-configuration> [<global options>] {name}"
                 )),
                 "the help of {name} does not start with its usage"
             );
@@ -2057,7 +2056,7 @@ mod tests {
     }
 
     /// These are refused before anything is evaluated, so they need no
-    /// caisson top.
+    /// top configuration.
     #[test]
     fn check_flags_are_refused_where_they_mean_nothing() {
         assert!(refused(&[

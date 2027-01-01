@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 #
-# The tests of `topside check build`: the command run on the caisson top in
+# The tests of `topside check build`: the command run on the top configuration in
 # tests/checks, building into the local Nix store, with what it prints,
 # its exit status, and the validity of the outputs in the store checked
 # after each run.
@@ -193,12 +193,12 @@ expect 'names no input of the flake path:\./tests/fixture; its inputs are '
 # that topside finds where no flake.nix is.
 run_in "$repo" --file tests/libs.nix --attr plain --override-input a b configuration tree
 expect_status 1
-expect 'replaces an input of a flake, and the caisson top is the file tests/libs\.nix'
+expect 'replaces an input of a flake, and the top configuration is the file tests/libs\.nix'
 implicit=$(mktemp -d)
 printf '(import %s/tests/libs.nix).plain\n' "$repo" >"$implicit/default.nix"
 run_in "$implicit" --override-input a b configuration tree
 expect_status 1
-expect 'replaces an input of a flake, and the caisson top is the file .*default\.nix'
+expect 'replaces an input of a flake, and the top configuration is the file .*default\.nix'
 rm -rf "$implicit"
 
 if ((failures)); then

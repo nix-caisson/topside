@@ -19,7 +19,7 @@ let
 in
 {
   options.programs.topside = {
-    enable = lib.mkEnableOption "topside, which inspects a caisson top and moves its pinned dependencies";
+    enable = lib.mkEnableOption "topside, which inspects a top configuration and moves its pinned dependencies";
 
     package = lib.mkPackageOption pkgs "topside" { };
 

@@ -1,4 +1,4 @@
-usage: topside <caisson-top> [<global options>] option <verb> [<argument>...]
+usage: topside <top-configuration> [<global options>] option <verb> [<argument>...]
 
 verbs of option:
   list <path> [<substring>]   the options whose path holds the substring

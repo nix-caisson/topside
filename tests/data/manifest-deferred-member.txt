@@ -5,7 +5,7 @@ nixos db (x86_64-linux) in resource db
   system         x86_64-linux
   parent         system x86_64-linux
   childless      false
-  ancestors      caisson top (structural)  composite deployment  … (4 in all)   (ancestor list)
+  ancestors      top configuration (structural)  composite deployment  … (4 in all)   (ancestor list)
   nearest        (none)   (ancestor list)
   inputs         (none)
   children       (none)   (configuration tree)

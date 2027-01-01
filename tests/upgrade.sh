@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: MIT
 #
 # The tests of `dependency upgrade`. topside moves the pins of
-# temporary copies of the caisson tops in tests/upgrade: a flake, a
-# flakeless caisson top pinned by npins, and a flakeless caisson top
+# temporary copies of the top configurations in tests/upgrade: a flake, a
+# flakeless top configuration pinned by npins, and a flakeless top configuration
 # pinned by a flake.lock that pins.flake-compat reads. Their pinned
 # dependencies are local git repositories that this script creates as
 # remotes and moves on. Each case compares what topside printed with
@@ -119,7 +119,7 @@ compare() {
   fi
 }
 
-# case <name> <topside argument>...: run topside on the caisson top in
+# case <name> <topside argument>...: run topside on the top configuration in
 # $top and compare what it printed, with its exit status when nonzero.
 case_() {
   local name=$1 text status=0
@@ -149,9 +149,9 @@ sed -e "s|@BASE@|$base|g" -e "s|@CAISSON@|$caisson|g" \
   tests/upgrade/flake/flake.nix >"$base/flake/flake.nix"
 nix flake lock "path:$base/flake" 2>/dev/null
 
-# The flakeless caisson top whose pins pins.flake-compat reads from a
+# The flakeless top configuration whose pins pins.flake-compat reads from a
 # flake.lock. It is a git repository with the flake in its root
-# directory and the caisson top in nix/default.nix.
+# directory and the top configuration in nix/default.nix.
 compat=$base/compat
 mkdir -p "$compat/nix"
 sed -e "s|@BASE@|$base|g" tests/upgrade/flake-compat/flake.nix >"$compat/flake.nix"
@@ -161,7 +161,7 @@ git init -q -b main "$compat"
 git -C "$compat" add flake.nix flake.lock nix/default.nix
 git -C "$compat" commit -q -m init
 
-# The npins caisson top pins the remotes as they stand now.
+# The npins top configuration pins the remotes as they stand now.
 mkdir -p "$base/npins"
 sed -e "s|@CAISSON@|$caisson|g" tests/upgrade/npins/default.nix >"$base/npins/default.nix"
 (
@@ -306,9 +306,9 @@ grep -q 'password=' "$base/credential-other" &&
 
 # ----------------------------------------------------------- flake-compat
 
-# The flakeless caisson top whose flake.lock pins.flake-compat reads.
+# The flakeless top configuration whose flake.lock pins.flake-compat reads.
 # The script runs topside from the directory above the repository, so
-# the flake to update comes from the root the caisson top records and
+# the flake to update comes from the root the top configuration records and
 # not from the current directory or the directory of the file.
 cd "$base"
 top=(--file compat/nix/default.nix)

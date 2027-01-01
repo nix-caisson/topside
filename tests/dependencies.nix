@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# Two caisson tops written by hand. They hold dependencies that
+# Two top configurations written by hand. They hold dependencies that
 # `dependency list` prints and that the fixture flake does not hold.
 # tests/golden.sh reads each with `--file` and `--attr`, so they need
 # no inputs.

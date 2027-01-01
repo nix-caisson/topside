@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The manifest of a caisson top, written by hand, for the shapes an export record takes.
+# The manifest of a top configuration, written by hand, for the shapes an export record takes.
 # Every configuration is published in
 # `configurations.<integration>.<name>`. An output derived from
 # `configurations` holds a single value (`colmenaHive`), values by name
