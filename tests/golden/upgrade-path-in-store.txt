@@ -1,0 +1,6 @@
+path:/nix/store/<hash>-source?lastModified=0&narHash=sha256-<hash>   pins from flake   (refs in flake.nix, revisions in flake.lock)
+
+source   updater   from                   to                     by
+local    native    narHash sha256-4CEJ…   narHash sha256-tEh2…   nix flake update local
+topside: the flake path:/nix/store/<hash>-source is not a directory on this machine outside the Nix store, so upgrade cannot write its pin files; --dry-run prints the plan alone
+exit 1
