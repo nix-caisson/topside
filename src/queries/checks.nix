@@ -147,8 +147,8 @@ let
 
   # The categories of the checks the top configuration gathers. A category
   # declared by the top configuration or by any configuration nested in it
-  # other than a package config, a deferred configuration, or a
-  # configuration nested in a deferred configuration is declared for
+  # other than a deferred configuration or a configuration nested in a
+  # deferred configuration is declared for
   # every check the top configuration gathers. The manifest of
   # the top configuration holds that union in `checkCategoryRecord`. A
   # manifest without that field, from an older caisson, gives
