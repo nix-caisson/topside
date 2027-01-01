@@ -1194,7 +1194,11 @@ pub fn dependencies(data: &Json) -> String {
         let mut row = vec![
             nix::escape_identifier(name),
             updater,
-            pin.get("url").text(),
+            if is_error(pin.get("url")) {
+                nix::value(pin.get("url"))
+            } else {
+                pin.get("url").text()
+            },
             match pin.get("rev").as_str() {
                 Some(rev) => format!("rev {rev}"),
                 None => "no revision".to_string(),
@@ -1223,6 +1227,8 @@ pub fn dependencies(data: &Json) -> String {
         }
         if pin.get("overridden").as_bool() == Some(true) {
             notes.push(overridden_note(name, pin));
+        } else if is_error(pin.get("overridden")) {
+            notes.push(format!("overridden {}", nix::value(pin.get("overridden"))));
         }
         if !pin.get("follows").is_null() {
             notes.push(format!("follows {}", nix::value(pin.get("follows"))));
@@ -1233,7 +1239,31 @@ pub fn dependencies(data: &Json) -> String {
         rows.push(row);
     }
     out.push_str(&table(&rows, 2));
+    for error in data.get("errors").as_array() {
+        let names: Vec<String> = error
+            .get("dependencies")
+            .strings()
+            .into_iter()
+            .map(|name| format!("`{}`", nix::escape_identifier(name)))
+            .collect();
+        let (subject, verb) = match names.as_slice() {
+            [one] => (format!("the pin of {one}"), "does"),
+            [first, second] => (format!("the pins of {first} and {second}"), "do"),
+            [rest @ .., last] => (format!("the pins of {}, and {last}", rest.join(", ")), "do"),
+            [] => continue,
+        };
+        out.push_str(&format!(
+            "topside: {subject} {verb} not evaluate: {}\n",
+            error.get("message").text()
+        ));
+    }
     out
+}
+
+/// Whether a value is the mark of a value that threw when the query
+/// read it, which `plainOf` writes.
+pub fn is_error(json: &Json) -> bool {
+    json.get("__topside").as_str() == Some("error")
 }
 
 // ---------------------------------------------------------------- exports
@@ -1688,10 +1718,6 @@ pub fn pkgsets(ctx: &Ctx, data: &Json) -> String {
 pub fn namespace(ctx: &Ctx, data: &Json) -> String {
     let mut out = format!("{}\n", heading(ctx, data.get("manifest")));
     let namespaces = data.get("namespaces");
-    if namespaces.is_null() {
-        out.push_str("  (no namespaces recorded)\n");
-        return out;
-    }
     let mut rows = Vec::new();
     let mut values = Vec::new();
     for (name, names) in namespaces.get("caisson").members() {
@@ -1974,7 +2000,7 @@ pub fn package(ctx: &Ctx, data: &Json, path: &[String]) -> Result<String, String
         out.push_str(&table(
             &[
                 vec![
-                    "from the set".to_string(),
+                    "from its scope".to_string(),
                     if resolved.is_empty() {
                         "(none)".to_string()
                     } else {

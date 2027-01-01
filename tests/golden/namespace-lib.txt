@@ -1,0 +1,1 @@
+topside: the manifest at `.` (lib) records no namespaces; module configurations, package sets, and the lib record them

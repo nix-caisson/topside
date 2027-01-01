@@ -42,8 +42,9 @@ none does, the default.nix of the current directory. --attr selects an
 attribute of the file first.
 
 <global options> stands for the options every command takes.
---override-input is passed to nix and may be repeated. --json prints the
-data the command read, as JSON. --discover-deferred is described below.
+--override-input goes with a flake: it is passed to nix and may be
+repeated. topside refuses it with --file, and refuses a name that is not
+an input of the flake. --json prints the data the command read, as JSON. --discover-deferred is described below.
 
 A <path> is the attribute path of a manifest under the manifest of the
 caisson top, such as children.system.x86_64-linux.children.nixos.laptop.
@@ -398,6 +399,10 @@ A pin overridden for this evaluation carries a note that says what
 replaced it. For a flake input, the note names a source that differs
 from the lock, such as one that --override-input names. For an npins
 pin, the note names the variable NPINS_OVERRIDE_<name>.
+
+A field of a pin that throws when it is read prints as «error». Under
+the table, topside prints the error of each such pin, once per message,
+with the names of the dependencies whose pins throw it.
 "
         }
         "exports" => {
@@ -430,8 +435,10 @@ of the configurations nested in the configuration, at any depth.
             "\
 usage: topside <caisson-top> [<global options>] selection show [<path>]
 
-Prints the applied moduleImports and how it came to be (the default, the
-default appended to, or a reset), the default selection the
+Prints the libOverlayImports selection that the manifest records, which
+names the lib overlays mkLib applies, when the manifest records one.
+Then it prints the applied moduleImports and how it came to be (the
+default, the default appended to, or a reset), the default selection the
 configuration gets with the level and file that added each entry, and
 what the configuration adds to the defaults of its descendants.
 "
@@ -474,7 +481,8 @@ usage: topside <caisson-top> [<global options>] namespace show [<path>]
 
 Prints the names of lib.caisson in the lib the manifest runs on, names
 only. It also prints the names of lib.caisson-core, which lib.caisson
-mirrors under the same names.
+mirrors under the same names. Module configurations, package sets, and
+the lib record the names; topside refuses a manifest that records none.
 "
         }
         "value" => {
@@ -514,8 +522,9 @@ usage: topside <caisson-top> [<global options>] package show
 Prints how the package at the attribute path <package> of the set was
 made: the steps from the last override down to the callPackage, each
 with the names it touched and its position, and at the bottom the
-function's file, the set it resolved from, and the arguments it took
-from the set. The package config keeps a traced copy of the set, which
+function's file, the package set it was called in, and the arguments it
+took from the scope of the call: the package set, or a scope in it such
+as python3Packages. The package config keeps a traced copy of the set, which
 records the callPackage and override steps, and the chain is read from
 that copy. topside refuses the chain when the package's drvPath in the
 set differs from its drvPath in the traced copy.
@@ -848,6 +857,7 @@ fn query_body(key: &str) -> &'static str {
         "checks" | "check" => include_str!("queries/checks.nix"),
         "deferred" => include_str!("queries/deferred.nix"),
         "force" => include_str!("queries/force.nix"),
+        "dependency-force" => include_str!("queries/dependency-force.nix"),
         _ => unreachable!("an unknown command is refused before its query"),
     }
 }
@@ -1073,6 +1083,13 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
             ))
         }
     };
+    // A file reads its pins itself, and nix applies --override-input
+    // to none of them, so an override given with a file is refused.
+    if let (Source::File { path, .. }, false) = (&source, command.overrides.is_empty()) {
+        return Err(usage_error(format!(
+            "--override-input replaces an input of a flake, and the caisson top is the file {path}; drop --override-input, or name a flake with --flake"
+        )));
+    }
     let top = Top {
         source,
         overrides: command.overrides.clone(),
@@ -1122,7 +1139,15 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
             .unwrap_or_else(deferred::current_system),
         check_read: "record",
         check_names: Vec::new(),
+        dependency: (String::new(), String::new()),
     };
+
+    // Reading the label of a flake checks that each --override-input
+    // names an input of the flake, so with overrides it is read before
+    // the first evaluation.
+    if !top.overrides.is_empty() {
+        session.names()?;
+    }
 
     // The command reads one evaluation, which finalizes each deferred
     // configuration on the way to the manifest with the args topside
@@ -1193,7 +1218,10 @@ fn run(args: &[String]) -> Result<Printed, Failure> {
         return Ok(text.into());
     }
 
-    let data = json::parse(&text).map_err(|e| Failure(format!("topside: nix printed {e}")))?;
+    let mut data = json::parse(&text).map_err(|e| Failure(format!("topside: nix printed {e}")))?;
+    if verb == "dependencies" {
+        session.pin_errors(&manifest_path, &mut data);
+    }
     if command.json {
         return Ok(format!("{}\n", data.pretty()).into());
     }
@@ -1235,6 +1263,9 @@ struct Session<'a> {
     check_read: &'static str,
     /// The checks whose derivations the `checks` query reads.
     check_names: Vec<String>,
+    /// The dependency and the field of its pin that the
+    /// `dependency-force` query forces.
+    dependency: (String, String),
 }
 
 /// Where the args topside has for a deferred configuration came from,
@@ -1277,6 +1308,8 @@ impl Session<'_> {
             ("checkSystem", Arg::Str(self.check_system.clone())),
             ("checkRead", Arg::Str(self.check_read.to_string())),
             ("checkNames", Arg::List(self.check_names.clone())),
+            ("dependency", Arg::Str(self.dependency.0.clone())),
+            ("dependencyField", Arg::Str(self.dependency.1.clone())),
         ])
     }
 
@@ -1609,6 +1642,68 @@ impl Session<'_> {
         ))
     }
 
+    /// Add `errors` to the data of `dependency list`: for each message,
+    /// the dependencies whose pin throws it and the fields of those
+    /// pins the query marked as errors. The pin of each such
+    /// dependency is read again in an evaluation that forces its first
+    /// marked field, whose failure gives the message.
+    fn pin_errors(&mut self, manifest_path: &[String], data: &mut Json) {
+        const FIELDS: [&str; 3] = ["url", "follows", "overridden"];
+        let mut errors: Vec<(String, Vec<String>, Vec<String>)> = Vec::new();
+        for (name, dependency) in data.get("dependencies").members() {
+            let pin = dependency.get("pin");
+            let fields: Vec<String> = FIELDS
+                .iter()
+                .filter(|field| format::is_error(pin.get(field)))
+                .map(|field| field.to_string())
+                .collect();
+            let Some(first) = fields.first() else {
+                continue;
+            };
+            self.dependency = (name.clone(), first.clone());
+            let message = match self.eval_raw("dependency-force", manifest_path) {
+                Err(Failure(text)) => checks::refusal_message(&text),
+                Ok(_) => format!("`{first}` evaluates when it is read alone"),
+            };
+            match errors.iter_mut().find(|(known, _, _)| *known == message) {
+                Some((_, names, known_fields)) => {
+                    names.push(name.clone());
+                    for field in fields {
+                        if !known_fields.contains(&field) {
+                            known_fields.push(field);
+                        }
+                    }
+                }
+                None => errors.push((message, vec![name.clone()], fields)),
+            }
+        }
+        self.dependency = (String::new(), String::new());
+        let errors = errors
+            .into_iter()
+            .map(|(message, names, fields)| {
+                Json::Object(vec![
+                    (
+                        "dependencies".to_string(),
+                        Json::Array(names.into_iter().map(Json::String).collect()),
+                    ),
+                    (
+                        "fields".to_string(),
+                        Json::Array(fields.into_iter().map(Json::String).collect()),
+                    ),
+                    ("message".to_string(), Json::String(message)),
+                ])
+            })
+            .collect();
+        // The names of the data are sorted, as nix prints them.
+        if let Json::Object(members) = data {
+            let at = members
+                .iter()
+                .position(|(key, _)| key.as_str() > "errors")
+                .unwrap_or(members.len());
+            members.insert(at, ("errors".to_string(), Json::Array(errors)));
+        }
+    }
+
     /// What stopped the evaluation of the manifest at `path`, which
     /// the `tree` query marked as stopped.
     fn stopped_at(&self, path: &[String]) -> String {
@@ -1799,6 +1894,24 @@ mod tests {
         assert_eq!(c.flake.as_deref(), Some("."));
         assert_eq!(c.positional, ["a.b"]);
         assert!(c.recursive && c.json);
+    }
+
+    #[test]
+    fn override_input_is_refused_with_a_file() {
+        let message = refused(&[
+            "--file",
+            "x.nix",
+            "--override-input",
+            "a",
+            "b",
+            "configuration",
+            "tree",
+        ]);
+        assert!(
+            message.contains("--override-input replaces an input of a flake"),
+            "{message}"
+        );
+        assert!(message.contains("the file x.nix"), "{message}");
     }
 
     #[test]

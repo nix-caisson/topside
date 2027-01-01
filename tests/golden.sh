@@ -204,6 +204,10 @@ check option-openssh option show "$laptop" services.openssh.enable
 check option-home-directory option show "$alice" home.homeDirectory
 check option-user-home option show "$laptop" users.users.alice.home
 check package-hello package show "$set_x86" hello
+# A package called in a scope of the set, which takes its arguments
+# from that scope.
+check package-scoped package show "$set_x86" python3Packages.six
+check_namespaces namespace-set "$set_x86"
 check manifest-published manifest show 'homeConfigurations."alice@laptop"'
 check checks check list
 check checks-other-system check list --system aarch64-linux
@@ -258,6 +262,14 @@ top=(--file tests/dependencies.nix --attr npins-overridden)
 keep_overrides=true
 check dependencies-npins-overridden dependency list
 keep_overrides=false
+
+# The composed libraries of tests/libs.nix, built from the caisson the
+# fixture locks: the namespaces a lib records, and the dependencies of
+# a lib whose pins throw, with the error of each pin under the table.
+top=(--file tests/libs.nix --attr plain)
+check_namespaces namespace-lib .
+top=(--file tests/libs.nix --attr pin-error)
+check dependencies-pin-error dependency list
 
 # The profile adapters of tests/profiles.nix: a home-manager
 # configuration whose packages a switch to the NixOS configuration

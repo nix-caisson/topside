@@ -1,0 +1,1 @@
+topside: the manifest at `pkgSets.default.children.nixpkgs.x86_64-linux` (nixpkgs) records no namespaces; module configurations, package sets, and the lib record them

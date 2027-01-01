@@ -114,6 +114,9 @@ impl Top {
                 let text = run(command)?;
                 let metadata = json::parse(&text)
                     .map_err(|e| Failure(format!("topside: nix flake metadata printed {e}")))?;
+                for (input, _) in &self.overrides {
+                    check_override(metadata.get("locks"), input, reference)?;
+                }
                 let label = metadata
                     .get("url")
                     .as_str()
@@ -148,6 +151,74 @@ impl Top {
             }
         }
     }
+}
+
+/// Refuse an `--override-input` name that names no input of the flake
+/// whose lock is `locks`. The name is a path of input names split on
+/// `/`, read from the root node: each segment is an input of the node
+/// the segments before it name. An input that is a string names a
+/// node, and an input that is a list follows a path of input names
+/// from the root.
+pub fn check_override(locks: &Json, input: &str, reference: &str) -> Result<(), Failure> {
+    let nodes = locks.get("nodes");
+    // A Nix that prints no lock with the metadata leaves the check to
+    // Nix.
+    if nodes.is_null() {
+        return Ok(());
+    }
+    let root = locks.get("root").as_str().unwrap_or("root").to_string();
+    let root_inputs = || {
+        let mut names: Vec<&str> = nodes
+            .get(&root)
+            .get("inputs")
+            .members()
+            .iter()
+            .map(|(name, _)| name.as_str())
+            .collect();
+        names.sort_unstable();
+        names.join(", ")
+    };
+    // The node an input of `node` leads to, or None when `node` has no
+    // such input or the input leads nowhere.
+    fn step(nodes: &Json, root: &str, node: &str, segment: &str) -> Option<String> {
+        match nodes.get(node).get("inputs").get(segment) {
+            Json::String(next) => Some(next.clone()),
+            Json::Array(path) => {
+                let mut here = root.to_string();
+                for name in path {
+                    here = step(nodes, root, &here, name.as_str()?)?;
+                }
+                Some(here)
+            }
+            _ => None,
+        }
+    }
+    let segments: Vec<&str> = input.split('/').collect();
+    let mut node = root.clone();
+    for (i, segment) in segments.iter().enumerate() {
+        match step(nodes, &root, &node, segment) {
+            Some(next) => node = next,
+            None if segments.len() == 1 => {
+                return Err(Failure(format!(
+                    "topside: --override-input {input} names no input of the flake {reference}; its inputs are {}",
+                    root_inputs()
+                )))
+            }
+            None => {
+                let above = segments[..i].join("/");
+                let what = if i == 0 {
+                    format!("the flake {reference} has no input `{segment}`")
+                } else {
+                    format!("the input `{above}` has no input `{segment}`")
+                };
+                return Err(Failure(format!(
+                    "topside: --override-input {input} names no input of the flake {reference}: {what}; its inputs are {}",
+                    root_inputs()
+                )));
+            }
+        }
+    }
+    Ok(())
 }
 
 fn run(mut command: Command) -> Result<String, Failure> {
@@ -221,5 +292,44 @@ mod tests {
             failure_message(stderr),
             "topside: nix failed:\nerror: flake 'x' does not provide attribute 'caisson'"
         );
+    }
+
+    fn locks() -> Json {
+        json::parse(
+            r#"{"root":"root","nodes":{
+              "root":{"inputs":{"caisson":"caisson","nixpkgs":"nixpkgs","hm":"hm"}},
+              "caisson":{"inputs":{"nixpkgs":"nixpkgs_2"}},
+              "nixpkgs":{},"nixpkgs_2":{},
+              "hm":{"inputs":{"nixpkgs":["nixpkgs"]}}}}"#,
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn overrides_name_inputs_of_the_lock() {
+        let locks = locks();
+        for name in ["caisson", "nixpkgs", "caisson/nixpkgs", "hm/nixpkgs"] {
+            assert!(check_override(&locks, name, ".").is_ok(), "{name}");
+        }
+    }
+
+    #[test]
+    fn an_override_that_names_no_input_is_refused() {
+        let locks = locks();
+        let Err(Failure(message)) = check_override(&locks, "nixpkgz", "path:.") else {
+            panic!("nixpkgz was not refused");
+        };
+        assert_eq!(
+            message,
+            "topside: --override-input nixpkgz names no input of the flake path:.; its inputs are caisson, hm, nixpkgs"
+        );
+        let Err(Failure(message)) = check_override(&locks, "caisson/nixpkgz", "path:.") else {
+            panic!("caisson/nixpkgz was not refused");
+        };
+        assert_eq!(
+            message,
+            "topside: --override-input caisson/nixpkgz names no input of the flake path:.: the input `caisson` has no input `nixpkgz`; its inputs are caisson, hm, nixpkgs"
+        );
+        assert!(check_override(&locks, "hm/nixpkgs/x", "path:.").is_err());
     }
 }
