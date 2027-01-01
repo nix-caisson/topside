@@ -4,7 +4,7 @@ name        category   needs   stages   description
 lab-check   lab                         the check lab-check
 
 declared
-  lab-check   the caisson top   checks: /repo/tests/check-records.nix:1
+  lab-check   the top configuration   checks: /repo/tests/check-records.nix:1
 
 categories
   build      The artifact builds.

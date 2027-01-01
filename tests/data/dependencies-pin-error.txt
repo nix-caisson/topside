@@ -1,6 +1,6 @@
 pins from flake   (refs in flake.nix, revisions in flake.lock)
 root   pin-error   (no path)   no revision
-  caisson        native   «error»   rev de3b45fb77888f76c36eb8ac51e84b99d75cea0d   narHash sha256-YvMgSVWnImonLdBxHqwWxLTkAJrIE+rZgZ/M4Ri0XFA=   (overridden «error»; follows «error»)
+  caisson        native   «error»   rev 8bde89b211ecfca3b1288e85ce4e2cb5ec6dd19f   narHash sha256-IoTI5MyhDno3zk6uKsEziFMqwgMsuLmhAZzTk7ZzgnE=   (overridden «error»; follows «error»)
   flake-parts    native   «error»   rev 31729ca8cbdb4fa927b34e5f4353e6a83f39e993   narHash sha256-glZLQlzIn1fXH6PazR2iUmTo7kzzyYSshrWhLS9TqCU=   (overridden «error»; follows «error»)
   home-manager   native   «error»   rev a26f7158fbc4aa740fcc7fa79a01e1ed29910bc2   narHash sha256-p/e37FfVifxJQJM7OiiVbUXdpj6eXmOJk34TKLKyYe4=   (overridden «error»; follows «error»)
   nixpkgs        native   «error»   rev 20b1ddd1aa5ace70c9468305030aa4f9ef79671b   narHash sha256-B44WL6h0XoLjJ41bUPJk0X5SDinLCII//6EcBLXKiJ0=   (overridden «error»; follows «error»)

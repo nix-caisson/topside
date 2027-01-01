@@ -1,2 +1,2 @@
-topside: the caisson top has no dependency named nope; its pinned dependencies are alpha, beta, caisson, gamma
+topside: the top configuration has no dependency named nope; its pinned dependencies are alpha, beta, caisson, gamma
 exit 1

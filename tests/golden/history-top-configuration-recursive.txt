@@ -1,4 +1,4 @@
-caisson top (flake-parts)
+top configuration (flake-parts)
   declaration
     flake-parts                           flake-parts                      (one unit)
     caisson.flake                         caisson: modules/flake/core

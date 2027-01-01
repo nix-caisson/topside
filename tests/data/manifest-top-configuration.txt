@@ -1,10 +1,10 @@
-caisson top (flake-parts)
-  path                           path:/repo/tests/fixture?lastModified=1798800624&narHash=sha256-8Y7AWtOddDPlIA0ngqMRWe7R%2BgyZUa0LnqAFZ/2hTOk%3D
+top configuration (flake-parts)
+  path                           path:/repo/tests/fixture?lastModified=1798802775&narHash=sha256-g8EyaPGQlQ/T4pviDrHr4FFkv/T5oHJqn6lOVdqglhE%3D
   type                           flake-parts
   name                           topside-fixture
   parent                         lib
   childless                      false
-  childlessManifest              caisson top (flake-parts), childless
+  childlessManifest              top configuration (flake-parts), childless
   value                          _module  _type  class  config  extendModules  graph  options  type   (value show)
   outputs                        checks  exports  flake  packageNames
   ancestors                      lib   (ancestor list)
@@ -24,7 +24,7 @@ caisson top (flake-parts)
   pkgSet                         no single set: evaluated once for every system   (pkgset list)
   defaultModuleImports           flake: 0 added   (selection show)
   moduleImports                  (default) modules.flake."caisson/default"   (selection show)
-  inputs                         lib  caisson top (flake-parts), childless  system x86_64-linux
+  inputs                         lib  top configuration (flake-parts), childless  system x86_64-linux
   children                       system x86_64-linux   (configuration tree)
   exportRecord                   configurations.home-manager."alice@laptop" from children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  … (4 in all)   (export list)
   checks                         x86_64-linux

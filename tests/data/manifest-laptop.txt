@@ -8,8 +8,8 @@ nixos laptop (x86_64-linux)
   childlessManifest              nixos laptop (x86_64-linux), childless
   value                          _module  _type  class  config  extendModules  graph  … (10 in all)   (value show)
   outputs                        checks  exports  images  toplevel  vm  vmWithBootLoader
-  ancestors                      lib  caisson top (flake-parts)  system x86_64-linux   (ancestor list)
-  nearest                        caisson top (flake-parts)  system x86_64-linux   (ancestor list)
+  ancestors                      lib  top configuration (flake-parts)  system x86_64-linux   (ancestor list)
+  nearest                        top configuration (flake-parts)  system x86_64-linux   (ancestor list)
   root                           no revision   (dependency list)
   dependencies                   caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib  spare   (dependency list)
   projects                       caisson
