@@ -169,6 +169,9 @@ expect_err 'cannot run the volatile checks again'
 run pass --stage nope
 expect_status 1
 expect_err 'declares no stage `nope`; its stages are online, quick'
+run pass --system x86-64-linux --no-run
+expect_status 1
+expect_err 'the check record holds no checks for `x86-64-linux`; it records x86_64-linux'
 
 if ((failures)); then
   echo "check.sh: $failures expectations failed" >&2
