@@ -34,7 +34,8 @@ usage: topside <top-configuration> [<global options>] <noun> <verb> [<argument>.
 <global options>      [--json] [--override-input <input> <ref>]...
                       [--discover-deferred]
 
-<top-configuration> stands for the options that choose the top configuration.
+<top-configuration> stands for the options that choose the top configuration,
+or, with --file, the library or package set whose manifest topside uses.
 --flake evaluates the flake's caisson.manifest output; --file evaluates
 the file and finds the manifest it carries. With neither, the top
 configuration is the flake in the nearest directory upward that holds a
@@ -110,7 +111,7 @@ const COMMANDS: &[Spec] = &[
         needed: 0,
         most: 1,
         args: "[<path>]",
-        summary: &["the chain from the top configuration and the nearest of each integration"],
+        summary: &["the chain of ancestors, outermost first, and the nearest of each integration"],
     },
     Spec {
         noun: "dependency",
@@ -375,8 +376,8 @@ with that command.
             "\
 usage: topside <top-configuration> [<global options>] ancestor list [<path>]
 
-Prints the manifest's ancestors from the top configuration down, and the
-nearest ancestor of each integration, as the record holds them.
+Prints the manifest's ancestors, outermost first, and the nearest
+ancestor of each integration, as the record holds them.
 "
         }
         "dependencies" => {
@@ -387,7 +388,8 @@ Prints the pin system and its files, the root, and each pinned
 dependency with its default updater, url, revision, and narHash. The
 root is the project's source tree, such as self of a flake. It prints
 as the location its path records, or as its store path when the root
-records no location. The project declares the dependencies and the
+records no location. For a library built without a root, such as one
+composed inside a test, the root row prints (no root). The project declares the dependencies and the
 root in its call to mkLib, and topside reads them from the manifest of
 the library that the configuration at the attribute path runs on. A
 default updater that upgrades.<name> of mkLib names is followed by its
@@ -427,7 +429,7 @@ usage: topside <top-configuration> [<global options>] history show [<path>]
 
 Prints the events whose manifest is the manifest at the attribute path,
 each with its operation, key, and origin. --ancestors prints the blocks of its ancestors
-first, from the top configuration down. --recursive adds the blocks of the manifests
+first, from the outermost manifest down. --recursive adds the blocks of the manifests
 of the configurations nested in the configuration, at any depth.
 --operation keeps the events of the operation given.
 "

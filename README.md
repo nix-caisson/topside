@@ -30,7 +30,7 @@ and writes the pin files.
 |---|---|
 | `configuration tree [<path>]` | draws the nested configurations as a tree, with the names each is published under |
 | `manifest show [<path>]` | prints every field of a manifest, each cut short |
-| `ancestor list [<path>]` | prints the chain of manifests from the top configuration down |
+| `ancestor list [<path>]` | prints the chain of manifests above a manifest, outermost first |
 | `dependency list [<path>]` | prints the dependencies, their pins, and the source tree |
 | `dependency upgrade [<dependency>...]` | moves pinned dependencies and writes the pin files |
 | `export list [<path>]` | prints the export record: each configuration's name in `configurations.<integration>.<name>`, and the names derived from it, such as `nixosConfigurations.<name>` |

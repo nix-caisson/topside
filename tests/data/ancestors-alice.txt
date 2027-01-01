@@ -1,11 +1,11 @@
 children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice  (home-manager)
-  ancestors, from the top configuration
-    lib           path:/repo/tests/fixture?lastModified=1798802775&narHash=sha256-g8EyaPGQlQ/T4pviDrHr4FFkv/T5oHJqn6lOVdqglhE%3D
-    flake-parts   path:/repo/tests/fixture?lastModified=1798802775&narHash=sha256-g8EyaPGQlQ/T4pviDrHr4FFkv/T5oHJqn6lOVdqglhE%3D
+  ancestors, outermost first
+    lib           path:/repo/tests/fixture?lastModified=1798810292&narHash=sha256-sLtfni5AKHW73ekq510n1YA7RdDeMFnNdUV/L9PIw0M%3D
+    flake-parts   path:/repo/tests/fixture?lastModified=1798810292&narHash=sha256-sLtfni5AKHW73ekq510n1YA7RdDeMFnNdUV/L9PIw0M%3D
     system        children.system.x86_64-linux
     nixos         children.system.x86_64-linux.children.nixos.laptop
     system        children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux
   nearest, by integration
-    flake-parts   path:/repo/tests/fixture?lastModified=1798802775&narHash=sha256-g8EyaPGQlQ/T4pviDrHr4FFkv/T5oHJqn6lOVdqglhE%3D
+    flake-parts   path:/repo/tests/fixture?lastModified=1798810292&narHash=sha256-sLtfni5AKHW73ekq510n1YA7RdDeMFnNdUV/L9PIw0M%3D
     nixos         children.system.x86_64-linux.children.nixos.laptop
     system        children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux
