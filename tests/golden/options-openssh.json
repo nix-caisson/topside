@@ -1033,14 +1033,6 @@
     {
       "name": "caisson-core",
       "prefix": "/nix/store/<hash>-source"
-    },
-    {
-      "name": "flake-parts",
-      "prefix": "/nix/store/<hash>-source"
-    },
-    {
-      "name": "nixpkgs-lib",
-      "prefix": "/nix/store/<hash>-source"
     }
   ]
 }

@@ -564,7 +564,8 @@ args: rec {
 
   # The store paths of the projects a file may lie in, by name: the
   # root of the top configuration, its pinned dependencies, and the inputs of the projects it
-  # lists. A file under one of them prints as `<name>: <file>`.
+  # lists. A file under one of them prints as `<name>: <file>`. An entry
+  # whose name and prefix repeat an earlier entry is dropped.
   projectsOf =
     m:
     let
@@ -592,7 +593,9 @@ args: rec {
         else
           [ ];
     in
-    builtins.filter (e: e.prefix != null) (rootEntry ++ dependencyEntries ++ projectInputs);
+    builtins.foldl' (acc: e: if builtins.elem e acc then acc else acc ++ [ e ]) [ ] (
+      builtins.filter (e: e.prefix != null) (rootEntry ++ dependencyEntries ++ projectInputs)
+    );
 
   # A name as an attribute path segment, as `nix::escape_identifier`
   # writes it: bare when it is an identifier, and otherwise a string
