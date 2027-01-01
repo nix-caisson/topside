@@ -103,7 +103,7 @@ args: rec {
     else if builtins.isAttrs v && isLib (v.lib or null) then
       phaseManifest v.lib.caisson
     else
-      throw "topside: the value holds no caisson manifest (a manifest, `caisson.manifest`, `config.caisson.manifest`, or a lib with phase manifests)";
+      throw "topside: the value holds no caisson manifest: it is not a manifest, `caisson.manifest`, `config.caisson.manifest`, a library that caisson composed, or a package set whose `lib` is one";
 
   # A deferred configuration as its parent holds it under `children`:
   # the entry that `deferChild` of caisson-core makes, with `finalize`.
