@@ -526,7 +526,7 @@ Prints how the package at the attribute path <package> of the set was
 made: the steps from the last override down to the callPackage, each
 with the names it touched and its position, and at the bottom the
 function's file, the package set it was called in, and the arguments it
-took from the scope of the call: the package set, or a scope in it such
+took from the call's scope: the package set, or a scope in it such
 as python3Packages. The package config keeps a traced copy of the set, which
 records the callPackage and override steps, and the chain is read from
 that copy. topside refuses the chain when the package's drvPath in the

@@ -16,7 +16,7 @@ let
     }
     // (if entry ? project then { inherit (entry) project; } else { });
   # What the configuration adds, by class, to the default selections
-  # that `caisson.<option>.extraDefaultModuleImports` reaches.
+  # through `caisson.<option>.extraDefaultModuleImports`.
   addedThrough =
     option:
     builtins.mapAttrs (_: map fileOf) ((manifest.${option} or { }).extraDefaultModuleImports or { });
