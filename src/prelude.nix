@@ -817,4 +817,37 @@ args: rec {
         e: (e.operation or null) == "declaration" && (e.manifest or [ ]) == path && (e.type or null) == type
       ) (m.history or [ ])
     );
+
+  # `value`, or the refusal that the manifest `m` records, raised. A
+  # refused configuration takes its record from an evaluation of
+  # caisson's options alone, so a query of that record fails instead.
+  unlessRefused =
+    m: value:
+    if (m.refusal or null) != null then
+      throw "topside: caisson refuses the configuration at `${args.manifestPathText}`: ${m.refusal}"
+    else
+      value;
+
+  # For each module of the import graph of a manifest that is keyed as
+  # a declaration event is keyed (`caisson.<…>`), its key and the files
+  # that it and its imports hold. A manifest with no graph, or whose
+  # graph throws, gives none.
+  holdersOf =
+    m:
+    let
+      graph = m.graph or ((m.value or { }).graph or null);
+      nodesOf = n: [ n ] ++ builtins.concatMap nodesOf (n.imports or [ ]);
+      filesOf = n: [ (toString n.file) ] ++ builtins.concatMap filesOf (n.imports or [ ]);
+      isEventKey = n: builtins.isString (n.key or null) && builtins.substring 0 8 n.key == "caisson.";
+      holders =
+        if graph == null then
+          [ ]
+        else
+          map (n: {
+            inherit (n) key;
+            files = filesOf n;
+          }) (builtins.filter isEventKey (builtins.concatMap nodesOf graph));
+      forced = builtins.tryEval (builtins.deepSeq holders holders);
+    in
+    if forced.success then forced.value else [ ];
 }

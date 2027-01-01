@@ -139,7 +139,16 @@ files:
 - `tests/deferred.nix`, a deferred configuration whose discovery
   program is built from the nixpkgs the fixture pins;
 - `tests/libs.nix`, composed libraries built from the caisson the
-  fixture locks, one of them with pins that throw.
+  fixture locks, one of them with pins that throw;
+- `tests/tags.nix`, a hand-written manifest whose child configurations
+  throw when they are evaluated, for `tag list`, which takes their tags
+  from their declarations;
+- `tests/selections.nix`, a hand-written manifest whose selection
+  records name files with a project, with a null project, and without
+  a project;
+- `tests/checks`, the top configuration that `tests/check.sh` builds;
+- `tests/refused.nix`, a top configuration built from the caisson the
+  fixture locks, with a NixOS configuration that caisson refuses.
 
 `tests/golden.sh --update` rewrites the golden files and the captures
 in `tests/data` from the runs. Arguments `--override-input <input>
@@ -174,14 +183,18 @@ marker is there, fails again while the marker stays, and passes again.
 
 `tests/upgrade.sh` runs `dependency upgrade` on temporary copies of the
 top configurations in `tests/upgrade`. One is a flake, one is a flakeless
-top configuration whose pins npins keeps, and one is a flakeless top configuration
-whose pins `pins.flake-compat` reads from a flake.lock. The last lies
-in a subdirectory of its root, which holds the flake.lock. The script
+top configuration whose pins npins keeps, one is a flakeless top configuration
+whose pins `pins.flake-compat` reads from a flake.lock, one is a flake
+with a `path` input, and one is a flakeless top configuration whose pins
+`pins.flake` takes from that flake's inputs. The one whose pins
+`pins.flake-compat` reads lies in a subdirectory of its root, which
+holds the flake.lock. The script
 runs topside on it from another directory. The flake also holds a
 dependency without a pin. A run of every dependency leaves that
 dependency out, and topside refuses a run that names it. The pinned
 dependencies of the top configurations are local git repositories that the
-script creates and moves on before running topside. Their commits have
+script creates and moves on before running topside, except the `path`
+input, a local directory whose files the script changes. Their commits have
 fixed dates, so their revisions are the same on every run. The script
 compares what each run prints with `tests/golden/upgrade-*.txt` and
 checks the pin files the run wrote, or left alone under `--dry-run`
@@ -191,8 +204,11 @@ under npins, so the runs without `--updater` use the defaults, and a
 run with `--updater` marks the override. The cases cover native moves and `tag`
 under each pin system, `release` under npins and, on a forge whose
 answers are files the script writes, under a flake, a url that
-`flake.nix` writes twice, a pattern no tag matches, and an argument an
-updater does not take. Updaters the script installs in a temporary
+`flake.nix` writes twice, a pattern no tag matches, an argument an
+updater does not take, a `path` input that moves by its narHash, a
+dependency named twice, a flake in the Nix store, a `pins.flake` pin
+with no directory, and a flake with no flake.lock, which `dependency
+list` and `--dry-run` leave without one. Updaters the script installs in a temporary
 updaters file cover a tag that moved between the answer and the write,
 under each pin system, with the pin files checked to be put back, and
 the environment an updater receives, checked to hold the token for the

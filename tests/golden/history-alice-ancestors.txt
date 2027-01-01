@@ -190,11 +190,11 @@ nixos laptop (x86_64-linux)
     caisson.nixos.flakeSource         caisson: caisson-nixos:flakeSource
 home-manager alice (x86_64-linux) in nixos laptop
   declaration
-    caisson.homeManager                     caisson: modules/homeManager/core
-    modules.homeManager."caisson/core"      caisson: modules/homeManager/core
-    modules.homeManager."caisson/default"   caisson: modules/homeManager/default   (class default)
-    modules.homeManager.nixos-parent        caisson: modules/homeManager/nixos-parent
-    configs.home-manager.alice              topside-fixture: configs/home-manager/alice
-    caisson.homeManager.path                caisson: caisson-home-manager:path
-    caisson.homeManager.username            caisson: caisson-home-manager:username
-    home-manager                            home-manager: modules/modules.nix      (one unit)
+    caisson.homeManager                          caisson: modules/homeManager/core
+    modules.homeManager."caisson/core"           caisson: modules/homeManager/core
+    modules.homeManager."caisson/default"        caisson: modules/homeManager/default   (class default)
+    modules.homeManager."caisson/nixos-parent"   caisson: modules/homeManager/nixos-parent
+    configs.home-manager.alice                   topside-fixture: configs/home-manager/alice
+    caisson.homeManager.path                     caisson: caisson-home-manager:path
+    caisson.homeManager.username                 caisson: caisson-home-manager:username
+    home-manager                                 home-manager: modules/modules.nix      (one unit)

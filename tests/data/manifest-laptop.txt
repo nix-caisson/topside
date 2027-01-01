@@ -57,6 +57,7 @@ nixos laptop (x86_64-linux)
   libOverlayProjects             "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
   nearestPending                 excludedDefaultModuleImports  excludedDefaultTags  … (4 in all)
   pkgOverlayProjects             default
+  refusal                        null
   registryEntries                "modules.generic.caisson/activation-marker"  … (8 in all)
   sourceDirProjects              { }
   sourceDirs                     { }

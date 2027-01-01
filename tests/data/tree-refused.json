@@ -1,0 +1,109 @@
+{
+  "exportRecord": [
+    {
+      "derivedFrom": null,
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "box",
+            "type": "nixos"
+          }
+        ]
+      },
+      "path": [
+        "configurations",
+        "nixos",
+        "box"
+      ]
+    },
+    {
+      "derivedFrom": [
+        "configurations",
+        "nixos",
+        "box"
+      ],
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "box",
+            "type": "nixos"
+          }
+        ]
+      },
+      "path": [
+        "nixosConfigurations",
+        "box"
+      ]
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "pkgSets": {
+    "default": {
+      "sets": [
+        "x86_64-linux"
+      ],
+      "systems": [
+        "x86_64-linux"
+      ]
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [],
+        "name": "rack",
+        "path": [
+          "children",
+          "structural",
+          "rack"
+        ],
+        "system": null,
+        "type": "structural"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "name": "box",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "box"
+            ],
+            "stopped": true,
+            "system": "x86_64-linux",
+            "type": "nixos",
+            "status": "failed: error: caisson.nixos: the nixos configuration `box` for x86_64-linux has no `nixos` ecosystem source."
+          }
+        ],
+        "name": "x86_64-linux",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux"
+        ],
+        "system": "x86_64-linux",
+        "type": "system"
+      }
+    ],
+    "name": "refused",
+    "path": [],
+    "system": null,
+    "type": "structural"
+  }
+}

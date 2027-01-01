@@ -125,5 +125,6 @@ in
   highestPrio = if crossed then null else o.highestPrio or null;
   inherit priorityNames;
   events = declarationEventsOf manifest;
+  holders = holdersOf manifest;
   projects = projectsOf manifest;
 }

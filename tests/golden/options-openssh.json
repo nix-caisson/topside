@@ -141,6 +141,69 @@
       "type": "nixos"
     }
   ],
+  "holders": [
+    {
+      "files": [
+        "/nix/store/<hash>-source/lib-overlays/nixos/default.nix",
+        "/nix/store/<hash>-source/lib-overlays/nixos/default.nix",
+        "/nix/store/<hash>-source/lib-overlays/nixos/default.nix",
+        "/nix/store/<hash>-source/modules/nixos/core",
+        "/nix/store/<hash>-source/modules/nixos/core",
+        "/nix/store/<hash>-source/modules/nixos/core",
+        "/nix/store/<hash>-source/modules/nixos/core",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson/manifest.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/checkCategories.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/checkStages.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson/children.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/evalDataDirs.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/exportedChecks.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/exports.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/forChildren.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/forDirectChildren.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/forNearestChildren.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/libOverlays.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/modules.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/pkgOverlays.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/sourceDirs.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/nixos/core",
+        "/nix/store/<hash>-source/modules/nixos/core",
+        "/nix/store/<hash>-source/modules/generic/top-level-checks",
+        "/nix/store/<hash>-source/modules/generic/top-level-checks"
+      ],
+      "key": "caisson.nixos"
+    },
+    {
+      "files": [
+        "caisson-nixos:pkgSet",
+        "caisson-nixos:pkgSet"
+      ],
+      "key": "caisson.nixos.pkgSet"
+    },
+    {
+      "files": [
+        "caisson-nixos:pkgSet"
+      ],
+      "key": "caisson.nixos.pkgSet:anon-1"
+    },
+    {
+      "files": [
+        "caisson-nixos:flakeSource",
+        "caisson-nixos:flakeSource"
+      ],
+      "key": "caisson.nixos.flakeSource"
+    },
+    {
+      "files": [
+        "caisson-nixos:flakeSource"
+      ],
+      "key": "caisson.nixos.flakeSource:anon-1"
+    }
+  ],
   "manifest": {
     "kind": "path",
     "path": [

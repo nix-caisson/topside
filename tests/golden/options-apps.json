@@ -67,6 +67,56 @@
       "type": "flake-parts"
     }
   ],
+  "holders": [
+    {
+      "files": [
+        "topside-fixture",
+        "topside-fixture",
+        "topside-fixture",
+        "/nix/store/<hash>-source/modules/flake/core",
+        "/nix/store/<hash>-source/modules/flake/core",
+        "/nix/store/<hash>-source/modules/flake/core",
+        "/nix/store/<hash>-source/modules/flake/core",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson/manifest.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/checkCategories.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/checkStages.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson/children.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/evalDataDirs.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/exportedChecks.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/exports.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/forChildren.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/forDirectChildren.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/forNearestChildren.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/libOverlays.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/modules.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/pkgOverlays.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/sourceDirs.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/flake/core/caisson",
+        "/nix/store/<hash>-source/modules/flake/core/caisson/exports.nix",
+        "/nix/store/<hash>-source/modules/flake/core/caisson/systems.nix",
+        "/nix/store/<hash>-source/modules/flake/core/perSystem.nix"
+      ],
+      "key": "caisson.flake"
+    },
+    {
+      "files": [
+        "caisson-flake-parts:pkgSet",
+        "caisson-flake-parts:pkgSet"
+      ],
+      "key": "caisson.flake.pkgSet"
+    },
+    {
+      "files": [
+        "caisson-flake-parts:pkgSet"
+      ],
+      "key": "caisson.flake.pkgSet:anon-1"
+    }
+  ],
   "manifest": {
     "kind": "top",
     "path": [],

@@ -11,4 +11,4 @@ home.homeDirectory  in children.system.x86_64-linux.children.nixos.laptop.childr
   declared
     home-manager: modules/home-environment.nix:213:5   home-manager   (one unit)
   defined, highest priority 100 (defaultOverridePriority)
-    "/home/alice"   caisson: modules/homeManager/nixos-parent   modules.homeManager.nixos-parent
+    "/home/alice"   caisson: modules/homeManager/nixos-parent   modules.homeManager."caisson/nixos-parent"

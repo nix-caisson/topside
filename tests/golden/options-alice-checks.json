@@ -1,0 +1,391 @@
+{
+  "events": [
+    {
+      "index": 0,
+      "key": "caisson.homeManager",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/homeManager/core",
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 1,
+      "key": "modules.homeManager.caisson/core",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/homeManager/core",
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 2,
+      "key": "modules.homeManager.caisson/default",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/homeManager/default",
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 3,
+      "key": "modules.homeManager.caisson/nixos-parent",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/homeManager/nixos-parent",
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 4,
+      "key": "configs.home-manager.alice",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "configs/home-manager/alice",
+        "project": "topside-fixture"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 5,
+      "key": "caisson.homeManager.path",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-home-manager:path",
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 6,
+      "key": "caisson.homeManager.username",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-home-manager:username",
+        "project": "caisson"
+      },
+      "type": "home-manager"
+    },
+    {
+      "index": 7,
+      "key": "home-manager",
+      "manifest": [
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "laptop",
+          "type": "nixos"
+        },
+        {
+          "name": "x86_64-linux",
+          "type": "system"
+        },
+        {
+          "name": "alice",
+          "type": "home-manager"
+        }
+      ],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/modules.nix",
+        "project": "home-manager"
+      },
+      "type": "home-manager"
+    }
+  ],
+  "holders": [
+    {
+      "files": [
+        "<unknown-file>",
+        "<unknown-file>",
+        "<unknown-file>",
+        "/nix/store/<hash>-source/modules/homeManager/core",
+        "/nix/store/<hash>-source/modules/homeManager/core",
+        "/nix/store/<hash>-source/modules/homeManager/core",
+        "/nix/store/<hash>-source/modules/homeManager/core",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson/manifest.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/checkCategories.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/checkStages.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson/children.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/evalDataDirs.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/exportedChecks.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/exports.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/forChildren.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/forDirectChildren.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/forNearestChildren.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/libOverlays.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/modules.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/pkgOverlays.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson/sourceDirs.nix",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/generic/caisson",
+        "/nix/store/<hash>-source/modules/homeManager/core",
+        "/nix/store/<hash>-source/modules/homeManager/core",
+        "/nix/store/<hash>-source/modules/generic/top-level-checks",
+        "/nix/store/<hash>-source/modules/generic/top-level-checks"
+      ],
+      "key": "caisson.homeManager"
+    },
+    {
+      "files": [
+        "caisson-home-manager:path",
+        "caisson-home-manager:path"
+      ],
+      "key": "caisson.homeManager.path"
+    },
+    {
+      "files": [
+        "caisson-home-manager:path"
+      ],
+      "key": "caisson.homeManager.path:anon-1"
+    },
+    {
+      "files": [
+        "caisson-home-manager:username",
+        "caisson-home-manager:username"
+      ],
+      "key": "caisson.homeManager.username"
+    },
+    {
+      "files": [
+        "caisson-home-manager:username"
+      ],
+      "key": "caisson.homeManager.username:anon-1"
+    }
+  ],
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "nixos",
+      "laptop",
+      "children",
+      "system",
+      "x86_64-linux",
+      "children",
+      "home-manager",
+      "alice"
+    ],
+    "type": "home-manager"
+  },
+  "options": [
+    {
+      "declarations": [
+        {
+          "column": 3,
+          "file": "/nix/store/<hash>-source/modules/generic/caisson/checkStages.nix",
+          "line": 11
+        }
+      ],
+      "loc": [
+        "caisson",
+        "checkStages"
+      ],
+      "type": "attribute set of (submodule)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/modules/generic/caisson/types.nix",
+          "line": 274
+        }
+      ],
+      "loc": [
+        "caisson",
+        "checkStages",
+        "<name>",
+        "description"
+      ],
+      "type": "string"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/<hash>-source/modules/generic/caisson/types.nix",
+          "line": 279
+        }
+      ],
+      "loc": [
+        "caisson",
+        "checkStages",
+        "<name>",
+        "select"
+      ],
+      "type": "function that evaluates to a(n) boolean"
+    }
+  ],
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "spare",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/<hash>-source"
+    }
+  ]
+}

@@ -205,6 +205,9 @@ check value-hostname value show "$laptop" config.networking.hostName
 check value-unfree value show pkgSets.other config.allowUnfree
 check value-version value show "$set_x86" hello.version
 check options-openssh option list "$laptop" openssh
+# Options declared in files that the module of a declaration event
+# imports, which no event's file or directory holds.
+check options-alice-checks option list "$alice" caisson.checkStages
 # Options that flake-parts declares in a module recorded with no file.
 check options-apps option list . perSystem.apps
 check option-openssh option show "$laptop" services.openssh.enable
@@ -298,6 +301,16 @@ check error-profiles profile list children.nixos.laptop
 # their project, with a null project, and without a project.
 top=(--file tests/selections.nix)
 check selections-projects selection show children.nixos.laptop
+
+# The refused configuration of tests/refused.nix: the NixOS
+# configuration `box`, which has no `nixos` ecosystem source. Its line
+# of `configuration tree` ends with the refusal, and `selection show`
+# and `history show` fail with it.
+top=(--file tests/refused.nix)
+box=children.system.x86_64-linux.children.nixos.box
+check tree-refused configuration tree
+check error-selections-refused selection show "$box"
+check error-history-refused history show "$box"
 
 # The checks of tests/checks, the top configuration tests/check.sh builds:
 # a volatile category, stages, and a check that requires a system

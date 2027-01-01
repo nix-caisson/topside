@@ -352,7 +352,8 @@ A deferred configuration ends its line with where its args came from,
 and its child configurations follow it. A configuration whose
 evaluation waits for an arg topside lacks ends its line as blocked on
 that arg, and a configuration that fails with another error as failed.
---discover-deferred finds the args first.
+A configuration that caisson refuses ends its line as failed, with the
+refusal. --discover-deferred finds the args first.
 
 The package configs are not drawn; pkgset list prints them. --json
 prints the data the command read: the tree, the export record of the
@@ -431,7 +432,8 @@ Prints the events whose manifest is the manifest at the attribute path,
 each with its operation, key, and origin. --ancestors prints the blocks of its ancestors
 first, from the outermost manifest down. --recursive adds the blocks of the manifests
 of the configurations nested in the configuration, at any depth.
---operation keeps the events of the operation given.
+--operation keeps the events of the operation given. A configuration
+that caisson refuses fails with the refusal.
 "
         }
         "selections" => {
@@ -445,7 +447,8 @@ default, the default appended to, or a reset), the default selection the
 configuration gets with the level and file that added each entry, and
 what the configuration adds to the defaults of its descendants, each
 addition with the option that adds it: caisson.forChildren,
-caisson.forNearestChildren, or caisson.forDirectChildren.
+caisson.forNearestChildren, or caisson.forDirectChildren. A
+configuration that caisson refuses fails with the refusal.
 "
         }
         "ecosystems" => {

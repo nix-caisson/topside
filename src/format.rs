@@ -368,36 +368,54 @@ fn origin(o: &Json) -> String {
 /// The declaration event whose module holds `file`: the event of the
 /// same project whose file, or directory for a file ending in `.nix`,
 /// is the longest that contains it. An event with no file holds every
-/// file of its project.
-fn tag_of(events: &Json, projects: &Json, file: &str) -> Option<String> {
-    let located = located(projects, file);
-    let (project, rel) = located.split_once(": ")?;
-    let mut best: Option<(usize, String)> = None;
-    for event in events.as_array() {
-        let o = event.get("origin");
-        if o.get("project").as_str() != Some(project) {
-            continue;
+/// file of its project. Where no event's file or directory contains
+/// `file`, it is the event whose module imports `file`, as `holders`
+/// gives the files of each module of the import graph by key, and of
+/// several such modules, the one that holds the fewest files.
+fn tag_of(events: &Json, holders: &Json, projects: &Json, file: &str) -> Option<String> {
+    let tag = |event: &Json| {
+        let operation = event.get("operation").text();
+        let key = event_key(&operation, event.get("key").as_str());
+        match event_annotation(&operation, event.get("key").as_str()) {
+            Some(note) => format!("{key}   {note}"),
+            None => key,
         }
-        let event_file = o.get("file").as_str().unwrap_or("");
-        let prefix = if event_file.ends_with(".nix") {
-            event_file.rsplit_once('/').map(|(d, _)| d).unwrap_or("")
-        } else {
-            event_file
-        };
-        let holds = rel == event_file
-            || prefix.is_empty()
-            || rel.strip_prefix(prefix).is_some_and(|r| r.starts_with('/'));
-        if holds && best.as_ref().is_none_or(|(len, _)| prefix.len() > *len) {
-            let operation = event.get("operation").text();
-            let key = event_key(&operation, event.get("key").as_str());
-            let tag = match event_annotation(&operation, event.get("key").as_str()) {
-                Some(note) => format!("{key}   {note}"),
-                None => key,
+    };
+    let located = located(projects, file);
+    let mut best: Option<(usize, String)> = None;
+    if let Some((project, rel)) = located.split_once(": ") {
+        for event in events.as_array() {
+            let o = event.get("origin");
+            if o.get("project").as_str() != Some(project) {
+                continue;
+            }
+            let event_file = o.get("file").as_str().unwrap_or("");
+            let prefix = if event_file.ends_with(".nix") {
+                event_file.rsplit_once('/').map(|(d, _)| d).unwrap_or("")
+            } else {
+                event_file
             };
-            best = Some((prefix.len(), tag));
+            let holds = rel == event_file
+                || prefix.is_empty()
+                || rel.strip_prefix(prefix).is_some_and(|r| r.starts_with('/'));
+            if holds && best.as_ref().is_none_or(|(len, _)| prefix.len() > *len) {
+                best = Some((prefix.len(), tag(event)));
+            }
         }
     }
-    best.map(|(_, tag)| tag)
+    best.map(|(_, tag)| tag).or_else(|| {
+        let holder = holders
+            .as_array()
+            .iter()
+            .filter(|h| h.get("files").strings().contains(&file))
+            .min_by_key(|h| h.get("files").as_array().len())?;
+        let key = holder.get("key").as_str()?;
+        let event = events
+            .as_array()
+            .iter()
+            .find(|e| e.get("key").as_str() == Some(key))?;
+        Some(tag(event))
+    })
 }
 
 // ---------------------------------------------------------------- tree
@@ -1780,6 +1798,7 @@ pub fn namespace(ctx: &Ctx, data: &Json) -> String {
 pub fn options(data: &Json) -> String {
     let projects = data.get("projects");
     let events = data.get("events");
+    let holders = data.get("holders");
     let rows: Vec<Vec<String>> = data
         .get("options")
         .as_array()
@@ -1799,7 +1818,10 @@ pub fn options(data: &Json) -> String {
                     place.push_str(&format!(" (+{})", declarations.len() - 1));
                 }
                 row.push(place);
-                row.push(tag_of(events, projects, &first.get("file").text()).unwrap_or_default());
+                row.push(
+                    tag_of(events, holders, projects, &first.get("file").text())
+                        .unwrap_or_default(),
+                );
             }
             row
         })
@@ -1850,6 +1872,7 @@ fn documented(text: &Json) -> String {
 pub fn option(ctx: &Ctx, data: &Json) -> String {
     let projects = data.get("projects");
     let events = data.get("events");
+    let holders = data.get("holders");
     let mut out = format!(
         "{}  in {}\n",
         nix::attr_path(&data.get("path").strings()),
@@ -1895,7 +1918,7 @@ pub fn option(ctx: &Ctx, data: &Json) -> String {
         .map(|d| {
             vec![
                 position(projects, d),
-                tag_of(events, projects, &d.get("file").text()).unwrap_or_default(),
+                tag_of(events, holders, projects, &d.get("file").text()).unwrap_or_default(),
             ]
         })
         .collect();
@@ -1943,7 +1966,7 @@ pub fn option(ctx: &Ctx, data: &Json) -> String {
             vec![
                 nix::value_short(d.get("value"), 60),
                 located(projects, &file),
-                tag_of(events, projects, &file).unwrap_or_default(),
+                tag_of(events, holders, projects, &file).unwrap_or_default(),
             ]
         })
         .collect();
@@ -2099,6 +2122,44 @@ mod tests {
             "/nix/store/bbb-sourcex/y"
         );
         assert_eq!(located(&projects, "/etc/z"), "/etc/z");
+    }
+
+    // A file that no event's file or directory contains is tagged with
+    // the event whose module imports it, the one with the fewest files.
+    #[test]
+    fn a_file_is_tagged_with_the_event_whose_module_imports_it() {
+        let projects =
+            crate::json::parse(r#"[{"name":"caisson","prefix":"/nix/store/bbb-source"}]"#).unwrap();
+        let events = crate::json::parse(
+            r#"[
+              {"operation":"declaration","key":"caisson.homeManager","origin":{"project":"caisson","file":"modules/homeManager/core"}},
+              {"operation":"declaration","key":"caisson.outer","origin":{"project":"caisson","file":"modules/outer"}}
+            ]"#,
+        )
+        .unwrap();
+        let holders = crate::json::parse(
+            r#"[
+              {"key":"caisson.outer","files":["/nix/store/bbb-source/modules/outer","/nix/store/bbb-source/modules/homeManager/core","/nix/store/bbb-source/modules/generic/caisson/checks.nix"]},
+              {"key":"caisson.homeManager","files":["/nix/store/bbb-source/modules/homeManager/core","/nix/store/bbb-source/modules/generic/caisson/checks.nix"]}
+            ]"#,
+        )
+        .unwrap();
+        let generic = "/nix/store/bbb-source/modules/generic/caisson/checks.nix";
+        assert_eq!(
+            tag_of(&events, &holders, &projects, generic).as_deref(),
+            Some("caisson.homeManager")
+        );
+        assert_eq!(tag_of(&events, &Json::Null, &projects, generic), None);
+        assert_eq!(
+            tag_of(
+                &events,
+                &holders,
+                &projects,
+                "/nix/store/bbb-source/modules/outer/x.nix"
+            )
+            .as_deref(),
+            Some("caisson.outer")
+        );
     }
 
     #[test]
