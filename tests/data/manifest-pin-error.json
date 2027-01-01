@@ -1,0 +1,641 @@
+{
+  "fields": {
+    "ancestors": {
+      "special": true,
+      "summary": []
+    },
+    "childless": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": false
+      }
+    },
+    "children": {
+      "special": true,
+      "summary": {}
+    },
+    "configs": {
+      "special": true,
+      "summary": {}
+    },
+    "defaultEcosystemSrc": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "defaultEcosystemSrcNames": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "dependencies": {
+      "special": true,
+      "summary": {
+        "caisson": {
+          "overridden": {
+            "__topside": "error"
+          }
+        },
+        "flake-parts": {
+          "overridden": {
+            "__topside": "error"
+          }
+        },
+        "home-manager": {
+          "overridden": {
+            "__topside": "error"
+          }
+        },
+        "nixpkgs": {
+          "overridden": {
+            "__topside": "error"
+          }
+        },
+        "nixpkgs-lib": {
+          "overridden": {
+            "__topside": "error"
+          }
+        },
+        "spare": {
+          "overridden": {
+            "__topside": "error"
+          }
+        }
+      }
+    },
+    "entries": {
+      "special": true,
+      "summary": [
+        {
+          "key": "caisson-core/attrsets",
+          "opaque": false
+        },
+        {
+          "key": "caisson-core/compose",
+          "opaque": false
+        },
+        {
+          "key": "caisson-core/functions",
+          "opaque": false
+        },
+        {
+          "key": "caisson-core/lifecycle",
+          "opaque": false
+        },
+        {
+          "key": "caisson-core/lists",
+          "opaque": false
+        },
+        {
+          "key": "caisson-core/readers",
+          "opaque": false
+        },
+        {
+          "key": "caisson-core/resolve",
+          "opaque": false
+        },
+        {
+          "key": "caisson-core/strings",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nixpkgs-lib",
+          "opaque": false
+        },
+        {
+          "key": "caisson/framework",
+          "opaque": false
+        },
+        {
+          "key": "caisson/integrations",
+          "opaque": false
+        },
+        {
+          "key": "caisson/caisson-colmena",
+          "opaque": false
+        },
+        {
+          "key": "caisson/caisson-disko",
+          "opaque": false
+        },
+        {
+          "key": "caisson/caisson-facter",
+          "opaque": false
+        },
+        {
+          "key": "caisson/caisson-microvm",
+          "opaque": false
+        },
+        {
+          "key": "caisson/caisson-nixops4-resource",
+          "opaque": false
+        },
+        {
+          "key": "caisson/caisson-nixops4-composite",
+          "opaque": false
+        },
+        {
+          "key": "caisson/colmena",
+          "opaque": false
+        },
+        {
+          "key": "caisson/disko",
+          "opaque": false
+        },
+        {
+          "key": "caisson/flake-parts",
+          "opaque": false
+        },
+        {
+          "key": "caisson/hjem",
+          "opaque": false
+        },
+        {
+          "key": "caisson/home-manager",
+          "opaque": false
+        },
+        {
+          "key": "caisson/home-manager-minimal",
+          "opaque": false
+        },
+        {
+          "key": "caisson/kubenix",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nixos",
+          "opaque": false
+        },
+        {
+          "key": "caisson/microvm",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nemacs",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nix-darwin",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nix-topology",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nix-unit",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nixidy",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nixops4",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nixos-minimal",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nixos-test",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nixpkgs",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nixvim",
+          "opaque": false
+        },
+        {
+          "key": "caisson/nvf",
+          "opaque": false
+        },
+        {
+          "key": "caisson/structural",
+          "opaque": false
+        },
+        {
+          "key": "caisson/system-manager",
+          "opaque": false
+        },
+        {
+          "key": "caisson/terranix",
+          "opaque": false
+        },
+        {
+          "key": "caisson/treefmt-nix",
+          "opaque": false
+        },
+        {
+          "key": "caisson/core",
+          "opaque": false
+        },
+        {
+          "key": "caisson/tooling",
+          "opaque": false
+        },
+        {
+          "key": "caisson/default",
+          "opaque": false
+        }
+      ]
+    },
+    "evalDataDirProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "evalDataDirs": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "history": {
+      "special": true,
+      "summary": {
+        "inherited": 0,
+        "own": 163,
+        "total": 163
+      }
+    },
+    "inputs": {
+      "special": true,
+      "summary": []
+    },
+    "libOverlayImports": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "act",
+          "core",
+          "default",
+          "selected"
+        ]
+      }
+    },
+    "libOverlayProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "caisson-core/attrsets",
+          "caisson-core/compose",
+          "caisson-core/functions",
+          "caisson-core/lifecycle",
+          "caisson-core/lists",
+          "caisson-core/readers",
+          "caisson-core/resolve",
+          "caisson-core/strings",
+          "caisson/caisson-colmena",
+          "caisson/caisson-disko",
+          "caisson/caisson-facter",
+          "caisson/caisson-microvm",
+          "caisson/caisson-nixops4-composite",
+          "caisson/caisson-nixops4-resource",
+          "caisson/colmena",
+          "caisson/core",
+          "caisson/default",
+          "caisson/disko",
+          "caisson/flake-parts",
+          "caisson/framework",
+          "caisson/hjem",
+          "caisson/home-manager",
+          "caisson/home-manager-minimal",
+          "caisson/integrations",
+          "caisson/kubenix",
+          "caisson/microvm",
+          "caisson/nemacs",
+          "caisson/nix-darwin",
+          "caisson/nix-topology",
+          "caisson/nix-unit",
+          "caisson/nixidy",
+          "caisson/nixops4",
+          "caisson/nixos",
+          "caisson/nixos-minimal",
+          "caisson/nixos-test",
+          "caisson/nixpkgs",
+          "caisson/nixpkgs-lib",
+          "caisson/nixvim",
+          "caisson/nvf",
+          "caisson/structural",
+          "caisson/system-manager",
+          "caisson/terranix",
+          "caisson/tooling",
+          "caisson/treefmt-nix"
+        ]
+      }
+    },
+    "libOverlays": {
+      "special": true,
+      "summary": [
+        "caisson-core/attrsets",
+        "caisson-core/compose",
+        "caisson-core/functions",
+        "caisson-core/lifecycle",
+        "caisson-core/lists",
+        "caisson-core/readers",
+        "caisson-core/resolve",
+        "caisson-core/strings",
+        "caisson/caisson-colmena",
+        "caisson/caisson-disko",
+        "caisson/caisson-facter",
+        "caisson/caisson-microvm",
+        "caisson/caisson-nixops4-composite",
+        "caisson/caisson-nixops4-resource",
+        "caisson/colmena",
+        "caisson/core",
+        "caisson/default",
+        "caisson/disko",
+        "caisson/flake-parts",
+        "caisson/framework",
+        "caisson/hjem",
+        "caisson/home-manager",
+        "caisson/home-manager-minimal",
+        "caisson/integrations",
+        "caisson/kubenix",
+        "caisson/microvm",
+        "caisson/nemacs",
+        "caisson/nix-darwin",
+        "caisson/nix-topology",
+        "caisson/nix-unit",
+        "caisson/nixidy",
+        "caisson/nixops4",
+        "caisson/nixos",
+        "caisson/nixos-minimal",
+        "caisson/nixos-test",
+        "caisson/nixpkgs",
+        "caisson/nixpkgs-lib",
+        "caisson/nixvim",
+        "caisson/nvf",
+        "caisson/structural",
+        "caisson/system-manager",
+        "caisson/terranix",
+        "caisson/tooling",
+        "caisson/treefmt-nix"
+      ]
+    },
+    "moduleProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "caisson-colmena",
+          "caisson-disko",
+          "caisson-facter",
+          "caisson-microvm",
+          "caisson-nixops4-composite",
+          "caisson-nixops4-resource",
+          "colmena",
+          "darwin",
+          "disko",
+          "flake",
+          "generic",
+          "hjem",
+          "homeManager",
+          "kubenix",
+          "nemacs",
+          "nixUnit",
+          "nixidy",
+          "nixops4Component",
+          "nixos",
+          "nixosTest",
+          "nixvim",
+          "nvf",
+          "structural",
+          "systemManager",
+          "terranix",
+          "topology",
+          "treefmt"
+        ]
+      }
+    },
+    "modules": {
+      "special": true,
+      "summary": {
+        "caisson-colmena": [
+          "caisson/core",
+          "caisson/default"
+        ],
+        "caisson-disko": [
+          "caisson/caisson-facter-hardware",
+          "caisson/core",
+          "caisson/default"
+        ],
+        "caisson-facter": [
+          "caisson/core",
+          "caisson/default"
+        ],
+        "caisson-microvm": [
+          "caisson/core",
+          "caisson/default"
+        ],
+        "caisson-nixops4-composite": [
+          "caisson/core"
+        ],
+        "caisson-nixops4-resource": [
+          "caisson/core",
+          "caisson/default",
+          "caisson/nixos"
+        ],
+        "colmena": [
+          "caisson/core"
+        ],
+        "darwin": [
+          "caisson/core",
+          "caisson/default",
+          "caisson/hjem-activation",
+          "caisson/home-manager-activation",
+          "caisson/profile-activation"
+        ],
+        "disko": [
+          "caisson/core",
+          "caisson/default"
+        ],
+        "flake": [
+          "caisson/core",
+          "caisson/default",
+          "caisson/nixpkgs"
+        ],
+        "generic": [
+          "caisson/activation-marker",
+          "caisson/caisson",
+          "caisson/drift-warning",
+          "caisson/hjem-activation",
+          "caisson/home-manager-activation",
+          "caisson/profile-activation",
+          "caisson/top-level-checks"
+        ],
+        "hjem": [
+          "caisson/activation-marker",
+          "caisson/core",
+          "caisson/darwin-parent",
+          "caisson/default",
+          "caisson/nixos-parent",
+          "caisson/profile-activation"
+        ],
+        "homeManager": [
+          "caisson/activation-drift",
+          "caisson/activation-marker",
+          "caisson/core",
+          "caisson/darwin-parent",
+          "caisson/default",
+          "caisson/nixos-parent",
+          "caisson/profile-activation"
+        ],
+        "kubenix": [
+          "caisson/core"
+        ],
+        "nemacs": [
+          "caisson/core",
+          "caisson/default"
+        ],
+        "nixUnit": [
+          "caisson/core"
+        ],
+        "nixidy": [
+          "caisson/core"
+        ],
+        "nixops4Component": [
+          "caisson/core",
+          "caisson/default",
+          "caisson/nixos"
+        ],
+        "nixos": [
+          "caisson/caisson-disko-layout",
+          "caisson/caisson-facter-hardware",
+          "caisson/colmena-deployment",
+          "caisson/core",
+          "caisson/default",
+          "caisson/disko",
+          "caisson/microvm-guest",
+          "caisson/microvm-host",
+          "caisson/nixops4-apply",
+          "caisson/topology"
+        ],
+        "nixosTest": [
+          "caisson/core"
+        ],
+        "nixvim": [
+          "caisson/core",
+          "caisson/default"
+        ],
+        "nvf": [
+          "caisson/core",
+          "caisson/default"
+        ],
+        "structural": [
+          "caisson/core"
+        ],
+        "systemManager": [
+          "caisson/core",
+          "caisson/default"
+        ],
+        "terranix": [
+          "caisson/core"
+        ],
+        "topology": [
+          "caisson/core",
+          "caisson/default"
+        ],
+        "treefmt": [
+          "caisson/core"
+        ]
+      }
+    },
+    "name": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "pin-error"
+      }
+    },
+    "namespaces": {
+      "special": true,
+      "summary": {
+        "caisson": 95,
+        "caisson-core": 46
+      }
+    },
+    "nearest": {
+      "special": true,
+      "summary": {}
+    },
+    "parent": {
+      "special": true,
+      "summary": null
+    },
+    "pkgOverlayProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "pkgOverlays": {
+      "special": true,
+      "summary": []
+    },
+    "pkgSets": {
+      "special": true,
+      "summary": [
+        "default"
+      ]
+    },
+    "projects": {
+      "special": true,
+      "summary": [
+        "caisson"
+      ]
+    },
+    "root": {
+      "special": true,
+      "summary": null
+    },
+    "sourceDirProjects": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "sourceDirs": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
+    "systems": {
+      "special": true,
+      "summary": [
+        "x86_64-linux"
+      ]
+    },
+    "type": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "lib"
+      }
+    }
+  },
+  "manifest": {
+    "kind": "lib",
+    "path": [],
+    "type": "lib"
+  }
+}
