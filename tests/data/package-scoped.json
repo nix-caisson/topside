@@ -47,11 +47,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/w0im78lhwy80xba6yqdrv461zbnrn3b8-source"
+      "prefix": "/nix/store/isr9bp7r0gwlrhaiqh9vvrb0j1slm8dc-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/amz4yxppr5wvk804h3hgpxv05i7sd5qp-source"
+      "prefix": "/nix/store/88aqf5b1qizxx374d16697yv9ljbs9ak-source"
     },
     {
       "name": "flake-parts",
@@ -75,7 +75,7 @@
     },
     {
       "name": "caisson-core",
-      "prefix": "/nix/store/aq7x00a2lz8nhi710hgfm7pchf0asrby-source"
+      "prefix": "/nix/store/m9189r4q2297sjqniwgi3yz84rqhv8n9-source"
     }
   ],
   "tracedDrvPath": "/nix/store/xsh9pz13dazpjm0yzzrjidhlf9hg28d2-python3.14-six-1.17.0.drv"

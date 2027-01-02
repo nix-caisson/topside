@@ -1,2 +1,2 @@
-path:/repo/tests/fixture?lastModified=1798870794&narHash=sha256-J/FkqXrpzYNk6lS68Y3rYJCm1lj9X68lwpO6M6xAYlc%3D  (flake-parts)
+path:/repo/tests/fixture?lastModified=1798882638&narHash=sha256-oMt8kgsi%2BGddj0cPA/0YaPLqhyhL/4dj5sbJTwaF7qs%3D  (flake-parts)
   nixos laptop (x86_64-linux)   (no tags)
