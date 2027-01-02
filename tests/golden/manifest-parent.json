@@ -581,6 +581,13 @@
       "special": true,
       "summary": {}
     },
+    "packages": {
+      "special": false,
+      "summary": {
+        "items": [],
+        "kind": "list"
+      }
+    },
     "parent": {
       "special": true,
       "summary": null

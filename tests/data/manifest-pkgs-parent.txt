@@ -13,7 +13,7 @@ pkgSets.default
   inputs         (none)
   children       nixpkgs x86_64-linux in pkgSets.default   (configuration tree)
   history        0 events here after 162 inherited, 162 in the list   (history show)
-  namespaces     lib.caisson: 95 names  lib.caisson-core: 46 names   (namespace show)
+  namespaces     lib.caisson: 98 names  lib.caisson-core: 49 names   (namespace show)
   config         allowAliases  allowBroken  … (35 in all)
   ecosystemSrc   "/nix/store/hqplg5bh73ijq5g6xpwsxsgvz4fj6v2r-source"
   traced         children

@@ -19,13 +19,10 @@ in
 
   imports = [ inputs.flake-parts.flakeModules.partitions ];
 
-  # The tool's package is the `default` entry of this flake's package
-  # overlay registry (pkg-overlays/, registered on mkLib): the package set
-  # applies it by default, and the flake exports it as `pkgOverlays` and
-  # as the plain `overlays.default`.
-  caisson.nixpkgs = {
-    packages.export.enabled = true;
-  };
+  # The tool's package is packages/topside/package.nix. caisson places
+  # it in the package sets as `pkgs.topside.topside`, publishes it as
+  # `packages.<system>.topside`, and exports the overlay that places it
+  # as `overlays.default`.
 
   # `nix run github:nix-caisson/topside` needs packages.default to
   # resolve, and this repository ships one program.
@@ -97,6 +94,19 @@ in
               # Building the package runs `cargo test` in its check
               # phase.
               package = self.packages.${system}.topside;
+              # `overlays.default` applied to a plain nixpkgs, the one
+              # flake.lock pins, places the package as
+              # `pkgs.topside.topside`, the derivation that
+              # `packages.<system>.topside` publishes.
+              overlay =
+                let
+                  overlaid = import self.inputs.nixpkgs {
+                    inherit system;
+                    overlays = [ self.overlays.default ];
+                  };
+                in
+                assert overlaid.topside.topside.drvPath == self.packages.${system}.topside.drvPath;
+                pkgs.writeText "overlay" "";
               # The home-manager module writes the updaters file topside
               # reads, installs the package, and adds the shell alias
               # that `shellAlias` names, and no alias by default.

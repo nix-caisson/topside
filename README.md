@@ -69,20 +69,29 @@ $ nix run github:nix-caisson/topside -- configuration tree
 ```
 
 The flake publishes the program as `packages.<system>.topside` and
-`packages.<system>.default`, and as `pkgs.topside` through its overlay
-`overlays.default`.
+`packages.<system>.default`.
 
-Without flakes, `callPackage` builds the package from
-`pkg-overlays/default/packages/topside/default.nix`. With topside
-pinned by npins:
+A caisson project that lists topside in `projects` applies topside's
+package overlay `default` by default, so its package sets hold the
+program as `pkgs.topside.topside`:
 
 ```nix
-let
-  sources = import ./npins;
-  pkgs = import sources.nixpkgs { };
-in
-pkgs.callPackage "${sources.topside}/pkg-overlays/default/packages/topside" { }
+projects = dependencies: {
+  inherit (dependencies) caisson topside;
+};
 ```
+
+Another package set gets it from the overlay that the flake publishes
+as `overlays.default`, where `topside` is the flake:
+
+```nix
+pkgs = import nixpkgs {
+  inherit system;
+  overlays = [ topside.overlays.default ];
+};
+```
+
+The program is then `pkgs.topside.topside`.
 
 The home-manager module of this flake, the file
 `modules/homeManager/topside`, installs topside. The `mkLib` of this
@@ -166,7 +175,8 @@ The golden files match on the caisson revision the fixture's lock pins
 and on caisson's main branch alike. Before comparing, the script replaces what
 differs between caisson revisions and is not what a case checks: the
 file and line of a position in the sources of caisson and caisson-core,
-and whether a dependency is overridden. The fixture's case of
+the number of names in `lib.caisson` and `lib.caisson-core` that a
+manifest summary counts, and whether a dependency is overridden. The fixture's case of
 `namespace show` compares the namespaces the fixture determines. The
 case `dependencies-overridden` keeps the override marks: it evaluates the
 fixture with its `spare` input replaced by the flake in
