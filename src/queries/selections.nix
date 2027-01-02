@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 #
 # `selection show`: the applied selections of the manifest at the attribute
-# path, the default selections it gets per class with the level and
-# file that added each, and what the configuration adds to the defaults
+# path, the default selections it gets per class with the level, the
+# file, and the `nearest` and `direct` flags of each, and what the configuration adds to the defaults
 # of its descendants, through `caisson.forChildren`,
 # `caisson.forNearestChildren`, and `caisson.forDirectChildren`. A file keeps the `project` caisson records beside
 # it, and has no `project` where caisson records none. For a refused
@@ -32,6 +32,8 @@ unlessRefused manifest {
       entry:
       {
         level = entry.level or null;
+        nearest = entry.nearest or false;
+        direct = entry.direct or false;
       }
       // fileOf entry
     )

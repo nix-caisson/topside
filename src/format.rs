@@ -1519,10 +1519,18 @@ pub fn selections(ctx: &Ctx, data: &Json) -> String {
     let mut rows = Vec::new();
     for (class, entries) in data.get("defaultModuleImports").members() {
         for entry in entries.as_array() {
+            let option = if entry.get("nearest").as_bool() == Some(true) {
+                "caisson.forNearestChildren"
+            } else if entry.get("direct").as_bool() == Some(true) {
+                "caisson.forDirectChildren"
+            } else {
+                "caisson.forChildren"
+            };
             rows.push(vec![
                 class.clone(),
                 format!("from {}", name_path_text(ctx, entry.get("level"))),
                 position_file(&Json::Null, entry),
+                format!("through {option}"),
             ]);
         }
     }

@@ -6,7 +6,8 @@
 # submodule option of a set of submodules (`users.users.alice.home`)
 # leads to the option its submodule declares. The definitions of that
 # instance of the submodule are not on the declaration, so they are
-# left out and the value is taken from `config` by the path.
+# left out and the value is taken from `config` by the path. For a
+# refused configuration it fails with the refusal (`unlessRefused`).
 p:
 with p;
 let
@@ -96,7 +97,7 @@ let
     else
       builtins.tryEval o.value;
 in
-{
+unlessRefused manifest {
   manifest = manifestPathOf manifest;
   loc = o.loc;
   path = args.path;

@@ -1,6 +1,6 @@
 pins from flake   (refs in flake.nix, revisions in flake.lock)
-root   topside-fixture   /nix/store/6f7xq6x5xiicxfi61a2fwm7i6rvma7fb-source   no revision
-  caisson        native   github:nix-caisson/caisson            rev 8da7ed142ccf13895b49d282e94b815afba67b1f   narHash sha256-1CqaLpIxMzkQt/oQeVZOGC2dyCgIDb9o6ldH11s8rlI=
+root   topside-fixture   /nix/store/8ijms11ck8pjn1gb0fkflmwig06f3w3q-source   no revision
+  caisson        native   github:nix-caisson/caisson            rev 156fb587a2f1c5f96e3dd22de6012a989732a6da   narHash sha256-R4Y3TAyMq/Sxl4gUBNRzRhg+pTBRV/FZ1rLsKTRGjxE=
   flake-parts    native   github:hercules-ci/flake-parts        rev 31729ca8cbdb4fa927b34e5f4353e6a83f39e993   narHash sha256-glZLQlzIn1fXH6PazR2iUmTo7kzzyYSshrWhLS9TqCU=
   home-manager   tag      github:nix-community/home-manager     rev a26f7158fbc4aa740fcc7fa79a01e1ed29910bc2   narHash sha256-p/e37FfVifxJQJM7OiiVbUXdpj6eXmOJk34TKLKyYe4=   (pattern "^release-[0-9]{2}\\.[0-9]{2}$"; default declared in topside-fixture: flake.nix:36)
   nixpkgs        native   github:NixOS/nixpkgs/nixos-unstable   rev 20b1ddd1aa5ace70c9468305030aa4f9ef79671b   narHash sha256-B44WL6h0XoLjJ41bUPJk0X5SDinLCII//6EcBLXKiJ0=
