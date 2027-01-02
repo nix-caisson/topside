@@ -5,7 +5,7 @@
 // topside finalizes a deferred configuration by calling the `finalize` of its entry with the
 // args it has, merged from the args it cached earlier and
 // the args the discovery program of the configuration prints when
-// `--discover-deferred` asks for them, which win. caisson-core, the
+// `--discover-deferred` is given, which win. caisson-core, the
 // library that caisson builds configurations and their manifests with,
 // fills each arg the configuration needs and topside lacks with an
 // error that
@@ -64,8 +64,8 @@ pub struct Layer {
 /// The args of `layers` merged, the first lowest: an object merges with
 /// an object name by name, and any other value replaces the value of the
 /// lower layers. Beside them, the same structure with the sentence of the
-/// source a value came from in place of each value, which the
-/// `argsSource` topside finalizes with reads.
+/// source a value came from in place of each value, which topside
+/// passes as `argsSource` when it finalizes.
 pub fn merge(layers: &[Layer]) -> (Json, Json) {
     fn sourced(args: &Json, source: &str) -> Json {
         match args {
@@ -147,7 +147,7 @@ fn cache_dir() -> Option<PathBuf> {
     Some(base.join("topside").join("deferred"))
 }
 
-/// FNV-1a, 64 bits: the name of a cache file, from the caisson top and the
+/// FNV-1a, 64 bits: the name of a cache file, from the top configuration and the
 /// attribute path of the configuration.
 fn fnv1a(text: &str) -> u64 {
     let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
@@ -177,7 +177,7 @@ pub fn read_cache(top: &str, path_json: &str) -> Option<(Json, u64)> {
     Some((data.get("args").clone(), found))
 }
 
-/// The cache files there are, of any caisson top.
+/// The cache files there are, of any top configuration.
 fn cache_files() -> Vec<PathBuf> {
     let Some(dir) = cache_dir() else {
         return Vec::new();
@@ -191,7 +191,7 @@ fn cache_files() -> Vec<PathBuf> {
         .collect()
 }
 
-/// Whether the cache holds args of any caisson top.
+/// Whether the cache holds args of any top configuration.
 pub fn cache_holds_any() -> bool {
     !cache_files().is_empty()
 }
@@ -208,7 +208,7 @@ pub fn read_cache_of(top: &str) -> Vec<(String, Json, u64)> {
             }
             let path_json = data.get("path").as_str()?.to_string();
             // A file is read as `read_cache` reads it, under the name the
-            // caisson top and the path give it.
+            // top configuration and the path give it.
             if cache_file(top, &path_json).as_ref() != Some(file) {
                 return None;
             }
@@ -309,7 +309,7 @@ pub fn name_paths(json: &Json) -> Vec<Vec<String>> {
 
 /// The directory a discovery program runs in. A deployment tool may
 /// find its flake from the working directory, so a program runs in the
-/// directory of the caisson top, which has to be a local directory.
+/// directory of the top configuration, which has to be a local directory.
 pub fn working_directory(source: &Source) -> Result<PathBuf, String> {
     match source {
         Source::Flake(reference) => {
@@ -325,7 +325,7 @@ pub fn working_directory(source: &Source) -> Result<PathBuf, String> {
             match local.map(|l| Path::new(l.split(['?', '#']).next().unwrap_or(l))) {
                 Some(path) if path.is_dir() => Ok(path.to_path_buf()),
                 _ => Err(format!(
-                    "a discovery program runs in the directory of the caisson top, and the caisson top `{reference}` is not a local directory"
+                    "a discovery program runs in the directory of the top configuration, and the top configuration `{reference}` is not a local directory"
                 )),
             }
         }
@@ -379,12 +379,14 @@ pub fn discover(
         .map_err(|e| format!("its discovery program printed {e}"))
 }
 
-/// The first line of an error output that says something, for a note.
+/// The first line of an error output that says something, for a note,
+/// without its `error: ` prefix.
 pub fn first_error_line(text: &str) -> String {
     text.lines()
         .map(str::trim)
         .find(|line| line.starts_with("error:") && line.len() > "error:".len())
         .or_else(|| text.lines().map(str::trim).find(|line| !line.is_empty()))
+        .map(|line| line.strip_prefix("error: ").unwrap_or(line))
         .unwrap_or("no message")
         .to_string()
 }
@@ -400,7 +402,12 @@ pub enum Outcome {
 pub fn outcome(failure: &Failure) -> Outcome {
     match blocked_on(&failure.0) {
         Some(arg) => Outcome::Blocked(arg),
-        None => Outcome::Failed(first_error_line(&failure.0)),
+        None => Outcome::Failed(
+            crate::checks::refusal_message(&failure.0)
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" "),
+        ),
     }
 }
 
@@ -415,6 +422,28 @@ mod tests {
         assert_eq!(blocked_on("error: attribute 'x' missing"), None);
         let quoted = "error:\n       … while calling the 'throw' builtin\n         at /nix/store/x-source/lib.nix:12:15:\n           12|               or (builtins.throw \"caisson-deferred: needs ${builtins.concatStringsSep \".\" path}\")\n             |               ^\n\n       error: caisson-deferred: needs outputs.web.address\n";
         assert_eq!(blocked_on(quoted).as_deref(), Some("outputs.web.address"));
+    }
+
+    /// A failure is the whole last `error:` block, on one line and
+    /// without the prefix, so a refusal keeps its remedy.
+    #[test]
+    fn a_failure_keeps_every_line_of_its_last_error() {
+        let stderr = "error:\n       … while evaluating the attribute 'tree'\n\n       error: caisson.nixos: the configuration `box` has no source.\n       Select such a source with `ecosystemSrc`.\n";
+        assert_eq!(
+            outcome(&Failure(stderr.to_string())),
+            Outcome::Failed(
+                "caisson.nixos: the configuration `box` has no source. Select such a source with `ecosystemSrc`."
+                    .to_string()
+            )
+        );
+    }
+
+    #[test]
+    fn the_first_error_line_loses_its_prefix() {
+        assert_eq!(
+            first_error_line("warning: x\nerror: attribute 'x' missing\n"),
+            "attribute 'x' missing"
+        );
     }
 
     #[test]
@@ -511,8 +540,8 @@ mod tests {
         assert_eq!(cached.compact(), r#"{"system":"x86_64-linux"}"#);
         assert_eq!(found, 42);
         assert!(read_cache("other", "[\"a\"]").is_none());
-        // Every configuration of a caisson top is read at once, and only
-        // those of that caisson top.
+        // Every configuration of a top configuration is read at once, and only
+        // those of that top configuration.
         write_cache("top", "[\"b\"]", &args, &[], 43).unwrap();
         write_cache("other", "[\"a\"]", &args, &[], 44).unwrap();
         let all: Vec<(String, String, u64)> = read_cache_of("top")
@@ -543,7 +572,7 @@ mod tests {
     }
 
     #[test]
-    fn a_remote_caisson_top_has_no_working_directory() {
+    fn a_remote_top_configuration_has_no_working_directory() {
         assert!(working_directory(&Source::Flake("github:a/b".to_string())).is_err());
         assert!(working_directory(&Source::Flake(".".to_string())).is_ok());
     }

@@ -1,0 +1,2 @@
+children.system.x86_64-linux.children.nixos.laptop  (nixos)
+  home-manager alice (x86_64-linux)   (no tags)

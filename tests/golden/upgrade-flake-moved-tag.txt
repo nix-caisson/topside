@@ -1,6 +1,6 @@
 path:/base/flake?lastModified=0&narHash=sha256-<hash>   pins from flake   (refs in flake.nix, revisions in flake.lock)
 
 source   updater   from                to                  by
-alpha    stale     v1.1.0  rev 97a5…   v2.0.0  rev 864c…   stale  (installed in /base/config/topside/updaters)   (command line; the default in mkLib is tag)
+alpha    stale     v1.1.0  rev 97a5…   v2.0.0  rev 864c…   stale  (installed in /base/config/topside/updaters)   (command line; the default in mkLib is tag, pattern "^v[0-9]+\\.[0-9]+\\.[0-9]+$")
 topside: nix flake lock resolved alpha to rev 6d3fefc0583f3779fe4ab2793a4d16f43b1aa203, and the updater saw rev 864ca7e8f6f77c558a4bcd462197fb79ca4b220d; the ref moved between the plan and the write, so flake.nix and flake.lock are put back as they were
 exit 1

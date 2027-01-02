@@ -4,7 +4,6 @@ children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux.
     modules.homeManager."caisson/default"        the registry entry named default
     modules.homeManager."caisson/nixos-parent"   from children.system.x86_64-linux.children.nixos.laptop   caisson: modules/nixos/default/caisson
   added above, by class
-    hjem          from children.system.x86_64-linux.children.nixos.laptop   caisson: modules/nixos/default/caisson
-    homeManager   from children.system.x86_64-linux.children.nixos.laptop   caisson: modules/nixos/default/caisson
+    homeManager   from children.system.x86_64-linux.children.nixos.laptop   caisson: modules/nixos/default/caisson   through caisson.forDirectChildren
   added to the defaults of its descendants
     (none)

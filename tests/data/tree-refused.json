@@ -1,0 +1,113 @@
+{
+  "exportRecord": [
+    {
+      "derivedFrom": null,
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "box",
+            "type": "nixos"
+          }
+        ]
+      },
+      "path": [
+        "configurations",
+        "nixos",
+        "box"
+      ]
+    },
+    {
+      "derivedFrom": [
+        "configurations",
+        "nixos",
+        "box"
+      ],
+      "from": {
+        "namePath": [
+          {
+            "name": "x86_64-linux",
+            "type": "system"
+          },
+          {
+            "name": "box",
+            "type": "nixos"
+          }
+        ]
+      },
+      "path": [
+        "nixosConfigurations",
+        "box"
+      ]
+    }
+  ],
+  "manifest": {
+    "at": {
+      "kind": "top",
+      "path": []
+    },
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "pkgSets": {
+    "default": {
+      "sets": [
+        "x86_64-linux"
+      ],
+      "systems": [
+        "x86_64-linux"
+      ]
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [],
+        "name": "rack",
+        "path": [
+          "children",
+          "structural",
+          "rack"
+        ],
+        "system": null,
+        "type": "structural"
+      },
+      {
+        "children": [
+          {
+            "children": [],
+            "name": "box",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "box"
+            ],
+            "stopped": true,
+            "system": "x86_64-linux",
+            "type": "nixos",
+            "status": "failed: caisson.nixos: the nixos configuration `box` for x86_64-linux has no `nixos` ecosystem source. Select such a source with `ecosystemSrc = dependencies: dependencies.<name>;` on the configuration. Where the configuration sets no `ecosystemSrc`, returning the source as `nixos` from the `defaultEcosystemSrc` function of the mkLib call also selects it. Where that function returns no `nixos`, pinning the source under the name `nixos` in the `dependencies` passed to mkLib selects it."
+          }
+        ],
+        "name": "x86_64-linux",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux"
+        ],
+        "system": "x86_64-linux",
+        "type": "system"
+      }
+    ],
+    "name": "refused",
+    "path": [],
+    "system": null,
+    "type": "structural"
+  }
+}

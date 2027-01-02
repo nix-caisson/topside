@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 #
-# The caisson top tests/check.sh runs `topside check build` on: a structural
-# caisson top, read with `--file`, whose configuration,
+# The top configuration tests/check.sh runs `topside check build` on: a structural
+# top configuration, read with `--file`, whose configuration,
 # configs/structural/topside-checks, declares cheap checks that build in
 # seconds. It is read with `--impure`, as `--file` reads, because the
 # checks depend on these environment variables, which the test sets:
@@ -24,9 +24,6 @@ let
     root = caisson.lib.caisson.roots.git ./.;
     name = "topside-checks";
     systems = [ builtins.currentSystem ];
-    projects = dependencies: {
-      inherit (dependencies) caisson;
-    };
   };
 in
 # The configuration registered under the name the composition declares,

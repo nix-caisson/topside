@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 //
-// `dependency upgrade`: move the pinned dependencies of the caisson top. The
+// `dependency upgrade`: move the pinned dependencies of the top configuration. The
 // record names each dependency, its pin system and its pin files. An
 // updater decides where a dependency goes next, and the writer of its
 // pin system puts that into the pin files. topside prints the pin
@@ -10,7 +10,7 @@
 //
 // `native` moves a dependency the way the pin system's updater does:
 // the flake writer runs `nix flake update <name>`, the npins writer
-// `npins update <name>`. The plan reads where a native move goes from
+// `npins update <name>`. The plan takes where a native move goes from
 // the same tools run against a copy of the lock: `nix flake update
 // --output-lock-file`, and npins in lockfile mode on a copy of
 // sources.json.
@@ -52,16 +52,15 @@ impl PinSystem {
 }
 
 /// A pinned dependency as the record holds it: its pin system, its pin
-/// files relative to `dir` or else to the root of the caisson top, the
+/// files relative to `dir` or else to the root of the top configuration, the
 /// url its pin files write, and the input path it follows, for a flake
 /// input declared as a `follows`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Dependency {
     pub name: String,
     pub system: PinSystem,
-    /// The directory of the pin files, `pin.dir`. mkLib keeps it when
-    /// the caisson top has no root or when the directory lies outside
-    /// the root.
+    /// The directory of the pin files, `pin.dir`, which a reader given
+    /// a directory, `pins.flake-compat` or `pins.npins`, records.
     pub dir: Option<PathBuf>,
     pub refs: String,
     pub revisions: String,
@@ -177,15 +176,18 @@ pub fn choose(dependency: &Dependency, options: &Options) -> Option<Choice> {
     }
 }
 
-/// The note of a row whose updater the command line chose over another
-/// default named in `mkLib`.
+/// The note of a row whose updater or arguments the command line chose
+/// over a different default named in `mkLib`: it names the default's
+/// updater and arguments.
 pub fn override_note(dependency: &Dependency, choice: &Choice) -> Option<String> {
     let default = dependency.default.as_ref()?;
     let same = default.updater == choice.updater && default.args == choice.args;
     (choice.from_command_line && !same).then(|| {
+        let mut parts = vec![default.updater.clone()];
+        parts.extend(default.args.iter().map(|(key, value)| arg_text(key, value)));
         format!(
             "(command line; the default in mkLib is {})",
-            default.updater
+            parts.join(", ")
         )
     })
 }
@@ -228,7 +230,7 @@ impl Row {
     }
 }
 
-/// The first line: the caisson top, its pin systems, and the files that
+/// The first line: the top configuration, its pin systems, and the files that
 /// hold the refs and the revisions.
 pub fn header(label: &str, dependencies: &[Dependency]) -> String {
     let mut systems: Vec<&str> = Vec::new();
@@ -409,7 +411,8 @@ fn read_json(path: &Path) -> Result<Json, Failure> {
 
 /// The directory a local flake lives in, from what `nix flake metadata`
 /// resolved it to: a `path` flake or a `git` flake with a `file://`
-/// url, with its `dir`. None for a flake fetched from elsewhere.
+/// url, with its `dir`. None for a flake fetched from elsewhere, and
+/// for a flake in the Nix store, which is read-only.
 pub fn local_flake_dir(resolved: &Json) -> Option<PathBuf> {
     let base = match resolved.get("type").as_str()? {
         "path" => PathBuf::from(resolved.get("path").as_str()?),
@@ -420,15 +423,18 @@ pub fn local_flake_dir(resolved: &Json) -> Option<PathBuf> {
         }
         _ => return None,
     };
+    if base.starts_with("/nix/store") {
+        return None;
+    }
     Some(match resolved.get("dir").as_str() {
         Some(dir) if !dir.is_empty() => base.join(dir),
         _ => base,
     })
 }
 
-/// What `upgrade` knows of the caisson top beside its record: the
-/// directory its pin files are relative to, when it is on this
-/// machine, and for a flake its reference and its lock.
+/// The facts about the top configuration that `upgrade` uses beside
+/// its record: the directory its pin files are relative to, when it is
+/// on this machine, and for a flake its reference and its lock.
 struct Layout {
     dir: Option<PathBuf>,
     flake: Option<String>,
@@ -439,18 +445,34 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
     match &top.source {
         Source::Flake(reference) => {
             let mut command = nix_command();
-            command.args(["flake", "metadata", "--json", reference]);
+            command.args([
+                "flake",
+                "metadata",
+                "--json",
+                "--no-write-lock-file",
+                reference,
+            ]);
             let text = run_tool(command, &format!("nix flake metadata {reference}"))?;
             let metadata = json::parse(&text)
                 .map_err(|e| Failure(format!("topside: nix flake metadata printed {e}")))?;
+            let dir = local_flake_dir(metadata.get("resolved"));
+            // A local flake with no lock file pins no input, so no pin
+            // has a place to move from.
+            if let Some(dir) = &dir {
+                if !dir.join("flake.lock").exists() {
+                    return Err(Failure(format!(
+                        "topside: the flake {reference} has no flake.lock; lock it with `nix flake lock` first"
+                    )));
+                }
+            }
             Ok(Layout {
-                dir: local_flake_dir(metadata.get("resolved")),
+                dir,
                 flake: Some(reference.clone()),
                 lock: metadata.get("locks").clone(),
             })
         }
         Source::File { path, .. } => {
-            // The root of a flakeless caisson top is the location that
+            // The root of a flakeless top configuration is the location that
             // its root records. When the root records no location, or a
             // location in the store, the directory of the file stands
             // for the root. A dependency whose pin keeps `dir` reads its
@@ -460,7 +482,7 @@ fn layout(top: &Top, data: &Json) -> Result<Layout, Failure> {
                 PathBuf::from(root)
             } else {
                 let file = std::fs::canonicalize(path)
-                    .map_err(|e| Failure(format!("topside: the caisson top {path}: {e}")))?;
+                    .map_err(|e| Failure(format!("topside: the top configuration {path}: {e}")))?;
                 if file.is_dir() {
                     file
                 } else {
@@ -483,9 +505,9 @@ fn pin_dir(layout: &Layout, dependency: &Dependency) -> Option<PathBuf> {
     dependency.dir.clone().or_else(|| layout.dir.clone())
 }
 
-/// The flake whose lock pins a flake input. For a flake caisson top,
-/// that flake is the caisson top. For a caisson top read from a file,
-/// such as one whose pins `pins.flake-compat` reads from a flake.lock,
+/// The flake whose lock pins a flake input. For a flake top configuration,
+/// that flake is the top configuration. For a top configuration evaluated
+/// from a file, such as one whose pins `pins.flake-compat` reads from a flake.lock,
 /// it is the directory that holds the lock, as a `path:` flake.
 fn flake_of(layout: &Layout, dependency: &Dependency) -> Result<String, Failure> {
     if let Some(reference) = &layout.flake {
@@ -501,9 +523,29 @@ fn flake_of(layout: &Layout, dependency: &Dependency) -> Result<String, Failure>
     }
 }
 
+/// Refuse a flake input of a top configuration evaluated from a file
+/// whose pin records no directory, when the directory that `layout`
+/// takes for its root holds no lock file. `pins.flake` makes such a
+/// pin: it gets the inputs of a flake, whose `self` is a store path,
+/// and not the flake's directory.
+fn check_pin_dir(layout: &Layout, dependency: &Dependency) -> Result<(), Failure> {
+    if layout.flake.is_some() || dependency.dir.is_some() {
+        return Ok(());
+    }
+    match &layout.dir {
+        Some(dir) if !dir.join(&dependency.revisions).exists() => Err(Failure(format!(
+            "topside: the pin of {} records no directory, and {}, the directory of the top configuration, holds no {}; move a pins.flake pin through its flake with --flake",
+            dependency.name,
+            dir.display(),
+            dependency.revisions
+        ))),
+        _ => Ok(()),
+    }
+}
+
 /// The flake lock that pins a flake input before a write: what `nix
-/// flake metadata` read for a flake caisson top, and the lock file for
-/// a caisson top read from a file.
+/// flake metadata` read for a flake top configuration, and the lock
+/// file for a top configuration evaluated from a file.
 fn lock_of(layout: &Layout, dependency: &Dependency) -> Result<Json, Failure> {
     if layout.flake.is_some() {
         return Ok(layout.lock.clone());
@@ -654,7 +696,7 @@ fn npins_repository_words(pin: &Json) -> Result<Vec<String>, String> {
         Some("GitLab") => {
             if repository.get("private_token").as_str().is_some() {
                 return Err(
-                    "the pin reads its repository with a private token, which the npins writer does not pass on"
+                    "the pin fetches its repository with a private token, which the npins writer does not pass on"
                         .to_string(),
                 );
             }
@@ -737,7 +779,7 @@ fn plan_flake_native(
         let to = pins::lock_input(&updated, &row.name)
             .map(|input| pins::flake_point(&input))
             .unwrap_or_default();
-        if to.rev == row.from.rev {
+        if to.rev == row.from.rev && to.nar_hash == row.from.nar_hash {
             row.by = "(unchanged)".to_string();
         } else {
             row.by = format!("nix flake update {}", row.name);
@@ -808,7 +850,7 @@ fn plan_npins_native(
 }
 
 /// Plan `release` under npins: npins' release tracking. A pin that
-/// tracks releases with the bound and prefix asked for is updated; any
+/// tracks releases with the bound and prefix given is updated; any
 /// other pin is added again as release-tracked. npins runs on a copy of
 /// the pin file, and the row reads the copy.
 fn plan_npins_release(
@@ -906,9 +948,11 @@ fn plan_program_move(
     let to = Point {
         reference: Some(answer.reference.clone()),
         rev: Some(answer.rev.clone()),
+        nar_hash: None,
     };
     row.to = Some(to.clone());
-    if to == row.from {
+    // An updater answers a ref and a revision, so those two decide.
+    if to.reference == row.from.reference && to.rev == row.from.rev {
         row.by = "(unchanged)".to_string();
         return;
     }
@@ -1078,6 +1122,7 @@ fn plan(
         let mut lock = Json::Null;
         match dependency.system {
             PinSystem::Flake => {
+                check_pin_dir(layout, dependency)?;
                 flake = flake_of(layout, dependency)?;
                 lock = lock_of(layout, dependency)?;
                 if let Some(input) = pins::lock_input(&lock, &dependency.name) {
@@ -1103,6 +1148,7 @@ fn plan(
             row.from = Point {
                 reference: Some(format!("follows {}", path.join("/"))),
                 rev: None,
+                nar_hash: None,
             };
             row.by = "no lock entry; it moves with the input it follows".to_string();
             rows.push(row);
@@ -1263,7 +1309,7 @@ fn write(
     for dependency in dependencies {
         let Some(dir) = pin_dir(layout, dependency) else {
             return Err(Failure(format!(
-                "topside: the flake {} is not a directory on this machine, so upgrade cannot write its pin files; --dry-run prints the plan alone",
+                "topside: the flake {} is not a directory on this machine outside the Nix store, so upgrade cannot write its pin files; --dry-run prints the plan alone",
                 layout.flake.clone().unwrap_or_default()
             )));
         };
@@ -1298,10 +1344,12 @@ fn write(
                 &Point {
                     reference: None,
                     rev: row.from.rev.clone(),
+                    nar_hash: row.from.nar_hash.clone(),
                 },
                 &Point {
                     reference: None,
                     rev: now.rev,
+                    nar_hash: now.nar_hash,
                 },
             ));
         }
@@ -1493,8 +1541,8 @@ pub struct Outcome {
     pub ok: bool,
 }
 
-/// `upgrade` on the caisson top, given the data of the `dependencies`
-/// query and the caisson top as it prints.
+/// `upgrade` on the top configuration, given the data of the `dependencies`
+/// query and the top configuration as it prints.
 pub fn run(top: &Top, data: &Json, label: &str, options: &Options) -> Result<Outcome, Failure> {
     let (all, pinless) = dependencies_of(data).map_err(Failure)?;
     for name in &options.names {
@@ -1506,7 +1554,7 @@ pub fn run(top: &Top, data: &Json, label: &str, options: &Options) -> Result<Out
         if !all.iter().any(|d| d.name == *name) {
             let known: Vec<&str> = all.iter().map(|d| d.name.as_str()).collect();
             return Err(Failure(format!(
-                "topside: the caisson top has no dependency named {name}; its pinned dependencies are {}",
+                "topside: the top configuration has no dependency named {name}; its pinned dependencies are {}",
                 if known.is_empty() {
                     "none".to_string()
                 } else {
@@ -1518,10 +1566,13 @@ pub fn run(top: &Top, data: &Json, label: &str, options: &Options) -> Result<Out
     let selected: Vec<Dependency> = if options.names.is_empty() {
         all.clone()
     } else {
+        // A name given twice selects its dependency once.
         options
             .names
             .iter()
-            .filter_map(|name| all.iter().find(|d| d.name == *name).cloned())
+            .enumerate()
+            .filter(|(i, name)| !options.names[..*i].contains(name))
+            .filter_map(|(_, name)| all.iter().find(|d| d.name == **name).cloned())
             .collect()
     };
     let layout = layout(top, data)?;
@@ -1638,6 +1689,15 @@ mod tests {
         )
         .unwrap();
         nixpkgs.default = default_of(&declared);
+        let other_pattern = Options {
+            updater: Some("tag".to_string()),
+            args: vec![("pattern".to_string(), "^release-.*$".to_string())],
+            ..Options::default()
+        };
+        assert_eq!(
+            override_note(&nixpkgs, &choose(&nixpkgs, &other_pattern).unwrap()).as_deref(),
+            Some("(command line; the default in mkLib is tag, pattern \"^v.*$\")")
+        );
         let default = choose(&nixpkgs, &none).unwrap();
         assert_eq!(default.args.len(), 1);
         assert!(!default.from_command_line);
@@ -1650,6 +1710,7 @@ mod tests {
         Point {
             reference: reference.map(str::to_string),
             rev: Some(rev.to_string()),
+            nar_hash: None,
         }
     }
 

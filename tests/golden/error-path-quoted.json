@@ -1,0 +1,1 @@
+topside: unknown path `config.environment.etc."nix/nix.conf".nope`: `config.environment.etc."nix/nix.conf"` has no attribute `nope`

@@ -38,6 +38,16 @@
   ],
   "drvPath": "/nix/store/<hash>-hello-2.12.3.drv",
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default",
+        "children",
+        "nixpkgs",
+        "x86_64-linux"
+      ]
+    },
     "kind": "path",
     "path": [
       "pkgSets",
@@ -80,14 +90,6 @@
     },
     {
       "name": "caisson-core",
-      "prefix": "/nix/store/<hash>-source"
-    },
-    {
-      "name": "flake-parts",
-      "prefix": "/nix/store/<hash>-source"
-    },
-    {
-      "name": "nixpkgs-lib",
       "prefix": "/nix/store/<hash>-source"
     }
   ],

@@ -2,12 +2,12 @@ path:/repo/tests/fixture?lastModified=0&narHash=sha256-<hash>   3 checks for x86
 
 name         category   needs   stages       description
 activation   build                           the activation package of the home-manager configuration builds
-registries   eval               evaluation   every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it
+registries   eval               evaluation   every registry entry can be evaluated, and every registry entry that defines an option under `caisson` imports a module that declares it
 toplevel     build                           the system closure of the NixOS configuration builds
 
 declared
   activation   nixos laptop / home-manager alice   caisson: lib-overlays/<file>:<line>, topside-fixture: configs/nixos/laptop/default.nix:18
-  registries   the caisson top                     caisson: lib-overlays/<file>:<line>
+  registries   the top configuration               caisson: lib-overlays/<file>:<line>
   toplevel     nixos laptop                        caisson: lib-overlays/<file>:<line>, topside-fixture: configs/flake-parts/topside-fixture/default.nix:10
 
 categories

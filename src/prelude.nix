@@ -9,13 +9,13 @@
 #
 # `root` is what `nix eval` evaluated: the `caisson.manifest` output of a
 # flake, or the value of a file. Everything here is builtins only, since
-# the only libraries are those of the flake or file topside reads, and
-# every binding forces only what the query's body asks of it.
+# the only libraries are those of the flake or file topside evaluates,
+# and every binding forces only what the query's body uses of it.
 args: rec {
 
   isManifest = v: builtins.isAttrs v && (v._type or null) == "caisson-manifest";
 
-  # What a caisson top publishes, as a list of `{ path; value; }`, where `path`
+  # What a top configuration publishes, as a list of `{ path; value; }`, where `path`
   # is the flake output attribute path a value is published under. An
   # output holds a single value (`colmenaHive`), values by name
   # (`nixosConfigurations.<name>`), values by system and name
@@ -46,10 +46,11 @@ args: rec {
   isExportEntry = v: builtins.isAttrs v && builtins.isAttrs (v.from or null) && v.from ? namePath;
 
   # The `{ path; … }` items of `publishedOf` with those under
-  # `configurations` first. caisson publishes every configuration under
-  # `configurations.<integration>.<name>`, and derives the outputs that
-  # upstream tools read (`nixosConfigurations.<name>`) from it, so a
-  # configuration is found by its name there before any derived name.
+  # `configurations` first. caisson publishes each configuration it
+  # exports under `configurations.<integration>.<name>`, and derives
+  # the outputs that upstream tools use (`nixosConfigurations.<name>`)
+  # from it, so a configuration is found by its name there before any
+  # derived name.
   configurationsFirst =
     items:
     let
@@ -66,15 +67,19 @@ args: rec {
       map (published: published.value // { inherit (published) path; }) (publishedOf isExportEntry record)
     );
 
-  # The last phase manifest a lib filled in: `libManifest`, then
-  # `pkgsManifest`, then `evalManifest`.
+  # Whether a value is a lib that caisson composed: it holds the phase
+  # manifests under `lib.caisson`.
+  isLib = v: builtins.isAttrs v && builtins.isAttrs (v.caisson or null) && v.caisson ? libManifest;
+
+  # The last phase manifest a lib filled in, taken from `lib.caisson`:
+  # `libManifest`, then `pkgsManifest`, then `evalManifest`.
   phaseManifest =
-    core:
+    namespace:
     let
       filled = builtins.filter (m: m != null) [
-        (core.libManifest or null)
-        (core.pkgsManifest or null)
-        (core.evalManifest or null)
+        (namespace.libManifest or null)
+        (namespace.pkgsManifest or null)
+        (namespace.evalManifest or null)
       ];
     in
     if filled == [ ] then
@@ -93,12 +98,12 @@ args: rec {
       v.caisson.manifest
     else if builtins.isAttrs v && isManifest (((v.config or { }).caisson or { }).manifest or null) then
       v.config.caisson.manifest
-    else if builtins.isAttrs v && v ? caisson-core then
-      phaseManifest v.caisson-core
-    else if builtins.isAttrs v && builtins.isAttrs (v.lib or null) && v.lib ? caisson-core then
-      phaseManifest v.lib.caisson-core
+    else if isLib v then
+      phaseManifest v.caisson
+    else if builtins.isAttrs v && isLib (v.lib or null) then
+      phaseManifest v.lib.caisson
     else
-      throw "topside: the value holds no caisson manifest (a manifest, `caisson.manifest`, `config.caisson.manifest`, or a lib with phase manifests)";
+      throw "topside: the value holds no caisson manifest: it is not a manifest, `caisson.manifest`, `config.caisson.manifest`, a library that caisson composed, or a package set whose `lib` is one";
 
   # A deferred configuration as its parent holds it under `children`:
   # the entry that `deferChild` of caisson-core makes, with `finalize`.
@@ -180,7 +185,7 @@ args: rec {
   # A deferred entry is finalized when the walk goes through it or ends
   # at it, with the args topside has for it, so the walk always stands
   # on a manifest. A walk with `stop` set stops at the entry instead, so
-  # topside learns which entry it has to find args for before it
+  # topside gets the entry it needs args for before it
   # finalizes anything.
   resolve =
     stop: state:
@@ -210,9 +215,16 @@ args: rec {
         stopped = false;
       }
     else
-      throw "topside: ${what}: ${
-        if here.path == [ ] then start else "`" + builtins.concatStringsSep "." here.path + "`"
-      } has no attribute `${segment}`";
+      let
+        shown = if here.path == [ ] then start else "`" + attrPathText here.path + "`";
+        type = builtins.typeOf here.value;
+      in
+      if builtins.isAttrs here.value then
+        throw "topside: ${what}: ${shown} has no attribute `${escapeName segment}`"
+      else
+        throw "topside: ${what}: ${shown} is ${
+          if type == "null" then "null" else (if type == "int" then "an " else "a ") + type
+        }, not an attribute set, so it has no attribute `${escapeName segment}`";
 
   # The walk from a state along attribute path segments.
   walkFrom =
@@ -266,10 +278,10 @@ args: rec {
     in
     direct ++ bySystem;
 
-  # A path is read under the manifest of the caisson top. A path whose
-  # first name is no field of that manifest is a name the caisson top
+  # A path is resolved under the manifest of the top configuration. A path whose
+  # first name is no field of that manifest is a name the top configuration
   # publishes, such as the `nixosConfigurations.laptop` that
-  # `configuration tree` prints. Its entry in the export record of the caisson top names the configuration it came from by a name
+  # `configuration tree` prints. Its entry in the export record of the top configuration names the configuration it came from by a name
   # path, and each `{ type; name; }` of that name path is
   # `children.<type>.<name>` in the manifest. The names after a
   # published name are the names of its child configurations, a name per
@@ -278,7 +290,7 @@ args: rec {
   at = top: segments: (resolve false (walkTo false top segments)).value;
 
   # The deferred entry the walk to an attribute path stops at, with
-  # what topside needs to know of it; null when the walk passes none.
+  # what topside needs of it; null when the walk passes none.
   deferredOnPath =
     top: segments:
     let
@@ -286,14 +298,14 @@ args: rec {
     in
     if state.stopped then entryInfo state.path state.value else null;
 
-  # What topside needs to know of the deferred entry at `path`: where it
-  # is, and what `args.deferredRead` asks for. `discovery` finalizes the
-  # entry with the args topside has and reads the program that the
+  # What topside needs of the deferred entry at `path`: where it
+  # is, and what `args.deferredRead` names. `discovery` finalizes the
+  # entry with the args topside has and evaluates the program that the
   # `discoverArgs` of its manifest gives for the system topside runs on,
   # or null. `cacheable` finalizes the entry and lists the args that the
-  # `argsNeeded` of its manifest marks cacheable. Reading the program's
+  # `argsNeeded` of its manifest marks cacheable. Evaluating the program's
   # store path instantiates the program and what it is built from, so
-  # only `discovery` reads it.
+  # only `discovery` evaluates it.
   entryInfo =
     path: entry:
     let
@@ -329,7 +341,7 @@ args: rec {
         { }
     );
 
-  # What `configuration tree` reads of a manifest for the line that lists it: its
+  # What `configuration tree` uses of a manifest for the line that lists it: its
   # type, name, and system, and the names of its children by integration.
   listingOf = m: {
     type = m.type or null;
@@ -338,19 +350,51 @@ args: rec {
     children = builtins.mapAttrs (_: builtins.attrNames) (m.children or { });
   };
 
-  # The walk to an attribute path, as `at` reads it.
+  # The walk to an attribute path that `at` resolves.
   walkTo =
     stop: top: segments:
     let
       count = builtins.length segments;
       prefixOf = n: builtins.genList (i: builtins.elemAt segments i) n;
+      allEntries = exportEntriesOf (top.exportRecord or { });
       entries = builtins.filter (
         entry:
         let
           n = builtins.length entry.path;
         in
         n <= count && prefixOf n == entry.path
-      ) (exportEntriesOf (top.exportRecord or { }));
+      ) allEntries;
+      # For a path that no published name starts: the number of leading
+      # segments a published name has in common with the path, the
+      # entries whose names share the longest such prefix, and their
+      # names as the message lists them, at most `shownCount`.
+      commonLength =
+        entry:
+        let
+          bound = if builtins.length entry.path < count then builtins.length entry.path else count;
+          go =
+            i:
+            if i < bound && builtins.elemAt entry.path i == builtins.elemAt segments i then go (i + 1) else i;
+        in
+        go 0;
+      shared = builtins.foldl' (
+        best: entry:
+        let
+          n = commonLength entry;
+        in
+        if n > best then n else best
+      ) 0 allEntries;
+      sharing =
+        if shared == 0 then [ ] else builtins.filter (entry: commonLength entry == shared) allEntries;
+      shownCount = 5;
+      sharingNames = map (entry: attrPathText entry.path) sharing;
+      shownNames =
+        builtins.concatStringsSep ", " (
+          builtins.genList (i: builtins.elemAt sharingNames i) (
+            if builtins.length sharingNames < shownCount then builtins.length sharingNames else shownCount
+          )
+        )
+        + (if builtins.length sharingNames > shownCount then ", …" else "");
       # The entry with the longest published name the path starts with.
       longest = builtins.foldl' (
         best: entry:
@@ -364,9 +408,7 @@ args: rec {
           step.name
         ]) entry.from.namePath;
       what = "the configuration published as `${args.manifestPathText}`";
-      published = walkFrom stop what "the manifest of the caisson top" (topState top) (
-        manifestPathOfEntry longest
-      );
+      published = walkFrom stop what (givenText top) (topState top) (manifestPathOfEntry longest);
       rest = builtins.genList (i: builtins.elemAt segments (builtins.length longest.path + i)) (
         count - builtins.length longest.path
       );
@@ -379,37 +421,38 @@ args: rec {
         if here.stopped then
           here
         else if !(isManifest here.value) then
-          throw "topside: ${what}: `${builtins.concatStringsSep "." here.path}` is no manifest"
+          throw "topside: ${what}: `${attrPathText here.path}` is no manifest"
         else if found == [ ] then
-          throw "topside: ${what}: `${builtins.concatStringsSep "." here.path}` holds no configuration named `${name}`"
+          throw "topside: ${what}: `${attrPathText here.path}` holds no configuration named `${escapeName name}`"
         else if builtins.length found > 1 then
-          throw "topside: ${what}: more than one configuration nested in `${builtins.concatStringsSep "." here.path}` is named `${name}`; give the attribute path of the configuration to read: ${
-            builtins.concatStringsSep ", " (map (s: builtins.concatStringsSep "." (here.path ++ s)) found)
+          throw "topside: ${what}: more than one configuration nested in `${attrPathText here.path}` is named `${escapeName name}`; give the attribute path of the configuration you mean: ${
+            builtins.concatStringsSep ", " (map (s: attrPathText (here.path ++ s)) found)
           }"
         else
-          walkFrom stop what "the manifest of the caisson top" here (builtins.head found)
+          walkFrom stop what (givenText top) here (builtins.head found)
       ) published rest;
     in
     if segments == [ ] || top ? ${builtins.head segments} then
-      walkFrom stop "no manifest at the attribute path `${args.manifestPathText}`"
-        "the manifest of the caisson top"
+      walkFrom stop "no manifest at the attribute path `${args.manifestPathText}`" (givenText top)
         (topState top)
         segments
     else if longest != null then
       throughChildren
+    else if sharing == [ ] then
+      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: ${givenText top} has no attribute `${escapeName (builtins.head segments)}`, and it publishes nothing under that name"
     else
-      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the caisson top has no attribute `${builtins.head segments}`, and the caisson top publishes nothing under that name";
+      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: ${givenText top} has no attribute `${escapeName (builtins.head segments)}`, and no name it publishes starts the path. The names it publishes under `${attrPathText (prefixOf shared)}` are ${shownNames}.";
 
   manifestAt =
     m:
     if isManifest m then
       m
     else
-      throw "topside: `${args.manifestPathText}` is not a manifest; the attribute path must reach a manifest under the manifest of the caisson top";
+      throw "topside: `${args.manifestPathText}` is not a manifest; the attribute path must reach a manifest under the manifest of the top configuration";
 
   # As `namePathOf` of caisson-core: the `{ type; name; }` of every
-  # manifest from under the caisson top down to `manifest`. The caisson
-  # top is the first manifest of the chain that is neither a lib nor a system.
+  # manifest from under the top configuration down to `manifest`. The top
+  # configuration is the first manifest of the chain that is neither a lib nor a system.
   namePathOf =
     manifest:
     let
@@ -443,13 +486,13 @@ args: rec {
       chain
     ).segments;
 
-  # Where a manifest stands, as topside prints it: `kind` is `lib` for a
-  # lib above the caisson top, `system` for a system above a caisson top
-  # evaluated per system, `top` for the caisson top, and `path` for a
-  # manifest under the caisson top, whose `path` is its attribute path
-  # under the manifest of the caisson top. A package
+  # Where a manifest stands in its project: `kind` is `lib` for a
+  # lib above the top configuration, `system` for a system above a top configuration
+  # evaluated per system, `top` for the top configuration, and `path` for a
+  # manifest under the top configuration, whose `path` is its attribute path
+  # under the manifest of the top configuration. A package
   # config whose parent is a lib sits under `pkgSets`.
-  manifestPathOf =
+  absolutePathOf =
     m:
     let
       chain = (m.ancestors or [ ]) ++ [ m ];
@@ -499,6 +542,90 @@ args: rec {
       type = m.type or "lib";
     };
 
+  # Where a manifest stands relative to the manifest topside was given
+  # (`args.topManifest`), so that topside takes back the path it prints:
+  # an ancestor of it is `parent` once per level, the manifest itself is
+  # the reference, and a manifest below it is its path below it. A
+  # manifest beside it, such as a package config beside a top configuration
+  # under their lib, keeps its path from the top configuration, which topside
+  # resolves from there. The given manifest has the kind `lib`, `system`,
+  # or `top`, by its type, and the empty path, and prints as the
+  # reference.
+  relativePathOf =
+    m:
+    let
+      given = args.topManifest or null;
+      absolute = absolutePathOf m;
+      givenAncestors = given.ancestors or [ ];
+      depth = builtins.length givenAncestors;
+      own = builtins.length (m.ancestors or [ ]);
+      ofGiven = absolutePathOf given;
+      prefix = builtins.length ofGiven.path;
+      same = a: b: a.kind == b.kind && a.path == b.path;
+      isAncestor = own < depth && same absolute (absolutePathOf (builtins.elemAt givenAncestors own));
+      isGiven = own == depth && same absolute ofGiven;
+      isBelow =
+        own > depth
+        && ofGiven.kind == "path"
+        && absolute.kind == "path"
+        && builtins.length absolute.path > prefix
+        && builtins.genList (i: builtins.elemAt absolute.path i) prefix == ofGiven.path;
+    in
+    if given == null then
+      absolute
+    else if isAncestor then
+      {
+        kind = "path";
+        path = builtins.genList (_: "parent") (depth - own);
+        inherit (absolute) type;
+      }
+    else if isGiven then
+      {
+        kind =
+          if absolute.type == "lib" then
+            "lib"
+          else if absolute.type == "system" then
+            "system"
+          else
+            "top";
+        path = [ ];
+        inherit (absolute) type;
+      }
+    else if isBelow then
+      absolute
+      // {
+        path = builtins.genList (i: builtins.elemAt absolute.path (prefix + i)) (
+          builtins.length absolute.path - prefix
+        );
+      }
+    else
+      absolute;
+
+  # Where a manifest stands relative to the manifest topside was given
+  # (`relativePathOf`), with `at`, where it stands in its project
+  # (`absolutePathOf`), which names it in short.
+  manifestPathOf =
+    m:
+    relativePathOf m
+    // {
+      at = {
+        inherit (absolutePathOf m) kind path;
+      };
+    };
+
+  # The manifest topside was given, as the resolution errors name it.
+  givenText =
+    m:
+    let
+      at = absolutePathOf m;
+    in
+    if at.kind == "top" then
+      "the manifest of the top configuration"
+    else if at.type == "lib" then
+      "the lib manifest"
+    else
+      "the ${m.type} manifest `${toString m.name}`";
+
   # The lib manifest of a manifest: the first lib of its chain. A
   # manifest whose chain holds no lib, such as one written by hand, gets
   # an empty set, which names no dependencies and no projects.
@@ -517,8 +644,9 @@ args: rec {
     if matched == null then null else builtins.head matched;
 
   # The store paths of the projects a file may lie in, by name: the
-  # root of the caisson top, its pinned dependencies, and the inputs of the projects it
-  # lists. A file under one of them prints as `<name>: <file>`.
+  # root of the top configuration, its pinned dependencies, and the inputs of the projects it
+  # lists. A file under one of them prints as `<name>: <file>`. An entry
+  # whose name and prefix repeat an earlier entry is dropped.
   projectsOf =
     m:
     let
@@ -542,11 +670,41 @@ args: rec {
       );
       rootEntry =
         if (l.root or null) != null && (l.root.outPath or null) != null then
-          [ (entry (l.name or "caisson top") l.root.outPath) ]
+          [ (entry (l.name or "top configuration") l.root.outPath) ]
         else
           [ ];
     in
-    builtins.filter (e: e.prefix != null) (rootEntry ++ dependencyEntries ++ projectInputs);
+    builtins.foldl' (acc: e: if builtins.elem e acc then acc else acc ++ [ e ]) [ ] (
+      builtins.filter (e: e.prefix != null) (rootEntry ++ dependencyEntries ++ projectInputs)
+    );
+
+  # A name as an attribute path segment, as `nix::escape_identifier`
+  # writes it: bare when it is an identifier, and otherwise a string
+  # literal with `$` escaped.
+  escapeName =
+    name:
+    if
+      builtins.match "[a-zA-Z_][a-zA-Z0-9_'-]*" name != null
+      && !builtins.elem name [
+        "assert"
+        "else"
+        "if"
+        "in"
+        "inherit"
+        "let"
+        "or"
+        "rec"
+        "then"
+        "with"
+      ]
+    then
+      name
+    else
+      builtins.replaceStrings [ "$" ] [ "\\$" ] (builtins.toJSON name);
+
+  # Segments as an attribute path, each quoted where it needs to be,
+  # as `nix::attr_path` writes them.
+  attrPathText = segments: builtins.concatStringsSep "." (map escapeName segments);
 
   # A value as plain data, `depth` levels deep and at most `width` names
   # or elements wide, with what JSON cannot hold marked for the printer.
@@ -740,4 +898,37 @@ args: rec {
         e: (e.operation or null) == "declaration" && (e.manifest or [ ]) == path && (e.type or null) == type
       ) (m.history or [ ])
     );
+
+  # `value`, or the refusal that the manifest `m` records, raised. A
+  # refused configuration takes its record from an evaluation of
+  # caisson's options alone, so a query of that record fails instead.
+  unlessRefused =
+    m: value:
+    if (m.refusal or null) != null then
+      throw "topside: caisson refuses the configuration at `${args.manifestPathText}`: ${m.refusal}"
+    else
+      value;
+
+  # For each module of the import graph of a manifest that is keyed as
+  # a declaration event is keyed (`caisson.<…>`), its key and the files
+  # that it and its imports hold. A manifest with no graph, or whose
+  # graph throws, gives none.
+  holdersOf =
+    m:
+    let
+      graph = m.graph or ((m.value or { }).graph or null);
+      nodesOf = n: [ n ] ++ builtins.concatMap nodesOf (n.imports or [ ]);
+      filesOf = n: [ (toString n.file) ] ++ builtins.concatMap filesOf (n.imports or [ ]);
+      isEventKey = n: builtins.isString (n.key or null) && builtins.substring 0 8 n.key == "caisson.";
+      holders =
+        if graph == null then
+          [ ]
+        else
+          map (n: {
+            inherit (n) key;
+            files = filesOf n;
+          }) (builtins.filter isEventKey (builtins.concatMap nodesOf graph));
+      forced = builtins.tryEval (builtins.deepSeq holders holders);
+    in
+    if forced.success then forced.value else [ ];
 }

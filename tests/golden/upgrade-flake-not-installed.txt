@@ -1,7 +1,7 @@
 path:/base/flake?lastModified=0&narHash=sha256-<hash>   pins from flake   (refs in flake.nix, revisions in flake.lock)
 
 source   updater   from                to          by
-alpha    hydra     v1.0.0  rev 864c…   (not run)   no updater named hydra is installed here   (command line; the default in mkLib is tag)
+alpha    hydra     v1.0.0  rev 864c…   (not run)   no updater named hydra is installed here   (command line; the default in mkLib is tag, pattern "^v[0-9]+\\.[0-9]+\\.[0-9]+$")
   programs.topside.updaters.hydra = <package>;   in the home-manager configuration, or the same name in /base/config/topside/updaters
 topside: nothing was moved, since a dependency was refused
 exit 1

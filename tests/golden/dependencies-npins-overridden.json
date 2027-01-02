@@ -54,7 +54,12 @@
       }
     }
   },
+  "errors": [],
   "manifest": {
+    "at": {
+      "kind": "top",
+      "path": []
+    },
     "kind": "top",
     "path": [],
     "type": "structural"

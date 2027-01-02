@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The flakeless caisson top that tests/upgrade.sh moves the pins of, in
+# The flakeless top configuration that tests/upgrade.sh moves the pins of, in
 # a temporary copy: a structural configuration whose dependencies are
 # the npins pins in npins/sources.json, which the script writes with
 # npins against the local git repositories it creates as remotes. The

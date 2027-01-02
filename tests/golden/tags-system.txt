@@ -1,0 +1,2 @@
+children.system.x86_64-linux  (system)
+  nixos laptop   (no tags)

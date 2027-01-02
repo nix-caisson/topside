@@ -43,7 +43,7 @@
       "description": "a volatile check that is not a fixed-output derivation",
       "name": "misdeclared",
       "namePath": [],
-      "refused": "caisson: the check `misdeclared` of the configuration at the caisson top,\ndeclared at checks: /repo/tests/check-records.nix:1, is of the volatile category\n`online`, and its derivation is not a fixed-output derivation.",
+      "refused": "caisson: the check `misdeclared` of the top configuration,\ndeclared at checks: /repo/tests/check-records.nix:1, is of the volatile category\n`online`, and its derivation is not a fixed-output derivation.",
       "requiredFeatures": [],
       "stages": [],
       "top": null,
@@ -54,6 +54,10 @@
     }
   ],
   "manifest": {
+    "at": {
+      "kind": "top",
+      "path": []
+    },
     "kind": "top",
     "path": [],
     "type": "structural"

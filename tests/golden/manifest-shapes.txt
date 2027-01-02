@@ -1,4 +1,4 @@
-caisson top (structural)
+top configuration (structural)
   path           --file tests/shapes.nix
   type           structural
   name           shapes

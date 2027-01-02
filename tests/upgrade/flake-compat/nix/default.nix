@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# A flakeless caisson top whose pins tests/upgrade.sh moves in a
+# A flakeless top configuration whose pins tests/upgrade.sh moves in a
 # temporary copy. Its dependencies are the inputs that the flake.lock in
 # the directory above pins, read with `pins.flake-compat`. Its root is
 # that directory, a git working tree. The file lies in a

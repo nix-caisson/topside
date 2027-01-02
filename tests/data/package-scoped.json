@@ -1,0 +1,82 @@
+{
+  "chain": [
+    {
+      "drvPath": "/nix/store/xsh9pz13dazpjm0yzzrjidhlf9hg28d2-python3.14-six-1.17.0.drv",
+      "file": "/nix/store/hqplg5bh73ijq5g6xpwsxsgvz4fj6v2r-source/pkgs/development/python-modules/six",
+      "from": null,
+      "position": null,
+      "resolved": [
+        "buildPythonPackage",
+        "fetchFromGitHub",
+        "isPyPy",
+        "lib",
+        "pytestCheckHook",
+        "setuptools"
+      ],
+      "set": {
+        "config": "default",
+        "system": "x86_64-linux"
+      },
+      "step": "callPackage",
+      "touched": []
+    }
+  ],
+  "drvPath": "/nix/store/xsh9pz13dazpjm0yzzrjidhlf9hg28d2-python3.14-six-1.17.0.drv",
+  "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default",
+        "children",
+        "nixpkgs",
+        "x86_64-linux"
+      ]
+    },
+    "kind": "path",
+    "path": [
+      "pkgSets",
+      "default",
+      "children",
+      "nixpkgs",
+      "x86_64-linux"
+    ],
+    "type": "nixpkgs"
+  },
+  "name": "python3.14-six-1.17.0",
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/x5n28aylfrnq1n3jdxaznnnvj7v4sfdp-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/q9602z07bk44nxbgv7h7b8nsjd2jn2id-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/hqplg5bh73ijq5g6xpwsxsgvz4fj6v2r-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/maxk78bmn4pqy33sk9fd92iblnv2clsc-source"
+    },
+    {
+      "name": "spare",
+      "prefix": "/nix/store/3wgddllhk35g2vr8ybjczx2lkqnrsjw5-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/m0cl3wdyddf7g9c3jziqcamk430f26hw-source"
+    }
+  ],
+  "tracedDrvPath": "/nix/store/xsh9pz13dazpjm0yzzrjidhlf9hg28d2-python3.14-six-1.17.0.drv"
+}

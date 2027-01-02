@@ -15,16 +15,34 @@
       "special": true,
       "summary": [
         {
-          "kind": "lib",
-          "path": [],
+          "at": {
+            "kind": "lib",
+            "path": []
+          },
+          "kind": "path",
+          "path": [
+            "parent"
+          ],
           "type": "lib"
         },
         {
+          "at": {
+            "kind": "top",
+            "path": []
+          },
           "kind": "top",
           "path": [],
           "type": "flake-parts"
         },
         {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -34,6 +52,17 @@
           "type": "system"
         },
         {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "laptop"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -46,6 +75,20 @@
           "type": "nixos"
         },
         {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "laptop",
+              "children",
+              "system",
+              "x86_64-linux"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -92,6 +135,13 @@
         ]
       }
     },
+    "childDeclarations": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": []
+      }
+    },
     "childless": {
       "special": false,
       "summary": {
@@ -104,6 +154,23 @@
       "summary": {
         "childless": true,
         "manifest": {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "laptop",
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "home-manager",
+              "alice"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -180,6 +247,22 @@
         "value": null
       }
     },
+    "declaration": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "args",
+          "ecosystems",
+          "moduleImports",
+          "name",
+          "pkgSet",
+          "system",
+          "tags",
+          "type"
+        ]
+      }
+    },
     "defaultEcosystemSrc": {
       "special": false,
       "summary": {
@@ -202,7 +285,6 @@
       "special": true,
       "summary": {
         "flake": 0,
-        "hjem": 1,
         "homeManager": 1,
         "nixos": 0
       }
@@ -211,6 +293,17 @@
       "special": false,
       "summary": {
         "kind": "lambda"
+      }
+    },
+    "defaultTags": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "flake",
+          "homeManager",
+          "nixos"
+        ]
       }
     },
     "dependencies": {
@@ -276,6 +369,28 @@
         "names": []
       }
     },
+    "excludedDefaultModuleImports": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "flake",
+          "homeManager",
+          "nixos"
+        ]
+      }
+    },
+    "excludedDefaultTags": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "flake",
+          "homeManager",
+          "nixos"
+        ]
+      }
+    },
     "exportsTo": {
       "special": false,
       "summary": {
@@ -304,7 +419,10 @@
         "kind": "set",
         "names": [
           "defaultPkgs",
+          "excludedDefaultModuleImports",
+          "excludedDefaultTags",
           "extraDefaultModuleImports",
+          "extraDefaultTags",
           "systems",
           "unsafeCrossChildReferences"
         ]
@@ -315,7 +433,10 @@
       "summary": {
         "kind": "set",
         "names": [
+          "excludedDefaultModuleImports",
+          "excludedDefaultTags",
           "extraDefaultModuleImports",
+          "extraDefaultTags",
           "unsafeCrossChildReferences"
         ]
       }
@@ -325,7 +446,10 @@
       "summary": {
         "kind": "set",
         "names": [
+          "excludedDefaultModuleImports",
+          "excludedDefaultTags",
           "extraDefaultModuleImports",
+          "extraDefaultTags",
           "unsafeCrossChildReferences"
         ]
       }
@@ -333,9 +457,10 @@
     "history": {
       "special": true,
       "summary": {
-        "inherited": 184,
+        "inherited": 183,
+        "nested": 0,
         "own": 8,
-        "total": 192
+        "total": 191
       }
     },
     "inputs": {
@@ -344,14 +469,37 @@
         {
           "childless": false,
           "manifest": {
-            "kind": "lib",
-            "path": [],
+            "at": {
+              "kind": "lib",
+              "path": []
+            },
+            "kind": "path",
+            "path": [
+              "parent"
+            ],
             "type": "lib"
           }
         },
         {
           "childless": true,
           "manifest": {
+            "at": {
+              "kind": "path",
+              "path": [
+                "children",
+                "system",
+                "x86_64-linux",
+                "children",
+                "nixos",
+                "laptop",
+                "children",
+                "system",
+                "x86_64-linux",
+                "children",
+                "home-manager",
+                "alice"
+              ]
+            },
             "kind": "path",
             "path": [
               "children",
@@ -394,7 +542,6 @@
           "caisson/colmena",
           "caisson/core",
           "caisson/default",
-          "caisson/denish",
           "caisson/disko",
           "caisson/flake-parts",
           "caisson/framework",
@@ -445,7 +592,6 @@
         "caisson/colmena",
         "caisson/core",
         "caisson/default",
-        "caisson/denish",
         "caisson/disko",
         "caisson/flake-parts",
         "caisson/framework",
@@ -671,11 +817,26 @@
       "special": true,
       "summary": {
         "flake-parts": {
+          "at": {
+            "kind": "top",
+            "path": []
+          },
           "kind": "top",
           "path": [],
           "type": "flake-parts"
         },
         "nixos": {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "laptop"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -688,6 +849,20 @@
           "type": "nixos"
         },
         "system": {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "laptop",
+              "children",
+              "system",
+              "x86_64-linux"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -708,7 +883,12 @@
       "special": false,
       "summary": {
         "kind": "set",
-        "names": []
+        "names": [
+          "excludedDefaultModuleImports",
+          "excludedDefaultTags",
+          "extraDefaultModuleImports",
+          "extraDefaultTags"
+        ]
       }
     },
     "outputs": {
@@ -724,6 +904,20 @@
     "parent": {
       "special": true,
       "summary": {
+        "at": {
+          "kind": "path",
+          "path": [
+            "children",
+            "system",
+            "x86_64-linux",
+            "children",
+            "nixos",
+            "laptop",
+            "children",
+            "system",
+            "x86_64-linux"
+          ]
+        },
         "kind": "path",
         "path": [
           "children",
@@ -783,12 +977,20 @@
         "caisson"
       ]
     },
+    "refusal": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": null
+      }
+    },
     "registryEntries": {
       "special": false,
       "summary": {
         "kind": "set",
         "names": [
           "modules.generic.caisson/caisson",
+          "modules.generic.caisson/drift-warning",
           "modules.generic.caisson/top-level-checks",
           "modules.homeManager.caisson/activation-drift",
           "modules.homeManager.caisson/activation-marker",
@@ -827,6 +1029,13 @@
       "summary": {
         "kind": "set",
         "names": []
+      }
+    },
+    "structural": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": false
       }
     },
     "system": {
@@ -872,6 +1081,23 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop",
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "home-manager",
+        "alice"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",

@@ -82,7 +82,7 @@ pub fn option_path<S: AsRef<str>>(segments: &[S]) -> String {
 }
 
 /// Parse an attribute path: segments separated by `.`, each bare or a
-/// double-quoted Nix string. The empty path and `.` are the caisson top.
+/// double-quoted Nix string. The empty path and `.` are the top configuration.
 pub fn parse_attr_path(text: &str) -> Result<Vec<String>, String> {
     let text = text.trim();
     if text.is_empty() || text == "." {
@@ -293,7 +293,7 @@ mod tests {
     }
 
     #[test]
-    fn the_caisson_top_has_no_path() {
+    fn the_top_configuration_has_no_path() {
         assert!(parse_attr_path("").unwrap().is_empty());
         assert!(parse_attr_path(".").unwrap().is_empty());
     }

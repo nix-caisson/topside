@@ -1,0 +1,19 @@
+pkgSets.default
+  path           parent
+  type           nixpkgs
+  name           default
+  parent         lib
+  childless      false
+  value          _module  _type  class  config  extendModules  graph  options  type   (value show)
+  ancestors      lib   (ancestor list)
+  nearest        (none)   (ancestor list)
+  systems        x86_64-linux
+  ecosystems     nixpkgs: nixpkgs, dependencies  nixpkgs-lib: nixpkgs-lib, dependencies   (ecosystem list)
+  pkgOverlays    (none registered)
+  inputs         (none)
+  children       nixpkgs x86_64-linux in pkgSets.default   (configuration tree)
+  history        0 events here after 162 inherited, 162 in the list   (history show)
+  namespaces     lib.caisson: <n> names  lib.caisson-core: <n> names   (namespace show)
+  config         allowAliases  allowBroken  … (35 in all)
+  ecosystemSrc   "/nix/store/<hash>-source"
+  traced         children

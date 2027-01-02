@@ -2,9 +2,9 @@ composite deployment
   path           children.composite.deployment
   type           composite
   name           deployment
-  parent         caisson top (structural)
+  parent         top configuration (structural)
   childless      false
-  ancestors      caisson top (structural)   (ancestor list)
+  ancestors      top configuration (structural)   (ancestor list)
   nearest        (none)   (ancestor list)
   inputs         (none)
   children       resource db in composite deployment  resource web in composite deployment   (configuration tree)

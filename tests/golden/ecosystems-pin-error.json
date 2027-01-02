@@ -1,0 +1,132 @@
+{
+  "ecosystems": {
+    "nixpkgs": {
+      "from": "dependencies",
+      "libraries": [
+        "systems",
+        "meta",
+        "customisation",
+        "derivations",
+        "fetchers",
+        "versions",
+        "licenses",
+        "sourceTypes",
+        "maintainers",
+        "teams",
+        "platforms",
+        "addDrvOutputDependencies",
+        "addMetaAttrs",
+        "appendToName",
+        "callPackageWith",
+        "callPackagesWith",
+        "dontDistribute",
+        "extendDerivation",
+        "extendMkDerivation",
+        "getExe",
+        "getExe'",
+        "getLicenseFromSpdxId",
+        "getLicenseFromSpdxIdOr",
+        "hiPrio",
+        "hiPrioSet",
+        "hydraJob",
+        "lazyDerivation",
+        "licensesSpdx",
+        "lowPrio",
+        "lowPrioSet",
+        "makeOverridable",
+        "makeScope",
+        "makeScopeWithSplicing",
+        "makeScopeWithSplicing'",
+        "mapCrossIndex",
+        "mapDerivationAttrset",
+        "optionalDrvAttr",
+        "overrideDerivation",
+        "platforms",
+        "renameCrossIndexFrom",
+        "renameCrossIndexTo",
+        "setName",
+        "setPrio",
+        "splitVersion",
+        "unsafeDiscardOutputDependency",
+        "updateName",
+        "warnOnInstantiate"
+      ],
+      "source": "nixpkgs"
+    },
+    "nixpkgs-lib": {
+      "from": "dependencies",
+      "source": "nixpkgs-lib"
+    }
+  },
+  "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default"
+      ]
+    },
+    "kind": "path",
+    "path": [
+      "pkgSets",
+      "default"
+    ],
+    "type": "nixpkgs"
+  },
+  "pins": {
+    "caisson": {
+      "overridden": {
+        "__topside": "error"
+      },
+      "rev": "<rev>",
+      "url": {
+        "__topside": "error"
+      }
+    },
+    "flake-parts": {
+      "overridden": {
+        "__topside": "error"
+      },
+      "rev": "<rev>",
+      "url": {
+        "__topside": "error"
+      }
+    },
+    "home-manager": {
+      "overridden": {
+        "__topside": "error"
+      },
+      "rev": "<rev>",
+      "url": {
+        "__topside": "error"
+      }
+    },
+    "nixpkgs": {
+      "overridden": {
+        "__topside": "error"
+      },
+      "rev": "<rev>",
+      "url": {
+        "__topside": "error"
+      }
+    },
+    "nixpkgs-lib": {
+      "overridden": {
+        "__topside": "error"
+      },
+      "rev": "<rev>",
+      "url": {
+        "__topside": "error"
+      }
+    },
+    "spare": {
+      "overridden": {
+        "__topside": "error"
+      },
+      "rev": "<rev>",
+      "url": {
+        "__topside": "error"
+      }
+    }
+  }
+}

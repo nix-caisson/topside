@@ -1,6 +1,6 @@
 path:/base/flake?lastModified=0&narHash=sha256-<hash>   pins from flake   (refs in flake.nix, revisions in flake.lock)
 
 source   updater   from                to          by
-alpha    tag       v1.1.0  rev 97a5…   (not run)   tag  (shipped with topside 0.1.0)   pattern "^release-.*$"   failed: no tag of file:///base/alpha matches the pattern "^release-.*$"   (command line; the default in mkLib is tag)
+alpha    tag       v1.1.0  rev 97a5…   (not run)   tag  (shipped with topside 0.1.0)   pattern "^release-.*$"   failed: no tag of file:///base/alpha matches the pattern "^release-.*$"   (command line; the default in mkLib is tag, pattern "^v[0-9]+\\.[0-9]+\\.[0-9]+$")
 topside: nothing was moved, since a dependency was refused
 exit 1

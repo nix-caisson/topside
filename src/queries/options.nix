@@ -5,7 +5,8 @@
 # does), each with its type and the positions that declare it. It walks the option
 # tree as the manual does, into submodules through their declarations,
 # skipping invisible options and not descending into shallow ones, and
-# forces no option value.
+# forces no option value. For a refused configuration it fails with the
+# refusal (`unlessRefused`).
 p:
 with p;
 let
@@ -62,16 +63,17 @@ let
       [ ];
   # The options under a set of them, each name walked separately. The
   # root of an option tree is such a set and not an option, so it is
-  # walked from its names: forcing it whole would read a declaration
+  # walked from its names: forcing it whole would force a declaration
   # under `_type` that a module may have made.
   walkSet = node: builtins.concatMap (name: walk node.${name}) (builtins.attrNames node);
   options =
     (manifest.value or { }).options
       or (throw "topside: `${args.manifestPathText}` is no module system evaluation result; its value has no options");
 in
-{
+unlessRefused manifest {
   manifest = manifestPathOf manifest;
   options = walkSet (builtins.removeAttrs options [ "_module" ]);
   events = declarationEventsOf manifest;
+  holders = holdersOf manifest;
   projects = projectsOf manifest;
 }

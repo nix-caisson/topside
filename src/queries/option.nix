@@ -4,9 +4,10 @@
 # documentation, its merged value, where it is declared and where it is
 # defined, and the lib's names for the priorities. A path through a
 # submodule option of a set of submodules (`users.users.alice.home`)
-# reaches the option its submodule declares. The definitions of that
+# leads to the option its submodule declares. The definitions of that
 # instance of the submodule are not on the declaration, so they are
-# left out and the value is read from `config` at the path.
+# left out and the value is taken from `config` by the path. For a
+# refused configuration it fails with the refusal (`unlessRefused`).
 p:
 with p;
 let
@@ -96,7 +97,7 @@ let
     else
       builtins.tryEval o.value;
 in
-{
+unlessRefused manifest {
   manifest = manifestPathOf manifest;
   loc = o.loc;
   path = args.path;
@@ -125,5 +126,6 @@ in
   highestPrio = if crossed then null else o.highestPrio or null;
   inherit priorityNames;
   events = declarationEventsOf manifest;
+  holders = holdersOf manifest;
   projects = projectsOf manifest;
 }

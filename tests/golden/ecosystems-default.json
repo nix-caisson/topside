@@ -43,9 +43,13 @@
         "overrideDerivation",
         "platforms",
         "renameCrossIndexFrom",
-        {
-          "__topside": "cut"
-        }
+        "renameCrossIndexTo",
+        "setName",
+        "setPrio",
+        "splitVersion",
+        "unsafeDiscardOutputDependency",
+        "updateName",
+        "warnOnInstantiate"
       ],
       "source": "nixpkgs"
     },
@@ -55,6 +59,13 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default"
+      ]
+    },
     "kind": "path",
     "path": [
       "pkgSets",

@@ -62,7 +62,6 @@ lib
     libOverlays."caisson/colmena"                             caisson: lib-overlays/colmena
     libOverlays."caisson/core"                                caisson: lib-overlays/core
     libOverlays."caisson/default"                             caisson: lib-overlays/default
-    libOverlays."caisson/denish"                              caisson: lib-overlays/denish
     libOverlays."caisson/disko"                               caisson: lib-overlays/disko
     libOverlays."caisson/flake-parts"                         caisson: lib-overlays/flake-parts
     libOverlays."caisson/framework"                           caisson: lib-overlays/framework
@@ -172,7 +171,7 @@ lib
     pkgOverlays.default                                       topside-fixture: pkg-overlays/default
     pkgSets.default                                           topside-fixture
     pkgSets.other                                             topside-fixture
-caisson top (flake-parts)
+top configuration (flake-parts)
   declaration
     flake-parts                           flake-parts                      (one unit)
     caisson.flake                         caisson: modules/flake/core
@@ -191,11 +190,11 @@ nixos laptop (x86_64-linux)
     caisson.nixos.flakeSource         caisson: caisson-nixos:flakeSource
 home-manager alice (x86_64-linux) in nixos laptop
   declaration
-    caisson.homeManager                     caisson: modules/homeManager/core
-    modules.homeManager."caisson/core"      caisson: modules/homeManager/core
-    modules.homeManager."caisson/default"   caisson: modules/homeManager/default   (class default)
-    modules.homeManager.nixos-parent        caisson: modules/homeManager/nixos-parent
-    configs.home-manager.alice              topside-fixture: configs/home-manager/alice
-    caisson.homeManager.path                caisson: caisson-home-manager:path
-    caisson.homeManager.username            caisson: caisson-home-manager:username
-    home-manager                            home-manager: modules/modules.nix      (one unit)
+    caisson.homeManager                          caisson: modules/homeManager/core
+    modules.homeManager."caisson/core"           caisson: modules/homeManager/core
+    modules.homeManager."caisson/default"        caisson: modules/homeManager/default   (class default)
+    modules.homeManager."caisson/nixos-parent"   caisson: modules/homeManager/nixos-parent
+    configs.home-manager.alice                   topside-fixture: configs/home-manager/alice
+    caisson.homeManager.path                     caisson: caisson-home-manager:path
+    caisson.homeManager.username                 caisson: caisson-home-manager:username
+    home-manager                                 home-manager: modules/modules.nix      (one unit)

@@ -2,13 +2,13 @@
 //
 // The text each command prints, from the plain data its query returned.
 // Every function here is pure: it takes the data and the label of the
-// caisson top and returns the text, so the tests format captured data
+// top configuration and returns the text, so the tests format captured data
 // without nix.
 
 use crate::json::Json;
 use crate::nix;
 
-/// What every formatter needs beside the data: the caisson top as it prints.
+/// What every formatter needs beside the data: the top configuration as it prints.
 pub struct Ctx {
     pub top: String,
 }
@@ -41,6 +41,7 @@ pub fn render(
         "history" => history(ctx, data, history_options),
         "selections" => selections(ctx, data),
         "ecosystems" => ecosystems(ctx, data),
+        "tags" => tags(ctx, data),
         "pkgsets" => pkgsets(ctx, data),
         "namespace" => namespace(ctx, data),
         "options" => options(data),
@@ -55,12 +56,12 @@ pub fn render(
 // ---------------------------------------------------------------- helpers
 
 /// The attribute path of a manifest as `manifestPathOf` returns it,
-/// printed: the caisson top as its reference, a manifest under the
-/// caisson top as its attribute path.
+/// printed: the manifest topside was given as its reference, and another
+/// manifest as its attribute path relative to the given one.
 pub fn path_text(ctx: &Ctx, a: &Json) -> String {
     match a.get("kind").as_str() {
         Some("path") => nix::attr_path(&a.get("path").strings()),
-        Some("system") => format!(
+        Some("system") if !a.get("path").as_array().is_empty() => format!(
             "{}  (system {})",
             ctx.top,
             a.get("path").strings().join(".")
@@ -76,7 +77,7 @@ fn heading(ctx: &Ctx, a: &Json) -> String {
 
 /// A name path (`[ { type; name; } … ]`) in short, as `short` prints
 /// the attribute path of its manifest. `ty` is the type of the manifest, which
-/// names the caisson top when the path is empty.
+/// names the top configuration when the path is empty.
 fn short_name_path(path: &Json, ty: &str) -> String {
     let segments: Vec<(String, String)> = path
         .as_array()
@@ -84,7 +85,7 @@ fn short_name_path(path: &Json, ty: &str) -> String {
         .map(|s| (s.get("type").text(), s.get("name").text()))
         .collect();
     if segments.is_empty() {
-        format!("caisson top ({ty})")
+        format!("top configuration ({ty})")
     } else {
         short_segments(&segments)
     }
@@ -92,7 +93,7 @@ fn short_name_path(path: &Json, ty: &str) -> String {
 
 /// `type name`, with the system it is evaluated for and the
 /// configuration it sits inside, from the `(type, name)` segments
-/// from the caisson top down: `home-manager alice (x86_64-linux) in nixos laptop`.
+/// from the outermost manifest down: `home-manager alice (x86_64-linux) in nixos laptop`.
 fn short_segments(segments: &[(String, String)]) -> String {
     let n = segments.len();
     let (ty, name) = &segments[n - 1];
@@ -116,33 +117,50 @@ fn short_segments(segments: &[(String, String)]) -> String {
     out
 }
 
-/// The attribute path of a manifest in short, as `manifest show` names
-/// a manifest:
-/// `lib`, `caisson top` and its integration, `system <system>`, a configuration
-/// by its integration and name with the system above it, or
-/// `pkgSets.<name>`. The full attribute path of a manifest is printed
-/// once, where the record of that manifest starts.
+/// A manifest in short, as `manifest show` names it, from where it
+/// stands in its project (`at`), whatever path prints it: `lib`,
+/// `top configuration` and its integration, `system <system>`, a
+/// configuration by its integration and name with the system above it
+/// and the configuration it sits in, `pkgSets.<name>`, or a package set
+/// by its integration and system in its `pkgSets.<name>`. The full
+/// attribute path of a manifest is printed once, where the record of
+/// that manifest starts.
 pub fn short(a: &Json) -> String {
-    let path = a.get("path").strings();
-    match a.get("kind").as_str() {
-        Some("lib") => "lib".to_string(),
-        Some("system") => format!("system {}", path.join(".")),
-        Some("path") if path.first() == Some(&"pkgSets") => nix::attr_path(&path),
-        Some("path") if path.len() >= 3 && path.len() % 3 == 0 => {
-            // `children.<type>.<name>` triples, read as segments.
-            let segments: Vec<(String, String)> = path
+    let at = if a.get("at").is_null() {
+        a
+    } else {
+        a.get("at")
+    };
+    let path = at.get("path").strings();
+    if a.get("type").as_str() == Some("lib") {
+        return "lib".to_string();
+    }
+    // `children.<type>.<name>` triples, read as segments.
+    let triples = |p: &[&str]| -> Option<String> {
+        (p.len() >= 3 && p.len() % 3 == 0).then(|| {
+            let segments: Vec<(String, String)> = p
                 .chunks(3)
                 .map(|c| (c[1].to_string(), c[2].to_string()))
                 .collect();
             short_segments(&segments)
+        })
+    };
+    match at.get("kind").as_str() {
+        Some("lib") => "lib".to_string(),
+        Some("system") => format!("system {}", path.join(".")),
+        Some("path") if path.first() == Some(&"pkgSets") && path.len() > 2 => {
+            match triples(&path[2..]) {
+                Some(set) => format!("{set} in {}", nix::attr_path(&path[..2])),
+                None => nix::attr_path(&path),
+            }
         }
-        Some("path") => nix::attr_path(&path),
-        _ => format!("caisson top ({})", a.get("type").text()),
+        Some("path") => triples(&path).unwrap_or_else(|| nix::attr_path(&path)),
+        _ => format!("top configuration ({})", a.get("type").text()),
     }
 }
 
 /// A name path (`[ { type; name; } … ]`) as the attribute path of its
-/// manifest under the caisson top.
+/// manifest under the top configuration.
 pub fn name_path_manifest_path(path: &Json) -> Vec<String> {
     let mut out = Vec::new();
     for segment in path.as_array() {
@@ -259,7 +277,7 @@ pub fn located(projects: &Json, file: &str) -> String {
 /// The file of a position as the project it lies in and the file within
 /// it, `<project>: <file>`. caisson writes the project whose source holds
 /// the file in `project`, and a null `project` for a file in no source it
-/// knows, which prints as it is. A position from a caisson that writes no
+/// records, which prints as it is. A position from a caisson that writes no
 /// `project` is placed by the store path of its file (`located`).
 pub fn position_file(projects: &Json, p: &Json) -> String {
     let file = p.get("file").text();
@@ -366,38 +384,55 @@ fn origin(o: &Json) -> String {
 
 /// The declaration event whose module holds `file`: the event of the
 /// same project whose file, or directory for a file ending in `.nix`,
-/// is the longest that contains it.
-fn tag_of(events: &Json, projects: &Json, file: &str) -> Option<String> {
-    let located = located(projects, file);
-    let (project, rel) = located.split_once(": ")?;
-    let mut best: Option<(usize, String)> = None;
-    for event in events.as_array() {
-        let o = event.get("origin");
-        if o.get("project").as_str() != Some(project) {
-            continue;
+/// is the longest that contains it. An event with no file holds every
+/// file of its project. Where no event's file or directory contains
+/// `file`, it is the event whose module imports `file`, as `holders`
+/// gives the files of each module of the import graph by key, and of
+/// several such modules, the one that holds the fewest files.
+fn tag_of(events: &Json, holders: &Json, projects: &Json, file: &str) -> Option<String> {
+    let tag = |event: &Json| {
+        let operation = event.get("operation").text();
+        let key = event_key(&operation, event.get("key").as_str());
+        match event_annotation(&operation, event.get("key").as_str()) {
+            Some(note) => format!("{key}   {note}"),
+            None => key,
         }
-        let Some(event_file) = o.get("file").as_str() else {
-            continue;
-        };
-        let prefix = if event_file.ends_with(".nix") {
-            event_file.rsplit_once('/').map(|(d, _)| d).unwrap_or("")
-        } else {
-            event_file
-        };
-        let holds = rel == event_file
-            || prefix.is_empty()
-            || rel.strip_prefix(prefix).is_some_and(|r| r.starts_with('/'));
-        if holds && best.as_ref().is_none_or(|(len, _)| prefix.len() > *len) {
-            let operation = event.get("operation").text();
-            let key = event_key(&operation, event.get("key").as_str());
-            let tag = match event_annotation(&operation, event.get("key").as_str()) {
-                Some(note) => format!("{key}   {note}"),
-                None => key,
+    };
+    let located = located(projects, file);
+    let mut best: Option<(usize, String)> = None;
+    if let Some((project, rel)) = located.split_once(": ") {
+        for event in events.as_array() {
+            let o = event.get("origin");
+            if o.get("project").as_str() != Some(project) {
+                continue;
+            }
+            let event_file = o.get("file").as_str().unwrap_or("");
+            let prefix = if event_file.ends_with(".nix") {
+                event_file.rsplit_once('/').map(|(d, _)| d).unwrap_or("")
+            } else {
+                event_file
             };
-            best = Some((prefix.len(), tag));
+            let holds = rel == event_file
+                || prefix.is_empty()
+                || rel.strip_prefix(prefix).is_some_and(|r| r.starts_with('/'));
+            if holds && best.as_ref().is_none_or(|(len, _)| prefix.len() > *len) {
+                best = Some((prefix.len(), tag(event)));
+            }
         }
     }
-    best.map(|(_, tag)| tag)
+    best.map(|(_, tag)| tag).or_else(|| {
+        let holder = holders
+            .as_array()
+            .iter()
+            .filter(|h| h.get("files").strings().contains(&file))
+            .min_by_key(|h| h.get("files").as_array().len())?;
+        let key = holder.get("key").as_str()?;
+        let event = events
+            .as_array()
+            .iter()
+            .find(|e| e.get("key").as_str() == Some(key))?;
+        Some(tag(event))
+    })
 }
 
 // ---------------------------------------------------------------- tree
@@ -411,10 +446,12 @@ fn tag_of(events: &Json, projects: &Json, file: &str) -> Option<String> {
 /// first, then the names derived from it. With `paths` the attribute
 /// path of its manifest follows, which the other commands take, then
 /// what stopped or deferred it. A system is not drawn: the configurations evaluated
-/// for it carry it in their parentheses.
+/// for it carry it in their parentheses. A path that names a system
+/// draws that system as the root, and the configurations evaluated for
+/// it carry it in their parentheses.
 ///
-/// The caisson top as the root is its name and integration, then the
-/// reference that names the caisson top, and stands outside the columns,
+/// The top configuration as the root is its name and integration, then the
+/// reference that names the top configuration, and stands outside the columns,
 /// so a long reference does not widen the lines under it. A
 /// configuration as the root is a line of the columns.
 pub fn tree(ctx: &Ctx, data: &Json, paths: bool) -> String {
@@ -423,7 +460,14 @@ pub fn tree(ctx: &Ctx, data: &Json, paths: bool) -> String {
     let exported = exported_names(data.get("exportRecord"));
     let mut out = String::new();
     let mut rows: Vec<Vec<String>> = Vec::new();
-    if top_path.get("kind").as_str() == Some("path") {
+    // A system with no status as the root: its line holds its name and
+    // `system`, and the configurations under it carry its name.
+    let system_root = top_path.get("kind").as_str() == Some("path")
+        && root.get("type").as_str() == Some("system")
+        && root.get("status").is_null();
+    if system_root {
+        rows.push(tree_row(String::new(), root, None, &exported, paths));
+    } else if top_path.get("kind").as_str() == Some("path") {
         rows.push(tree_row(
             String::new(),
             root,
@@ -434,7 +478,7 @@ pub fn tree(ctx: &Ctx, data: &Json, paths: bool) -> String {
     } else {
         let name = match root.get("name").as_str() {
             Some(name) => nix::escape_identifier(name),
-            None => "caisson top".to_string(),
+            None => "top configuration".to_string(),
         };
         out.push_str(&format!(
             "{name} ({})   {}\n",
@@ -442,7 +486,14 @@ pub fn tree(ctx: &Ctx, data: &Json, paths: bool) -> String {
             path_text(ctx, top_path)
         ));
     }
-    let children = drawn_children(root, None);
+    let children = drawn_children(
+        root,
+        if system_root {
+            root.get("name").as_str()
+        } else {
+            None
+        },
+    );
     let count = children.len();
     for (i, (child, system)) in children.into_iter().enumerate() {
         tree_rows(
@@ -806,6 +857,8 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
                     .map(|(k, v)| {
                         if v.get("overridden").as_bool() == Some(true) {
                             format!("{k} (overridden)")
+                        } else if is_error(v.get("overridden")) {
+                            format!("{k} (overridden «error»)")
                         } else {
                             k.clone()
                         }
@@ -828,7 +881,18 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
             ),
             Some("ecosystem list"),
         ),
-        "libOverlays" | "entries" => {
+        "entries" => {
+            let count = s.as_array().len();
+            (
+                if count == 0 {
+                    "(none registered)".to_string()
+                } else {
+                    format!("{count} entries")
+                },
+                None,
+            )
+        }
+        "libOverlays" => {
             let items = strings(s);
             (
                 if items.is_empty() {
@@ -901,9 +965,13 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
         ),
         "history" => (
             format!(
-                "{} events here after {} inherited, {} in the list",
+                "{} events here after {} inherited{}, {} in the list",
                 s.get("own").text(),
                 s.get("inherited").text(),
+                match s.get("nested").as_i64() {
+                    Some(0) | None => String::new(),
+                    Some(nested) => format!(" and before {nested} of nested configurations"),
+                },
                 s.get("total").text()
             ),
             Some("history show"),
@@ -1010,10 +1078,10 @@ fn summary(ctx: &Ctx, s: &Json) -> String {
 }
 
 /// The configuration that made a package set selection, by the name
-/// path of its `level`, in short: the caisson top or a configuration.
+/// path of its `level`, in short: the top configuration or a configuration.
 fn level_text(level: &Json) -> String {
     if level.as_array().is_empty() {
-        "the caisson top".to_string()
+        "the top configuration".to_string()
     } else {
         short_name_path(level, "")
     }
@@ -1044,10 +1112,10 @@ fn pkg_set_text(s: &Json) -> String {
 
 pub fn ancestors(ctx: &Ctx, data: &Json) -> String {
     let mut out = format!(
-        "{}\n  ancestors, from the caisson top\n",
+        "{}\n  ancestors, outermost first\n",
         heading(ctx, data.get("manifest"))
     );
-    // The type comes first, so the reference to the caisson top, which may be
+    // The type comes first, so the reference to the top configuration, which may be
     // long, stands last on its line.
     let rows: Vec<Vec<String>> = data
         .get("ancestors")
@@ -1136,27 +1204,29 @@ pub fn dependencies(data: &Json) -> String {
         ));
     }
     let root = data.get("root");
-    let revision = if let Some(rev) = root.get("rev").as_str() {
-        format!("rev {rev}")
-    } else if let Some(dirty) = root.get("dirtyRev").as_str() {
-        format!("dirtyRev {dirty}")
+    let name = data.get("name").as_str().unwrap_or("(unnamed)").to_string();
+    // A library built without a root, such as one composed inside a
+    // test, records `root` as null.
+    let mut rows = if root.is_null() {
+        vec![vec!["root".to_string(), name, "(no root)".to_string()]]
     } else {
-        "no revision".to_string()
+        let revision = if let Some(rev) = root.get("rev").as_str() {
+            format!("rev {rev}")
+        } else if let Some(dirty) = root.get("dirtyRev").as_str() {
+            format!("dirtyRev {dirty}")
+        } else {
+            "no revision".to_string()
+        };
+        // The location of the tree, or the store path when the root
+        // records no location.
+        let location = root
+            .get("path")
+            .as_str()
+            .or_else(|| root.get("storePath").as_str())
+            .unwrap_or("(no path)")
+            .to_string();
+        vec![vec!["root".to_string(), name, location, revision]]
     };
-    // The location of the tree, or the store path when the root records
-    // no location.
-    let location = root
-        .get("path")
-        .as_str()
-        .or_else(|| root.get("storePath").as_str())
-        .unwrap_or("(no path)")
-        .to_string();
-    let mut rows = vec![vec![
-        "root".to_string(),
-        data.get("name").as_str().unwrap_or("(unnamed)").to_string(),
-        location,
-        revision,
-    ]];
     out.push_str(&table(&rows, 0));
     rows.clear();
     for (name, dependency) in dependencies.members() {
@@ -1177,7 +1247,11 @@ pub fn dependencies(data: &Json) -> String {
         let mut row = vec![
             nix::escape_identifier(name),
             updater,
-            pin.get("url").text(),
+            if is_error(pin.get("url")) {
+                nix::value(pin.get("url"))
+            } else {
+                pin.get("url").text()
+            },
             match pin.get("rev").as_str() {
                 Some(rev) => format!("rev {rev}"),
                 None => "no revision".to_string(),
@@ -1206,6 +1280,8 @@ pub fn dependencies(data: &Json) -> String {
         }
         if pin.get("overridden").as_bool() == Some(true) {
             notes.push(overridden_note(name, pin));
+        } else if is_error(pin.get("overridden")) {
+            notes.push(format!("overridden {}", nix::value(pin.get("overridden"))));
         }
         if !pin.get("follows").is_null() {
             notes.push(format!("follows {}", nix::value(pin.get("follows"))));
@@ -1216,7 +1292,31 @@ pub fn dependencies(data: &Json) -> String {
         rows.push(row);
     }
     out.push_str(&table(&rows, 2));
+    for error in data.get("errors").as_array() {
+        let names: Vec<String> = error
+            .get("dependencies")
+            .strings()
+            .into_iter()
+            .map(|name| format!("`{}`", nix::escape_identifier(name)))
+            .collect();
+        let (subject, verb) = match names.as_slice() {
+            [one] => (format!("the pin of {one}"), "does"),
+            [first, second] => (format!("the pins of {first} and {second}"), "do"),
+            [rest @ .., last] => (format!("the pins of {}, and {last}", rest.join(", ")), "do"),
+            [] => continue,
+        };
+        out.push_str(&format!(
+            "topside: {subject} {verb} not evaluate: {}\n",
+            error.get("message").text()
+        ));
+    }
     out
+}
+
+/// Whether a value is the mark of a value that threw when the query
+/// forced it, which `plainOf` writes.
+pub fn is_error(json: &Json) -> bool {
+    json.get("__topside").as_str() == Some("error")
 }
 
 // ---------------------------------------------------------------- exports
@@ -1447,10 +1547,18 @@ pub fn selections(ctx: &Ctx, data: &Json) -> String {
     let mut rows = Vec::new();
     for (class, entries) in data.get("defaultModuleImports").members() {
         for entry in entries.as_array() {
+            let option = if entry.get("nearest").as_bool() == Some(true) {
+                "caisson.forNearestChildren"
+            } else if entry.get("direct").as_bool() == Some(true) {
+                "caisson.forDirectChildren"
+            } else {
+                "caisson.forChildren"
+            };
             rows.push(vec![
                 class.clone(),
                 format!("from {}", name_path_text(ctx, entry.get("level"))),
                 position_file(&Json::Null, entry),
+                format!("through {option}"),
             ]);
         }
     }
@@ -1461,9 +1569,19 @@ pub fn selections(ctx: &Ctx, data: &Json) -> String {
     }
     out.push_str("  added to the defaults of its descendants\n");
     let mut rows = Vec::new();
-    for (class, entries) in data.get("addedForChildren").members() {
-        for entry in entries.as_array() {
-            rows.push(vec![class.clone(), position_file(&Json::Null, entry)]);
+    for (field, option) in [
+        ("addedForChildren", "caisson.forChildren"),
+        ("addedForNearestChildren", "caisson.forNearestChildren"),
+        ("addedForDirectChildren", "caisson.forDirectChildren"),
+    ] {
+        for (class, entries) in data.get(field).members() {
+            for entry in entries.as_array() {
+                rows.push(vec![
+                    class.clone(),
+                    position_file(&Json::Null, entry),
+                    format!("through {option}"),
+                ]);
+            }
         }
     }
     if rows.is_empty() {
@@ -1500,16 +1618,22 @@ pub fn ecosystems(ctx: &Ctx, data: &Json) -> String {
                 .unwrap_or("(built by the selection)".into()),
             match pin.get("rev").as_str() {
                 Some(rev) => format!("rev {rev}"),
+                None if is_error(pin.get("rev")) => "«error»".to_string(),
                 None => "(no pin)".to_string(),
             },
             from,
         ];
         if pin.get("overridden").as_bool() == Some(true) {
             row.push("(overridden)".to_string());
+        } else if is_error(pin.get("overridden")) {
+            row.push("(overridden «error»)".to_string());
         }
         rows.push(row);
         if e.has("libraries") {
-            libraries.push((name.clone(), strings(e.get("libraries"))));
+            libraries.push((
+                name.clone(),
+                words(&strings(e.get("libraries")), usize::MAX),
+            ));
         }
     }
     if rows.is_empty() {
@@ -1518,10 +1642,52 @@ pub fn ecosystems(ctx: &Ctx, data: &Json) -> String {
         out.push_str(&table(&rows, 2));
     }
     for (name, list) in libraries {
-        out.push_str(&format!(
-            "  the package-set libraries of {name}: {}\n",
-            list.join(" ")
-        ));
+        out.push_str(&format!("  the package-set libraries of {name}: {list}\n"));
+    }
+    out
+}
+
+// ------------------------------------------------------------------- tags
+
+/// The tags of a child, joined by two spaces, or a mark that it has none
+/// or that its manifest records no declaration (null).
+fn tag_words(tags: &Json) -> String {
+    if tags.is_null() {
+        return "(no declaration)".to_string();
+    }
+    let tags = strings(tags);
+    if tags.is_empty() {
+        "(no tags)".to_string()
+    } else {
+        tags.join("  ")
+    }
+}
+
+pub fn tags(ctx: &Ctx, data: &Json) -> String {
+    let mut out = format!("{}\n", heading(ctx, data.get("manifest")));
+    let mut rows = Vec::new();
+    for (integration, children) in data.get("children").members() {
+        for (name, entry) in children.members() {
+            let child = format!(
+                "{} {}",
+                nix::escape_identifier(integration),
+                nix::escape_identifier(name)
+            );
+            if entry.get("declared").as_bool() == Some(false) {
+                rows.push(vec![child, "(no declaration)".to_string()]);
+            } else if entry.has("systems") {
+                for (system, tags) in entry.get("systems").members() {
+                    rows.push(vec![format!("{child} ({system})"), tag_words(tags)]);
+                }
+            } else {
+                rows.push(vec![child, tag_words(entry.get("tags"))]);
+            }
+        }
+    }
+    if rows.is_empty() {
+        out.push_str("  (no child configurations)\n");
+    } else {
+        out.push_str(&table(&rows, 2));
     }
     out
 }
@@ -1626,10 +1792,6 @@ pub fn pkgsets(ctx: &Ctx, data: &Json) -> String {
 pub fn namespace(ctx: &Ctx, data: &Json) -> String {
     let mut out = format!("{}\n", heading(ctx, data.get("manifest")));
     let namespaces = data.get("namespaces");
-    if namespaces.is_null() {
-        out.push_str("  (no namespaces recorded)\n");
-        return out;
-    }
     let mut rows = Vec::new();
     let mut values = Vec::new();
     for (name, names) in namespaces.get("caisson").members() {
@@ -1676,6 +1838,7 @@ pub fn namespace(ctx: &Ctx, data: &Json) -> String {
 pub fn options(data: &Json) -> String {
     let projects = data.get("projects");
     let events = data.get("events");
+    let holders = data.get("holders");
     let rows: Vec<Vec<String>> = data
         .get("options")
         .as_array()
@@ -1695,7 +1858,10 @@ pub fn options(data: &Json) -> String {
                     place.push_str(&format!(" (+{})", declarations.len() - 1));
                 }
                 row.push(place);
-                row.push(tag_of(events, projects, &first.get("file").text()).unwrap_or_default());
+                row.push(
+                    tag_of(events, holders, projects, &first.get("file").text())
+                        .unwrap_or_default(),
+                );
             }
             row
         })
@@ -1746,6 +1912,7 @@ fn documented(text: &Json) -> String {
 pub fn option(ctx: &Ctx, data: &Json) -> String {
     let projects = data.get("projects");
     let events = data.get("events");
+    let holders = data.get("holders");
     let mut out = format!(
         "{}  in {}\n",
         nix::attr_path(&data.get("path").strings()),
@@ -1791,7 +1958,7 @@ pub fn option(ctx: &Ctx, data: &Json) -> String {
         .map(|d| {
             vec![
                 position(projects, d),
-                tag_of(events, projects, &d.get("file").text()).unwrap_or_default(),
+                tag_of(events, holders, projects, &d.get("file").text()).unwrap_or_default(),
             ]
         })
         .collect();
@@ -1803,8 +1970,13 @@ pub fn option(ctx: &Ctx, data: &Json) -> String {
     let crossed = data.get("crossed").as_array();
     if let Some(through) = crossed.last() {
         let option = nix::option_path(&through.strings());
+        let manifest = data.get("manifest");
+        let at = match manifest.get("kind").as_str() {
+            Some("path") => nix::attr_path(&manifest.get("path").strings()),
+            _ => ".".to_string(),
+        };
         out.push_str(&format!(
-            "  defined in the submodules of {option}, whose definitions this declaration does not hold; `option {option}` prints them\n"
+            "  defined in the submodules of {option}, whose definitions this declaration does not hold; `option show {at} {option}` prints them\n"
         ));
         return out;
     }
@@ -1834,7 +2006,7 @@ pub fn option(ctx: &Ctx, data: &Json) -> String {
             vec![
                 nix::value_short(d.get("value"), 60),
                 located(projects, &file),
-                tag_of(events, projects, &file).unwrap_or_default(),
+                tag_of(events, holders, projects, &file).unwrap_or_default(),
             ]
         })
         .collect();
@@ -1912,7 +2084,7 @@ pub fn package(ctx: &Ctx, data: &Json, path: &[String]) -> Result<String, String
         out.push_str(&table(
             &[
                 vec![
-                    "from the set".to_string(),
+                    "from its scope".to_string(),
                     if resolved.is_empty() {
                         "(none)".to_string()
                     } else {
@@ -1992,6 +2164,44 @@ mod tests {
         assert_eq!(located(&projects, "/etc/z"), "/etc/z");
     }
 
+    // A file that no event's file or directory contains is tagged with
+    // the event whose module imports it, the one with the fewest files.
+    #[test]
+    fn a_file_is_tagged_with_the_event_whose_module_imports_it() {
+        let projects =
+            crate::json::parse(r#"[{"name":"caisson","prefix":"/nix/store/bbb-source"}]"#).unwrap();
+        let events = crate::json::parse(
+            r#"[
+              {"operation":"declaration","key":"caisson.homeManager","origin":{"project":"caisson","file":"modules/homeManager/core"}},
+              {"operation":"declaration","key":"caisson.outer","origin":{"project":"caisson","file":"modules/outer"}}
+            ]"#,
+        )
+        .unwrap();
+        let holders = crate::json::parse(
+            r#"[
+              {"key":"caisson.outer","files":["/nix/store/bbb-source/modules/outer","/nix/store/bbb-source/modules/homeManager/core","/nix/store/bbb-source/modules/generic/caisson/checks.nix"]},
+              {"key":"caisson.homeManager","files":["/nix/store/bbb-source/modules/homeManager/core","/nix/store/bbb-source/modules/generic/caisson/checks.nix"]}
+            ]"#,
+        )
+        .unwrap();
+        let generic = "/nix/store/bbb-source/modules/generic/caisson/checks.nix";
+        assert_eq!(
+            tag_of(&events, &holders, &projects, generic).as_deref(),
+            Some("caisson.homeManager")
+        );
+        assert_eq!(tag_of(&events, &Json::Null, &projects, generic), None);
+        assert_eq!(
+            tag_of(
+                &events,
+                &holders,
+                &projects,
+                "/nix/store/bbb-source/modules/outer/x.nix"
+            )
+            .as_deref(),
+            Some("caisson.outer")
+        );
+    }
+
     #[test]
     fn positions_print_by_their_project() {
         let projects =
@@ -2032,7 +2242,7 @@ mod tests {
     /// from the fixture: `<case>.args` holds the noun, the verb, and the
     /// arguments of the command,
     /// `<case>.json` what the query returned, and `<case>.txt` the text
-    /// topside printed for it. `top` holds the reference the caisson top printed.
+    /// topside printed for it. `top` holds the reference the top configuration printed.
     #[test]
     fn captured_data_formats_as_captured() {
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data");
@@ -2082,8 +2292,8 @@ mod tests {
                 crate::json::parse(&std::fs::read_to_string(case.with_extension("json")).unwrap())
                     .unwrap();
             let expected = std::fs::read_to_string(case.with_extension("txt")).unwrap();
-            // A case read from another caisson top, such as tests/shapes.nix,
-            // records how that caisson top prints beside its capture.
+            // A case read from another top configuration, such as tests/shapes.nix,
+            // records how that top configuration prints beside its capture.
             let own_top = std::fs::read_to_string(case.with_extension("top")).ok();
             let case_ctx = match own_top {
                 Some(text) => Ctx {
@@ -2109,6 +2319,19 @@ mod tests {
         assert_eq!(
             nix::attr_path(&name_path_manifest_path(&path)),
             "children.system.x86_64-linux.children.home-manager.\"a@b\""
+        );
+    }
+
+    #[test]
+    fn a_library_without_a_root_prints_no_root() {
+        let data =
+            crate::json::parse(r#"{"name":"probe","root":null,"dependencies":{},"errors":[]}"#)
+                .unwrap();
+        let text = dependencies(&data);
+        assert_eq!(
+            text.lines().nth(1),
+            Some("root   probe   (no root)"),
+            "{text}"
         );
     }
 }

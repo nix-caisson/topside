@@ -2,16 +2,18 @@
 #
 # `configuration tree`: the manifests nested in the manifest at the attribute path, by
 # integration and then name, each with its type, name, and system, the
-# package configs beside the caisson top, and the export record of the
-# caisson top, which gives the output name each configuration is
-# published under. Only names and the plain fields of each child are read.
+# package configs beside the top configuration, and the export record of the
+# top configuration, which gives the output name each configuration is
+# published under. Only names and the plain fields of each child are forced.
 #
 # A deferred configuration is a node with `deferred` set, what topside
-# needs to know of it (`entryInfo`), and no children: topside finalizes
+# needs of it (`entryInfo`), and no children: topside finalizes
 # it in a separate evaluation. A manifest whose listing throws, as a
 # manifest that needs an arg topside lacks does, is a node with `stopped` set and
-# no children, so only that branch stops. Its type and name are read
-# from its attribute path.
+# no children, so only that branch stops. Its type and name are taken
+# from its attribute path. A manifest that records a refusal
+# (`refusal`) is a node with `stopped` set, its type, name, and
+# system, and no children.
 p:
 with p;
 let
@@ -25,6 +27,7 @@ let
         in
         builtins.deepSeq l l
       );
+      refusal = builtins.tryEval (m.refusal or null);
       fromPath =
         n: if builtins.length path >= n then builtins.elemAt path (builtins.length path - n) else null;
     in
@@ -36,6 +39,13 @@ let
         system = null;
         children = [ ];
         deferred = entryInfo path m;
+      }
+    else if deferred.success && listing.success && refusal.success && refusal.value != null then
+      {
+        inherit path;
+        inherit (listing.value) type name system;
+        children = [ ];
+        stopped = true;
       }
     else if deferred.success && listing.success then
       {
@@ -72,15 +82,25 @@ in
 {
   manifest = manifestPathOf manifest;
   # The manifest at the attribute path is no branch: when its listing
-  # throws, the error is the error of the evaluation. Its nodes carry
+  # throws, or it records a refusal, the error is the error of the
+  # evaluation. Its nodes carry
   # manifest paths, also when the attribute path starts with a
-  # published name, so the published names and `--paths` read them.
+  # published name, so the published names and `--paths` use them.
+  # A root that is a deferred configuration, whose walk has finalized
+  # it, carries `deferred` as a deferred child does.
   root =
     let
       at = manifestPathOf manifest;
       node = nodeOf (if at.kind == "path" then at.path else args.manifestPath) manifest;
+      deferred = if args.manifestPath == [ ] then null else deferredOnPath top args.manifestPath;
+      endsAtDeferred = at.kind == "path" && deferred != null && deferred.path == at.path;
+      settled =
+        if node.stopped or false then
+          builtins.deepSeq (listingOf manifest) (unlessRefused manifest node)
+        else
+          node;
     in
-    if node.stopped or false then builtins.deepSeq (listingOf manifest) node else node;
+    if endsAtDeferred then settled // { inherit deferred; } else settled;
   pkgSets =
     if args.manifestPath == [ ] then
       builtins.mapAttrs (name: config: {

@@ -1,0 +1,189 @@
+{
+  "dependencies": {
+    "caisson": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": {
+          "__topside": "error"
+        },
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": {
+          "__topside": "error"
+        },
+        "rev": "<rev>",
+        "system": "flake",
+        "url": {
+          "__topside": "error"
+        }
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "flake-parts": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": {
+          "__topside": "error"
+        },
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": {
+          "__topside": "error"
+        },
+        "rev": "<rev>",
+        "system": "flake",
+        "url": {
+          "__topside": "error"
+        }
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "home-manager": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": {
+          "__topside": "error"
+        },
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": {
+          "__topside": "error"
+        },
+        "rev": "<rev>",
+        "system": "flake",
+        "url": {
+          "__topside": "error"
+        }
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "nixpkgs": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": {
+          "__topside": "error"
+        },
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": {
+          "__topside": "error"
+        },
+        "rev": "<rev>",
+        "system": "flake",
+        "url": {
+          "__topside": "error"
+        }
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "nixpkgs-lib": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": {
+          "__topside": "error"
+        },
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": {
+          "__topside": "error"
+        },
+        "rev": "<rev>",
+        "system": "flake",
+        "url": {
+          "__topside": "error"
+        }
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    },
+    "spare": {
+      "pin": {
+        "files": {
+          "refs": "flake.nix",
+          "revisions": "flake.lock"
+        },
+        "follows": {
+          "__topside": "error"
+        },
+        "lastModified": 0,
+        "narHash": "sha256-<hash>",
+        "overridden": {
+          "__topside": "error"
+        },
+        "rev": "<rev>",
+        "system": "flake",
+        "url": {
+          "__topside": "error"
+        }
+      },
+      "upgrade": {
+        "args": {},
+        "position": null,
+        "updater": "native"
+      }
+    }
+  },
+  "errors": [
+    {
+      "dependencies": [
+        "caisson",
+        "flake-parts",
+        "home-manager",
+        "nixpkgs",
+        "nixpkgs-lib",
+        "spare"
+      ],
+      "fields": [
+        "url",
+        "follows",
+        "overridden"
+      ],
+      "message": "lib.caisson.pins.flake takes the inputs a flake's `outputs` receives,\n`self` included; it reads the lock from `self`. For a flake.nix and\nflake.lock pair Nix does not evaluate, use pins.flake-compat."
+    }
+  ],
+  "manifest": {
+    "at": {
+      "kind": "lib",
+      "path": []
+    },
+    "kind": "lib",
+    "path": [],
+    "type": "lib"
+  },
+  "name": "pin-error",
+  "root": null
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 #
-# The tests of `topside check build`: the command run on the caisson top in
+# The tests of `topside check build`: the command run on the top configuration in
 # tests/checks, building into the local Nix store, with what it prints,
 # its exit status, and the validity of the outputs in the store checked
 # after each run.
@@ -169,6 +169,94 @@ expect_err 'cannot run the volatile checks again'
 run pass --stage nope
 expect_status 1
 expect_err 'declares no stage `nope`; its stages are online, quick'
+run pass --system x86-64-linux --no-run
+expect_status 1
+expect_err 'the check record holds no checks for `x86-64-linux`; it records x86_64-linux'
+
+# run_in <dir> <argument>...: topside run in <dir>, keeping what it
+# printed on either output and its exit status.
+run_in() {
+  local dir=$1
+  shift
+  status=0
+  out=$(cd "$dir" && "$TOPSIDE" "$@" 2>&1) || status=$?
+  echo "--- topside $* (in $dir): exit $status"
+  printf '%s\n' "$out"
+}
+
+# --override-input refuses a name that is no input of the flake.
+run_in "$repo" --flake path:./tests/fixture --override-input nixpkgz path:./tests/override-spare dependency list
+expect_status 1
+expect 'names no input of the flake path:\./tests/fixture; its inputs are '
+
+# --override-input is refused with a file, and with the default.nix
+# that topside finds where no flake.nix is.
+run_in "$repo" --file tests/libs.nix --attr plain --override-input a b configuration tree
+expect_status 1
+expect 'replaces an input of a flake, and the top configuration is the file tests/libs\.nix'
+implicit=$(mktemp -d)
+printf '(import %s/tests/libs.nix).plain\n' "$repo" >"$implicit/default.nix"
+run_in "$implicit" --override-input a b configuration tree
+expect_status 1
+expect 'replaces an input of a flake, and the top configuration is the file .*default\.nix'
+rm -rf "$implicit"
+
+# The path that `manifest show <path>` prints, given back, shows the
+# same manifest: `parent` for the lib above the top configuration of the fixture
+# flake, and `parent` and `parent.parent` for the package config and the
+# lib above the package set of tests/libs.nix given with --attr.
+roundtrip() {
+  local path=$1 first printed
+  shift
+  run_in "$repo" "$@" manifest show "$path"
+  expect_status 0
+  first=$out
+  printed=$(sed -nE 's/^  path +//p' <<<"$first" | head -n 1)
+  [[ $printed == "$path" ]] || fail "manifest show $path printed the path $printed"
+  run_in "$repo" "$@" manifest show "$printed"
+  expect_status 0
+  [[ $out == "$first" ]] || fail "manifest show $printed shows another manifest than manifest show $path"
+}
+roundtrip parent --flake path:./tests/fixture
+roundtrip parent --file tests/libs.nix --attr pkgs
+roundtrip parent.parent --file tests/libs.nix --attr pkgs
+
+# The same holds for each path that `ancestor list` prints for the
+# system of the fixture flake and for the home-manager configuration
+# `alice` nested in it, given with --attr. `manifest show` names a
+# manifest by where it stands in the project, so an ancestor of `alice`
+# has the heading that it has under the top configuration of the fixture
+# flake.
+for path in parent parent.parent; do
+  roundtrip "$path" --file tests/libs.nix --attr system
+done
+for path in parent parent.parent parent.parent.parent parent.parent.parent.parent parent.parent.parent.parent.parent; do
+  roundtrip "$path" --file tests/libs.nix --attr alice
+done
+# same_heading <path from alice> <path from the top configuration>: the
+# first line of `manifest show` is the same for both.
+same_heading() {
+  local given
+  run_in "$repo" --file tests/libs.nix --attr alice manifest show "$1"
+  expect_status 0
+  given=$(head -n 1 <<<"$out")
+  run_in "$repo" --flake path:./tests/fixture manifest show "$2"
+  expect_status 0
+  [[ $(head -n 1 <<<"$out") == "$given" ]] ||
+    fail "manifest show $1 given alice is headed $given, and manifest show $2 is headed $(head -n 1 <<<"$out")"
+}
+same_heading parent children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux
+same_heading parent.parent children.system.x86_64-linux.children.nixos.laptop
+same_heading parent.parent.parent children.system.x86_64-linux
+
+# A file whose value holds no manifest is refused with the values
+# topside takes.
+empty=$(mktemp -d)
+printf '{ }\n' >"$empty/default.nix"
+run_in "$empty" configuration tree
+expect_status 1
+expect 'topside: the value holds no caisson manifest: it is not a manifest, `caisson\.manifest`, `config\.caisson\.manifest`, a library that caisson composed, or a package set whose `lib` is one'
+rm -rf "$empty"
 
 if ((failures)); then
   echo "check.sh: $failures expectations failed" >&2

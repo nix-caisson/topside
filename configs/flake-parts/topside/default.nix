@@ -103,6 +103,19 @@ in
                 assert home.config.home.shellAliases.cts == "topside";
                 assert defaults.config.home.shellAliases == { };
                 pkgs.writeText "home-manager-module" written;
+              # No Nix file refers to the source tree through `self`, as
+              # `self.outPath` or `self + "/..."`.
+              self-out-path =
+                pkgs.runCommand "self-out-path"
+                  {
+                    nativeBuildInputs = [ pkgs.nix ];
+                  }
+                  ''
+                    export HOME="$(realpath .)"
+                    export NIX_REMOTE="local?root=$HOME/nix-root"
+                    bash ${../../../tests/self-out-path.sh} ${../../../.}
+                    touch $out
+                  '';
             };
           };
       };

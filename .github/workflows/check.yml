@@ -1,14 +1,15 @@
 # SPDX-License-Identifier: MIT
 #
 # The check: the flake checks (the package, whose build runs the unit
-# tests, and the formatting check), then the golden tests, which run
+# tests, the formatting check, and the check that no Nix file reads the
+# source tree through `self`), then the golden tests, which run
 # the package against the fixture flake in tests/fixture and compare
 # every verb's text and JSON with tests/golden. The golden tests read
 # the fixture on caisson's main branch rather than the revision the
 # fixture's lock pins, so the run says whether topside reads the records
 # caisson writes today. Then come the tests of `check`, which build the
 # checks of tests/checks into the store of the runner. Then come the tests of
-# `upgrade`, which move the pins of copies of the caisson tops in
+# `upgrade`, which move the pins of copies of the top configurations in
 # tests/upgrade against local git repositories, evaluated with caisson
 # main.
 #

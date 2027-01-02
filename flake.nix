@@ -18,7 +18,7 @@
     let
       lib = caisson.lib.caisson.mkLib {
         dependencies = caisson.lib.caisson.pins.flake inputs;
-        # The root of the flake. mkLib reads the registrations from the
+        # The root of the flake. mkLib fills its registries from the
         # directories under it: modules/ holds the home-manager module,
         # modules/homeManager/topside, and packages/ the package.
         root = caisson.lib.caisson.roots.flake inputs ./.;
@@ -31,9 +31,6 @@
           "aarch64-linux"
           "aarch64-darwin"
         ];
-        projects = dependencies: {
-          inherit (dependencies) caisson;
-        };
       };
     in
     lib.caisson.flake-parts.mkTopConfiguration { };

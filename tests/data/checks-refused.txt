@@ -2,11 +2,11 @@
 
 name          category   needs   stages   description
 fine          build              quick    the check fine
-misdeclared   online                      refused: caisson: the check `misdeclared` of the configuration at the caisson top, declared at checks: /repo/tests/check-records.nix:1, is of the volatile category `online`, and its derivation is not a fixed-output derivation.
+misdeclared   online                      refused: caisson: the check `misdeclared` of the top configuration, declared at checks: /repo/tests/check-records.nix:1, is of the volatile category `online`, and its derivation is not a fixed-output derivation.
 
 declared
-  fine          the caisson top   checks: /repo/tests/check-records.nix:1
-  misdeclared   the caisson top   checks: /repo/tests/check-records.nix:1
+  fine          the top configuration   checks: /repo/tests/check-records.nix:1
+  misdeclared   the top configuration   checks: /repo/tests/check-records.nix:1
 
 categories
   build               The artifact builds.

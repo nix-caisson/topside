@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 //
-// `check list` prints the check record of the caisson top, and `check
+// `check list` prints the check record of the top configuration, and `check
 // build` builds the checks it selects with `nix build`. The selection, the plan
 // of what to do with each selected check, and the text are pure, so the
 // tests run them without nix; building and the queries of the store
@@ -37,8 +37,8 @@ pub struct Entry {
     pub drv_path: Option<String>,
     pub outputs: Vec<String>,
     pub inputs: Vec<String>,
-    /// Whether reading the entry throws: caisson refuses a field of a
-    /// misdeclared check when it is read. The message of the refusal,
+    /// Whether forcing the entry throws: caisson refuses a field of a
+    /// misdeclared check when it is forced. The message of the refusal,
     /// empty until topside reads it (`with_refusals`).
     pub refused: Option<String>,
     /// The stages whose `select` throws for the entry.
@@ -49,7 +49,7 @@ fn strings(json: &Json) -> Vec<String> {
     json.strings().into_iter().map(str::to_string).collect()
 }
 
-/// The `refused` field of an entry: null for an entry that reads in
+/// The `refused` field of an entry: null for an entry that evaluates in
 /// full, true from the query for one that does not, and the message of
 /// the refusal once topside has read it.
 fn refused_of(json: &Json) -> Option<String> {
@@ -136,7 +136,7 @@ pub fn with_refusals(data: Json, messages: &[(String, String)]) -> Json {
 }
 
 /// The message of a refusal, from the failure of the evaluation that
-/// reads the entry in full: the last error nix printed, with the
+/// forces the entry in full: the last error nix printed, with the
 /// indentation nix put before its lines taken off.
 pub fn refusal_message(failure: &str) -> String {
     let lines: Vec<&str> = failure.lines().collect();
@@ -204,7 +204,7 @@ pub fn refused_selection_text(messages: &[(String, String)]) -> String {
 }
 
 /// The names of the stages and the categories the query found: those
-/// declared for the checks of the caisson top, and the categories its
+/// declared for the checks of the top configuration, and the categories its
 /// checks name.
 fn known_categories(data: &Json, entries: &[Entry]) -> Vec<String> {
     let mut known: Vec<String> = data
@@ -222,15 +222,27 @@ fn known_categories(data: &Json, entries: &[Entry]) -> Vec<String> {
     known
 }
 
-/// Refuse a selector that names nothing the caisson top has: a check
-/// the record does not list for the system, a category neither declared
-/// nor named by a check, or a stage the caisson top does not declare.
+/// Refuse a selector that names nothing the top configuration has: a system
+/// the record holds no checks for, a check the record does not list for
+/// the system, a category neither declared nor named by a check, or a
+/// stage the top configuration does not declare.
 pub fn check_selectors(options: &Options, data: &Json, entries: &[Entry]) -> Result<(), String> {
     let system = data.get("system").text();
+    let systems = data.get("systems").strings();
+    if !systems.contains(&system.as_str()) {
+        return Err(format!(
+            "the check record holds no checks for `{system}`; it records {}",
+            if systems.is_empty() {
+                "no system".to_string()
+            } else {
+                systems.join(", ")
+            }
+        ));
+    }
     for name in &options.names {
         if !entries.iter().any(|entry| &entry.name == name) {
             return Err(format!(
-                "the check record lists no check `{name}` for {system}; `topside check list` lists them"
+                "the check record lists no check `{name}` for {system}; `topside check list --system {system}` lists them"
             ));
         }
     }
@@ -252,10 +264,10 @@ pub fn check_selectors(options: &Options, data: &Json, entries: &[Entry]) -> Res
     for stage in &options.stages {
         if !stages.contains(stage) {
             return Err(if stages.is_empty() {
-                format!("the caisson top declares no stages, so no stage `{stage}`")
+                format!("the top configuration declares no stages, so no stage `{stage}`")
             } else {
                 format!(
-                    "the caisson top declares no stage `{stage}`; its stages are {}",
+                    "the top configuration declares no stage `{stage}`; its stages are {}",
                     stages.join(", ")
                 )
             });
@@ -448,8 +460,8 @@ fn code_text(code: &Json) -> String {
 }
 
 /// The configuration that declares a check, from its name path: the
-/// caisson top, or the integration and name of each configuration from
-/// the caisson top down, the systems left out. A refused entry whose
+/// top configuration, or the integration and name of each configuration from
+/// the top configuration down, the systems left out. A refused entry whose
 /// name path throws has none.
 fn from_text(name_path: &Json) -> String {
     if name_path.is_null() {
@@ -468,7 +480,7 @@ fn from_text(name_path: &Json) -> String {
         })
         .collect();
     if parts.is_empty() {
-        "the caisson top".to_string()
+        "the top configuration".to_string()
     } else {
         parts.join(" / ")
     }
@@ -501,7 +513,16 @@ pub fn list(top: &str, data: &Json) -> String {
         count(checks.len(), "check", "checks")
     ));
     if !others.is_empty() {
-        out.push_str(&format!("   (also recorded for {})", others.join(", ")));
+        let recorded = data.get("systems").strings().contains(&system.as_str());
+        out.push_str(&format!(
+            "   ({} for {})",
+            if recorded {
+                "also recorded"
+            } else {
+                "the record holds checks only"
+            },
+            others.join(", ")
+        ));
     }
     out.push('\n');
     if checks.is_empty() {
@@ -543,7 +564,7 @@ pub fn list(top: &str, data: &Json) -> String {
             let mut from = from_text(check.get("namePath"));
             if !check.get("top").is_null() {
                 from.push_str(&format!(
-                    ", check `{}` of the test caisson top `{}`",
+                    ", check `{}` of the test top configuration `{}`",
                     check.at(&["top", "check"]).text(),
                     check.at(&["top", "name"]).text()
                 ));
@@ -1078,9 +1099,21 @@ mod tests {
 
     fn data() -> Json {
         crate::json::parse(
-            r#"{"system":"x86_64-linux","categories":{"build":{},"online":{}},"stages":{"merge":{}}}"#,
+            r#"{"system":"x86_64-linux","systems":["x86_64-linux"],"categories":{"build":{},"online":{}},"stages":{"merge":{}}}"#,
         )
         .unwrap()
+    }
+
+    #[test]
+    fn a_system_the_record_does_not_hold_is_refused() {
+        let entries = sample();
+        let data = crate::json::parse(
+            r#"{"system":"x86-64-linux","systems":["x86_64-linux"],"categories":{},"stages":{}}"#,
+        )
+        .unwrap();
+        assert!(check_selectors(&Options::default(), &data, &entries)
+            .unwrap_err()
+            .contains("no checks for `x86-64-linux`; it records x86_64-linux"));
     }
 
     #[test]
@@ -1092,8 +1125,8 @@ mod tests {
             ..Options::default()
         })
         .unwrap_err()
-        .contains("no check `nope` for x86_64-linux"));
-        // A category a check names counts, declared at the caisson top
+        .contains("no check `nope` for x86_64-linux; `topside check list --system x86_64-linux`"));
+        // A category a check names counts, declared at the top configuration
         // or not.
         assert!(refused(Options {
             categories: vec!["vm".into(), "online".into()],
@@ -1230,10 +1263,10 @@ mod tests {
 
     #[test]
     fn a_refusal_is_the_last_error_nix_printed() {
-        let failure = "topside: nix failed:\nerror:\n       … while evaluating the attribute 'volatile'\n         at /x.nix:3:5:\n\n       (stack trace truncated; use '--show-trace' to show the full trace)\n\n       error: caisson: the check `bad` of the configuration at the caisson top,\n       declared at /x.nix:3, is of the volatile category\n         `online`.\n";
+        let failure = "topside: nix failed:\nerror:\n       … while evaluating the attribute 'volatile'\n         at /x.nix:3:5:\n\n       (stack trace truncated; use '--show-trace' to show the full trace)\n\n       error: caisson: the check `bad` of the top configuration,\n       declared at /x.nix:3, is of the volatile category\n         `online`.\n";
         assert_eq!(
             refusal_message(failure),
-            "caisson: the check `bad` of the configuration at the caisson top,\ndeclared at /x.nix:3, is of the volatile category\n  `online`."
+            "caisson: the check `bad` of the top configuration,\ndeclared at /x.nix:3, is of the volatile category\n  `online`."
         );
         assert_eq!(
             refusal_message("topside: no such thing"),

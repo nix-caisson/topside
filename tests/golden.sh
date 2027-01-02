@@ -9,9 +9,9 @@
 #
 # --update rewrites the golden files, and the captures in tests/data
 # that the unit tests format. --override-input is passed to every
-# topside run that reads the fixture, except the case of an overridden
-# dependency, so the fixture can be read on another caisson than its
-# lock pins:
+# topside run that evaluates the fixture, except the case of an
+# overridden dependency, so the fixture can be evaluated against another
+# caisson than its lock pins:
 #
 #   tests/golden.sh --override-input caisson github:nix-caisson/caisson
 #
@@ -32,11 +32,10 @@
 # reads the fixture with its `spare` input replaced by the flake
 # in tests/override-spare, a source that differs from the lock on
 # every run, and with no other override. The namespaces of
-# `lib.caisson` hold the names caisson defines, so the case of the
-# fixture compares the namespaces the fixture determines, the number
-# of names in each namespace that a manifest summary counts is
-# replaced, and the case of tests/shapes.nix compares a record written
-# by hand.
+# `lib.caisson` hold the names caisson defines, so the fixture's case
+# compares the namespaces the fixture determines. A manifest summary
+# counts the names in each namespace, and that count is replaced. The
+# case of tests/shapes.nix compares a record written by hand.
 
 set -euo pipefail
 
@@ -110,7 +109,7 @@ mkdir -p "$golden" "$data"
 # The fixture is read as a path rather than through git, so the output
 # is the same in a clean checkout, in a dirty one, and while --update
 # rewrites the golden files. The cases after `top=(--file …)` below read
-# tests/shapes.nix, the manifest of a caisson top written by hand,
+# tests/shapes.nix, the manifest of a top configuration written by hand,
 # instead.
 top=(--flake path:./tests/fixture)
 run() {
@@ -142,12 +141,20 @@ exit $status"
     printf '%s\n' "$json" | sed -e "s|$repo|/repo|g" >"$data/$name.json"
     printf '%s\n' "$text" | sed -e "s|$repo|/repo|g" >"$data/$name.txt"
     printf '%s\n' "$@" >"$data/$name.args"
-    # A case read with --file records how its caisson top prints, which the
+    # A case read with --file records how its top configuration prints, which the
     # unit tests use in place of the fixture's reference.
     if [[ ${top[0]} == --file ]]; then
       printf '%s\n' "${top[*]}" >"$data/$name.top"
     fi
   fi
+}
+
+# check_text <name> <noun> <verb> [<argument>...]: the text of a case
+# alone, for a case whose JSON lists every value of a package set.
+check_text() {
+  local name=$1
+  shift
+  compare "$name.txt" "$(run "$@" 2>&1)"
 }
 
 # check_namespaces <name> <path>: the text of `namespace show` for the
@@ -180,39 +187,62 @@ check tree configuration tree
 check tree-paths configuration tree --paths
 check tree-laptop configuration tree "$laptop" --paths
 check tree-published configuration tree nixosConfigurations.laptop --paths
+check tree-system configuration tree children.system.x86_64-linux
 check manifest-laptop manifest show "$laptop"
-check manifest-caisson-top manifest show
+check manifest-top-configuration manifest show
 check ancestors-alice ancestor list "$alice"
 check dependencies dependency list
 check exports export list
 check history-laptop history show "$laptop"
 check history-alice-ancestors history show "$alice" --ancestors
-check history-caisson-top-recursive history show --recursive
+check history-top-configuration-recursive history show --recursive
 check history-layers history show --ancestors --operation layer
+# A package config, whose ancestor is the library.
+check history-default-ancestors history show pkgSets.default --ancestors
 check selections-alice selection show "$alice"
+check selections-laptop selection show "$laptop"
 check ecosystems-laptop ecosystem list "$laptop"
 check ecosystems-default ecosystem list pkgSets.default
+check tags tag list
+check tags-laptop tag list "$laptop"
+# A system, whose children the configuration above it declares.
+check tags-system tag list children.system.x86_64-linux
 check pkgsets-alice pkgset list "$alice"
 check_namespaces namespace-laptop "$laptop"
 check value-hostname value show "$laptop" config.networking.hostName
 check value-unfree value show pkgSets.other config.allowUnfree
 check value-version value show "$set_x86" hello.version
 check options-openssh option list "$laptop" openssh
+# Options declared in files that the module of a declaration event
+# imports, which no event's file or directory holds.
+check options-alice-checks option list "$alice" caisson.checkStages
+# Options that flake-parts declares in a module recorded with no file.
+check options-apps option list . perSystem.apps
 check option-openssh option show "$laptop" services.openssh.enable
 check option-home-directory option show "$alice" home.homeDirectory
 check option-user-home option show "$laptop" users.users.alice.home
 check package-hello package show "$set_x86" hello
+# A package called in a scope of the set, which takes its arguments
+# from that scope.
+check package-scoped package show "$set_x86" python3Packages.six
+check_namespaces namespace-set "$set_x86"
 check manifest-published manifest show 'homeConfigurations."alice@laptop"'
 check checks check list
 check checks-other-system check list --system aarch64-linux
 check error-manifest-path configuration tree children.nixos.laptop
 check error-published manifest show nixosConfigurations.desktop
+check error-published-prefix manifest show configurations.nixos.nope
 check error-path value show "$laptop" config.nope
+check error-path-quoted value show "$laptop" 'config.environment.etc."nix/nix.conf".nope'
+check error-path-type value show "$laptop" config.networking.hostName.x
 check error-package package show pkgSets.default hello
 # A noun alone prints its verbs and exits with status 1, and a verb the
 # noun lacks is refused.
 check error-noun-alone option
 check error-unknown-verb option frobnicate
+# --arg without --updater is refused, since only --updater names the
+# updater it passes the argument to.
+check error-arg-without-updater dependency upgrade --arg pattern x
 
 # An overridden dependency: the fixture read with its `spare` input
 # replaced by tests/override-spare, and with none of the overrides
@@ -237,6 +267,11 @@ check options-shapes option list . enable
 # The namespaces of `lib.caisson` and `lib.caisson-core`, written by hand.
 check namespace-shapes namespace show
 
+# The tags of the child configurations of tests/tags.nix, read from
+# their declarations, while every child throws when it is evaluated.
+top=(--file tests/tags.nix)
+check tags-declarations tag list
+
 # The dependencies of tests/dependencies.nix. pinless holds
 # dependencies without a pin beside a flake input, under a root that
 # records the location of its tree. npins-overridden holds npins pins
@@ -247,6 +282,41 @@ top=(--file tests/dependencies.nix --attr npins-overridden)
 keep_overrides=true
 check dependencies-npins-overridden dependency list
 keep_overrides=false
+
+# The composed libraries of tests/libs.nix, built from the caisson the
+# fixture locks: the namespaces a lib records, and the dependencies,
+# the manifest, and the ecosystems of a lib whose pins throw. The
+# dependencies print the error of each pin under the table, and a pin
+# field that throws prints as `«error»` in all three.
+top=(--file tests/libs.nix --attr plain)
+check_namespaces namespace-lib .
+top=(--file tests/libs.nix --attr pin-error)
+check dependencies-pin-error dependency list
+check manifest-pin-error manifest show
+check ecosystems-pin-error ecosystem list pkgSets.default
+
+# The paths that `manifest show` prints are relative to the manifest
+# topside was given. The lib above the top configuration of the fixture flake
+# prints as `parent`. The package set of tests/libs.nix given with
+# --attr prints as the reference, its package config as `parent`, and
+# the lib above that as `parent.parent`.
+top=(--flake path:./tests/fixture)
+check manifest-parent manifest show parent
+top=(--file tests/libs.nix --attr pkgs)
+check ancestors-pkgs ancestor list
+check manifest-pkgs-parent manifest show parent
+
+# A manifest given with --attr prints as the reference, and `manifest
+# show` names it and the manifests around it by where they stand in
+# the project: the package set of tests/libs.nix, the system of the
+# fixture flake, and the home-manager configuration `alice` nested in
+# its NixOS configuration `laptop`.
+check_text manifest-pkgs manifest show
+top=(--file tests/libs.nix --attr system)
+check manifest-system manifest show
+top=(--file tests/libs.nix --attr alice)
+check manifest-alice manifest show
+check ancestors-alice-given ancestor list
 
 # The profile adapters of tests/profiles.nix: a home-manager
 # configuration whose packages a switch to the NixOS configuration
@@ -263,7 +333,20 @@ check error-profiles profile list children.nixos.laptop
 top=(--file tests/selections.nix)
 check selections-projects selection show children.nixos.laptop
 
-# The checks of tests/checks, the caisson top tests/check.sh builds:
+# The refused configuration of tests/refused.nix: the NixOS
+# configuration `box`, which has no `nixos` ecosystem source. Its line
+# of `configuration tree` ends with the refusal, and `selection show`,
+# `history show`, `value show`, and `option list` fail with every line
+# of it.
+top=(--file tests/refused.nix)
+box=children.system.x86_64-linux.children.nixos.box
+check tree-refused configuration tree
+check error-selections-refused selection show "$box"
+check error-history-refused history show "$box"
+check error-value-refused value show "$box" config.networking.hostName
+check error-option-refused option list "$box" hostName
+
+# The checks of tests/checks, the top configuration tests/check.sh builds:
 # a volatile category, stages, and a check that requires a system
 # feature. Listing them builds nothing.
 top=(--file tests/checks)
@@ -290,6 +373,17 @@ check check-build-category-record check build --category idle "${x86[@]}" --no-r
 top=(--file tests/check-records.nix --attr declared-categories)
 check checks-declared-categories check list "${x86[@]}"
 check check-build-declared-categories check build --category idle "${x86[@]}" --no-run
+# A name or a stage given twice is counted once.
+top=(--file tests/check-records.nix --attr refused)
+check check-build-repeated-selectors check build fine fine --stage quick --stage quick "${x86[@]}" --no-run
+
+# The checks of tests/refused-derivation.nix, whose entries caisson
+# refuses when a derivation is forced. `check build` refuses a selection
+# that holds one, by name or by every check, with the refusal of each.
+top=(--file tests/refused-derivation.nix)
+check checks-refused-derivation check list "${x86[@]}"
+check check-build-refused-derivation check build "${x86[@]}" --no-run
+check check-build-refused-derivation-name check build ok "${x86[@]}" --no-run
 
 # A deferred configuration, tests/deferred.nix: listed with its members
 # blocked before anything is found, finalized with the args its
@@ -298,7 +392,9 @@ check check-build-declared-categories check build --category idle "${x86[@]}" --
 # program prints wins over the cache: with $FIXTURE_PORT set the program
 # prints another port, which replaces the cached port. The cases share a
 # separate cache directory, so each sees what the cases before it
-# cached and nothing else.
+# cached and nothing else. The tree at `deployment` draws the deferred
+# configuration as its root. The root's line ends with where its args
+# came from, once before anything is found and once from the cache.
 XDG_CACHE_HOME=$(mktemp -d)
 export XDG_CACHE_HOME
 trap 'rm -rf "$XDG_CACHE_HOME"' EXIT
@@ -307,9 +403,11 @@ cached() {
 }
 top=(--file tests/deferred.nix)
 check tree-deferred configuration tree
+check tree-deferred-root-none configuration tree deployment
 check tree-deferred-discovered configuration tree --discover-deferred
 compare cache-deferred-discovered.json "$(cached)"
 check tree-deferred-cached configuration tree
+check tree-deferred-root configuration tree deployment
 FIXTURE_PORT=8080 check tree-deferred-merged configuration tree --discover-deferred
 compare cache-deferred-merged.json "$(cached)"
 check manifest-deferred manifest show deployment
@@ -318,7 +416,7 @@ check error-deferred-blocked manifest show deployment.web
 top=(--flake path:./tests/fixture)
 
 # The first line of `configuration tree` is the name and integration of
-# the caisson top, then the reference it prints as.
+# the top configuration, then the reference it prints as.
 if $update; then
   run configuration tree | head -n 1 | sed -E -e "s|$repo|/repo|g" -e 's/^[^ ]+ \([^)]*\)   //' >"$data/top"
   echo "golden.sh: updated $golden and $data"

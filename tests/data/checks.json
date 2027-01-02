@@ -31,7 +31,7 @@
       "code": [
         {
           "file": "lib-overlays/home-manager/default.nix",
-          "line": 865,
+          "line": 1033,
           "project": "caisson"
         },
         {
@@ -72,11 +72,11 @@
       "code": [
         {
           "file": "lib-overlays/integrations/registries-check.nix",
-          "line": 725,
+          "line": 759,
           "project": "caisson"
         }
       ],
-      "description": "every registry entry can be read, and every registry entry that defines an option under `caisson` imports a module that declares it",
+      "description": "every registry entry can be evaluated, and every registry entry that defines an option under `caisson` imports a module that declares it",
       "name": "registries",
       "namePath": [],
       "refused": null,
@@ -93,7 +93,7 @@
       "code": [
         {
           "file": "lib-overlays/nixos/default.nix",
-          "line": 219,
+          "line": 285,
           "project": "caisson"
         },
         {
@@ -123,6 +123,10 @@
     }
   ],
   "manifest": {
+    "at": {
+      "kind": "top",
+      "path": []
+    },
     "kind": "top",
     "path": [],
     "type": "flake-parts"

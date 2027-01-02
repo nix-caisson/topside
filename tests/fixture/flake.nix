@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 #
-# The flake topside's golden tests read: a flake-parts caisson top holding the
+# The flake topside's golden tests read: a flake-parts top configuration holding the
 # NixOS configuration `laptop`, with the home-manager configuration
 # `alice` nested in `laptop`, and the package configs `default` and `other`.
 # `laptop` is constructed with `defaultPkgs` selecting `other`, so it
@@ -31,16 +31,13 @@
         dependencies = caisson.lib.caisson.pins.flake inputs;
         root = caisson.lib.caisson.roots.flake inputs ./.;
         name = "topside-fixture";
-        # home-manager moves to its newest release branch by default;
+        # home-manager has a default updater, tag, which no test runs;
         # the other dependencies move natively.
         upgrades.home-manager = {
           updater = "tag";
           args.pattern = "^release-[0-9]{2}\\.[0-9]{2}$";
         };
         systems = [ "x86_64-linux" ];
-        projects = dependencies: {
-          inherit (dependencies) caisson;
-        };
         # NixOS comes from the nixpkgs dependency; the library,
         # flake-parts and home-manager come from the dependencies of
         # those names.

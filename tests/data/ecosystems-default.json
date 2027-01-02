@@ -43,9 +43,13 @@
         "overrideDerivation",
         "platforms",
         "renameCrossIndexFrom",
-        {
-          "__topside": "cut"
-        }
+        "renameCrossIndexTo",
+        "setName",
+        "setPrio",
+        "splitVersion",
+        "unsafeDiscardOutputDependency",
+        "updateName",
+        "warnOnInstantiate"
       ],
       "source": "nixpkgs"
     },
@@ -55,6 +59,13 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default"
+      ]
+    },
     "kind": "path",
     "path": [
       "pkgSets",
@@ -65,7 +76,7 @@
   "pins": {
     "caisson": {
       "overridden": false,
-      "rev": "8bfb76fd69d9993de7798037a673f6c7bedd9a7d",
+      "rev": "41c4943be3a7dba44c26225c8d8382b547b3bb81",
       "url": "github:nix-caisson/caisson"
     },
     "flake-parts": {

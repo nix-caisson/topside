@@ -1,0 +1,82 @@
+{
+  "chain": [
+    {
+      "drvPath": "/nix/store/<hash>-python3.14-six-1.17.0.drv",
+      "file": "/nix/store/<hash>-source/pkgs/development/python-modules/six",
+      "from": null,
+      "position": null,
+      "resolved": [
+        "buildPythonPackage",
+        "fetchFromGitHub",
+        "isPyPy",
+        "lib",
+        "pytestCheckHook",
+        "setuptools"
+      ],
+      "set": {
+        "config": "default",
+        "system": "x86_64-linux"
+      },
+      "step": "callPackage",
+      "touched": []
+    }
+  ],
+  "drvPath": "/nix/store/<hash>-python3.14-six-1.17.0.drv",
+  "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default",
+        "children",
+        "nixpkgs",
+        "x86_64-linux"
+      ]
+    },
+    "kind": "path",
+    "path": [
+      "pkgSets",
+      "default",
+      "children",
+      "nixpkgs",
+      "x86_64-linux"
+    ],
+    "type": "nixpkgs"
+  },
+  "name": "python3.14-six-1.17.0",
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "spare",
+      "prefix": "/nix/store/<hash>-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/<hash>-source"
+    }
+  ],
+  "tracedDrvPath": "/nix/store/<hash>-python3.14-six-1.17.0.drv"
+}

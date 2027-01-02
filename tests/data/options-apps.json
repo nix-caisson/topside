@@ -1,0 +1,227 @@
+{
+  "events": [
+    {
+      "index": 0,
+      "key": "flake-parts",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": null,
+        "project": "flake-parts"
+      },
+      "type": "flake-parts"
+    },
+    {
+      "index": 1,
+      "key": "caisson.flake",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/flake/core",
+        "project": "caisson"
+      },
+      "type": "flake-parts"
+    },
+    {
+      "index": 2,
+      "key": "modules.flake.caisson/core",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/flake/core",
+        "project": "caisson"
+      },
+      "type": "flake-parts"
+    },
+    {
+      "index": 3,
+      "key": "caisson.flake.pkgSet",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": "caisson-flake-parts:pkgSet",
+        "project": "caisson"
+      },
+      "type": "flake-parts"
+    },
+    {
+      "index": 4,
+      "key": "modules.flake.caisson/default",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": "modules/flake/default",
+        "project": "caisson"
+      },
+      "type": "flake-parts"
+    },
+    {
+      "index": 5,
+      "key": "configs.flake-parts.topside-fixture",
+      "manifest": [],
+      "operation": "declaration",
+      "origin": {
+        "file": "configs/flake-parts/topside-fixture",
+        "project": "topside-fixture"
+      },
+      "type": "flake-parts"
+    }
+  ],
+  "holders": [
+    {
+      "files": [
+        "topside-fixture",
+        "topside-fixture",
+        "topside-fixture",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/flake/core",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/flake/core",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/flake/core",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/flake/core",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/manifest.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/checkCategories.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/checkStages.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/children.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/evalDataDirs.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/exportedChecks.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/exports.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/forChildren.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/forDirectChildren.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/forNearestChildren.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/libOverlays.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/modules.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/pkgOverlays.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/sourceDirs.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/integrations/integration.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/integrations/integration.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/flake/core/caisson",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/flake/core/caisson/exports.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/flake/core/caisson/systems.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/flake/core/perSystem.nix"
+      ],
+      "key": "caisson.flake"
+    },
+    {
+      "files": [
+        "caisson-flake-parts:pkgSet",
+        "caisson-flake-parts:pkgSet"
+      ],
+      "key": "caisson.flake.pkgSet"
+    },
+    {
+      "files": [
+        "caisson-flake-parts:pkgSet"
+      ],
+      "key": "caisson.flake.pkgSet:anon-1"
+    }
+  ],
+  "manifest": {
+    "at": {
+      "kind": "top",
+      "path": []
+    },
+    "kind": "top",
+    "path": [],
+    "type": "flake-parts"
+  },
+  "options": [
+    {
+      "declarations": [
+        {
+          "column": 11,
+          "file": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source/lib.nix",
+          "line": 249
+        }
+      ],
+      "loc": [
+        "perSystem",
+        "apps"
+      ],
+      "type": "lazy attribute set of (submodule)"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source/modules/apps.nix",
+          "line": 32
+        }
+      ],
+      "loc": [
+        "perSystem",
+        "apps",
+        "<name>",
+        "meta"
+      ],
+      "type": "lazy attribute set of raw value"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source/modules/apps.nix",
+          "line": 26
+        }
+      ],
+      "loc": [
+        "perSystem",
+        "apps",
+        "<name>",
+        "program"
+      ],
+      "type": "string or package convertible to it"
+    },
+    {
+      "declarations": [
+        {
+          "column": 7,
+          "file": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source/modules/apps.nix",
+          "line": 19
+        }
+      ],
+      "loc": [
+        "perSystem",
+        "apps",
+        "<name>",
+        "type"
+      ],
+      "type": "value \"app\" (singular enum)"
+    }
+  ],
+  "projects": [
+    {
+      "name": "topside-fixture",
+      "prefix": "/nix/store/x5n28aylfrnq1n3jdxaznnnvj7v4sfdp-source"
+    },
+    {
+      "name": "caisson",
+      "prefix": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source"
+    },
+    {
+      "name": "flake-parts",
+      "prefix": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source"
+    },
+    {
+      "name": "home-manager",
+      "prefix": "/nix/store/q9602z07bk44nxbgv7h7b8nsjd2jn2id-source"
+    },
+    {
+      "name": "nixpkgs",
+      "prefix": "/nix/store/hqplg5bh73ijq5g6xpwsxsgvz4fj6v2r-source"
+    },
+    {
+      "name": "nixpkgs-lib",
+      "prefix": "/nix/store/maxk78bmn4pqy33sk9fd92iblnv2clsc-source"
+    },
+    {
+      "name": "spare",
+      "prefix": "/nix/store/3wgddllhk35g2vr8ybjczx2lkqnrsjw5-source"
+    },
+    {
+      "name": "caisson-core",
+      "prefix": "/nix/store/m0cl3wdyddf7g9c3jziqcamk430f26hw-source"
+    }
+  ]
+}

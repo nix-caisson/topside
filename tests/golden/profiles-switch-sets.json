@@ -1,6 +1,20 @@
 {
   "activate": "/nix/store/<hash>-home-manager-generation/activate",
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "nixos",
+        "laptop",
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "home-manager",
+        "alice"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",
@@ -28,6 +42,14 @@
     }
   },
   "systemConfiguration": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "nixos",
+        "laptop"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",

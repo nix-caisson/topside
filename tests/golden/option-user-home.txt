@@ -5,4 +5,4 @@ users.users.alice.home  in children.system.x86_64-linux.children.nixos.laptop
   value      "/home/alice"
   declared
     nixpkgs: nixos/modules/config/users-groups.nix:225:9   nixos   (one unit)
-  defined in the submodules of users.users, whose definitions this declaration does not hold; `option users.users` prints them
+  defined in the submodules of users.users, whose definitions this declaration does not hold; `option show children.system.x86_64-linux.children.nixos.laptop users.users` prints them

@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: MIT
 #
-# `package show`: a package of the package set at the attribute path, read
+# `package show`: a package of the package set at the attribute path, evaluated
 # twice. The traced set of the same package config (`traced` on the
 # manifest of the config) gives the chain of steps that made the package
 # (`lib.caisson.nixpkgs.traceChainOf`), and the set itself gives the
-# `drvPath` the chain must agree with.
+# `drvPath` the chain must agree with. For a refused package set it
+# fails with the refusal (`unlessRefused`).
 p:
 with p;
 let
@@ -29,7 +30,7 @@ let
     traced.lib.caisson.nixpkgs.traceChainOf
       or (throw "topside: the traced set holds no `lib.caisson.nixpkgs.traceChainOf`");
 in
-{
+unlessRefused set {
   manifest = manifestPathOf set;
   name = inSet.name or null;
   drvPath = drvPathOf inSet;

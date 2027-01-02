@@ -1,57 +1,64 @@
 nixos laptop (x86_64-linux)
-  path                       children.system.x86_64-linux.children.nixos.laptop
-  type                       nixos
-  name                       laptop
-  system                     x86_64-linux
-  parent                     system x86_64-linux
-  childless                  false
-  childlessManifest          nixos laptop (x86_64-linux), childless
-  value                      _module  _type  class  config  extendModules  graph  … (10 in all)   (value show)
-  outputs                    checks  exports  images  toplevel  vm  vmWithBootLoader
-  ancestors                  lib  caisson top (flake-parts)  system x86_64-linux   (ancestor list)
-  nearest                    caisson top (flake-parts)  system x86_64-linux   (ancestor list)
-  root                       no revision   (dependency list)
-  dependencies               caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib  spare   (dependency list)
-  projects                   caisson
-  moduleProjects             caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
-  systems                    x86_64-linux
-  ecosystems                 nixos: nixpkgs, defaultEcosystemSrc  nixpkgs-lib: nixpkgs-lib, dependencies   (ecosystem list)
-  defaultEcosystemSrc        nixos
-  libOverlays                45 entries
-  pkgOverlays                default
-  modules                    caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
-  configs                    flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
-  pkgSets                    default  other   (pkgset list)
-  pkgSet                     pkgSets.other, selected by nixos laptop (x86_64-linux)   (pkgset list)
-  defaultPkgs                «lambda»
-  defaultModuleImports       flake: 0 added  nixos: 0 added   (selection show)
-  moduleImports              (default) modules.nixos."caisson/default"   (selection show)
-  inputs                     lib  nixos laptop (x86_64-linux), childless  system x86_64-linux
-  children                   system x86_64-linux   (configuration tree)
-  checks                     x86_64-linux
-  checkCategories            build  eval  format  qemu  unit  vm
-  checkStages                { }
-  history                    7 events here after 177 inherited, 192 in the list   (history show)
-  namespaces                 lib.caisson: <n> names  lib.caisson-core: <n> names   (namespace show)
-  activation                 identity  marker  standsAlone
-  childrenCode               home-manager
-  class                      "nixos"
-  configGroup                "nixos"
-  crossChildLevel            null
-  crossChildLevelPath        null
-  defaultEcosystemSrcNames   nixos
-  discoverArgs               «lambda»
-  evalDataDirProjects        { }
-  evalDataDirs               { }
-  evaluatorArgs              { }
-  exportsTo                  upstream  value
-  exportsToPosition          file  line  project
-  forChildren                defaultPkgs  extraDefaultModuleImports  systems  unsafeCrossChildReferences
-  forDirectChildren          extraDefaultModuleImports  unsafeCrossChildReferences
-  forNearestChildren         extraDefaultModuleImports  unsafeCrossChildReferences
-  libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (45 in all)
-  nearestPending             { }
-  pkgOverlayProjects         default
-  registryEntries            "modules.generic.caisson/activation-marker"  … (8 in all)
-  sourceDirProjects          { }
-  sourceDirs                 { }
+  path                           children.system.x86_64-linux.children.nixos.laptop
+  type                           nixos
+  name                           laptop
+  system                         x86_64-linux
+  parent                         system x86_64-linux
+  childless                      false
+  childlessManifest              nixos laptop (x86_64-linux), childless
+  value                          _module  _type  class  config  extendModules  graph  … (10 in all)   (value show)
+  outputs                        checks  exports  images  toplevel  vm  vmWithBootLoader
+  ancestors                      lib  top configuration (flake-parts)  system x86_64-linux   (ancestor list)
+  nearest                        top configuration (flake-parts)  system x86_64-linux   (ancestor list)
+  root                           no revision   (dependency list)
+  dependencies                   caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib  spare   (dependency list)
+  projects                       caisson
+  moduleProjects                 caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
+  systems                        x86_64-linux
+  ecosystems                     nixos: nixpkgs, defaultEcosystemSrc  nixpkgs-lib: nixpkgs-lib, dependencies   (ecosystem list)
+  defaultEcosystemSrc            nixos
+  libOverlays                    44 entries
+  pkgOverlays                    default
+  modules                        caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
+  configs                        flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
+  pkgSets                        default  other   (pkgset list)
+  pkgSet                         pkgSets.other, selected by nixos laptop (x86_64-linux)   (pkgset list)
+  defaultPkgs                    «lambda»
+  defaultModuleImports           flake: 0 added  nixos: 0 added   (selection show)
+  moduleImports                  (default) modules.nixos."caisson/default"   (selection show)
+  inputs                         lib  nixos laptop (x86_64-linux), childless  system x86_64-linux
+  children                       system x86_64-linux   (configuration tree)
+  checks                         x86_64-linux
+  checkCategories                build  eval  format  qemu  unit  vm
+  checkStages                    { }
+  history                        7 events here after 176 inherited and before 8 of nested configurations, 191 in the list   (history show)
+  namespaces                     lib.caisson: <n> names  lib.caisson-core: <n> names   (namespace show)
+  activation                     identity  marker  standsAlone
+  childDeclarations              home-manager
+  childrenCode                   home-manager
+  class                          "nixos"
+  configGroup                    "nixos"
+  crossChildLevel                null
+  crossChildLevelPath            null
+  declaration                    args  ecosystems  moduleImports  name  pkgSet  system  tags  type
+  defaultEcosystemSrcNames       nixos
+  defaultTags                    flake  nixos
+  discoverArgs                   «lambda»
+  evalDataDirProjects            { }
+  evalDataDirs                   { }
+  evaluatorArgs                  { }
+  excludedDefaultModuleImports   flake  nixos
+  excludedDefaultTags            flake  nixos
+  exportsTo                      upstream  value
+  exportsToPosition              file  line  project
+  forChildren                    defaultPkgs  excludedDefaultModuleImports  … (7 in all)
+  forDirectChildren              excludedDefaultModuleImports  excludedDefaultTags  … (5 in all)
+  forNearestChildren             excludedDefaultModuleImports  excludedDefaultTags  … (5 in all)
+  libOverlayProjects             "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
+  nearestPending                 excludedDefaultModuleImports  excludedDefaultTags  … (4 in all)
+  pkgOverlayProjects             default
+  refusal                        null
+  registryEntries                "modules.generic.caisson/activation-marker"  … (8 in all)
+  sourceDirProjects              { }
+  sourceDirs                     { }
+  structural                     false

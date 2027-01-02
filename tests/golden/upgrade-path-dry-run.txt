@@ -1,0 +1,5 @@
+path:/base/path?lastModified=0&narHash=sha256-<hash>   pins from flake   (refs in flake.nix, revisions in flake.lock)
+
+source    updater   from                   to                     by
+caisson   native    rev cais…              rev cais…              (unchanged)
+local     native    narHash sha256-4CEJ…   narHash sha256-tEh2…   nix flake update local

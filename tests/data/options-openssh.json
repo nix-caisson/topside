@@ -141,7 +141,81 @@
       "type": "nixos"
     }
   ],
+  "holders": [
+    {
+      "files": [
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixos/default.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixos/default.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixos/default.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/nixos/core",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/nixos/core",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/nixos/core",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/nixos/core",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/manifest.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/checkCategories.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/checkStages.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/children.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/evalDataDirs.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/exportedChecks.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/exports.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/forChildren.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/forDirectChildren.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/forNearestChildren.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/libOverlays.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/modules.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/pkgOverlays.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/caisson/sourceDirs.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/integrations/integration.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/integrations/integration.nix",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/nixos/core",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/nixos/core",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/top-level-checks",
+        "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/modules/generic/top-level-checks"
+      ],
+      "key": "caisson.nixos"
+    },
+    {
+      "files": [
+        "caisson-nixos:pkgSet",
+        "caisson-nixos:pkgSet"
+      ],
+      "key": "caisson.nixos.pkgSet"
+    },
+    {
+      "files": [
+        "caisson-nixos:pkgSet"
+      ],
+      "key": "caisson.nixos.pkgSet:anon-1"
+    },
+    {
+      "files": [
+        "caisson-nixos:flakeSource",
+        "caisson-nixos:flakeSource"
+      ],
+      "key": "caisson.nixos.flakeSource"
+    },
+    {
+      "files": [
+        "caisson-nixos:flakeSource"
+      ],
+      "key": "caisson.nixos.flakeSource:anon-1"
+    }
+  ],
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",
@@ -1004,11 +1078,11 @@
   "projects": [
     {
       "name": "topside-fixture",
-      "prefix": "/nix/store/v27z08a7cmix4mk21m50yyxv8s3cw8vk-source"
+      "prefix": "/nix/store/x5n28aylfrnq1n3jdxaznnnvj7v4sfdp-source"
     },
     {
       "name": "caisson",
-      "prefix": "/nix/store/0qa28hlpyz22lki9xhivnir6n960mvaz-source"
+      "prefix": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source"
     },
     {
       "name": "flake-parts",
@@ -1032,15 +1106,7 @@
     },
     {
       "name": "caisson-core",
-      "prefix": "/nix/store/2yy7pgyf4vhpi6s2slbir688zv8q4qhl-source"
-    },
-    {
-      "name": "flake-parts",
-      "prefix": "/nix/store/9iv83r72z5xwgylkwms1qip1ijnr6jqs-source"
-    },
-    {
-      "name": "nixpkgs-lib",
-      "prefix": "/nix/store/maxk78bmn4pqy33sk9fd92iblnv2clsc-source"
+      "prefix": "/nix/store/m0cl3wdyddf7g9c3jziqcamk430f26hw-source"
     }
   ]
 }

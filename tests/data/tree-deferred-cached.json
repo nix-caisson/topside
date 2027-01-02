@@ -36,6 +36,10 @@
     }
   ],
   "manifest": {
+    "at": {
+      "kind": "top",
+      "path": []
+    },
     "kind": "top",
     "path": [],
     "type": "structural"
@@ -133,7 +137,7 @@
         ],
         "system": null,
         "type": "composite",
-        "status": "deferred: args cached 2026-12-30 07:45 UTC"
+        "status": "deferred: args cached 2027-01-02 04:52 UTC"
       }
     ],
     "name": "deferred",

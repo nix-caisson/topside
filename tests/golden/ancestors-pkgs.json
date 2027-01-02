@@ -1,0 +1,61 @@
+{
+  "ancestors": [
+    {
+      "at": {
+        "kind": "lib",
+        "path": []
+      },
+      "kind": "path",
+      "path": [
+        "parent",
+        "parent"
+      ],
+      "type": "lib"
+    },
+    {
+      "at": {
+        "kind": "path",
+        "path": [
+          "pkgSets",
+          "default"
+        ]
+      },
+      "kind": "path",
+      "path": [
+        "parent"
+      ],
+      "type": "nixpkgs"
+    }
+  ],
+  "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default",
+        "children",
+        "nixpkgs",
+        "x86_64-linux"
+      ]
+    },
+    "kind": "top",
+    "path": [],
+    "type": "nixpkgs"
+  },
+  "nearest": {
+    "nixpkgs": {
+      "at": {
+        "kind": "path",
+        "path": [
+          "pkgSets",
+          "default"
+        ]
+      },
+      "kind": "path",
+      "path": [
+        "parent"
+      ],
+      "type": "nixpkgs"
+    }
+  }
+}
