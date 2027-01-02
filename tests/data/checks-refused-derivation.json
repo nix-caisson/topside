@@ -1,0 +1,102 @@
+{
+  "categories": {
+    "build": {
+      "description": "The artifact itself builds: a system closure, an activation package, a package.",
+      "volatile": false
+    },
+    "eval": {
+      "description": "An assertion on evaluation, as a derivation that builds nothing and fails when the assertion does.",
+      "volatile": false
+    },
+    "format": {
+      "description": "The source files are formatted as the formatter configuration says.",
+      "volatile": false
+    },
+    "qemu": {
+      "description": "A test that boots firmware, a kernel or a disk image in a QEMU process it starts in the build, without the NixOS test driver, passes.",
+      "volatile": false
+    },
+    "unit": {
+      "description": "The unit tests of Nix code pass, run with nix-unit.",
+      "volatile": false
+    },
+    "vm": {
+      "description": "A test that runs virtual machines with the NixOS test driver passes.",
+      "volatile": false
+    }
+  },
+  "checks": [
+    {
+      "category": null,
+      "code": null,
+      "description": null,
+      "name": "broken-eval",
+      "namePath": null,
+      "refused": "refused-derivation: the package does not evaluate",
+      "requiredFeatures": null,
+      "stages": [],
+      "top": null,
+      "undecidedStages": [
+        "quick"
+      ],
+      "volatile": null
+    },
+    {
+      "category": "eval",
+      "code": [
+        {
+          "file": "/repo/tests/refused-derivation.nix",
+          "line": 33,
+          "project": null
+        }
+      ],
+      "description": "an empty file builds",
+      "name": "ok",
+      "namePath": [],
+      "refused": "refused-derivation: the package does not evaluate",
+      "requiredFeatures": null,
+      "stages": [
+        "quick"
+      ],
+      "top": null,
+      "undecidedStages": [],
+      "volatile": false
+    },
+    {
+      "category": "eval",
+      "code": [
+        {
+          "file": "lib-overlays/integrations/registries-check.nix",
+          "line": 759,
+          "project": "caisson"
+        }
+      ],
+      "description": "every registry entry can be evaluated, and every registry entry that defines an option under `caisson` imports a module that declares it",
+      "name": "registries",
+      "namePath": [],
+      "refused": "refused-derivation: the package does not evaluate",
+      "requiredFeatures": null,
+      "stages": [
+        "quick"
+      ],
+      "top": null,
+      "undecidedStages": [],
+      "volatile": false
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "structural"
+  },
+  "recorded": true,
+  "stages": {
+    "quick": {
+      "description": "the eval checks"
+    }
+  },
+  "system": "x86_64-linux",
+  "systems": [
+    "x86_64-linux"
+  ]
+}

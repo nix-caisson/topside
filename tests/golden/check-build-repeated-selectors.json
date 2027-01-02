@@ -1,0 +1,25 @@
+{
+  "system": "x86_64-linux",
+  "mode": "no-run",
+  "ok": true,
+  "checks": [
+    {
+      "name": "fine",
+      "category": "build",
+      "volatile": false,
+      "outcome": "present",
+      "passes": true,
+      "drvPath": "/nix/store/<hash>-fine",
+      "outputs": [
+        "/nix/store/<hash>-fine"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "name": "quick",
+      "certified": true,
+      "gaps": []
+    }
+  ]
+}

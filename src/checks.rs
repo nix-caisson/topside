@@ -513,7 +513,16 @@ pub fn list(top: &str, data: &Json) -> String {
         count(checks.len(), "check", "checks")
     ));
     if !others.is_empty() {
-        out.push_str(&format!("   (also recorded for {})", others.join(", ")));
+        let recorded = data.get("systems").strings().contains(&system.as_str());
+        out.push_str(&format!(
+            "   ({} for {})",
+            if recorded {
+                "also recorded"
+            } else {
+                "the record holds checks only"
+            },
+            others.join(", ")
+        ));
     }
     out.push('\n');
     if checks.is_empty() {

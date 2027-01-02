@@ -1,0 +1,5 @@
+topside: the selection holds a check whose entry caisson refuses, so nothing is built; select other checks, or fix the check:
+
+`ok`:
+refused-derivation: the package does not evaluate
+exit 1
