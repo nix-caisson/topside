@@ -201,6 +201,26 @@ expect_status 1
 expect 'replaces an input of a flake, and the top configuration is the file .*default\.nix'
 rm -rf "$implicit"
 
+# The path that `manifest show <path>` prints, given back, shows the
+# same manifest: `parent` for the lib above the top configuration of the fixture
+# flake, and `parent` and `parent.parent` for the package config and the
+# lib above the package set of tests/libs.nix given with --attr.
+roundtrip() {
+  local path=$1 first printed
+  shift
+  run_in "$repo" "$@" manifest show "$path"
+  expect_status 0
+  first=$out
+  printed=$(sed -nE 's/^  path +//p' <<<"$first" | head -n 1)
+  [[ $printed == "$path" ]] || fail "manifest show $path printed the path $printed"
+  run_in "$repo" "$@" manifest show "$printed"
+  expect_status 0
+  [[ $out == "$first" ]] || fail "manifest show $printed shows another manifest than manifest show $path"
+}
+roundtrip parent --flake path:./tests/fixture
+roundtrip parent --file tests/libs.nix --attr pkgs
+roundtrip parent.parent --file tests/libs.nix --attr pkgs
+
 # A file whose value holds no manifest is refused with the values
 # topside takes.
 empty=$(mktemp -d)

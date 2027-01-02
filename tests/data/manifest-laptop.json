@@ -15,8 +15,10 @@
       "special": true,
       "summary": [
         {
-          "kind": "lib",
-          "path": [],
+          "kind": "path",
+          "path": [
+            "parent"
+          ],
           "type": "lib"
         },
         {
@@ -393,8 +395,10 @@
         {
           "childless": false,
           "manifest": {
-            "kind": "lib",
-            "path": [],
+            "kind": "path",
+            "path": [
+              "parent"
+            ],
             "type": "lib"
           }
         },
@@ -852,10 +856,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798848639,
-        "lastModifiedDate": "20270102001039",
-        "narHash": "sha256-D7RleAyVkYDSpq94uAvkee3NrzgVF/LHc9/3/SXSVy0=",
-        "path": "/nix/store/8ijms11ck8pjn1gb0fkflmwig06f3w3q-source",
+        "lastModified": 1798858724,
+        "lastModifiedDate": "20270102025844",
+        "narHash": "sha256-1ZL0Jxyxg3gtE7+IZa6GeQKIGlDeYvyer2Y2d4JuzWA=",
+        "path": "/nix/store/js3i7sp07f5wxrsiayv51q35p1pdn29v-source",
         "rev": null,
         "revCount": null,
         "shortRev": null,

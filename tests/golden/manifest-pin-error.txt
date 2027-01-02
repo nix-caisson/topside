@@ -12,7 +12,7 @@ lib
   moduleProjects             caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
   systems                    x86_64-linux
   defaultEcosystemSrc        { }
-  entries                    (none registered)
+  entries                    44 entries
   libOverlays                44 entries
   pkgOverlays                (none registered)
   modules                    caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)

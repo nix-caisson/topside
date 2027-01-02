@@ -56,8 +56,8 @@ pub fn render(
 // ---------------------------------------------------------------- helpers
 
 /// The attribute path of a manifest as `manifestPathOf` returns it,
-/// printed: the top configuration as its reference, a manifest under the
-/// top configuration as its attribute path.
+/// printed: the manifest topside was given as its reference, and another
+/// manifest as its attribute path relative to the given one.
 pub fn path_text(ctx: &Ctx, a: &Json) -> String {
     match a.get("kind").as_str() {
         Some("path") => nix::attr_path(&a.get("path").strings()),
@@ -125,6 +125,9 @@ fn short_segments(segments: &[(String, String)]) -> String {
 /// once, where the record of that manifest starts.
 pub fn short(a: &Json) -> String {
     let path = a.get("path").strings();
+    if a.get("type").as_str() == Some("lib") {
+        return "lib".to_string();
+    }
     match a.get("kind").as_str() {
         Some("lib") => "lib".to_string(),
         Some("system") => format!("system {}", path.join(".")),
@@ -864,7 +867,18 @@ fn record_field(ctx: &Ctx, name: &str, s: &Json, special: &Json) -> (String, Opt
             ),
             Some("ecosystem list"),
         ),
-        "libOverlays" | "entries" => {
+        "entries" => {
+            let count = s.as_array().len();
+            (
+                if count == 0 {
+                    "(none registered)".to_string()
+                } else {
+                    format!("{count} entries")
+                },
+                None,
+            )
+        }
+        "libOverlays" => {
             let items = strings(s);
             (
                 if items.is_empty() {

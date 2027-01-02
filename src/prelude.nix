@@ -489,13 +489,13 @@ args: rec {
       chain
     ).segments;
 
-  # Where a manifest stands, as topside prints it: `kind` is `lib` for a
+  # Where a manifest stands in its project: `kind` is `lib` for a
   # lib above the top configuration, `system` for a system above a top configuration
   # evaluated per system, `top` for the top configuration, and `path` for a
   # manifest under the top configuration, whose `path` is its attribute path
   # under the manifest of the top configuration. A package
   # config whose parent is a lib sits under `pkgSets`.
-  manifestPathOf =
+  absolutePathOf =
     m:
     let
       chain = (m.ancestors or [ ]) ++ [ m ];
@@ -544,6 +544,61 @@ args: rec {
     // {
       type = m.type or "lib";
     };
+
+  # Where a manifest stands relative to the manifest topside was given
+  # (`args.topManifest`), so that topside takes back the path it prints:
+  # an ancestor of it is `parent` once per level, the manifest itself is
+  # the reference, and a manifest below it is its path below it. A
+  # manifest beside it, such as a package config beside a top configuration
+  # under their lib, keeps its path from the top configuration, which topside
+  # resolves from there. The given manifest keeps the kind `lib` or
+  # `system`, which prints as the reference.
+  manifestPathOf =
+    m:
+    let
+      given = args.topManifest or null;
+      absolute = absolutePathOf m;
+      givenAncestors = given.ancestors or [ ];
+      depth = builtins.length givenAncestors;
+      own = builtins.length (m.ancestors or [ ]);
+      ofGiven = absolutePathOf given;
+      prefix = builtins.length ofGiven.path;
+      same = a: b: a.kind == b.kind && a.path == b.path;
+      isAncestor = own < depth && same absolute (absolutePathOf (builtins.elemAt givenAncestors own));
+      isGiven = own == depth && same absolute ofGiven;
+      isBelow =
+        own > depth
+        && ofGiven.kind == "path"
+        && absolute.kind == "path"
+        && builtins.length absolute.path > prefix
+        && builtins.genList (i: builtins.elemAt absolute.path i) prefix == ofGiven.path;
+    in
+    if given == null then
+      absolute
+    else if isAncestor then
+      {
+        kind = "path";
+        path = builtins.genList (_: "parent") (depth - own);
+        inherit (absolute) type;
+      }
+    else if isGiven then
+      if absolute.kind == "path" then
+        absolute
+        // {
+          kind = "top";
+          path = [ ];
+        }
+      else
+        absolute
+    else if isBelow then
+      absolute
+      // {
+        path = builtins.genList (i: builtins.elemAt absolute.path (prefix + i)) (
+          builtins.length absolute.path - prefix
+        );
+      }
+    else
+      absolute;
 
   # The lib manifest of a manifest: the first lib of its chain. A
   # manifest whose chain holds no lib, such as one written by hand, gets

@@ -1,0 +1,33 @@
+{
+  "ancestors": [
+    {
+      "kind": "path",
+      "path": [
+        "parent",
+        "parent"
+      ],
+      "type": "lib"
+    },
+    {
+      "kind": "path",
+      "path": [
+        "parent"
+      ],
+      "type": "nixpkgs"
+    }
+  ],
+  "manifest": {
+    "kind": "top",
+    "path": [],
+    "type": "nixpkgs"
+  },
+  "nearest": {
+    "nixpkgs": {
+      "kind": "path",
+      "path": [
+        "parent"
+      ],
+      "type": "nixpkgs"
+    }
+  }
+}

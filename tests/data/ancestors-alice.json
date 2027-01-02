@@ -1,8 +1,10 @@
 {
   "ancestors": [
     {
-      "kind": "lib",
-      "path": [],
+      "kind": "path",
+      "path": [
+        "parent"
+      ],
       "type": "lib"
     },
     {

@@ -15,8 +15,10 @@
       "special": true,
       "summary": [
         {
-          "kind": "lib",
-          "path": [],
+          "kind": "path",
+          "path": [
+            "parent"
+          ],
           "type": "lib"
         },
         {
@@ -409,8 +411,10 @@
         {
           "childless": false,
           "manifest": {
-            "kind": "lib",
-            "path": [],
+            "kind": "path",
+            "path": [
+              "parent"
+            ],
             "type": "lib"
           }
         },

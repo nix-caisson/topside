@@ -1,0 +1,32 @@
+lib
+  path                       parent
+  type                       lib
+  name                       topside-fixture
+  parent                     (none)
+  childless                  false
+  ancestors                  (none)   (ancestor list)
+  nearest                    (none)   (ancestor list)
+  root                       no revision   (dependency list)
+  dependencies               caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib  spare   (dependency list)
+  projects                   caisson
+  moduleProjects             caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
+  systems                    x86_64-linux
+  defaultEcosystemSrc        nixos
+  entries                    44 entries
+  libOverlays                44 entries
+  pkgOverlays                default
+  modules                    caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
+  configs                    flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
+  pkgSets                    default  other   (pkgset list)
+  libOverlayImports          act  core  default  selected
+  inputs                     (none)
+  children                   (none)   (configuration tree)
+  history                    170 events here after 0 inherited, 170 in the list   (history show)
+  namespaces                 lib.caisson: <n> names  lib.caisson-core: <n> names   (namespace show)
+  defaultEcosystemSrcNames   nixos
+  evalDataDirProjects        { }
+  evalDataDirs               { }
+  libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
+  pkgOverlayProjects         default
+  sourceDirProjects          { }
+  sourceDirs                 { }
