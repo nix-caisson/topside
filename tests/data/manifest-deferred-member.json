@@ -4,11 +4,23 @@
       "special": true,
       "summary": [
         {
+          "at": {
+            "kind": "top",
+            "path": []
+          },
           "kind": "top",
           "path": [],
           "type": "structural"
         },
         {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "composite",
+              "deployment"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -18,6 +30,17 @@
           "type": "composite"
         },
         {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "composite",
+              "deployment",
+              "children",
+              "resource",
+              "db"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -30,6 +53,20 @@
           "type": "resource"
         },
         {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "composite",
+              "deployment",
+              "children",
+              "resource",
+              "db",
+              "children",
+              "system",
+              "x86_64-linux"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -81,6 +118,20 @@
     "parent": {
       "special": true,
       "summary": {
+        "at": {
+          "kind": "path",
+          "path": [
+            "children",
+            "composite",
+            "deployment",
+            "children",
+            "resource",
+            "db",
+            "children",
+            "system",
+            "x86_64-linux"
+          ]
+        },
         "kind": "path",
         "path": [
           "children",
@@ -112,6 +163,23 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "composite",
+        "deployment",
+        "children",
+        "resource",
+        "db",
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "db"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",

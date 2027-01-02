@@ -36,6 +36,14 @@
     }
   ],
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "composite",
+        "deployment"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",

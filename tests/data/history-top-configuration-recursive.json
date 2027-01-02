@@ -2,6 +2,10 @@
   "ancestors": [
     {
       "manifest": {
+        "at": {
+          "kind": "lib",
+          "path": []
+        },
         "kind": "path",
         "path": [
           "parent"
@@ -195,7 +199,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-colmena",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-colmena",
         "project": "caisson"
       },
       "type": "lib"
@@ -206,7 +210,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-disko",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-disko",
         "project": "caisson"
       },
       "type": "lib"
@@ -217,7 +221,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-facter",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-facter",
         "project": "caisson"
       },
       "type": "lib"
@@ -228,7 +232,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-microvm",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-microvm",
         "project": "caisson"
       },
       "type": "lib"
@@ -239,7 +243,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-nixops4-composite",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-nixops4-composite",
         "project": "caisson"
       },
       "type": "lib"
@@ -250,7 +254,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-nixops4-resource",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-nixops4-resource",
         "project": "caisson"
       },
       "type": "lib"
@@ -261,7 +265,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/colmena",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/colmena",
         "project": "caisson"
       },
       "type": "lib"
@@ -272,7 +276,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/core",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/core",
         "project": "caisson"
       },
       "type": "lib"
@@ -283,7 +287,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/default",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/default",
         "project": "caisson"
       },
       "type": "lib"
@@ -294,7 +298,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/disko",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/disko",
         "project": "caisson"
       },
       "type": "lib"
@@ -305,7 +309,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/flake-parts",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/flake-parts",
         "project": "caisson"
       },
       "type": "lib"
@@ -316,7 +320,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/framework",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/framework",
         "project": "caisson"
       },
       "type": "lib"
@@ -327,7 +331,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/hjem",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/hjem",
         "project": "caisson"
       },
       "type": "lib"
@@ -338,7 +342,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/home-manager",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/home-manager",
         "project": "caisson"
       },
       "type": "lib"
@@ -349,7 +353,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/home-manager-minimal",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/home-manager-minimal",
         "project": "caisson"
       },
       "type": "lib"
@@ -360,7 +364,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/integrations",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/integrations",
         "project": "caisson"
       },
       "type": "lib"
@@ -371,7 +375,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/kubenix",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/kubenix",
         "project": "caisson"
       },
       "type": "lib"
@@ -382,7 +386,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/microvm",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/microvm",
         "project": "caisson"
       },
       "type": "lib"
@@ -393,7 +397,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nemacs",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nemacs",
         "project": "caisson"
       },
       "type": "lib"
@@ -404,7 +408,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nix-darwin",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nix-darwin",
         "project": "caisson"
       },
       "type": "lib"
@@ -415,7 +419,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nix-topology",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nix-topology",
         "project": "caisson"
       },
       "type": "lib"
@@ -426,7 +430,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nix-unit",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nix-unit",
         "project": "caisson"
       },
       "type": "lib"
@@ -437,7 +441,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixidy",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixidy",
         "project": "caisson"
       },
       "type": "lib"
@@ -448,7 +452,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixops4",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixops4",
         "project": "caisson"
       },
       "type": "lib"
@@ -459,7 +463,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixos",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixos",
         "project": "caisson"
       },
       "type": "lib"
@@ -470,7 +474,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixos-minimal",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixos-minimal",
         "project": "caisson"
       },
       "type": "lib"
@@ -481,7 +485,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixos-test",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixos-test",
         "project": "caisson"
       },
       "type": "lib"
@@ -492,7 +496,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixpkgs",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixpkgs",
         "project": "caisson"
       },
       "type": "lib"
@@ -503,7 +507,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixpkgs-lib",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixpkgs-lib",
         "project": "caisson"
       },
       "type": "lib"
@@ -514,7 +518,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixvim",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixvim",
         "project": "caisson"
       },
       "type": "lib"
@@ -525,7 +529,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nvf",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nvf",
         "project": "caisson"
       },
       "type": "lib"
@@ -536,7 +540,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/structural",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/structural",
         "project": "caisson"
       },
       "type": "lib"
@@ -547,7 +551,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/system-manager",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/system-manager",
         "project": "caisson"
       },
       "type": "lib"
@@ -558,7 +562,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/terranix",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/terranix",
         "project": "caisson"
       },
       "type": "lib"
@@ -569,7 +573,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/tooling",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/tooling",
         "project": "caisson"
       },
       "type": "lib"
@@ -580,7 +584,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/treefmt-nix",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/treefmt-nix",
         "project": "caisson"
       },
       "type": "lib"
@@ -591,7 +595,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixpkgs-lib",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixpkgs-lib",
         "project": "caisson"
       },
       "type": "lib"
@@ -602,7 +606,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/framework",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/framework",
         "project": "caisson"
       },
       "type": "lib"
@@ -613,7 +617,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/integrations",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/integrations",
         "project": "caisson"
       },
       "type": "lib"
@@ -624,7 +628,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-colmena",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-colmena",
         "project": "caisson"
       },
       "type": "lib"
@@ -635,7 +639,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-disko",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-disko",
         "project": "caisson"
       },
       "type": "lib"
@@ -646,7 +650,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-facter",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-facter",
         "project": "caisson"
       },
       "type": "lib"
@@ -657,7 +661,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-microvm",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-microvm",
         "project": "caisson"
       },
       "type": "lib"
@@ -668,7 +672,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-nixops4-resource",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-nixops4-resource",
         "project": "caisson"
       },
       "type": "lib"
@@ -679,7 +683,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/caisson-nixops4-composite",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/caisson-nixops4-composite",
         "project": "caisson"
       },
       "type": "lib"
@@ -690,7 +694,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/colmena",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/colmena",
         "project": "caisson"
       },
       "type": "lib"
@@ -701,7 +705,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/disko",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/disko",
         "project": "caisson"
       },
       "type": "lib"
@@ -712,7 +716,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/flake-parts",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/flake-parts",
         "project": "caisson"
       },
       "type": "lib"
@@ -723,7 +727,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/hjem",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/hjem",
         "project": "caisson"
       },
       "type": "lib"
@@ -734,7 +738,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/home-manager",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/home-manager",
         "project": "caisson"
       },
       "type": "lib"
@@ -745,7 +749,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/home-manager-minimal",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/home-manager-minimal",
         "project": "caisson"
       },
       "type": "lib"
@@ -756,7 +760,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/kubenix",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/kubenix",
         "project": "caisson"
       },
       "type": "lib"
@@ -767,7 +771,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixos",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixos",
         "project": "caisson"
       },
       "type": "lib"
@@ -778,7 +782,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/microvm",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/microvm",
         "project": "caisson"
       },
       "type": "lib"
@@ -789,7 +793,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nemacs",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nemacs",
         "project": "caisson"
       },
       "type": "lib"
@@ -800,7 +804,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nix-darwin",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nix-darwin",
         "project": "caisson"
       },
       "type": "lib"
@@ -811,7 +815,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nix-topology",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nix-topology",
         "project": "caisson"
       },
       "type": "lib"
@@ -822,7 +826,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nix-unit",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nix-unit",
         "project": "caisson"
       },
       "type": "lib"
@@ -833,7 +837,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixidy",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixidy",
         "project": "caisson"
       },
       "type": "lib"
@@ -844,7 +848,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixops4",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixops4",
         "project": "caisson"
       },
       "type": "lib"
@@ -855,7 +859,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixos-minimal",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixos-minimal",
         "project": "caisson"
       },
       "type": "lib"
@@ -866,7 +870,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixos-test",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixos-test",
         "project": "caisson"
       },
       "type": "lib"
@@ -877,7 +881,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixpkgs",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixpkgs",
         "project": "caisson"
       },
       "type": "lib"
@@ -888,7 +892,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nixvim",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nixvim",
         "project": "caisson"
       },
       "type": "lib"
@@ -899,7 +903,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/nvf",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/nvf",
         "project": "caisson"
       },
       "type": "lib"
@@ -910,7 +914,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/structural",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/structural",
         "project": "caisson"
       },
       "type": "lib"
@@ -921,7 +925,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/system-manager",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/system-manager",
         "project": "caisson"
       },
       "type": "lib"
@@ -932,7 +936,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/terranix",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/terranix",
         "project": "caisson"
       },
       "type": "lib"
@@ -943,7 +947,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/treefmt-nix",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/treefmt-nix",
         "project": "caisson"
       },
       "type": "lib"
@@ -954,7 +958,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/core",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/core",
         "project": "caisson"
       },
       "type": "lib"
@@ -965,7 +969,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/tooling",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/tooling",
         "project": "caisson"
       },
       "type": "lib"
@@ -976,7 +980,7 @@
       "manifest": [],
       "operation": "layer",
       "origin": {
-        "file": "/nix/store/bphmkh69pmiricdzjzxwjwlnsfckg09p-source/lib-overlays/default",
+        "file": "/nix/store/f442wzl7jl0izk8l0gpzwzf7mkai19jb-source/lib-overlays/default",
         "project": "caisson"
       },
       "type": "lib"
@@ -1856,7 +1860,7 @@
       "manifest": [],
       "operation": "registry",
       "origin": {
-        "file": "/nix/store/js3i7sp07f5wxrsiayv51q35p1pdn29v-source/pkg-overlays/default",
+        "file": "/nix/store/x5n28aylfrnq1n3jdxaznnnvj7v4sfdp-source/pkg-overlays/default",
         "project": "topside-fixture"
       },
       "type": "lib"
@@ -2316,6 +2320,10 @@
   ],
   "self": {
     "manifest": {
+      "at": {
+        "kind": "top",
+        "path": []
+      },
       "kind": "top",
       "path": [],
       "type": "flake-parts"

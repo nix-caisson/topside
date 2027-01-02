@@ -4,6 +4,10 @@
       "special": true,
       "summary": [
         {
+          "at": {
+            "kind": "lib",
+            "path": []
+          },
           "kind": "path",
           "path": [
             "parent",
@@ -25,6 +29,16 @@
       "summary": {
         "nixpkgs": {
           "x86_64-linux": {
+            "at": {
+              "kind": "path",
+              "path": [
+                "pkgSets",
+                "default",
+                "children",
+                "nixpkgs",
+                "x86_64-linux"
+              ]
+            },
             "kind": "top",
             "path": [],
             "type": "nixpkgs"
@@ -129,6 +143,10 @@
     "parent": {
       "special": true,
       "summary": {
+        "at": {
+          "kind": "lib",
+          "path": []
+        },
         "kind": "path",
         "path": [
           "parent",
@@ -181,6 +199,13 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default"
+      ]
+    },
     "kind": "path",
     "path": [
       "parent"

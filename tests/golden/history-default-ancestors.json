@@ -2,6 +2,10 @@
   "ancestors": [
     {
       "manifest": {
+        "at": {
+          "kind": "lib",
+          "path": []
+        },
         "kind": "path",
         "path": [
           "parent"
@@ -1864,6 +1868,13 @@
   ],
   "self": {
     "manifest": {
+      "at": {
+        "kind": "path",
+        "path": [
+          "pkgSets",
+          "default"
+        ]
+      },
       "kind": "path",
       "path": [
         "pkgSets",

@@ -59,6 +59,13 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default"
+      ]
+    },
     "kind": "path",
     "path": [
       "pkgSets",
@@ -71,7 +78,7 @@
       "overridden": {
         "__topside": "error"
       },
-      "rev": "1c14d282f349f967355176e3a9055330fd5ca844",
+      "rev": "41c4943be3a7dba44c26225c8d8382b547b3bb81",
       "url": {
         "__topside": "error"
       }

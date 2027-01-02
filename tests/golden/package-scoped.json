@@ -23,6 +23,16 @@
   ],
   "drvPath": "/nix/store/<hash>-python3.14-six-1.17.0.drv",
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default",
+        "children",
+        "nixpkgs",
+        "x86_64-linux"
+      ]
+    },
     "kind": "path",
     "path": [
       "pkgSets",

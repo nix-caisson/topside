@@ -1,6 +1,10 @@
 {
   "ancestors": [
     {
+      "at": {
+        "kind": "lib",
+        "path": []
+      },
       "kind": "path",
       "path": [
         "parent"
@@ -8,11 +12,23 @@
       "type": "lib"
     },
     {
+      "at": {
+        "kind": "top",
+        "path": []
+      },
       "kind": "top",
       "path": [],
       "type": "flake-parts"
     },
     {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux"
+        ]
+      },
       "kind": "path",
       "path": [
         "children",
@@ -22,6 +38,17 @@
       "type": "system"
     },
     {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux",
+          "children",
+          "nixos",
+          "laptop"
+        ]
+      },
       "kind": "path",
       "path": [
         "children",
@@ -34,6 +61,20 @@
       "type": "nixos"
     },
     {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux",
+          "children",
+          "nixos",
+          "laptop",
+          "children",
+          "system",
+          "x86_64-linux"
+        ]
+      },
       "kind": "path",
       "path": [
         "children",
@@ -50,6 +91,23 @@
     }
   ],
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop",
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "home-manager",
+        "alice"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",
@@ -69,11 +127,26 @@
   },
   "nearest": {
     "flake-parts": {
+      "at": {
+        "kind": "top",
+        "path": []
+      },
       "kind": "top",
       "path": [],
       "type": "flake-parts"
     },
     "nixos": {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux",
+          "children",
+          "nixos",
+          "laptop"
+        ]
+      },
       "kind": "path",
       "path": [
         "children",
@@ -86,6 +159,20 @@
       "type": "nixos"
     },
     "system": {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux",
+          "children",
+          "nixos",
+          "laptop",
+          "children",
+          "system",
+          "x86_64-linux"
+        ]
+      },
       "kind": "path",
       "path": [
         "children",

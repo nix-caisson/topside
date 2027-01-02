@@ -619,10 +619,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798858724,
-        "lastModifiedDate": "20270102025844",
-        "narHash": "sha256-1ZL0Jxyxg3gtE7+IZa6GeQKIGlDeYvyer2Y2d4JuzWA=",
-        "path": "/nix/store/js3i7sp07f5wxrsiayv51q35p1pdn29v-source",
+        "lastModified": 1798865436,
+        "lastModifiedDate": "20270102045036",
+        "narHash": "sha256-Su0OMoGRJuC7+5Iy8LIHmNOV5kIZAGVw8/rYXFz2vRQ=",
+        "path": "/nix/store/x5n28aylfrnq1n3jdxaznnnvj7v4sfdp-source",
         "rev": null,
         "revCount": null,
         "shortRev": null,
@@ -658,6 +658,10 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "lib",
+      "path": []
+    },
     "kind": "path",
     "path": [
       "parent"

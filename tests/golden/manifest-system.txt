@@ -1,0 +1,37 @@
+system x86_64-linux
+  path                           --file tests/libs.nix --attr system
+  type                           system
+  name                           x86_64-linux
+  system                         x86_64-linux
+  parent                         top configuration (flake-parts)
+  childless                      false
+  ancestors                      lib  top configuration (flake-parts)   (ancestor list)
+  nearest                        top configuration (flake-parts)   (ancestor list)
+  root                           no revision   (dependency list)
+  dependencies                   caisson  flake-parts  home-manager  nixpkgs  nixpkgs-lib  spare   (dependency list)
+  projects                       caisson
+  moduleProjects                 caisson-colmena  caisson-disko  caisson-facter  … (27 in all)
+  systems                        x86_64-linux
+  defaultEcosystemSrc            nixos
+  libOverlays                    44 entries
+  pkgOverlays                    default
+  modules                        caisson-colmena 2  caisson-disko 3  caisson-facter 2  … (27 in all)
+  configs                        flake-parts 1  home-manager 1  nixos 1  nixpkgs 2
+  pkgSets                        default  other   (pkgset list)
+  defaultPkgs                    null
+  defaultModuleImports           flake: 0 added   (selection show)
+  inputs                         nixos laptop (x86_64-linux)
+  children                       nixos laptop (x86_64-linux)   (configuration tree)
+  history                        0 events here after 176 inherited and before 15 of nested configurations, 191 in the list   (history show)
+  defaultEcosystemSrcNames       nixos
+  defaultTags                    flake
+  directParent                   parent  (childless)
+  evalDataDirProjects            { }
+  evalDataDirs                   { }
+  excludedDefaultModuleImports   flake
+  excludedDefaultTags            flake
+  libOverlayProjects             "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
+  nearestPending                 excludedDefaultModuleImports  excludedDefaultTags  … (4 in all)
+  pkgOverlayProjects             default
+  sourceDirProjects              { }
+  sourceDirs                     { }

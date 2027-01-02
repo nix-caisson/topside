@@ -4,6 +4,10 @@
       "special": true,
       "summary": [
         {
+          "at": {
+            "kind": "top",
+            "path": []
+          },
           "kind": "top",
           "path": [],
           "type": "structural"
@@ -54,13 +58,13 @@
             "web",
             "port"
           ],
-          "source": "cached 2027-01-02 03:07 UTC"
+          "source": "cached 2027-01-02 04:52 UTC"
         },
         {
           "path": [
             "system"
           ],
-          "source": "cached 2027-01-02 03:07 UTC"
+          "source": "cached 2027-01-02 04:52 UTC"
         }
       ]
     },
@@ -76,6 +80,17 @@
       "summary": {
         "resource": {
           "db": {
+            "at": {
+              "kind": "path",
+              "path": [
+                "children",
+                "composite",
+                "deployment",
+                "children",
+                "resource",
+                "db"
+              ]
+            },
             "kind": "path",
             "path": [
               "children",
@@ -88,6 +103,17 @@
             "type": "resource"
           },
           "web": {
+            "at": {
+              "kind": "path",
+              "path": [
+                "children",
+                "composite",
+                "deployment",
+                "children",
+                "resource",
+                "web"
+              ]
+            },
             "kind": "path",
             "path": [
               "children",
@@ -126,6 +152,10 @@
     "parent": {
       "special": true,
       "summary": {
+        "at": {
+          "kind": "top",
+          "path": []
+        },
         "kind": "top",
         "path": [],
         "type": "structural"
@@ -140,6 +170,14 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "composite",
+        "deployment"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",

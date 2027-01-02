@@ -1,5 +1,5 @@
 deferred (structural)   --file tests/deferred.nix
-└── deployment (composite)             configurations.composite.deployment, deployment   (deferred: args cached 2027-01-02 03:07 UTC)
+└── deployment (composite)             configurations.composite.deployment, deployment   (deferred: args cached 2027-01-02 04:52 UTC)
     ├── db (resource)                  configurations.composite.deployment.db
     │   └── db (nixos, x86_64-linux)   configurations.composite.deployment.db.db
     └── web (resource)                 configurations.composite.deployment.web           (blocked on outputs.web.address)

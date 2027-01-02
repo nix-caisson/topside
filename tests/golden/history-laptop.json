@@ -2,6 +2,10 @@
   "ancestors": [
     {
       "manifest": {
+        "at": {
+          "kind": "lib",
+          "path": []
+        },
         "kind": "path",
         "path": [
           "parent"
@@ -13,6 +17,10 @@
     },
     {
       "manifest": {
+        "at": {
+          "kind": "top",
+          "path": []
+        },
         "kind": "top",
         "path": [],
         "type": "flake-parts"
@@ -22,6 +30,14 @@
     },
     {
       "manifest": {
+        "at": {
+          "kind": "path",
+          "path": [
+            "children",
+            "system",
+            "x86_64-linux"
+          ]
+        },
         "kind": "path",
         "path": [
           "children",
@@ -2343,6 +2359,17 @@
   ],
   "self": {
     "manifest": {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux",
+          "children",
+          "nixos",
+          "laptop"
+        ]
+      },
       "kind": "path",
       "path": [
         "children",
