@@ -342,6 +342,17 @@ check check-build-category-record check build --category idle "${x86[@]}" --no-r
 top=(--file tests/check-records.nix --attr declared-categories)
 check checks-declared-categories check list "${x86[@]}"
 check check-build-declared-categories check build --category idle "${x86[@]}" --no-run
+# A name or a stage given twice is counted once.
+top=(--file tests/check-records.nix --attr refused)
+check check-build-repeated-selectors check build fine fine --stage quick --stage quick "${x86[@]}" --no-run
+
+# The checks of tests/refused-derivation.nix, whose entries caisson
+# refuses when a derivation is forced. `check build` refuses a selection
+# that holds one, by name or by every check, with the refusal of each.
+top=(--file tests/refused-derivation.nix)
+check checks-refused-derivation check list "${x86[@]}"
+check check-build-refused-derivation check build "${x86[@]}" --no-run
+check check-build-refused-derivation-name check build ok "${x86[@]}" --no-run
 
 # A deferred configuration, tests/deferred.nix: listed with its members
 # blocked before anything is found, finalized with the args its

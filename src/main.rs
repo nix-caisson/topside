@@ -760,6 +760,17 @@ fn usage_error(message: String) -> Failure {
     ))
 }
 
+/// `values` in their order, each once.
+fn distinct(values: &[String]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for value in values {
+        if !out.contains(value) {
+            out.push(value.clone());
+        }
+    }
+    out
+}
+
 fn parse_command(args: &[String]) -> Result<Command, Failure> {
     let mut command = Command::default();
     let mut i = 0;
@@ -1333,7 +1344,9 @@ impl Session<'_> {
     /// `check`. `check list` prints the check record for the system.
     /// `check build` evaluates the record and no derivation, selects
     /// from it, evaluates the derivations of the
-    /// selected checks in a second evaluation, and runs them.
+    /// selected checks in a second evaluation, refuses the selection
+    /// when either evaluation refuses the entry of a selected check,
+    /// and runs them.
     fn checks(&mut self, verb: &str, command: &Command) -> Result<Printed, Failure> {
         let record = self.eval_checks(if verb == "checks" {
             "record"
@@ -1359,23 +1372,16 @@ impl Session<'_> {
             ));
         }
         let options = checks::Options {
-            names: command.positional.clone(),
-            categories: command.categories.clone(),
-            stages: command.stages.clone(),
+            names: distinct(&command.positional),
+            categories: distinct(&command.categories),
+            stages: distinct(&command.stages),
             rerun_volatile: command.rerun_volatile,
             no_run: command.no_run,
             require_features: command.require_features,
         };
         let all = checks::entries_of(&record);
-        checks::check_selectors(&options, &record, &all).map_err(usage_error)?;
-        let refused: Vec<String> = checks::refused_in(&all, &options)
-            .iter()
-            .map(|entry| entry.name.clone())
-            .collect();
-        if !refused.is_empty() {
-            let messages = self.refusals(&refused)?;
-            return Err(Failure(checks::refused_selection_text(&messages)));
-        }
+        checks::check_selectors(&options, &record, &all)
+            .map_err(|message| Failure(format!("topside: {message}")))?;
         let names: Vec<String> = checks::select(&all, &options)
             .iter()
             .map(|entry| entry.name.clone())
@@ -1386,6 +1392,21 @@ impl Session<'_> {
             self.check_names = names;
             checks::entries_of(&self.eval_checks("derivations")?)
         };
+        let refused_selection = checks::refused_in(&all, &options);
+        let refused: Vec<String> = all
+            .iter()
+            .filter(|entry| {
+                refused_selection.iter().any(|r| r.name == entry.name)
+                    || selected
+                        .iter()
+                        .any(|s| s.name == entry.name && s.refused.is_some())
+            })
+            .map(|entry| entry.name.clone())
+            .collect();
+        if !refused.is_empty() {
+            let messages = self.refusals(&refused)?;
+            return Err(Failure(checks::refused_selection_text(&messages)));
+        }
         let needs_features = selected.iter().any(|e| !e.required_features.is_empty());
         let available = if needs_features && !options.no_run {
             checks::system_features()?

@@ -1,0 +1,10 @@
+topside: the selection holds checks whose entries caisson refuses, so nothing is built; select other checks, or fix the checks:
+
+`broken-eval`:
+refused-derivation: the package does not evaluate
+
+`ok`:
+refused-derivation: the package does not evaluate
+
+`registries`:
+refused-derivation: the package does not evaluate

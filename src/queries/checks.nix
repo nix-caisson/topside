@@ -16,7 +16,9 @@
 #   the check, `caisson.manifest.outputs.checks.<system>.<name>`, the
 #   store paths of its outputs, and, for a check whose category is
 #   volatile, `inputs`, the installables of its inputs, taken from the
-#   string context of the attributes the derivation was made from;
+#   string context of the attributes the derivation was made from; each
+#   entry guarded as `guarded` guards it, so an entry or a derivation
+#   that throws is marked `refused`;
 # - `refusal`: the entry of the check named in `args.checkNames`, forced
 #   in full and unguarded, so that the evaluation fails with the message
 #   of the refusal that `guarded` caught.
@@ -137,9 +139,9 @@ let
 
   shown =
     if read == "derivations" then
-      builtins.map (name: guarded recordOf name entries.${name} // derivationOf name entries.${name}) (
-        builtins.filter (name: builtins.elem name args.checkNames) (builtins.attrNames entries)
-      )
+      builtins.map (
+        name: guarded (name: entry: recordOf name entry // derivationOf name entry) name entries.${name}
+      ) (builtins.filter (name: builtins.elem name args.checkNames) (builtins.attrNames entries))
     else
       builtins.attrValues (
         builtins.mapAttrs (guarded (if read == "record" then recordOf else selectionOf)) entries
@@ -166,8 +168,8 @@ let
     let
       name = builtins.head args.checkNames;
     in
-    builtins.deepSeq (recordOf name
-      entries.${name}
+    builtins.deepSeq (
+      recordOf name entries.${name} // derivationOf name entries.${name}
     ) "topside: the entry of `${name}` evaluates in full";
 in
 if (args.manifestPath or [ ]) != [ ] then
