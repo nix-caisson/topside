@@ -27,6 +27,7 @@ lib
   evalDataDirProjects        { }
   evalDataDirs               { }
   libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
+  packages                   [ ]
   pkgOverlayProjects         default
   sourceDirProjects          { }
   sourceDirs                 { }

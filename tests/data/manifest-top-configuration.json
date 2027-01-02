@@ -808,8 +808,8 @@
     "namespaces": {
       "special": true,
       "summary": {
-        "caisson": 95,
-        "caisson-core": 46
+        "caisson": 98,
+        "caisson-core": 49
       }
     },
     "nearest": {
@@ -911,10 +911,10 @@
         "dirty": false,
         "dirtyRev": null,
         "dirtyShortRev": null,
-        "lastModified": 1798865436,
-        "lastModifiedDate": "20270102045036",
-        "narHash": "sha256-Su0OMoGRJuC7+5Iy8LIHmNOV5kIZAGVw8/rYXFz2vRQ=",
-        "path": "/nix/store/x5n28aylfrnq1n3jdxaznnnvj7v4sfdp-source",
+        "lastModified": 1798870794,
+        "lastModifiedDate": "20270102061954",
+        "narHash": "sha256-J/FkqXrpzYNk6lS68Y3rYJCm1lj9X68lwpO6M6xAYlc=",
+        "path": "/nix/store/w0im78lhwy80xba6yqdrv461zbnrn3b8-source",
         "rev": null,
         "revCount": null,
         "shortRev": null,

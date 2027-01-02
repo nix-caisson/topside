@@ -22,11 +22,12 @@ lib
   inputs                     (none)
   children                   (none)   (configuration tree)
   history                    163 events here after 0 inherited, 163 in the list   (history show)
-  namespaces                 lib.caisson: 95 names  lib.caisson-core: 46 names   (namespace show)
+  namespaces                 lib.caisson: 98 names  lib.caisson-core: 49 names   (namespace show)
   defaultEcosystemSrcNames   { }
   evalDataDirProjects        { }
   evalDataDirs               { }
   libOverlayProjects         "caisson-core/attrsets"  "caisson-core/compose"  … (44 in all)
+  packages                   [ ]
   pkgOverlayProjects         { }
   sourceDirProjects          { }
   sourceDirs                 { }
