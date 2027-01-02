@@ -246,12 +246,14 @@ fn run(mut command: Command) -> Result<String, Failure> {
 }
 
 /// What to print of the error output of nix: the message of a refusal
-/// the query threw, or else everything nix said from its error on.
+/// the query threw, every line of it, or else everything nix said from
+/// its error on.
 pub fn failure_message(stderr: &str) -> String {
-    for line in stderr.lines() {
-        if let Some(message) = line.trim_start().strip_prefix("error: topside: ") {
-            return format!("topside: {}", message.trim_end());
-        }
+    if stderr
+        .lines()
+        .any(|line| line.trim_start().starts_with("error: topside: "))
+    {
+        return crate::checks::refusal_message(stderr);
     }
     let kept: Vec<&str> = stderr
         .lines()
@@ -291,6 +293,15 @@ mod tests {
         assert_eq!(
             failure_message(stderr),
             "topside: no manifest at the attribute path `a`: the manifest of the top configuration has no attribute `a`"
+        );
+    }
+
+    #[test]
+    fn a_refusal_keeps_every_line() {
+        let stderr = "error:\n       … while calling the 'throw' builtin\n         at «string»:12:5:\n\n       (stack trace truncated; use '--show-trace' to show the full, detailed trace)\n\n       error: topside: caisson refuses the configuration `box`.\n       Select a source with `ecosystemSrc`.\n         It is indented.\n\n";
+        assert_eq!(
+            failure_message(stderr),
+            "topside: caisson refuses the configuration `box`.\nSelect a source with `ecosystemSrc`.\n  It is indented."
         );
     }
 

@@ -5,9 +5,9 @@ children.nixos.laptop  (nixos)
     modules.nixos."homelab/base"      from --file tests/selections.nix   homelab: configs/base.nix
     modules.nixos.extra               from --file tests/selections.nix   /etc/extra.nix
   added above, by class
-    nixos   from --file tests/selections.nix   homelab: configs/base.nix
-    nixos   from --file tests/selections.nix   /etc/extra.nix
-    nixos   from --file tests/selections.nix   modules/nixos/default/caisson
+    nixos   from --file tests/selections.nix   homelab: configs/base.nix       through caisson.forChildren
+    nixos   from --file tests/selections.nix   /etc/extra.nix                  through caisson.forChildren
+    nixos   from --file tests/selections.nix   modules/nixos/default/caisson   through caisson.forChildren
   added to the defaults of its descendants
     homeManager   caisson: modules/nixos/default/caisson   through caisson.forChildren
     homeManager   /etc/extra.nix                           through caisson.forChildren

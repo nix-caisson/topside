@@ -6,6 +6,7 @@
     "flake": [],
     "homeManager": [
       {
+        "direct": true,
         "file": "modules/nixos/default/caisson",
         "level": [
           {
@@ -17,6 +18,7 @@
             "type": "nixos"
           }
         ],
+        "nearest": false,
         "project": "caisson"
       }
     ],

@@ -304,13 +304,16 @@ check selections-projects selection show children.nixos.laptop
 
 # The refused configuration of tests/refused.nix: the NixOS
 # configuration `box`, which has no `nixos` ecosystem source. Its line
-# of `configuration tree` ends with the refusal, and `selection show`
-# and `history show` fail with it.
+# of `configuration tree` ends with the refusal, and `selection show`,
+# `history show`, `value show`, and `option list` fail with every line
+# of it.
 top=(--file tests/refused.nix)
 box=children.system.x86_64-linux.children.nixos.box
 check tree-refused configuration tree
 check error-selections-refused selection show "$box"
 check error-history-refused history show "$box"
+check error-value-refused value show "$box" config.networking.hostName
+check error-option-refused option list "$box" hostName
 
 # The checks of tests/checks, the top configuration tests/check.sh builds:
 # a volatile category, stages, and a check that requires a system

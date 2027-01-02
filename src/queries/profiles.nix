@@ -9,7 +9,8 @@
 # a switch sets is part of the system of the nearest NixOS, nix-darwin,
 # or system-manager configuration above the configuration. The query
 # names that configuration in the field `systemConfiguration`, which
-# the JSON output publishes.
+# the JSON output publishes. For a refused configuration it fails with
+# the refusal (`unlessRefused`).
 p:
 with p;
 let
@@ -29,7 +30,7 @@ let
     ]
   ) (m.ancestors or [ ]);
 in
-{
+unlessRefused m {
   manifest = manifestPathOf m;
   activate = toString adapter.activate;
   systemConfiguration =

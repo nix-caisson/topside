@@ -19,18 +19,24 @@
   "defaultModuleImports": {
     "nixos": [
       {
+        "direct": false,
         "file": "configs/base.nix",
         "level": [],
+        "nearest": false,
         "project": "homelab"
       },
       {
+        "direct": false,
         "file": "/etc/extra.nix",
         "level": [],
+        "nearest": false,
         "project": null
       },
       {
+        "direct": false,
         "file": "modules/nixos/default/caisson",
-        "level": []
+        "level": [],
+        "nearest": false
       }
     ]
   },
