@@ -1,0 +1,6 @@
+--file tests/libs.nix --attr pkgs  (nixpkgs)
+  ancestors, outermost first
+    lib       parent.parent
+    nixpkgs   parent
+  nearest, by integration
+    nixpkgs   parent

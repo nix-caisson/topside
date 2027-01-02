@@ -52,9 +52,11 @@ pub fn args_expr(args: &[(&str, Arg)]) -> String {
 /// The function `nix eval --apply` receives: the prelude applied to the
 /// arguments, the top configuration located in what nix evaluated, the manifest at
 /// the attribute path, and the body of the query applied to all of it.
+/// The prelude is applied a second time with the located manifest as
+/// `topManifest`, so the paths it prints are relative to that manifest.
 pub fn apply_expr(args: &str, body: &str) -> String {
     format!(
-        "root:\nlet\n  args = {args};\n  prelude = (\n{PRELUDE}\n  ) args;\n  top = prelude.locate root;\n  target = prelude.at top args.manifestPath;\n  scope = prelude // {{\n    inherit args top target;\n    manifest = prelude.manifestAt target;\n  }};\nin\n(\n{body}\n) scope\n"
+        "root:\nlet\n  args0 = {args};\n  prelude0 = (\n{PRELUDE}\n  ) args0;\n  top = prelude0.locate root;\n  args = args0 // {{ topManifest = prelude0.manifestAt top; }};\n  prelude = (\n{PRELUDE}\n  ) args;\n  target = prelude.at top args.manifestPath;\n  scope = prelude // {{\n    inherit args top target;\n    manifest = prelude.manifestAt target;\n  }};\nin\n(\n{body}\n) scope\n"
     )
 }
 

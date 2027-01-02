@@ -287,6 +287,17 @@ check dependencies-pin-error dependency list
 check manifest-pin-error manifest show
 check ecosystems-pin-error ecosystem list pkgSets.default
 
+# The paths that `manifest show` prints are relative to the manifest
+# topside was given. The lib above the top configuration of the fixture flake
+# prints as `parent`. The package set of tests/libs.nix given with
+# --attr prints as the reference, its package config as `parent`, and
+# the lib above that as `parent.parent`.
+top=(--flake path:./tests/fixture)
+check manifest-parent manifest show parent
+top=(--file tests/libs.nix --attr pkgs)
+check ancestors-pkgs ancestor list
+check manifest-pkgs-parent manifest show parent
+
 # The profile adapters of tests/profiles.nix: a home-manager
 # configuration whose packages a switch to the NixOS configuration
 # sets, a home-manager configuration whose activation sets them, and a

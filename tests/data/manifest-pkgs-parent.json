@@ -1,0 +1,190 @@
+{
+  "fields": {
+    "ancestors": {
+      "special": true,
+      "summary": [
+        {
+          "kind": "path",
+          "path": [
+            "parent",
+            "parent"
+          ],
+          "type": "lib"
+        }
+      ]
+    },
+    "childless": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": false
+      }
+    },
+    "children": {
+      "special": true,
+      "summary": {
+        "nixpkgs": {
+          "x86_64-linux": {
+            "kind": "top",
+            "path": [],
+            "type": "nixpkgs"
+          }
+        }
+      }
+    },
+    "config": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "allowAliases",
+          "allowBroken",
+          "allowDeprecatedx86_64Darwin",
+          "allowUnfree",
+          "allowUnfreePackages",
+          "allowUnsupportedSystem",
+          "allowVariants",
+          "assertions",
+          "attrPathsDisallowedForInternalUse",
+          "checkMeta",
+          "configurePlatformsByDefault",
+          "contentAddressedByDefault",
+          "cudaCapabilities",
+          "cudaForwardCompat",
+          "cudaSupport",
+          "doCheckByDefault",
+          "enableParallelBuildingByDefault",
+          "fetchedSourceNameDefault",
+          "gitConfig",
+          "gitConfigFile",
+          "hashedMirrors",
+          "microsoftVisualStudioLicenseAccepted",
+          "npmRegistryOverrides",
+          "npmRegistryOverridesString",
+          "problems",
+          "recursionMode",
+          "replaceBootstrapFiles",
+          "replaceStdenv",
+          "rewriteURL",
+          "rocmSupport",
+          "showDerivationWarnings",
+          "strictDepsByDefault",
+          "structuredAttrsByDefault",
+          "warnUndeclaredOptions",
+          "warnings"
+        ]
+      }
+    },
+    "ecosystemSrc": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "/nix/store/hqplg5bh73ijq5g6xpwsxsgvz4fj6v2r-source"
+      }
+    },
+    "ecosystems": {
+      "special": true,
+      "summary": {
+        "nixpkgs": {
+          "from": "dependencies",
+          "source": "nixpkgs"
+        },
+        "nixpkgs-lib": {
+          "from": "dependencies",
+          "source": "nixpkgs-lib"
+        }
+      }
+    },
+    "history": {
+      "special": true,
+      "summary": {
+        "inherited": 162,
+        "nested": 0,
+        "own": 0,
+        "total": 162
+      }
+    },
+    "inputs": {
+      "special": true,
+      "summary": []
+    },
+    "name": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "default"
+      }
+    },
+    "namespaces": {
+      "special": true,
+      "summary": {
+        "caisson": 95,
+        "caisson-core": 46
+      }
+    },
+    "nearest": {
+      "special": true,
+      "summary": {}
+    },
+    "parent": {
+      "special": true,
+      "summary": {
+        "kind": "path",
+        "path": [
+          "parent",
+          "parent"
+        ],
+        "type": "lib"
+      }
+    },
+    "pkgOverlays": {
+      "special": true,
+      "summary": []
+    },
+    "systems": {
+      "special": true,
+      "summary": [
+        "x86_64-linux"
+      ]
+    },
+    "traced": {
+      "special": false,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "children"
+        ]
+      }
+    },
+    "type": {
+      "special": false,
+      "summary": {
+        "kind": "scalar",
+        "value": "nixpkgs"
+      }
+    },
+    "value": {
+      "special": true,
+      "summary": {
+        "kind": "set",
+        "names": [
+          "_module",
+          "_type",
+          "class",
+          "config",
+          "extendModules",
+          "graph",
+          "options",
+          "type"
+        ]
+      }
+    }
+  },
+  "manifest": {
+    "kind": "path",
+    "path": [
+      "parent"
+    ],
+    "type": "nixpkgs"
+  }
+}
