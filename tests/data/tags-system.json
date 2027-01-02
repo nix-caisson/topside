@@ -7,6 +7,14 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",

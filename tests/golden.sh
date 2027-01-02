@@ -149,6 +149,14 @@ exit $status"
   fi
 }
 
+# check_text <name> <noun> <verb> [<argument>...]: the text of a case
+# alone, for a case whose JSON lists every value of a package set.
+check_text() {
+  local name=$1
+  shift
+  compare "$name.txt" "$(run "$@" 2>&1)"
+}
+
 # check_namespaces <name> <path>: the text of `namespace show` for the
 # manifest at <path>, cut to its heading and the namespaces the fixture
 # determines, with the gap after the first column cut to three spaces.
@@ -297,6 +305,18 @@ check manifest-parent manifest show parent
 top=(--file tests/libs.nix --attr pkgs)
 check ancestors-pkgs ancestor list
 check manifest-pkgs-parent manifest show parent
+
+# A manifest given with --attr prints as the reference, and `manifest
+# show` names it and the manifests around it by where they stand in
+# the project: the package set of tests/libs.nix, the system of the
+# fixture flake, and the home-manager configuration `alice` nested in
+# its NixOS configuration `laptop`.
+check_text manifest-pkgs manifest show
+top=(--file tests/libs.nix --attr system)
+check manifest-system manifest show
+top=(--file tests/libs.nix --attr alice)
+check manifest-alice manifest show
+check ancestors-alice-given ancestor list
 
 # The profile adapters of tests/profiles.nix: a home-manager
 # configuration whose packages a switch to the NixOS configuration

@@ -15,6 +15,10 @@
       "special": true,
       "summary": [
         {
+          "at": {
+            "kind": "lib",
+            "path": []
+          },
           "kind": "path",
           "path": [
             "parent"
@@ -22,11 +26,23 @@
           "type": "lib"
         },
         {
+          "at": {
+            "kind": "top",
+            "path": []
+          },
           "kind": "top",
           "path": [],
           "type": "flake-parts"
         },
         {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -88,6 +104,17 @@
       "summary": {
         "childless": true,
         "manifest": {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux",
+              "children",
+              "nixos",
+              "laptop"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -106,6 +133,20 @@
       "summary": {
         "system": {
           "x86_64-linux": {
+            "at": {
+              "kind": "path",
+              "path": [
+                "children",
+                "system",
+                "x86_64-linux",
+                "children",
+                "nixos",
+                "laptop",
+                "children",
+                "system",
+                "x86_64-linux"
+              ]
+            },
             "kind": "path",
             "path": [
               "children",
@@ -395,6 +436,10 @@
         {
           "childless": false,
           "manifest": {
+            "at": {
+              "kind": "lib",
+              "path": []
+            },
             "kind": "path",
             "path": [
               "parent"
@@ -405,6 +450,17 @@
         {
           "childless": true,
           "manifest": {
+            "at": {
+              "kind": "path",
+              "path": [
+                "children",
+                "system",
+                "x86_64-linux",
+                "children",
+                "nixos",
+                "laptop"
+              ]
+            },
             "kind": "path",
             "path": [
               "children",
@@ -420,6 +476,20 @@
         {
           "childless": false,
           "manifest": {
+            "at": {
+              "kind": "path",
+              "path": [
+                "children",
+                "system",
+                "x86_64-linux",
+                "children",
+                "nixos",
+                "laptop",
+                "children",
+                "system",
+                "x86_64-linux"
+              ]
+            },
             "kind": "path",
             "path": [
               "children",
@@ -733,11 +803,23 @@
       "special": true,
       "summary": {
         "flake-parts": {
+          "at": {
+            "kind": "top",
+            "path": []
+          },
           "kind": "top",
           "path": [],
           "type": "flake-parts"
         },
         "system": {
+          "at": {
+            "kind": "path",
+            "path": [
+              "children",
+              "system",
+              "x86_64-linux"
+            ]
+          },
           "kind": "path",
           "path": [
             "children",
@@ -774,6 +856,14 @@
     "parent": {
       "special": true,
       "summary": {
+        "at": {
+          "kind": "path",
+          "path": [
+            "children",
+            "system",
+            "x86_64-linux"
+          ]
+        },
         "kind": "path",
         "path": [
           "children",
@@ -927,6 +1017,17 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",

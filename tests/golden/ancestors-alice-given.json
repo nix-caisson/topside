@@ -1,0 +1,168 @@
+{
+  "ancestors": [
+    {
+      "at": {
+        "kind": "lib",
+        "path": []
+      },
+      "kind": "path",
+      "path": [
+        "parent",
+        "parent",
+        "parent",
+        "parent",
+        "parent"
+      ],
+      "type": "lib"
+    },
+    {
+      "at": {
+        "kind": "top",
+        "path": []
+      },
+      "kind": "path",
+      "path": [
+        "parent",
+        "parent",
+        "parent",
+        "parent"
+      ],
+      "type": "flake-parts"
+    },
+    {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux"
+        ]
+      },
+      "kind": "path",
+      "path": [
+        "parent",
+        "parent",
+        "parent"
+      ],
+      "type": "system"
+    },
+    {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux",
+          "children",
+          "nixos",
+          "laptop"
+        ]
+      },
+      "kind": "path",
+      "path": [
+        "parent",
+        "parent"
+      ],
+      "type": "nixos"
+    },
+    {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux",
+          "children",
+          "nixos",
+          "laptop",
+          "children",
+          "system",
+          "x86_64-linux"
+        ]
+      },
+      "kind": "path",
+      "path": [
+        "parent"
+      ],
+      "type": "system"
+    }
+  ],
+  "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop",
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "home-manager",
+        "alice"
+      ]
+    },
+    "kind": "top",
+    "path": [],
+    "type": "home-manager"
+  },
+  "nearest": {
+    "flake-parts": {
+      "at": {
+        "kind": "top",
+        "path": []
+      },
+      "kind": "path",
+      "path": [
+        "parent",
+        "parent",
+        "parent",
+        "parent"
+      ],
+      "type": "flake-parts"
+    },
+    "nixos": {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux",
+          "children",
+          "nixos",
+          "laptop"
+        ]
+      },
+      "kind": "path",
+      "path": [
+        "parent",
+        "parent"
+      ],
+      "type": "nixos"
+    },
+    "system": {
+      "at": {
+        "kind": "path",
+        "path": [
+          "children",
+          "system",
+          "x86_64-linux",
+          "children",
+          "nixos",
+          "laptop",
+          "children",
+          "system",
+          "x86_64-linux"
+        ]
+      },
+      "kind": "path",
+      "path": [
+        "parent"
+      ],
+      "type": "system"
+    }
+  }
+}

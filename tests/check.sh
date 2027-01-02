@@ -221,6 +221,34 @@ roundtrip parent --flake path:./tests/fixture
 roundtrip parent --file tests/libs.nix --attr pkgs
 roundtrip parent.parent --file tests/libs.nix --attr pkgs
 
+# The same holds for each path that `ancestor list` prints for the
+# system of the fixture flake and for the home-manager configuration
+# `alice` nested in it, given with --attr. `manifest show` names a
+# manifest by where it stands in the project, so an ancestor of `alice`
+# has the heading that it has under the top configuration of the fixture
+# flake.
+for path in parent parent.parent; do
+  roundtrip "$path" --file tests/libs.nix --attr system
+done
+for path in parent parent.parent parent.parent.parent parent.parent.parent.parent parent.parent.parent.parent.parent; do
+  roundtrip "$path" --file tests/libs.nix --attr alice
+done
+# same_heading <path from alice> <path from the top configuration>: the
+# first line of `manifest show` is the same for both.
+same_heading() {
+  local given
+  run_in "$repo" --file tests/libs.nix --attr alice manifest show "$1"
+  expect_status 0
+  given=$(head -n 1 <<<"$out")
+  run_in "$repo" --flake path:./tests/fixture manifest show "$2"
+  expect_status 0
+  [[ $(head -n 1 <<<"$out") == "$given" ]] ||
+    fail "manifest show $1 given alice is headed $given, and manifest show $2 is headed $(head -n 1 <<<"$out")"
+}
+same_heading parent children.system.x86_64-linux.children.nixos.laptop.children.system.x86_64-linux
+same_heading parent.parent children.system.x86_64-linux.children.nixos.laptop
+same_heading parent.parent.parent children.system.x86_64-linux
+
 # A file whose value holds no manifest is refused with the values
 # topside takes.
 empty=$(mktemp -d)

@@ -408,9 +408,7 @@ args: rec {
           step.name
         ]) entry.from.namePath;
       what = "the configuration published as `${args.manifestPathText}`";
-      published = walkFrom stop what "the manifest of the top configuration" (topState top) (
-        manifestPathOfEntry longest
-      );
+      published = walkFrom stop what (givenText top) (topState top) (manifestPathOfEntry longest);
       rest = builtins.genList (i: builtins.elemAt segments (builtins.length longest.path + i)) (
         count - builtins.length longest.path
       );
@@ -431,20 +429,19 @@ args: rec {
             builtins.concatStringsSep ", " (map (s: attrPathText (here.path ++ s)) found)
           }"
         else
-          walkFrom stop what "the manifest of the top configuration" here (builtins.head found)
+          walkFrom stop what (givenText top) here (builtins.head found)
       ) published rest;
     in
     if segments == [ ] || top ? ${builtins.head segments} then
-      walkFrom stop "no manifest at the attribute path `${args.manifestPathText}`"
-        "the manifest of the top configuration"
+      walkFrom stop "no manifest at the attribute path `${args.manifestPathText}`" (givenText top)
         (topState top)
         segments
     else if longest != null then
       throughChildren
     else if sharing == [ ] then
-      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the top configuration has no attribute `${escapeName (builtins.head segments)}`, and the top configuration publishes nothing under that name"
+      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: ${givenText top} has no attribute `${escapeName (builtins.head segments)}`, and it publishes nothing under that name"
     else
-      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: the manifest of the top configuration has no attribute `${escapeName (builtins.head segments)}`, and no name the top configuration publishes starts the path. The names it publishes under `${attrPathText (prefixOf shared)}` are ${shownNames}.";
+      throw "topside: no manifest at the attribute path `${args.manifestPathText}`: ${givenText top} has no attribute `${escapeName (builtins.head segments)}`, and no name it publishes starts the path. The names it publishes under `${attrPathText (prefixOf shared)}` are ${shownNames}.";
 
   manifestAt =
     m:
@@ -551,9 +548,10 @@ args: rec {
   # the reference, and a manifest below it is its path below it. A
   # manifest beside it, such as a package config beside a top configuration
   # under their lib, keeps its path from the top configuration, which topside
-  # resolves from there. The given manifest keeps the kind `lib` or
-  # `system`, which prints as the reference.
-  manifestPathOf =
+  # resolves from there. The given manifest has the kind `lib`, `system`,
+  # or `top`, by its type, and the empty path, and prints as the
+  # reference.
+  relativePathOf =
     m:
     let
       given = args.topManifest or null;
@@ -582,14 +580,17 @@ args: rec {
         inherit (absolute) type;
       }
     else if isGiven then
-      if absolute.kind == "path" then
-        absolute
-        // {
-          kind = "top";
-          path = [ ];
-        }
-      else
-        absolute
+      {
+        kind =
+          if absolute.type == "lib" then
+            "lib"
+          else if absolute.type == "system" then
+            "system"
+          else
+            "top";
+        path = [ ];
+        inherit (absolute) type;
+      }
     else if isBelow then
       absolute
       // {
@@ -599,6 +600,31 @@ args: rec {
       }
     else
       absolute;
+
+  # Where a manifest stands relative to the manifest topside was given
+  # (`relativePathOf`), with `at`, where it stands in its project
+  # (`absolutePathOf`), which names it in short.
+  manifestPathOf =
+    m:
+    relativePathOf m
+    // {
+      at = {
+        inherit (absolutePathOf m) kind path;
+      };
+    };
+
+  # The manifest topside was given, as the resolution errors name it.
+  givenText =
+    m:
+    let
+      at = absolutePathOf m;
+    in
+    if at.kind == "top" then
+      "the manifest of the top configuration"
+    else if at.type == "lib" then
+      "the lib manifest"
+    else
+      "the ${m.type} manifest `${toString m.name}`";
 
   # The lib manifest of a manifest: the first lib of its chain. A
   # manifest whose chain holds no lib, such as one written by hand, gets

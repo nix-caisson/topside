@@ -59,6 +59,13 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default"
+      ]
+    },
     "kind": "path",
     "path": [
       "pkgSets",

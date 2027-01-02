@@ -10,6 +10,17 @@
     }
   },
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",
@@ -24,7 +35,7 @@
   "pins": {
     "caisson": {
       "overridden": false,
-      "rev": "1c14d282f349f967355176e3a9055330fd5ca844",
+      "rev": "41c4943be3a7dba44c26225c8d8382b547b3bb81",
       "url": "github:nix-caisson/caisson"
     },
     "flake-parts": {

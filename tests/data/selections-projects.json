@@ -42,6 +42,14 @@
   },
   "libOverlayImports": null,
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "nixos",
+        "laptop"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",

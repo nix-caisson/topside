@@ -61,7 +61,7 @@ pub fn render(
 pub fn path_text(ctx: &Ctx, a: &Json) -> String {
     match a.get("kind").as_str() {
         Some("path") => nix::attr_path(&a.get("path").strings()),
-        Some("system") => format!(
+        Some("system") if !a.get("path").as_array().is_empty() => format!(
             "{}  (system {})",
             ctx.top,
             a.get("path").strings().join(".")
@@ -117,30 +117,44 @@ fn short_segments(segments: &[(String, String)]) -> String {
     out
 }
 
-/// The attribute path of a manifest in short, as `manifest show` names
-/// a manifest:
-/// `lib`, `top configuration` and its integration, `system <system>`, a configuration
-/// by its integration and name with the system above it, or
-/// `pkgSets.<name>`. The full attribute path of a manifest is printed
-/// once, where the record of that manifest starts.
+/// A manifest in short, as `manifest show` names it, from where it
+/// stands in its project (`at`), whatever path prints it: `lib`,
+/// `top configuration` and its integration, `system <system>`, a
+/// configuration by its integration and name with the system above it
+/// and the configuration it sits in, `pkgSets.<name>`, or a package set
+/// by its integration and system in its `pkgSets.<name>`. The full
+/// attribute path of a manifest is printed once, where the record of
+/// that manifest starts.
 pub fn short(a: &Json) -> String {
-    let path = a.get("path").strings();
+    let at = if a.get("at").is_null() {
+        a
+    } else {
+        a.get("at")
+    };
+    let path = at.get("path").strings();
     if a.get("type").as_str() == Some("lib") {
         return "lib".to_string();
     }
-    match a.get("kind").as_str() {
-        Some("lib") => "lib".to_string(),
-        Some("system") => format!("system {}", path.join(".")),
-        Some("path") if path.first() == Some(&"pkgSets") => nix::attr_path(&path),
-        Some("path") if path.len() >= 3 && path.len() % 3 == 0 => {
-            // `children.<type>.<name>` triples, read as segments.
-            let segments: Vec<(String, String)> = path
+    // `children.<type>.<name>` triples, read as segments.
+    let triples = |p: &[&str]| -> Option<String> {
+        (p.len() >= 3 && p.len() % 3 == 0).then(|| {
+            let segments: Vec<(String, String)> = p
                 .chunks(3)
                 .map(|c| (c[1].to_string(), c[2].to_string()))
                 .collect();
             short_segments(&segments)
+        })
+    };
+    match at.get("kind").as_str() {
+        Some("lib") => "lib".to_string(),
+        Some("system") => format!("system {}", path.join(".")),
+        Some("path") if path.first() == Some(&"pkgSets") && path.len() > 2 => {
+            match triples(&path[2..]) {
+                Some(set) => format!("{set} in {}", nix::attr_path(&path[..2])),
+                None => nix::attr_path(&path),
+            }
         }
-        Some("path") => nix::attr_path(&path),
+        Some("path") => triples(&path).unwrap_or_else(|| nix::attr_path(&path)),
         _ => format!("top configuration ({})", a.get("type").text()),
     }
 }

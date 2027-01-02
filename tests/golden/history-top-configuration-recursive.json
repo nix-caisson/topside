@@ -2,6 +2,10 @@
   "ancestors": [
     {
       "manifest": {
+        "at": {
+          "kind": "lib",
+          "path": []
+        },
         "kind": "path",
         "path": [
           "parent"
@@ -2316,6 +2320,10 @@
   ],
   "self": {
     "manifest": {
+      "at": {
+        "kind": "top",
+        "path": []
+      },
       "kind": "top",
       "path": [],
       "type": "flake-parts"

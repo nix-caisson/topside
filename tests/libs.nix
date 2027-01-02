@@ -11,11 +11,20 @@
 #   pkgs        the package set that the package config `default` of
 #               `plain` builds for x86_64-linux, whose package config
 #               and lib are above it.
+#   system      the manifest of the system x86_64-linux of the fixture
+#               flake, whose top configuration and lib are above it.
+#   alice       the manifest of the home-manager configuration `alice`
+#               of the fixture flake, nested in the NixOS configuration
+#               `laptop`.
 let
   fixture = builtins.getFlake ("path:" + toString ./fixture);
   inherit (fixture.inputs) caisson;
+  fixtureSystem = fixture.lib.caisson-core.evalManifest.children.system.x86_64-linux;
 in
 rec {
+  system = fixtureSystem;
+  alice =
+    fixtureSystem.children.nixos.laptop.children.system.x86_64-linux.children.home-manager.alice;
   plain = caisson.lib.caisson.mkLib {
     dependencies = caisson.lib.caisson.pins.flake (fixture.inputs // { self = fixture; });
     name = "plain";

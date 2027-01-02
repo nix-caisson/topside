@@ -1,0 +1,11 @@
+--file tests/libs.nix --attr alice  (home-manager)
+  ancestors, outermost first
+    lib           parent.parent.parent.parent.parent
+    flake-parts   parent.parent.parent.parent
+    system        parent.parent.parent
+    nixos         parent.parent
+    system        parent
+  nearest, by integration
+    flake-parts   parent.parent.parent.parent
+    nixos         parent.parent
+    system        parent

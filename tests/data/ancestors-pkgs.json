@@ -1,6 +1,10 @@
 {
   "ancestors": [
     {
+      "at": {
+        "kind": "lib",
+        "path": []
+      },
       "kind": "path",
       "path": [
         "parent",
@@ -9,6 +13,13 @@
       "type": "lib"
     },
     {
+      "at": {
+        "kind": "path",
+        "path": [
+          "pkgSets",
+          "default"
+        ]
+      },
       "kind": "path",
       "path": [
         "parent"
@@ -17,12 +28,29 @@
     }
   ],
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "pkgSets",
+        "default",
+        "children",
+        "nixpkgs",
+        "x86_64-linux"
+      ]
+    },
     "kind": "top",
     "path": [],
     "type": "nixpkgs"
   },
   "nearest": {
     "nixpkgs": {
+      "at": {
+        "kind": "path",
+        "path": [
+          "pkgSets",
+          "default"
+        ]
+      },
       "kind": "path",
       "path": [
         "parent"

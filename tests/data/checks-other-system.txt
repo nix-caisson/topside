@@ -1,4 +1,4 @@
-path:/repo/tests/fixture?lastModified=1798858724&narHash=sha256-1ZL0Jxyxg3gtE7%2BIZa6GeQKIGlDeYvyer2Y2d4JuzWA%3D   0 checks for aarch64-linux   (the record holds checks only for x86_64-linux)
+path:/repo/tests/fixture?lastModified=1798865436&narHash=sha256-Su0OMoGRJuC7%2B5Iy8LIHmNOV5kIZAGVw8/rYXFz2vRQ%3D   0 checks for aarch64-linux   (the record holds checks only for x86_64-linux)
 
 (no checks)
 

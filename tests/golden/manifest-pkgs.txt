@@ -1,0 +1,16 @@
+nixpkgs x86_64-linux in pkgSets.default
+  path           --file tests/libs.nix --attr pkgs
+  type           nixpkgs
+  name           x86_64-linux
+  system         x86_64-linux
+  parent         pkgSets.default
+  childless      false
+  value          AAAAAASomeThingsFailToEvaluate  AMB-plugins  … (28196 in all)   (value show)
+  ancestors      lib  pkgSets.default   (ancestor list)
+  nearest        pkgSets.default   (ancestor list)
+  entries        (none registered)
+  inputs         (none)
+  children       (none)   (configuration tree)
+  namespaces     lib.caisson: <n> names  lib.caisson-core: <n> names   (namespace show)
+  nixpkgsFun     «lambda»
+  replacedArgs   [ ]

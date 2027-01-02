@@ -1,5 +1,22 @@
 {
   "manifest": {
+    "at": {
+      "kind": "path",
+      "path": [
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "nixos",
+        "laptop",
+        "children",
+        "system",
+        "x86_64-linux",
+        "children",
+        "home-manager",
+        "alice"
+      ]
+    },
     "kind": "path",
     "path": [
       "children",
@@ -33,6 +50,13 @@
   "pkgSets": {
     "default": {
       "manifest": {
+        "at": {
+          "kind": "path",
+          "path": [
+            "pkgSets",
+            "default"
+          ]
+        },
         "kind": "path",
         "path": [
           "pkgSets",
@@ -49,6 +73,13 @@
     },
     "other": {
       "manifest": {
+        "at": {
+          "kind": "path",
+          "path": [
+            "pkgSets",
+            "other"
+          ]
+        },
         "kind": "path",
         "path": [
           "pkgSets",

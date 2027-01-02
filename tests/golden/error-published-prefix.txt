@@ -1,2 +1,2 @@
-topside: no manifest at the attribute path `configurations.nixos.nope`: the manifest of the top configuration has no attribute `configurations`, and no name the top configuration publishes starts the path. The names it publishes under `configurations.nixos` are configurations.nixos.laptop.
+topside: no manifest at the attribute path `configurations.nixos.nope`: the manifest of the top configuration has no attribute `configurations`, and no name it publishes starts the path. The names it publishes under `configurations.nixos` are configurations.nixos.laptop.
 exit 1
